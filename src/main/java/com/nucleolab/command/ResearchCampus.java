@@ -71,7 +71,7 @@ public final class ResearchCampus {
             Map.entry("centennial_pavilion",List.of("muography_telescope","tritium_plant")),
             Map.entry("civilization_pavilion",List.of("heavy_water_tower","nuclear_desalination","aneutronic_frc")),
             Map.entry("frontier_spaceport",List.of("ntr_rocket","nep_thruster_bay")),
-            Map.entry("cosmos_antimatter_dome",List.of("ligo_kilonova","solar_core_lab")));
+            Map.entry("cosmos_antimatter_dome",List.of("solar_core_lab","ligo_kilonova")));
     private static final Set<String> PRECISION=Set.of(
             "spi_mitigator","aneutronic_frc",
             "penning_trap","wu_cryostat","ucn_bottle","alpha_g_tower",
@@ -261,7 +261,9 @@ public final class ResearchCampus {
             case "ssrf_ring" -> "SSRF C432 m";
             case "csns_hall" -> "RCS C228 m";
             case "juno_sphere" -> "JUNO Ø35.4 m";
-            case "super_k_tank" -> "SK Ø39 m";
+            case "super_k_tank" -> "SK Ø39.3 m";
+            case "solar_core_lab" -> "SSS Ø13.7 m";
+            case "legend_ge76" -> "Ge · 14 strings";
             case "containment_dome" -> "Containment";
             case "fuel_canyon" -> "Fuel hall";
             case "onion_collider" -> "6 layers";
@@ -272,6 +274,12 @@ public final class ResearchCampus {
             if(plate!=null)setup.add(()->plate.write(level));
         }
         switch(name) {
+            case "ligo_kilonova" -> {
+                var corner=local(origin,dir,-30,0,10);
+                label(local(origin,dir,3,1,5),dir,"LIGO · 4 km/scale/ligo_kilonova/arm <dir>");
+                label(local(origin,dir,5,1,5),dir,"Corner · 转角/X "+corner.getX()+"/Y "+corner.getY()+"/Z "+corner.getZ());
+                label(local(origin,dir,7,1,5),dir,dir.getName()+" +/"+dir.getClockWise().getName()+"/X Y Z  1…41/端站 · 41");
+            }
             case "ucn_bottle" -> {
                 relay(origin,dir,-5,4,"BOTTLE/储存瓶/877.75 s");
                 relay(origin,dir,9,5,"BEAM/束流/887.70 s");
@@ -584,7 +592,7 @@ public final class ResearchCampus {
                 put(17,1,7,com.nucleolab.field.Field.NANO.get());
                 put(21,1,7,com.nucleolab.field.Field.CDI.get());
                 for (int x : new int[]{17,21}) put(x,2,7,com.nucleolab.NucleoLab.STATION_TOP.get());
-                label(at(19,1,7),f,"HEPS/6 GeV · 7BA/scale/ heps_ring");
+                label(at(19,1,7),f,"HEPS · 完整环/nucleolab/scale heps_ring/size");
                 walk(-97,106,1,4,BLUE_CONCRETE);
                 walk(-97,-93,-1,1,BLUE_CONCRETE);
                 walk(102,106,-1,1,BLUE_CONCRETE);

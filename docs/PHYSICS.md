@@ -1020,3 +1020,11 @@ Vials undergo physical decay. The teaching model adds biological clearance only 
 ### Interpretation
 
 The two light sources use published design parameters with an illustrative coherent brightness index. Ore signatures, separation yields, seed selection and the reactor service-life multiplier are game values. Breeding and thermochemical heat models describe a proposed fuel cycle. Electricity is counted once at generation. The repository checks physical layers and the monitoring well. A clear signal expresses containment in this simulation only.
+
+## WP-209 · Detector cutaways / 受光面与读出
+
+[Dimensions, sources and installation notes / 实物参数和资料](RELEASE-24.12.0.md)
+
+JUNO uses an inward radial optical axis. Super-K uses a horizontal inward axis on its cylindrical wall and opposite vertical normals at the caps. Pixel faces approximate these directions. Angular coverage and tube counts in the cutaways are visual samples and do not alter the event kernels.
+
+Borexino 的两层球囊对应不同缓冲边界。对撞探测器沿用六种教学材料，外形参考 CMS。锗串采用 LEGEND-200 光纤罩图示，四组电子学通道和原吨级灵敏度课程保持独立。切面间距、检修通道和展示照明不参与物理计算。

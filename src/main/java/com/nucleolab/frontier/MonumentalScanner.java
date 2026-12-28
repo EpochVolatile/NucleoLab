@@ -69,7 +69,7 @@ public final class MonumentalScanner {
     }
 
     private static boolean legacyEquipment(MonumentalKind kind){
-        return kind==MonumentalKind.DIVERTOR_TESTBED_1TO1 || ClinicalRooms.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1;
+        return kind==MonumentalKind.LEGEND_GE76_1TO1 || kind==MonumentalKind.DIVERTOR_TESTBED_1TO1 || ClinicalRooms.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1;
     }
 
     static Shape assembly(MonumentalKind kind, Block plinth, boolean variant) {

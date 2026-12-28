@@ -57,12 +57,23 @@ final class InterferometerArms {
         }
         if (section==41) {
             var tip = corner.relative(dir,4000);
-            for (int y=0;y<=5;y++) for (int x=-2;x<=2;x++) for (int a=-2;a<=2;a++) {
-                if (x*x+a*a>6) continue;
-                var block = y==0 || y==5 ? Blocks.POLISHED_DEEPSLATE
-                        : y==4 ? Blocks.YELLOW_TERRACOTTA : Blocks.SMOOTH_QUARTZ;
-                plan.put(tip.relative(right,x).relative(dir,a).above(y),block.defaultBlockState());
+            // Open the side of the end chamber. The beam terminates at
+            // a suspended test mass, not inside a solid five-metre plug.
+            for(int y=0;y<=5;y++)for(int x=-2;x<=2;x++)for(int a=-2;a<=2;a++){
+                int rr=x*x+a*a;
+                if(rr>6)continue;
+                var pos=tip.relative(right,x).relative(dir,a).above(y);
+                if(y==0||y==5)plan.put(pos,(rr>=4?Blocks.POLISHED_DEEPSLATE:Blocks.POLISHED_ANDESITE).defaultBlockState());
+                else if(rr>=4 && (y==4||a>0||Math.abs(x)==1)){
+                    var shell=y==4?Blocks.WAXED_CUT_COPPER:Math.abs(x)==1?Blocks.IRON_BLOCK:Blocks.CYAN_TERRACOTTA;
+                    plan.put(pos,shell.defaultBlockState());
+                }
             }
+            for(int i=1;i<=2;i++)plan.put(tip.relative(dir.getOpposite(),i).above(2),Blocks.IRON_BLOCK.defaultBlockState());
+            plan.put(tip.above(2),Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
+            plan.put(tip.above(3),Blocks.CHAIN.defaultBlockState());
+            plan.put(tip.above(4),Blocks.WAXED_CUT_COPPER.defaultBlockState());
+            for(int sign:new int[]{-1,1})plan.put(tip.relative(right,sign).above(4),Blocks.SEA_LANTERN.defaultBlockState());
             plan.put(tip.above(5),Blocks.SEA_LANTERN.defaultBlockState());
         }
         var lower = corner.relative(dir,Math.max(69,start)).relative(right,-2);

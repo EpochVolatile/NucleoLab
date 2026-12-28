@@ -54,6 +54,32 @@ public final class FieldMeshes {
             raster(out,"readout"+id,1,0,0,2,(x,y,z)->LabSections.readout(id,x,y,z));
             if(i<=3)raster(out,"optics"+id,1,1,0,2,(x,y,z)->LabSections.optics(id,x,y,z));
         }
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        for(int style=0;style<3;style++)for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)for(int k=-1;k<=1;k++){
+            if(i==0&&j==0&&k==0 || style==1 && j!=0 && (i!=0||k!=0)) continue;
+            int type=style,u=i,v=j,w=k;
+            raster(out,eyeId(style,i,j,k),2,0,0,1,(x,y,z)->ParticleSections.eye(type,u,v,w,x,y,z));
+        }
+        for(int i=0;i<3;i++){
+            int mode=i;
+            raster(out,"barrel"+mode,2,7,0,15,(x,y,z)->ParticleSections.barrel(mode,x,y,z));
+        }
+        raster(out,"strings",1,1,0,4,ParticleSections::strings);
+        raster(out,"balloon",4,6,0,12,ParticleSections::balloon);
+    }
+    private static String eyeId(int style,int i,int j,int k) {
+        return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);
+    }
+    public static double eyeThreshold(int x,int y,int z) {
+        return .43*sqrt(x*x+y*y+z*z);
+    }
+    public static BlockState eye(int style,int x,int y,int z) {
+        double threshold=eyeThreshold(x,y,z);
+        int i=abs(x)>threshold?-Integer.signum(x):0;
+        int j=abs(y)>threshold?-Integer.signum(y):0;
+        int k=abs(z)>threshold?-Integer.signum(z):0;
+        int id=CELLS.get(eyeId(style,i,j,k)).get(BlockPos.ZERO);
+        return ArcSection.Field.cell(id,Direction.SOUTH);
     }
     // Greedily merge adjacent voxels of like material. The resulting boxes feed both
     // model baking and collision, with the depth axis reflected into the north model.

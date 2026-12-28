@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.11.0 · MIT · [WP-208](#wp-208)** · 242 JUnit tests · 262 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.12.0 · MIT · [WP-209](#wp-209)** · 242 JUnit tests · 266 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-209"></a>
+
+## WP-209 · 24.12.0 · 粒子探测器剖面 / Inside the detectors
+
+[五座装置的原型、比例与参观指引](docs/RELEASE-24.12.0.md) · JUNO 与超级神冈使用不同受光面，太阳中微子厅分开两层球囊。六层对撞桶展开端盖，锗阵列展示悬挂晶体和光纤罩。五座园区同步更新。
+
+New halls preserve the earlier service drawings. Four GameTests cover optical orientation, interlocks, visitor stairs and clearance for the two LIGO extensions.
 
 <a id="wp-208"></a>
 
