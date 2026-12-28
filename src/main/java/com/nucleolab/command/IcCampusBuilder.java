@@ -187,9 +187,10 @@ public final class IcCampusBuilder {
         planHpgeCryostat(-9, 10, front);
 
         // 5. Right Wing: 3-Station Modular NIM Nuclear Electronics Lab (Shaping, PET 511 keV, Cosmic Veto)
-        put(7, 1, 6, NIM_ELECTRONICS_CRATE.get().defaultBlockState());
-        put(7, 1, 9, NIM_ELECTRONICS_CRATE.get().defaultBlockState());
-        put(7, 1, 12, NIM_ELECTRONICS_CRATE.get().defaultBlockState());
+        for(int i=1;i<=3;i++)
+            put(7,1,3+3*i,NIM_ELECTRONICS_CRATE.get().defaultBlockState()
+                    .setValue(com.nucleolab.machine.LabFixtures.FRONT,right.getOpposite())
+                    .setValue(com.nucleolab.machine.LabFixtures.HEAD,i));
         put(9, 1, 9, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         put(7, 1, 4, signState());
 

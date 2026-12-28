@@ -119,7 +119,7 @@ public final class DetectorContent {
     public static final DeferredBlock<MachineBlock> GAS_TUBE_FABRICATOR =
             block("gas_tube_fabricator", () -> new FloorInstrumentBlock(GasTubeFabricatorBlockEntity::new));
     public static final DeferredBlock<MachineBlock> GAS_DETECTOR_TEST_BENCH =
-            block("gas_detector_test_bench", () -> new FloorInstrumentBlock(GasDetectorTestBenchBlockEntity::new));
+            block("gas_detector_test_bench", () -> new com.nucleolab.machine.LabFixtures.Bench(GasDetectorTestBenchBlockEntity::new));
     public static final DeferredBlock<HpgeCryostatBlock> HPGE_CRYOSTAT =
             block("hpge_cryostat_controller", HpgeCryostatBlock::new);
     public static final DeferredBlock<Block> LN2_DEWAR_TANK = block("ln2_dewar_tank",
@@ -132,7 +132,7 @@ public final class DetectorContent {
     public static final DeferredBlock<MachineBlock> SEMICONDUCTOR_FAB_BENCH =
             block("semiconductor_fab_bench", () -> new FloorInstrumentBlock(SemiconductorFabBenchBlockEntity::new));
     public static final DeferredBlock<MachineBlock> SEMICONDUCTOR_TEST_BENCH =
-            block("semiconductor_test_bench", () -> new FloorInstrumentBlock(SemiconductorTestBenchBlockEntity::new));
+            block("semiconductor_test_bench", () -> new com.nucleolab.machine.LabFixtures.Bench(SemiconductorTestBenchBlockEntity::new));
 
     // 1:1 Single-Crystal Growth Furnace (3x5x3 Bridgman & Czochralski)
     public static final DeferredBlock<CrystalFurnaceControllerBlock> CRYSTAL_FURNACE_CONTROLLER =

@@ -15,6 +15,16 @@ final class SemiconductorBenchRenderer implements BlockEntityRenderer<Semiconduc
         if (!be.visualHasChip()) return;
         var out = PlantMeshHelper.buffer(buffers);
 
+        if(be.getBlockState().getValue(com.nucleolab.machine.LabFixtures.HEAD)>0){
+            pose.pushPose();
+            pose.translate(.5,0,.5);
+            var front=be.getBlockState().getValue(com.nucleolab.machine.LabFixtures.FRONT);
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180-front.toYRot()));
+            int color=be.visualFaulted()?0xFF4D6D:be.visualCalibrated()?0x52E5A0:be.visualColorRgb();
+            PlantMeshHelper.box(out,pose.last(),.25f,.50f,-.38f,.375f,.5625f,-.374f,color,230);
+            pose.popPose();
+            return;
+        }
         pose.pushPose();
         pose.translate(0.5, 1.0, 0.5);
         var p = pose.last();

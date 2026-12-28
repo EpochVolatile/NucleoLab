@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/mca_alpha",
+  "textures": {
+    "back": "nucleolab:block/mca_lead_castle",
+    "deck": "nucleolab:block/mca_spectrometer_controller",
+    "dial": "nucleolab:block/mca_spectrometer_controller",
+    "particle": "nucleolab:block/mca_spectrometer_controller"
+  }
+}

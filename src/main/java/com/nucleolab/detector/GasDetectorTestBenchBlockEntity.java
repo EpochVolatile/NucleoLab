@@ -192,6 +192,9 @@ public final class GasDetectorTestBenchBlockEntity extends LabMachine {
             visualBreakdown = false;
         }
         if (level instanceof ServerLevel server) {
+            var sensor=visualHasTube?GasDetectorItem.data(stack(0)).archetype():null;
+            com.nucleolab.machine.LabFixtures.select(server,this,sensor==null?0:
+                    sensor==DetectorArchetype.IONIZATION_CHAMBER?1:sensor==DetectorArchetype.PROPORTIONAL_COUNTER?2:3);
             server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
     }

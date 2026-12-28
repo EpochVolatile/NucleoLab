@@ -1,18 +1,78 @@
 {
   "variants": {
-    "facing=east": {
+    "assay=0,facing=east": {
       "model": "nucleolab:block/mca_spectrometer_controller",
       "y": 90
     },
-    "facing=north": {
+    "assay=0,facing=north": {
       "model": "nucleolab:block/mca_spectrometer_controller"
     },
-    "facing=south": {
+    "assay=0,facing=south": {
       "model": "nucleolab:block/mca_spectrometer_controller",
       "y": 180
     },
-    "facing=west": {
+    "assay=0,facing=west": {
       "model": "nucleolab:block/mca_spectrometer_controller",
+      "y": 270
+    },
+    "assay=1,facing=east": {
+      "model": "nucleolab:block/mca_nai",
+      "y": 90
+    },
+    "assay=1,facing=north": {
+      "model": "nucleolab:block/mca_nai"
+    },
+    "assay=1,facing=south": {
+      "model": "nucleolab:block/mca_nai",
+      "y": 180
+    },
+    "assay=1,facing=west": {
+      "model": "nucleolab:block/mca_nai",
+      "y": 270
+    },
+    "assay=2,facing=east": {
+      "model": "nucleolab:block/mca_ore",
+      "y": 90
+    },
+    "assay=2,facing=north": {
+      "model": "nucleolab:block/mca_ore"
+    },
+    "assay=2,facing=south": {
+      "model": "nucleolab:block/mca_ore",
+      "y": 180
+    },
+    "assay=2,facing=west": {
+      "model": "nucleolab:block/mca_ore",
+      "y": 270
+    },
+    "assay=3,facing=east": {
+      "model": "nucleolab:block/mca_vial",
+      "y": 90
+    },
+    "assay=3,facing=north": {
+      "model": "nucleolab:block/mca_vial"
+    },
+    "assay=3,facing=south": {
+      "model": "nucleolab:block/mca_vial",
+      "y": 180
+    },
+    "assay=3,facing=west": {
+      "model": "nucleolab:block/mca_vial",
+      "y": 270
+    },
+    "assay=4,facing=east": {
+      "model": "nucleolab:block/mca_alpha",
+      "y": 90
+    },
+    "assay=4,facing=north": {
+      "model": "nucleolab:block/mca_alpha"
+    },
+    "assay=4,facing=south": {
+      "model": "nucleolab:block/mca_alpha",
+      "y": 180
+    },
+    "assay=4,facing=west": {
+      "model": "nucleolab:block/mca_alpha",
       "y": 270
     }
   }

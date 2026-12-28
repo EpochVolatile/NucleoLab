@@ -1,7 +1,64 @@
 {
   "variants": {
-    "": {
+    "fixture=0,operator=east": {
+      "model": "nucleolab:block/nim_electronics_crate",
+      "y": 90
+    },
+    "fixture=0,operator=north": {
       "model": "nucleolab:block/nim_electronics_crate"
+    },
+    "fixture=0,operator=south": {
+      "model": "nucleolab:block/nim_electronics_crate",
+      "y": 180
+    },
+    "fixture=0,operator=west": {
+      "model": "nucleolab:block/nim_electronics_crate",
+      "y": 270
+    },
+    "fixture=1,operator=east": {
+      "model": "nucleolab:block/nim_shaper",
+      "y": 90
+    },
+    "fixture=1,operator=north": {
+      "model": "nucleolab:block/nim_shaper"
+    },
+    "fixture=1,operator=south": {
+      "model": "nucleolab:block/nim_shaper",
+      "y": 180
+    },
+    "fixture=1,operator=west": {
+      "model": "nucleolab:block/nim_shaper",
+      "y": 270
+    },
+    "fixture=2,operator=east": {
+      "model": "nucleolab:block/nim_pair",
+      "y": 90
+    },
+    "fixture=2,operator=north": {
+      "model": "nucleolab:block/nim_pair"
+    },
+    "fixture=2,operator=south": {
+      "model": "nucleolab:block/nim_pair",
+      "y": 180
+    },
+    "fixture=2,operator=west": {
+      "model": "nucleolab:block/nim_pair",
+      "y": 270
+    },
+    "fixture=3,operator=east": {
+      "model": "nucleolab:block/nim_veto",
+      "y": 90
+    },
+    "fixture=3,operator=north": {
+      "model": "nucleolab:block/nim_veto"
+    },
+    "fixture=3,operator=south": {
+      "model": "nucleolab:block/nim_veto",
+      "y": 180
+    },
+    "fixture=3,operator=west": {
+      "model": "nucleolab:block/nim_veto",
+      "y": 270
     }
   }
 }

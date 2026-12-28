@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/pin_jig",
+  "textures": {
+    "back": "nucleolab:block/semiconductor_test_bench",
+    "deck": "nucleolab:block/semiconductor_test_bench",
+    "dial": "nucleolab:block/semiconductor_test_bench",
+    "particle": "nucleolab:block/semiconductor_test_bench"
+  }
+}

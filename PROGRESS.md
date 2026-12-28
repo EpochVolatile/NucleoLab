@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.10.0 · MIT · [WP-207](#wp-207)** · 242 JUnit tests · 260 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.11.0 · MIT · [WP-208](#wp-208)** · 242 JUnit tests · 262 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-208"></a>
+
+## WP-208 · 24.11.0 · 探测器与核电子学 / Detector stations and nuclear electronics
+
+[实物参考和参观指令](docs/RELEASE-24.11.0.md) · 探测器园的六种夹具、四个 MCA 读出端及仪控园的三种 NIM 模式各有独立外形。谱仪馆分为纵向炉厅、遮光圆厅和平面读出间。
+
+New cutaways use the existing field section registry. The two additional GameTests cover rotated laboratories, removable probes, sample retention and NIM mode changes.
 
 <a id="wp-207"></a>
 

@@ -419,9 +419,16 @@ public final class DetectorParkBuilder {
         put(17, 1, 25, SEMICONDUCTOR_TEST_BENCH.get().defaultBlockState());
         put(22, 1, 23, SEMICONDUCTOR_TEST_BENCH.get().defaultBlockState());
         put(27, 1, 25, SEMICONDUCTOR_TEST_BENCH.get().defaultBlockState());
+        for(int x:new int[]{-27,-22,-17,17,22,27}){
+            var pos=at(x,1,Math.abs(x)==22?23:25);
+            blocks.put(pos,blocks.get(pos).setValue(com.nucleolab.machine.LabFixtures.FRONT,forward.getOpposite()));
+        }
         planLeadCastle(-26,32);
         planLeadCastle(5,25);
         planLeadCastle(22,29);
+        int assay=0;
+        for(var pos:java.util.List.of(at(0,1,30),at(-26,1,31),at(5,1,24),at(22,1,28)))
+            blocks.put(pos,blocks.get(pos).setValue(com.nucleolab.machine.LabFixtures.ASSAY,++assay));
     }
 
     private void populate() {

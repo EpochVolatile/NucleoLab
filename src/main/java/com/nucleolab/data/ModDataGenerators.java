@@ -195,6 +195,28 @@ public final class ModDataGenerators {
                                         .build());
                                 continue;
                             }
+                            if (block.defaultBlockState().hasProperty(com.nucleolab.machine.LabFixtures.HEAD)
+                                    || block == DetectorContent.MCA_SPECTROMETER.get()) {
+                                String id=holder.getId().getPath();
+                                boolean mca=block==DetectorContent.MCA_SPECTROMETER.get();
+                                var head=mca?com.nucleolab.machine.LabFixtures.ASSAY:com.nucleolab.machine.LabFixtures.HEAD;
+                                var face=mca?com.nucleolab.detector.McaSpectrometerBlock.FACING:com.nucleolab.machine.LabFixtures.FRONT;
+                                var variants=new net.neoforged.neoforge.client.model.generators.ModelFile[mca?5:4];
+                                for(int i=0;i<variants.length;i++){
+                                    var key=com.nucleolab.machine.LabFixtures.model(id,i);
+                                    variants[i]=mca?instruments.controller(key,blockTexture(DetectorContent.MCA_LEAD_CASTLE.get()),
+                                            blockTexture(block),blockTexture(block)):instruments.station(key,blockTexture(block),blockTexture(block));
+                                }
+                                var full=block instanceof FloorInstrumentBlock?
+                                        instruments.cell(InstrumentLayout.of(id).get(net.minecraft.core.BlockPos.ZERO)):null;
+                                getVariantBuilder(block).forAllStates(s->{
+                                    var dir=full==null?null:s.getValue(FloorInstrumentBlock.MODE).front;
+                                    return ConfiguredModel.builder().modelFile(dir==null?variants[s.getValue(head)]:full)
+                                            .rotationY(((int)(dir==null?s.getValue(face):dir).toYRot()+180)%360).build();
+                                });
+                                simpleBlockItem(block,variants[0]);
+                                continue;
+                            }
                             if (block instanceof com.nucleolab.machine.SpectrometerBench) {
                                 var heads=new net.neoforged.neoforge.client.model.generators.ModelFile[4];
                                 for(int i=0;i<heads.length;i++)
@@ -310,8 +332,7 @@ public final class ModDataGenerators {
                                 simpleBlockItem(block, model);
                                 continue;
                             }
-                            if (block == DetectorContent.MCA_SPECTROMETER.get()
-                                    || block == DetectorContent.HPGE_CRYOSTAT.get()) {
+                            if (block == DetectorContent.HPGE_CRYOSTAT.get()) {
                                 var side = blockTexture(DetectorContent.MCA_LEAD_CASTLE.get());
                                 var model = instruments.controller(holder.getId().getPath(), side, blockTexture(block), side);
                                 horizontalBlock(block, model);

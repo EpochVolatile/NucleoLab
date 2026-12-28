@@ -17,7 +17,11 @@ final class NimCrateRenderer implements BlockEntityRenderer<NimCrateBlockEntity>
 
         pose.pushPose();
         // Small panel lamps sit on the top grille of the tabletop crate.
-        pose.translate(.5, .495, .5);
+        if(be.getBlockState().getValue(com.nucleolab.machine.LabFixtures.HEAD)>0){
+            pose.translate(.5,.935,.5);
+            var face=be.getBlockState().getValue(com.nucleolab.machine.LabFixtures.FRONT);
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180-face.toYRot()));
+        }else pose.translate(.5, .495, .5);
         pose.scale(.75f, .25f, .80f);
         var p = pose.last();
         int hvCol = be.visualTripped() ? 0xFF4D6D : be.visualHvOn() ? 0x38BDF8 : 0x475569;

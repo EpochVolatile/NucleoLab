@@ -45,6 +45,15 @@ public final class FieldMeshes {
         raster(out,"spi",2,5,0,3,FieldMeshes::injector);
         raster(out,"cassette",1,2,0,3,FieldMeshes::cassette);
         raster(out,"norman",2,12,0,7,FieldMeshes::norman);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"fz",1,2,0,12,LabSections::silicon);
+        raster(out,"germanium",1,1,0,2,LabSections::germanium);
+        raster(out,"gem",1,2,0,3,LabSections::gem);
+        for(int i=1;i<=6;i++){
+            int id=i;
+            raster(out,"readout"+id,1,0,0,2,(x,y,z)->LabSections.readout(id,x,y,z));
+            if(i<=3)raster(out,"optics"+id,1,1,0,2,(x,y,z)->LabSections.optics(id,x,y,z));
+        }
     }
     // Greedily merge adjacent voxels of like material. The resulting boxes feed both
     // model baking and collision, with the depth axis reflected into the north model.

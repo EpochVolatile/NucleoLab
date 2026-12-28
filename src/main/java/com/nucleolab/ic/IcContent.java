@@ -45,7 +45,7 @@ public final class IcContent {
     public static final DeferredBlock<MachineBlock> NEUTRON_DETECTOR_BENCH =
             block("neutron_detector_bench", () -> new FloorInstrumentBlock(NeutronDetectorBenchBlockEntity::new));
     public static final DeferredBlock<MachineBlock> NIM_ELECTRONICS_CRATE =
-            block("nim_electronics_crate", () -> new MachineBlock(NimCrateBlockEntity::new));
+            block("nim_electronics_crate", () -> new com.nucleolab.machine.LabFixtures.Bin(NimCrateBlockEntity::new));
 
     // WP-43 Safety-Grade Nuclear I&C Modules & Live Facility Coupling
     public static final DeferredBlock<MachineBlock> RPS_VOTING_CABINET =

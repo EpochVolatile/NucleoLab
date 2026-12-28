@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/gm_jig",
+  "textures": {
+    "back": "nucleolab:block/gas_detector_test_bench",
+    "deck": "nucleolab:block/gas_detector_test_bench",
+    "dial": "nucleolab:block/gas_detector_test_bench",
+    "particle": "nucleolab:block/gas_detector_test_bench"
+  }
+}

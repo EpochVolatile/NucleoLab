@@ -422,75 +422,104 @@ public final class ResearchCampus {
             lab.inventory().setStackInSlot(0,item);
         });
     }
+    private void exhibitMesh(String id,int x,int z) {
+        com.nucleolab.machine.FieldMeshes.draw(id,f,(offset,state)->
+                plan.put(at(x+offset.getX(),1+offset.getY(),z+offset.getZ()),state));
+    }
+
     private void labs(boolean advanced) throws CommandSyntaxException {
-        plot(-32,32,17,37,14);
+        plot(-32,32,17,37,16);
+        var roof=shell();
         for(int center:new int[]{-22,0,22}){
-            Block color=center<0?CYAN_CONCRETE:center>0?ORANGE_CONCRETE:BLUE_CONCRETE;
+            boolean hot=advanced&&center<0, dark=advanced&&center==0, flat=center>0;
+            Block band=hot?WAXED_CUT_COPPER:dark?PURPLE_TERRACOTTA:flat?
+                    (advanced?ORANGE_CONCRETE:CYAN_CONCRETE):center==0?YELLOW_TERRACOTTA:BLUE_CONCRETE;
+            Block skin=dark?POLISHED_DEEPSLATE:SMOOTH_QUARTZ;
+            Block glass=dark?TINTED_GLASS:hot?ORANGE_STAINED_GLASS:LIGHT_BLUE_STAINED_GLASS;
+            var finish=new com.nucleolab.machine.Vault.Finish(skin,band,glass);
+            // Keep the front, transverse walk and rear service corridor open.
+            int spring=hot?9:flat?5:center==0&&!dark?7:6;
             for(int i=-10;i<=10;i++)for(int j=-10;j<=10;j++){
-                double radius=Math.hypot(i,j);
+                double r=hot?Math.max(Math.abs(i),Math.abs(j)):
+                        flat?Math.max(Math.max(Math.abs(i),Math.abs(j)),(Math.abs(i)+Math.abs(j))*.59):
+                                Math.hypot(i,j);
+                if(r>10.55)continue;
                 int x=center+i,z=27+j;
-                if(radius>10.55)continue;
-                put(x,0,z,radius>9.5?color:Math.abs(radius-7)<.45?SMOOTH_QUARTZ:
-                        j%4==0&&i%4==0?SEA_LANTERN:SMOOTH_STONE);
-                if(radius<9.45 || j< -3 || Math.abs(j)<3)continue;
-                boolean pier=i%5==0||j%6==0;
-                for(int y=1;y<=5;y++)put(x,y,z,y==5?color:y==1?SMOOTH_QUARTZ:
-                        pier?(y==4?SEA_LANTERN:QUARTZ_PILLAR):
-                                center<0?LIGHT_BLUE_STAINED_GLASS:center>0?ORANGE_STAINED_GLASS:WHITE_STAINED_GLASS);
+                put(x,0,z,r>9.45?band:i%5==0&&j%4==0?SEA_LANTERN:
+                        dark?GRAY_CONCRETE:flat?(i%5==0||j%5==0?POLISHED_ANDESITE:SMOOTH_QUARTZ):
+                        Math.abs(r-7)<.5?SMOOTH_QUARTZ:SMOOTH_STONE);
+                if(r<9.45||j< -3||Math.abs(j)<3||j>=8&&Math.abs(i)<3)continue;
+                for(int y=1;y<spring;y++)put(x,y,z,y==spring-1||y==1?band:
+                        (i%5==0||j%5==0)?(y==3?SEA_LANTERN:skin):glass);
             }
-            var roof=shell();
-            var finish=new com.nucleolab.machine.Vault.Finish(SMOOTH_QUARTZ,color,
-                    advanced?LIGHT_BLUE_STAINED_GLASS:WHITE_STAINED_GLASS);
-            roof.lantern(center,6,27,10,10,center==0?6:4,advanced?5:4,advanced?6:8,center*.15,finish);
-            roof.ring(center,6,27,10,10);
-            for(int side:new int[]{-1,1}) {
-                roof.column(center+side*8,21,1,6,finish);
-                roof.bow(center,4,21,8,3,false,false);
+            if(hot){
+                roof.barrel(center,9,17,10,5,20,5,false,finish);
+                for(int s:new int[]{-1,1})for(int z:new int[]{17,22,32,37})
+                    roof.column(center+s*10,z,1,9,finish);
+                for(int z:new int[]{21,33}){
+                    for(int x=-31;x<=-13;x++)put(x,8,z,x%4==0?SEA_LANTERN:WAXED_CUT_COPPER);
+                    roof.bow(center,9,z,10,5,false,false);
+                }
+                for(int z=18;z<=36;z++)put(-26,9,z,z%6==0?SEA_LANTERN:YELLOW_CONCRETE);
+            }else if(flat){
+                // Beam room: transverse inspection lights. The fab uses three rounded clean bays.
+                if(advanced){
+                    for(int z=17;z<=37;z++)for(int x=-10;x<=10;x++){
+                        if(Math.abs(x)+Math.abs(z-27)>17)continue;
+                        int step=(z-17)%5,y=5+step/2;
+                        put(center+x,y,z,step==4?band:x%5==0?skin:WHITE_CONCRETE);
+                        if(step==4)for(int h=5;h<7;h++)put(center+x,h,z,x%5==0?SEA_LANTERN:glass);
+                    }
+                    roof.bow(center,4,18,8,2,false,false);
+                }else{
+                    for(int x:new int[]{15,22,29})roof.barrel(x,5,19,3,3,16,4,false,finish);
+                    for(int z:new int[]{19,24,30,35})for(int x=12;x<=32;x++)
+                        put(x,5,z,x%5==0?SEA_LANTERN:band);
+                }
+                for(int s:new int[]{-1,1})for(int z:new int[]{20,24,31,34})
+                    roof.column(center+s*9,z,1,5,finish);
+            }else{
+                int rise=dark?4:center==0?6:4;
+                roof.lantern(center,spring,27,10,10,rise,dark?2:center==0?4:3,
+                        dark?12:center==0?8:6,center*.15,finish);
+                roof.ring(center,spring,27,10,10);
+                for(int s:new int[]{-1,1}){
+                    roof.column(center+s*8,21,1,spring,finish);
+                    roof.column(center+s*8,33,1,spring,finish);
+                }
+                roof.bow(center,4,21,8,spring-2,false,false);
+                if(dark){
+                    for(int x=-2;x<=2;x++)for(int z=25;z<=29;z++)put(x,10,z,POLISHED_DEEPSLATE);
+                    for(int s:new int[]{-1,1})for(int x=3;x<=7;x++)for(int y=1;y<=5;y++)
+                        put(s*x,y,20,y==5?band:y==2&&x<6?TINTED_GLASS:BLACK_CONCRETE);
+                    for(int x:new int[]{-6,0,6})for(int y=5;y<=9;y++)if(!plan.containsKey(at(x,y,27)))
+                        put(x,y,27,y==5?OCHRE_FROGLIGHT:CHAIN);
+                }else if(center==0){
+                    for(int y=9;y<=11;y+=2)roof.ring(0,y,27,4,4);
+                }
             }
-            walk(center-2,center+2,16,19,color);
-            walk(center-2,center+2,35,38,color);
+            walk(center-2,center+2,16,19,band);
+            walk(center-2,center+2,35,38,band);
         }
         walk(-25,25,15,18,POLISHED_ANDESITE);
         walk(-28,28,26,28,SMOOTH_QUARTZ);
         if(advanced){
             label(at(-24,1,19),f,"FZ /Si · Ge /区熔提纯");
-            label(at(-2,1,19),f,"Cs-137/三谱仪比对/662 keV");
+            label(at(-2,1,19),f,"CZT · LaBr₃/SDD · XRF/三谱仪比对");
             label(at(20,1,19),f,"2D GEM /束斑成像");
-            // Horizontal Ge boat with travelling induction zones vs vertical Si float zone.
-            for(int x=-29;x<=-23;x++){
-                put(x,1,28,SMOOTH_QUARTZ);
-                put(x,2,28,x%2==0?RAW_IRON_BLOCK:LIGHT_BLUE_STAINED_GLASS);
-                if(x%2==0)put(x,3,28,WAXED_CUT_COPPER_SLAB);
-            }
-            for(int x:new int[]{-28,-24})com.nucleolab.machine.ArcSection.Rim.PORT.place(x,3,27,f,(p,s)->{
-                if(p.getX()<=-26&&x==-28||p.getX()>-26&&x==-24)
-                    plan.put(at(p.getX(),p.getY(),p.getZ()),s);
-            });
-            for(int y=1;y<=7;y++)put(-18,y,28,y==4?OCHRE_FROGLIGHT:y==7?PISTON:IRON_BLOCK);
-            for(int y:new int[]{2,5})
-                com.nucleolab.machine.ArcSection.Rim.FLANGE.place(-18,y,28,f,(p,s)->plan.put(at(p.getX(),p.getY(),p.getZ()),s));
+            exhibitMesh("germanium",-26,27);
+            exhibitMesh("fz",-18,29);
             label(at(-28,1,25),f,"Ge/12N/横舟");
             label(at(-20,1,25),f,"Si/FZ/悬浮区");
             int n=0;
             for(int x:new int[]{-6,0,6}){
                 int z=x==0?22:25;
                 label(at(x-2,1,z),f,new String[]{"CZT /室温 /662 keV","LaBr₃ /PMT /662 keV","SDD /Peltier /5.9 keV"}[n++]);
-                for(int y=1;y<=3;y++)put(x+1,y,z+2,y==2?TINTED_GLASS:y==3?SMOOTH_QUARTZ_SLAB:POLISHED_DEEPSLATE);
-                if(x<0){
-                    put(x,1,z+2,HEAVY_WEIGHTED_PRESSURE_PLATE);
-                    put(x-1,1,z+2,IRON_BLOCK);
-                    put(x-1,2,z+2,LIGHT_BLUE_STAINED_GLASS);
-                } else if(x==0){
-                    com.nucleolab.machine.ArcSection.Rim.PORT.place(x,3,z+4,f,(p,s)->plan.put(at(p.getX(),p.getY(),p.getZ()),s));
-                } else {
-                    put(x,1,z+2,BLUE_ICE);
-                    for(int i=0;i<3;i++)put(x-i,2,z+3,IRON_TRAPDOOR);
-                    put(x-1,1,z+3,SMOOTH_QUARTZ);
-                }
+                exhibitMesh("optics"+n,x,z+2);
             }
-            for(int x=21;x<24;x++)put(x,1,24,x==22?SEA_LANTERN:LIGHT_BLUE_STAINED_GLASS);
-            for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)
-                put(22+i,3+j,27,i*i+j*j<2?OCHRE_FROGLIGHT:i*i+j*j<5?CYAN_STAINED_GLASS:TINTED_GLASS);
+            exhibitMesh("gem",22,28);
+            for(int x=21;x<=23;x++)put(x,1,24,x==22?SEA_LANTERN:LIGHT_BLUE_STAINED_GLASS);
+            label(at(19,1,27),f,"GEM ×3 /Foil · XY/分层示意");
             AdvancedLabBuilder.exhibit(source,plan,setup);
             put(3,1,27,BARREL);
             setup.add(()->{
@@ -508,20 +537,7 @@ public final class ResearchCampus {
             for(int x:new int[]{-27,-22,-17,17,22,27}){
                 int z=Math.abs(x)==22?23:25;
                 label(at(x-1,1,z-1),f,probes[k++]);
-                put(x,1,z+2,POLISHED_DEEPSLATE);
-                put(x+1,1,z+2,IRON_BLOCK);
-                put(x+1,2,z+2,x<0?WAXED_CUT_COPPER_SLAB:SEA_LANTERN);
-                if(x==-27){
-                    put(x,2,z+2,QUARTZ_PILLAR);put(x,3,z+2,LIGHT_BLUE_STAINED_GLASS);
-                    put(x,4,z+2,SMOOTH_QUARTZ_SLAB);
-                }else if(x==-22){
-                    for(int j=-1;j<=1;j++)put(x+j,2,z+2,j==0?LIGHT_BLUE_STAINED_GLASS:CUT_COPPER);
-                }else if(x<0){
-                    for(int y=2;y<=4;y++)put(x,y,z+2,y==3?LIGHTNING_ROD:WAXED_COPPER_BULB);
-                }else{
-                    put(x,2,z+2,x==17?LIGHT_WEIGHTED_PRESSURE_PLATE:x==22?DAYLIGHT_DETECTOR:DIAMOND_BLOCK);
-                    if(x==27)put(x,3,z+2,TINTED_GLASS);
-                }
+                exhibitMesh("readout"+k,x+1,z);
             }
             label(at(-5,1,28),f,"NaI(Tl)/布里奇曼");
             label(at(5,1,28),f,"LYSO/提拉炉");

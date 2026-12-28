@@ -2,7 +2,7 @@
   "parent": "nucleolab:instrument/nim_electronics_crate",
   "textures": {
     "back": "nucleolab:block/nim_electronics_crate",
-    "deck": "nucleolab:block/nim_electronics_crate_top",
+    "deck": "nucleolab:block/nim_electronics_crate",
     "dial": "nucleolab:block/nim_electronics_crate",
     "particle": "nucleolab:block/nim_electronics_crate"
   }

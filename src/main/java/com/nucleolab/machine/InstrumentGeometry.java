@@ -29,6 +29,14 @@ public final class InstrumentGeometry {
         }
         var p = new InstrumentPixels();
         switch (type) {
+            case "farmer_jig","p10_jig","gm_jig","sbd_jig","pin_jig","diamond_jig" -> DetectorPixels.fixture(p,type);
+            case "nim_shaper" -> DetectorPixels.bin(p,1);
+            case "nim_pair" -> DetectorPixels.bin(p,2);
+            case "nim_veto" -> DetectorPixels.bin(p,3);
+            case "mca_nai" -> DetectorPixels.analyzer(p,1);
+            case "mca_ore" -> DetectorPixels.analyzer(p,2);
+            case "mca_vial" -> DetectorPixels.analyzer(p,3);
+            case "mca_alpha" -> DetectorPixels.analyzer(p,4);
             case "nuclide_analyzer" -> nuclideAnalyzer(p);
             case "pool_reactor_controller" -> poolReactorController(p);
             case "medical_isotope_generator" -> medicalIsotopeGenerator(p);

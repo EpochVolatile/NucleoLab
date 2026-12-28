@@ -166,6 +166,9 @@ public final class SemiconductorTestBenchBlockEntity extends LabMachine {
             visualFaulted = false;
         }
         if (level instanceof ServerLevel server) {
+            var sensor=visualHasChip?SemiconductorDetectorItem.data(stack(0)).archetype():null;
+            com.nucleolab.machine.LabFixtures.select(server,this,sensor==null?0:
+                    sensor==DetectorArchetype.SBD_SILICON?1:sensor==DetectorArchetype.SI_PIN?2:3);
             server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
     }

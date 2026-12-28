@@ -1,6 +1,9 @@
 package com.nucleolab.detector;
 
 import com.nucleolab.machine.MachineBlock;
+import com.nucleolab.machine.LabFixtures;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -22,11 +25,15 @@ public final class McaSpectrometerBlock extends MachineBlock {
 
     public McaSpectrometerBlock() {
         super(McaSpectrometerBlockEntity::new);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LabFixtures.ASSAY,0));
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING,LabFixtures.ASSAY);
+    }
+
+    @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){
+        return profile(LabFixtures.model("mca_spectrometer_controller",s.getValue(LabFixtures.ASSAY)),s.getValue(FACING));
     }
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {

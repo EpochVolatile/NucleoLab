@@ -62,7 +62,7 @@ public abstract class InstrumentBlock extends Block {
         return Shapes.block();
     }
 
-    static VoxelShape profile(String name, Direction facing) {
+    protected static VoxelShape profile(String name, Direction facing) {
         return SHAPES.computeIfAbsent(new Profile(name,facing),InstrumentBlock::create);
     }
 

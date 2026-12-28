@@ -1,4 +1,10 @@
 # Physics and interpretation / 物理模型与适用范围
+### 24.11.0 · 探测器与核电子学 / Detector stations
+
+[探头、机架及硅炉的尺寸口径](RELEASE-24.11.0.md)区分敏感体、封装和整机。展示模型放大了电极、芯片、晶体和倍增结构。谱线计算与读出响应沿用原模型，显示尺寸不参与计数或能量分辨率计算。
+
+The silicon furnace uses a full-size envelope. The gas probes, solid-state sensors and GEM cutaways use enlarged internal features. Their rendered sizes do not change the simulated response.
+
 ### 24.10.0 · 等离子体装置 / Plasma installations
 
 [原型出处与模型尺寸](RELEASE-24.10.0.md)分别说明 SPI 管束、偏滤器盒体与 Norman 的尺度。碎丸喷散、靶前指示和 FRC 汇合使用演示时间。FRC 两端的转换模块为教学附件。房间和检修架按玩家通行需要布置。

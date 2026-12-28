@@ -162,6 +162,7 @@ public final class NimCrateBlockEntity extends LabMachine {
         visualOptimal = r.optimalSetup();
         visualMode = modeIndex;
         if (level instanceof ServerLevel server) {
+            com.nucleolab.machine.LabFixtures.select(server,this,mode().ordinal()+1);
             server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
     }
