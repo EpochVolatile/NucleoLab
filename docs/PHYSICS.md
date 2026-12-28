@@ -1040,3 +1040,9 @@ For a circular reference orbit, use r = C / (2π) before rounding coordinates. T
 以 1 格约 1 m 和 1.8 m 玩家作比例参照。海淡塔约 39 m，塔底另设 5 m 泵层。发动机与真空舱分别按单机外廓、舱体外廓估算。塔内层板、吊具、样品、管束、测量支承和展厅通路用于辨认构造。外观分段不参与热力学计算，不改变原有产率或科学读数。各项引用、测量对象和近似范围见 [尺寸与布局](RELEASE-24.14.0.md)。
 
 These changes affect display geometry and multiblock inspection. Existing numerical models and units are unchanged.
+
+## WP-212 · 24.15.0 · 走近实验台 / At the instrument
+
+按站立玩家 1.8 m 和每格约 1 m 对照实物。实验塔的高差、储存高度和光程均有各自的测量起点。PENTATRAP 电极、微束样品和钍核钟晶体在图中放大，模型上的示意线不代表可见辐射。保留既有物理参数、样品读数和记录格式。[原型、数据与近似范围](RELEASE-24.15.0.md)
+
+The cited dimension belongs to the specified component. Microscale inserts are enlarged for readability. The numerical experiments and saved measurements retain their previous units and behaviour.

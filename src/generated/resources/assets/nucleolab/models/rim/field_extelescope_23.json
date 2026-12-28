@@ -1,0 +1,137 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_cobalt"
+        },
+        "east": {
+          "texture": "#lab_cobalt"
+        },
+        "north": {
+          "texture": "#lab_cobalt"
+        },
+        "south": {
+          "texture": "#lab_cobalt"
+        },
+        "up": {
+          "texture": "#lab_cobalt"
+        },
+        "west": {
+          "texture": "#lab_cobalt"
+        }
+      },
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        1,
+        1,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_vent"
+        },
+        "east": {
+          "texture": "#lab_vent"
+        },
+        "north": {
+          "texture": "#lab_vent"
+        },
+        "south": {
+          "texture": "#lab_vent"
+        },
+        "up": {
+          "texture": "#lab_vent"
+        },
+        "west": {
+          "texture": "#lab_vent"
+        }
+      },
+      "from": [
+        0,
+        1,
+        14
+      ],
+      "to": [
+        1,
+        4,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_cobalt"
+        },
+        "east": {
+          "texture": "#lab_cobalt"
+        },
+        "north": {
+          "texture": "#lab_cobalt"
+        },
+        "south": {
+          "texture": "#lab_cobalt"
+        },
+        "up": {
+          "texture": "#lab_cobalt"
+        },
+        "west": {
+          "texture": "#lab_cobalt"
+        }
+      },
+      "from": [
+        0,
+        1,
+        13
+      ],
+      "to": [
+        1,
+        2,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_vent"
+        },
+        "east": {
+          "texture": "#lab_vent"
+        },
+        "north": {
+          "texture": "#lab_vent"
+        },
+        "south": {
+          "texture": "#lab_vent"
+        },
+        "up": {
+          "texture": "#lab_vent"
+        },
+        "west": {
+          "texture": "#lab_vent"
+        }
+      },
+      "from": [
+        0,
+        2,
+        13
+      ],
+      "to": [
+        1,
+        4,
+        14
+      ]
+    }
+  ],
+  "textures": {
+    "lab_cobalt": "nucleolab:block/lab_cobalt",
+    "lab_vent": "nucleolab:block/lab_vent",
+    "particle": "nucleolab:block/lab_ceramic"
+  }
+}

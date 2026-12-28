@@ -94,6 +94,25 @@ public final class FieldMeshes {
             int mode=i;
             raster(out,"sample"+mode,1,1,0,3,(x,y,z)->IndustrialSections.sample(mode,x,y,z));
         }
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"excamera",1,1,0,3,ArchiveSections::camera);
+        raster(out,"exvessel",2,2,0,4,ArchiveSections::vessel);
+        raster(out,"exlower",1,1,0,2,(x,y,z)->ArchiveSections.gravity(false,x,y,z));
+        raster(out,"exupper",1,1,0,2,(x,y,z)->ArchiveSections.gravity(true,x,y,z));
+        raster(out,"extrap",1,1,0,3,ArchiveSections::trap);
+        raster(out,"exdewar",1,1,0,3,ArchiveSections::dewar);
+        raster(out,"exgenerator",1,1,0,2,ArchiveSections::generator);
+        raster(out,"extelescope",1,1,0,3,ArchiveSections::telescope);
+        raster(out,"exstrata",2,1,0,2,ArchiveSections::strata);
+        raster(out,"exdesk",1,1,0,2,ArchiveSections::desk);
+        raster(out,"exbowl",1,1,0,3,ArchiveSections::bowl);
+        raster(out,"exguide",1,1,0,2,ArchiveSections::guide);
+        raster(out,"exdetector",1,1,0,3,ArchiveSections::detector);
+        raster(out,"exmicroscope",1,1,0,3,ArchiveSections::microscope);
+        raster(out,"excomb",1,1,0,2,(x,y,z)->ArchiveSections.optics(true,x,y,z));
+        raster(out,"exoptics",1,1,0,2,(x,y,z)->ArchiveSections.optics(false,x,y,z));
+        raster(out,"exmirror",1,1,0,3,ArchiveSections::mirror);
+        raster(out,"exselector",1,1,0,2,ArchiveSections::selector);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

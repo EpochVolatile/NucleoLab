@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.14.0 · MIT · [WP-211](#wp-211)** · 242 JUnit tests · 268 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.15.0 · MIT · [WP-212](#wp-212)** · 242 JUnit tests · 270 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-212"></a>
+
+## WP-212 · 24.15.0 · 走近实验台 / At the instrument
+
+- 13 项精密仪器和历史展陈，另含 SANS 侧厅。新建展厅在原控制台上增加剖面完整性检查，保留既有图纸、仪表和样品。LIGO 仍按段延伸，第 41 段展示悬镜。
+- New GameTests exercise rotation faults, repairs, walkable aisles, the historical balcony and all four orientations of the optional end station. [Dimensions and exhibits / 实物参照](docs/RELEASE-24.15.0.md)
 
 <a id="wp-211"></a>
 

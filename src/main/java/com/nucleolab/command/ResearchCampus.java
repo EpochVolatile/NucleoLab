@@ -276,7 +276,8 @@ public final class ResearchCampus {
         switch(name) {
             case "ligo_kilonova" -> {
                 var corner=local(origin,dir,-30,0,10);
-                label(local(origin,dir,3,1,5),dir,"LIGO · 4 km/scale/ligo_kilonova/arm <dir>");
+                label(local(origin,dir,3,1,5),dir,"nucleolab/scale/ligo_kilonova/arm <dir>");
+                label(local(origin,dir,-3,1,5),dir,"LIGO · 4 km/64 + 96 × 41/Follow cyan/循青线到转角");
                 label(local(origin,dir,5,1,5),dir,"Corner · 转角/X "+corner.getX()+"/Y "+corner.getY()+"/Z "+corner.getZ());
                 label(local(origin,dir,7,1,5),dir,dir.getName()+" +/"+dir.getClockWise().getName()+"/X Y Z  1…41/端站 · 41");
             }
