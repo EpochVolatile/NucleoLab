@@ -1,4 +1,10 @@
 # Physics and interpretation / 物理模型与适用范围
+### 24.20.0 · 铜线圈与磁镜 / Copper coils and magnetic mirrors
+
+[原型与图纸](RELEASE-24.20.0.md)分别说明 J-TEXT 等离子体半径和真空室剖面，以及 GDT 镜距和主机全长。两端展示不同年代的电极实验。双色绕组、管路和剖口只用于辨识部件。
+
+J-TEXT plasma radii and GDT mirror spacing describe different physical quantities from the model envelopes. Comparing two end-plate experiments in the same hall leaves the simulation and control rules unchanged.
+
 ### 24.19.0 · 低温屏、偏滤器与线圈 / Magnetic systems
 
 [设备参考与剖面](RELEASE-24.19.0.md)分开列出 EAST 主机及两层冷屏、MAST-U 真空室与外靶位置、W7-X 低温容器与线圈高度。靶面上的亮色环是示意位置。改变网格精度会改变方块数，物理内核仍使用既有的教学半径、加热设置与排热面积约定。

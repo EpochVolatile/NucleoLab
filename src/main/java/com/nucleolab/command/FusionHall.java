@@ -270,7 +270,7 @@ final class FusionHall {
                 set(s*6,5,z,TRIM);
                 set(s*5,6,z,DEEPSLATE_TILES);
             }
-            for(int x=2;x<=4;x++)set(s*x,0,0,TRIM);
+            for(int x=2;x<=4;x++)set(s*x,-1,0,TRIM);
         }
         for(int z:new int[]{-4,0,4})v.bow(0,5,z,6,2,false,false);
         for(int x=-6;x<=6;x++)for(int y=0;y<6;y++)set(x,y,5,
@@ -313,7 +313,8 @@ final class FusionHall {
             set(0,8,z,z%3==0?SEA_LANTERN:YELLOW_CONCRETE);
         }
         for(int z=-9;z<=9;z+=9)v.bow(0,6,z,6,2,false,false);
-        for(int z:new int[]{-7,7})v.bow(0,0,z,2,4,false,false);
+        // Keep the cut faces visible from the gallery.
+        for(int z:new int[]{-7,7})for(int x=-2;x<=2;x++)set(x,-1,z,TRIM);
         for(int s:SIDES)for(int x=2;x<=4;x++)set(x,0,2*s,TRIM);
     }
 

@@ -139,7 +139,7 @@ public final class FieldHallGameTests {
                     var c=(FusionConsole)l.getBlockEntity(ctrl);
                     var rig=c.installation();
                     h.assertTrue(rig!=null && rig.sectional && rig.ready(),"Binding "+d+f);
-                    if(d==EAST||d==ST||d==W7X)checkLayers(h,rig,(FusionFacilityControllerBlockEntity)c);
+                    if(d==EAST||d==ST||d==W7X||d==JTEXT||d==MIRROR)checkLayers(h,rig,(FusionFacilityControllerBlockEntity)c);
                     if(d==NIF){
                         for(int z=35;z<=156;z++)for(int side:new int[]{-1,1}){
                             int stacks=0;
@@ -230,8 +230,8 @@ public final class FieldHallGameTests {
     private static void checkLayers(GameTestHelper h,FusionInstallation rig,FusionFacilityControllerBlockEntity c){
         var world=h.getLevel();
         var d=rig.design;
-        String tag=d==EAST?"eastshield":d==ST?"superx":"windingpack";
-        String old=d==EAST?"east":d==ST?"mast":"w7x";
+        String tag=d==EAST?"eastshield":d==ST?"superx":d==JTEXT?"ironcore":d==MIRROR?"expander":"windingpack";
+        String old=d==EAST?"east":d==ST?"mast":d==JTEXT?"jtext":d==MIRROR?"gdt":"w7x";
         var key=rig.at(0,0,1);
         h.assertTrue(world.getBlockState(key).is(Blocks.CHISELED_DEEPSLATE),"Layered inlay "+d);
         var saved=c.saveWithFullMetadata(world.registryAccess());
@@ -259,14 +259,25 @@ public final class FieldHallGameTests {
         c.loadWithComponents(blank,world.registryAccess());
         c.inspect();
         h.assertTrue(c.installation().ready()&&c.installation().parts().equals(rig.parts()),"Rebind "+d);
-        int bottom=d==W7X?2:0,top=d==EAST?10:d==ST?5:6;
+        int bottom=d==W7X?2:0,top=d==EAST?10:d==ST?5:d==W7X?6:3;
         boolean[] slices=new boolean[top+1];
         for(var part:rig.parts())if(part.state().getBlock() instanceof ArcSection.Field){
             h.assertTrue(ArcSection.key(part.state()).startsWith("field_"+tag+"_"),"Mixed layers "+d);
             slices[part.pos().getY()-key.getY()]=true;
         }
         for(int y=bottom;y<=top;y++)h.assertTrue(slices[y],"Empty layer "+d+" y="+y);
-        if(d!=W7X){
+        if(d==JTEXT||d==MIRROR){
+            int center=rig.scale.center();
+            for(int side:new int[]{-1,1}){
+                var end=d==JTEXT?rig.at(2*side,2,center):rig.at(0,2,center+6*side);
+                h.assertTrue(world.getBlockState(end).getBlock() instanceof ArcSection.Field,"Missing end "+d);
+            }
+            if(d==JTEXT){
+                h.assertTrue(world.isEmptyBlock(rig.at(0,1,center-1)),"Front cut");
+                for(int z=-3;z<=3;z++)for(int y=0;y<2;y++)
+                    h.assertTrue(world.isEmptyBlock(rig.at(-3,y,center+z)),"Left aisle");
+            }
+        }else if(d==EAST||d==ST){
             int center=rig.scale.center();
             int nose=d==ST?2:4;
             int mid=d==ST?3:5;

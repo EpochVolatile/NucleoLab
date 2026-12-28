@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.19.0 · MIT · [WP-216](#wp-216)** · 242 JUnit tests · 273 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.20.0 · MIT · [WP-217](#wp-217)** · 242 JUnit tests · 273 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-217"></a>
+
+## WP-217 · 24.20.0 · 铜线圈与磁镜 / Copper coils and magnetic mirrors
+
+- J-TEXT 补出双回磁柱、石墨内衬和水冷回路，降低侧廊地台。GDT 按 7 米镜距纵剖，分端展示探针盘和同轴电极。[尺寸与依据](docs/RELEASE-24.20.0.md)
+- Standalone halls and the full fusion park share the new drawings. Four-way tests cover console recovery, legacy sections, the left aisle and the end assemblies.
 
 <a id="wp-216"></a>
 

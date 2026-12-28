@@ -49728,6 +49728,70 @@
       "model": "nucleolab:rim/field_sparc_0",
       "y": 90
     },
+    "facing=east,page=799,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_0",
+      "y": 90
+    },
+    "facing=east,page=799,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_1",
+      "y": 90
+    },
+    "facing=east,page=799,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_10",
+      "y": 90
+    },
+    "facing=east,page=799,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_11",
+      "y": 90
+    },
+    "facing=east,page=799,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_12",
+      "y": 90
+    },
+    "facing=east,page=799,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_13",
+      "y": 90
+    },
+    "facing=east,page=799,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_14",
+      "y": 90
+    },
+    "facing=east,page=799,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_15",
+      "y": 90
+    },
+    "facing=east,page=799,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_2",
+      "y": 90
+    },
+    "facing=east,page=799,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_3",
+      "y": 90
+    },
+    "facing=east,page=799,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_4",
+      "y": 90
+    },
+    "facing=east,page=799,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_5",
+      "y": 90
+    },
+    "facing=east,page=799,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_6",
+      "y": 90
+    },
+    "facing=east,page=799,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_7",
+      "y": 90
+    },
+    "facing=east,page=799,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_8",
+      "y": 90
+    },
+    "facing=east,page=799,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_9",
+      "y": 90
+    },
     "facing=east,page=8,slot=0": {
       "model": "nucleolab:rim/field_sparc_128",
       "y": 90
@@ -49854,6 +49918,646 @@
     },
     "facing=east,page=80,slot=9": {
       "model": "nucleolab:rim/field_nif_238",
+      "y": 90
+    },
+    "facing=east,page=800,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_16",
+      "y": 90
+    },
+    "facing=east,page=800,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_17",
+      "y": 90
+    },
+    "facing=east,page=800,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_26",
+      "y": 90
+    },
+    "facing=east,page=800,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_27",
+      "y": 90
+    },
+    "facing=east,page=800,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_28",
+      "y": 90
+    },
+    "facing=east,page=800,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_29",
+      "y": 90
+    },
+    "facing=east,page=800,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_30",
+      "y": 90
+    },
+    "facing=east,page=800,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_31",
+      "y": 90
+    },
+    "facing=east,page=800,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_18",
+      "y": 90
+    },
+    "facing=east,page=800,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_19",
+      "y": 90
+    },
+    "facing=east,page=800,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_20",
+      "y": 90
+    },
+    "facing=east,page=800,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_21",
+      "y": 90
+    },
+    "facing=east,page=800,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_22",
+      "y": 90
+    },
+    "facing=east,page=800,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_23",
+      "y": 90
+    },
+    "facing=east,page=800,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_24",
+      "y": 90
+    },
+    "facing=east,page=800,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_25",
+      "y": 90
+    },
+    "facing=east,page=801,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_32",
+      "y": 90
+    },
+    "facing=east,page=801,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_33",
+      "y": 90
+    },
+    "facing=east,page=801,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_42",
+      "y": 90
+    },
+    "facing=east,page=801,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_43",
+      "y": 90
+    },
+    "facing=east,page=801,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_44",
+      "y": 90
+    },
+    "facing=east,page=801,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_45",
+      "y": 90
+    },
+    "facing=east,page=801,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_46",
+      "y": 90
+    },
+    "facing=east,page=801,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_47",
+      "y": 90
+    },
+    "facing=east,page=801,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_34",
+      "y": 90
+    },
+    "facing=east,page=801,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_35",
+      "y": 90
+    },
+    "facing=east,page=801,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_36",
+      "y": 90
+    },
+    "facing=east,page=801,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_37",
+      "y": 90
+    },
+    "facing=east,page=801,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_38",
+      "y": 90
+    },
+    "facing=east,page=801,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_39",
+      "y": 90
+    },
+    "facing=east,page=801,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_40",
+      "y": 90
+    },
+    "facing=east,page=801,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_41",
+      "y": 90
+    },
+    "facing=east,page=802,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_48",
+      "y": 90
+    },
+    "facing=east,page=802,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_49",
+      "y": 90
+    },
+    "facing=east,page=802,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_58",
+      "y": 90
+    },
+    "facing=east,page=802,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_59",
+      "y": 90
+    },
+    "facing=east,page=802,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_60",
+      "y": 90
+    },
+    "facing=east,page=802,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_61",
+      "y": 90
+    },
+    "facing=east,page=802,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_62",
+      "y": 90
+    },
+    "facing=east,page=802,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_63",
+      "y": 90
+    },
+    "facing=east,page=802,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_50",
+      "y": 90
+    },
+    "facing=east,page=802,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_51",
+      "y": 90
+    },
+    "facing=east,page=802,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_52",
+      "y": 90
+    },
+    "facing=east,page=802,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_53",
+      "y": 90
+    },
+    "facing=east,page=802,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_54",
+      "y": 90
+    },
+    "facing=east,page=802,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_55",
+      "y": 90
+    },
+    "facing=east,page=802,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_56",
+      "y": 90
+    },
+    "facing=east,page=802,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_57",
+      "y": 90
+    },
+    "facing=east,page=803,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_64",
+      "y": 90
+    },
+    "facing=east,page=803,slot=1": {
+      "model": "nucleolab:rim/field_expander_0",
+      "y": 90
+    },
+    "facing=east,page=803,slot=10": {
+      "model": "nucleolab:rim/field_expander_9",
+      "y": 90
+    },
+    "facing=east,page=803,slot=11": {
+      "model": "nucleolab:rim/field_expander_10",
+      "y": 90
+    },
+    "facing=east,page=803,slot=12": {
+      "model": "nucleolab:rim/field_expander_11",
+      "y": 90
+    },
+    "facing=east,page=803,slot=13": {
+      "model": "nucleolab:rim/field_expander_12",
+      "y": 90
+    },
+    "facing=east,page=803,slot=14": {
+      "model": "nucleolab:rim/field_expander_13",
+      "y": 90
+    },
+    "facing=east,page=803,slot=15": {
+      "model": "nucleolab:rim/field_expander_14",
+      "y": 90
+    },
+    "facing=east,page=803,slot=2": {
+      "model": "nucleolab:rim/field_expander_1",
+      "y": 90
+    },
+    "facing=east,page=803,slot=3": {
+      "model": "nucleolab:rim/field_expander_2",
+      "y": 90
+    },
+    "facing=east,page=803,slot=4": {
+      "model": "nucleolab:rim/field_expander_3",
+      "y": 90
+    },
+    "facing=east,page=803,slot=5": {
+      "model": "nucleolab:rim/field_expander_4",
+      "y": 90
+    },
+    "facing=east,page=803,slot=6": {
+      "model": "nucleolab:rim/field_expander_5",
+      "y": 90
+    },
+    "facing=east,page=803,slot=7": {
+      "model": "nucleolab:rim/field_expander_6",
+      "y": 90
+    },
+    "facing=east,page=803,slot=8": {
+      "model": "nucleolab:rim/field_expander_7",
+      "y": 90
+    },
+    "facing=east,page=803,slot=9": {
+      "model": "nucleolab:rim/field_expander_8",
+      "y": 90
+    },
+    "facing=east,page=804,slot=0": {
+      "model": "nucleolab:rim/field_expander_15",
+      "y": 90
+    },
+    "facing=east,page=804,slot=1": {
+      "model": "nucleolab:rim/field_expander_16",
+      "y": 90
+    },
+    "facing=east,page=804,slot=10": {
+      "model": "nucleolab:rim/field_expander_25",
+      "y": 90
+    },
+    "facing=east,page=804,slot=11": {
+      "model": "nucleolab:rim/field_expander_26",
+      "y": 90
+    },
+    "facing=east,page=804,slot=12": {
+      "model": "nucleolab:rim/field_expander_27",
+      "y": 90
+    },
+    "facing=east,page=804,slot=13": {
+      "model": "nucleolab:rim/field_expander_28",
+      "y": 90
+    },
+    "facing=east,page=804,slot=14": {
+      "model": "nucleolab:rim/field_expander_29",
+      "y": 90
+    },
+    "facing=east,page=804,slot=15": {
+      "model": "nucleolab:rim/field_expander_30",
+      "y": 90
+    },
+    "facing=east,page=804,slot=2": {
+      "model": "nucleolab:rim/field_expander_17",
+      "y": 90
+    },
+    "facing=east,page=804,slot=3": {
+      "model": "nucleolab:rim/field_expander_18",
+      "y": 90
+    },
+    "facing=east,page=804,slot=4": {
+      "model": "nucleolab:rim/field_expander_19",
+      "y": 90
+    },
+    "facing=east,page=804,slot=5": {
+      "model": "nucleolab:rim/field_expander_20",
+      "y": 90
+    },
+    "facing=east,page=804,slot=6": {
+      "model": "nucleolab:rim/field_expander_21",
+      "y": 90
+    },
+    "facing=east,page=804,slot=7": {
+      "model": "nucleolab:rim/field_expander_22",
+      "y": 90
+    },
+    "facing=east,page=804,slot=8": {
+      "model": "nucleolab:rim/field_expander_23",
+      "y": 90
+    },
+    "facing=east,page=804,slot=9": {
+      "model": "nucleolab:rim/field_expander_24",
+      "y": 90
+    },
+    "facing=east,page=805,slot=0": {
+      "model": "nucleolab:rim/field_expander_31",
+      "y": 90
+    },
+    "facing=east,page=805,slot=1": {
+      "model": "nucleolab:rim/field_expander_32",
+      "y": 90
+    },
+    "facing=east,page=805,slot=10": {
+      "model": "nucleolab:rim/field_expander_41",
+      "y": 90
+    },
+    "facing=east,page=805,slot=11": {
+      "model": "nucleolab:rim/field_expander_42",
+      "y": 90
+    },
+    "facing=east,page=805,slot=12": {
+      "model": "nucleolab:rim/field_expander_43",
+      "y": 90
+    },
+    "facing=east,page=805,slot=13": {
+      "model": "nucleolab:rim/field_expander_44",
+      "y": 90
+    },
+    "facing=east,page=805,slot=14": {
+      "model": "nucleolab:rim/field_expander_45",
+      "y": 90
+    },
+    "facing=east,page=805,slot=15": {
+      "model": "nucleolab:rim/field_expander_46",
+      "y": 90
+    },
+    "facing=east,page=805,slot=2": {
+      "model": "nucleolab:rim/field_expander_33",
+      "y": 90
+    },
+    "facing=east,page=805,slot=3": {
+      "model": "nucleolab:rim/field_expander_34",
+      "y": 90
+    },
+    "facing=east,page=805,slot=4": {
+      "model": "nucleolab:rim/field_expander_35",
+      "y": 90
+    },
+    "facing=east,page=805,slot=5": {
+      "model": "nucleolab:rim/field_expander_36",
+      "y": 90
+    },
+    "facing=east,page=805,slot=6": {
+      "model": "nucleolab:rim/field_expander_37",
+      "y": 90
+    },
+    "facing=east,page=805,slot=7": {
+      "model": "nucleolab:rim/field_expander_38",
+      "y": 90
+    },
+    "facing=east,page=805,slot=8": {
+      "model": "nucleolab:rim/field_expander_39",
+      "y": 90
+    },
+    "facing=east,page=805,slot=9": {
+      "model": "nucleolab:rim/field_expander_40",
+      "y": 90
+    },
+    "facing=east,page=806,slot=0": {
+      "model": "nucleolab:rim/field_expander_47",
+      "y": 90
+    },
+    "facing=east,page=806,slot=1": {
+      "model": "nucleolab:rim/field_expander_48",
+      "y": 90
+    },
+    "facing=east,page=806,slot=10": {
+      "model": "nucleolab:rim/field_expander_57",
+      "y": 90
+    },
+    "facing=east,page=806,slot=11": {
+      "model": "nucleolab:rim/field_expander_58",
+      "y": 90
+    },
+    "facing=east,page=806,slot=12": {
+      "model": "nucleolab:rim/field_expander_59",
+      "y": 90
+    },
+    "facing=east,page=806,slot=13": {
+      "model": "nucleolab:rim/field_expander_60",
+      "y": 90
+    },
+    "facing=east,page=806,slot=14": {
+      "model": "nucleolab:rim/field_expander_61",
+      "y": 90
+    },
+    "facing=east,page=806,slot=15": {
+      "model": "nucleolab:rim/field_expander_62",
+      "y": 90
+    },
+    "facing=east,page=806,slot=2": {
+      "model": "nucleolab:rim/field_expander_49",
+      "y": 90
+    },
+    "facing=east,page=806,slot=3": {
+      "model": "nucleolab:rim/field_expander_50",
+      "y": 90
+    },
+    "facing=east,page=806,slot=4": {
+      "model": "nucleolab:rim/field_expander_51",
+      "y": 90
+    },
+    "facing=east,page=806,slot=5": {
+      "model": "nucleolab:rim/field_expander_52",
+      "y": 90
+    },
+    "facing=east,page=806,slot=6": {
+      "model": "nucleolab:rim/field_expander_53",
+      "y": 90
+    },
+    "facing=east,page=806,slot=7": {
+      "model": "nucleolab:rim/field_expander_54",
+      "y": 90
+    },
+    "facing=east,page=806,slot=8": {
+      "model": "nucleolab:rim/field_expander_55",
+      "y": 90
+    },
+    "facing=east,page=806,slot=9": {
+      "model": "nucleolab:rim/field_expander_56",
+      "y": 90
+    },
+    "facing=east,page=807,slot=0": {
+      "model": "nucleolab:rim/field_expander_63",
+      "y": 90
+    },
+    "facing=east,page=807,slot=1": {
+      "model": "nucleolab:rim/field_expander_64",
+      "y": 90
+    },
+    "facing=east,page=807,slot=10": {
+      "model": "nucleolab:rim/field_expander_73",
+      "y": 90
+    },
+    "facing=east,page=807,slot=11": {
+      "model": "nucleolab:rim/field_expander_74",
+      "y": 90
+    },
+    "facing=east,page=807,slot=12": {
+      "model": "nucleolab:rim/field_expander_75",
+      "y": 90
+    },
+    "facing=east,page=807,slot=13": {
+      "model": "nucleolab:rim/field_expander_76",
+      "y": 90
+    },
+    "facing=east,page=807,slot=14": {
+      "model": "nucleolab:rim/field_expander_77",
+      "y": 90
+    },
+    "facing=east,page=807,slot=15": {
+      "model": "nucleolab:rim/field_expander_78",
+      "y": 90
+    },
+    "facing=east,page=807,slot=2": {
+      "model": "nucleolab:rim/field_expander_65",
+      "y": 90
+    },
+    "facing=east,page=807,slot=3": {
+      "model": "nucleolab:rim/field_expander_66",
+      "y": 90
+    },
+    "facing=east,page=807,slot=4": {
+      "model": "nucleolab:rim/field_expander_67",
+      "y": 90
+    },
+    "facing=east,page=807,slot=5": {
+      "model": "nucleolab:rim/field_expander_68",
+      "y": 90
+    },
+    "facing=east,page=807,slot=6": {
+      "model": "nucleolab:rim/field_expander_69",
+      "y": 90
+    },
+    "facing=east,page=807,slot=7": {
+      "model": "nucleolab:rim/field_expander_70",
+      "y": 90
+    },
+    "facing=east,page=807,slot=8": {
+      "model": "nucleolab:rim/field_expander_71",
+      "y": 90
+    },
+    "facing=east,page=807,slot=9": {
+      "model": "nucleolab:rim/field_expander_72",
+      "y": 90
+    },
+    "facing=east,page=808,slot=0": {
+      "model": "nucleolab:rim/field_expander_79",
+      "y": 90
+    },
+    "facing=east,page=808,slot=1": {
+      "model": "nucleolab:rim/field_expander_80",
+      "y": 90
+    },
+    "facing=east,page=808,slot=10": {
+      "model": "nucleolab:rim/field_expander_89",
+      "y": 90
+    },
+    "facing=east,page=808,slot=11": {
+      "model": "nucleolab:rim/field_expander_90",
+      "y": 90
+    },
+    "facing=east,page=808,slot=12": {
+      "model": "nucleolab:rim/field_expander_91",
+      "y": 90
+    },
+    "facing=east,page=808,slot=13": {
+      "model": "nucleolab:rim/field_expander_92",
+      "y": 90
+    },
+    "facing=east,page=808,slot=14": {
+      "model": "nucleolab:rim/field_expander_93",
+      "y": 90
+    },
+    "facing=east,page=808,slot=15": {
+      "model": "nucleolab:rim/field_expander_94",
+      "y": 90
+    },
+    "facing=east,page=808,slot=2": {
+      "model": "nucleolab:rim/field_expander_81",
+      "y": 90
+    },
+    "facing=east,page=808,slot=3": {
+      "model": "nucleolab:rim/field_expander_82",
+      "y": 90
+    },
+    "facing=east,page=808,slot=4": {
+      "model": "nucleolab:rim/field_expander_83",
+      "y": 90
+    },
+    "facing=east,page=808,slot=5": {
+      "model": "nucleolab:rim/field_expander_84",
+      "y": 90
+    },
+    "facing=east,page=808,slot=6": {
+      "model": "nucleolab:rim/field_expander_85",
+      "y": 90
+    },
+    "facing=east,page=808,slot=7": {
+      "model": "nucleolab:rim/field_expander_86",
+      "y": 90
+    },
+    "facing=east,page=808,slot=8": {
+      "model": "nucleolab:rim/field_expander_87",
+      "y": 90
+    },
+    "facing=east,page=808,slot=9": {
+      "model": "nucleolab:rim/field_expander_88",
+      "y": 90
+    },
+    "facing=east,page=809,slot=0": {
+      "model": "nucleolab:rim/field_expander_95",
+      "y": 90
+    },
+    "facing=east,page=809,slot=1": {
+      "model": "nucleolab:rim/field_expander_96",
+      "y": 90
+    },
+    "facing=east,page=809,slot=10": {
+      "model": "nucleolab:rim/field_expander_105",
+      "y": 90
+    },
+    "facing=east,page=809,slot=11": {
+      "model": "nucleolab:rim/field_expander_106",
+      "y": 90
+    },
+    "facing=east,page=809,slot=12": {
+      "model": "nucleolab:rim/field_expander_107",
+      "y": 90
+    },
+    "facing=east,page=809,slot=13": {
+      "model": "nucleolab:rim/field_expander_108",
+      "y": 90
+    },
+    "facing=east,page=809,slot=14": {
+      "model": "nucleolab:rim/field_sparc_0",
+      "y": 90
+    },
+    "facing=east,page=809,slot=15": {
+      "model": "nucleolab:rim/field_sparc_0",
+      "y": 90
+    },
+    "facing=east,page=809,slot=2": {
+      "model": "nucleolab:rim/field_expander_97",
+      "y": 90
+    },
+    "facing=east,page=809,slot=3": {
+      "model": "nucleolab:rim/field_expander_98",
+      "y": 90
+    },
+    "facing=east,page=809,slot=4": {
+      "model": "nucleolab:rim/field_expander_99",
+      "y": 90
+    },
+    "facing=east,page=809,slot=5": {
+      "model": "nucleolab:rim/field_expander_100",
+      "y": 90
+    },
+    "facing=east,page=809,slot=6": {
+      "model": "nucleolab:rim/field_expander_101",
+      "y": 90
+    },
+    "facing=east,page=809,slot=7": {
+      "model": "nucleolab:rim/field_expander_102",
+      "y": 90
+    },
+    "facing=east,page=809,slot=8": {
+      "model": "nucleolab:rim/field_expander_103",
+      "y": 90
+    },
+    "facing=east,page=809,slot=9": {
+      "model": "nucleolab:rim/field_expander_104",
       "y": 90
     },
     "facing=east,page=81,slot=0": {
@@ -88432,6 +89136,54 @@
     "facing=north,page=798,slot=9": {
       "model": "nucleolab:rim/field_sparc_0"
     },
+    "facing=north,page=799,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_0"
+    },
+    "facing=north,page=799,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_1"
+    },
+    "facing=north,page=799,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_10"
+    },
+    "facing=north,page=799,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_11"
+    },
+    "facing=north,page=799,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_12"
+    },
+    "facing=north,page=799,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_13"
+    },
+    "facing=north,page=799,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_14"
+    },
+    "facing=north,page=799,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_15"
+    },
+    "facing=north,page=799,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_2"
+    },
+    "facing=north,page=799,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_3"
+    },
+    "facing=north,page=799,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_4"
+    },
+    "facing=north,page=799,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_5"
+    },
+    "facing=north,page=799,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_6"
+    },
+    "facing=north,page=799,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_7"
+    },
+    "facing=north,page=799,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_8"
+    },
+    "facing=north,page=799,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_9"
+    },
     "facing=north,page=8,slot=0": {
       "model": "nucleolab:rim/field_sparc_128"
     },
@@ -88527,6 +89279,486 @@
     },
     "facing=north,page=80,slot=9": {
       "model": "nucleolab:rim/field_nif_238"
+    },
+    "facing=north,page=800,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_16"
+    },
+    "facing=north,page=800,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_17"
+    },
+    "facing=north,page=800,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_26"
+    },
+    "facing=north,page=800,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_27"
+    },
+    "facing=north,page=800,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_28"
+    },
+    "facing=north,page=800,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_29"
+    },
+    "facing=north,page=800,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_30"
+    },
+    "facing=north,page=800,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_31"
+    },
+    "facing=north,page=800,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_18"
+    },
+    "facing=north,page=800,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_19"
+    },
+    "facing=north,page=800,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_20"
+    },
+    "facing=north,page=800,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_21"
+    },
+    "facing=north,page=800,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_22"
+    },
+    "facing=north,page=800,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_23"
+    },
+    "facing=north,page=800,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_24"
+    },
+    "facing=north,page=800,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_25"
+    },
+    "facing=north,page=801,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_32"
+    },
+    "facing=north,page=801,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_33"
+    },
+    "facing=north,page=801,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_42"
+    },
+    "facing=north,page=801,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_43"
+    },
+    "facing=north,page=801,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_44"
+    },
+    "facing=north,page=801,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_45"
+    },
+    "facing=north,page=801,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_46"
+    },
+    "facing=north,page=801,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_47"
+    },
+    "facing=north,page=801,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_34"
+    },
+    "facing=north,page=801,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_35"
+    },
+    "facing=north,page=801,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_36"
+    },
+    "facing=north,page=801,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_37"
+    },
+    "facing=north,page=801,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_38"
+    },
+    "facing=north,page=801,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_39"
+    },
+    "facing=north,page=801,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_40"
+    },
+    "facing=north,page=801,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_41"
+    },
+    "facing=north,page=802,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_48"
+    },
+    "facing=north,page=802,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_49"
+    },
+    "facing=north,page=802,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_58"
+    },
+    "facing=north,page=802,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_59"
+    },
+    "facing=north,page=802,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_60"
+    },
+    "facing=north,page=802,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_61"
+    },
+    "facing=north,page=802,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_62"
+    },
+    "facing=north,page=802,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_63"
+    },
+    "facing=north,page=802,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_50"
+    },
+    "facing=north,page=802,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_51"
+    },
+    "facing=north,page=802,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_52"
+    },
+    "facing=north,page=802,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_53"
+    },
+    "facing=north,page=802,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_54"
+    },
+    "facing=north,page=802,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_55"
+    },
+    "facing=north,page=802,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_56"
+    },
+    "facing=north,page=802,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_57"
+    },
+    "facing=north,page=803,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_64"
+    },
+    "facing=north,page=803,slot=1": {
+      "model": "nucleolab:rim/field_expander_0"
+    },
+    "facing=north,page=803,slot=10": {
+      "model": "nucleolab:rim/field_expander_9"
+    },
+    "facing=north,page=803,slot=11": {
+      "model": "nucleolab:rim/field_expander_10"
+    },
+    "facing=north,page=803,slot=12": {
+      "model": "nucleolab:rim/field_expander_11"
+    },
+    "facing=north,page=803,slot=13": {
+      "model": "nucleolab:rim/field_expander_12"
+    },
+    "facing=north,page=803,slot=14": {
+      "model": "nucleolab:rim/field_expander_13"
+    },
+    "facing=north,page=803,slot=15": {
+      "model": "nucleolab:rim/field_expander_14"
+    },
+    "facing=north,page=803,slot=2": {
+      "model": "nucleolab:rim/field_expander_1"
+    },
+    "facing=north,page=803,slot=3": {
+      "model": "nucleolab:rim/field_expander_2"
+    },
+    "facing=north,page=803,slot=4": {
+      "model": "nucleolab:rim/field_expander_3"
+    },
+    "facing=north,page=803,slot=5": {
+      "model": "nucleolab:rim/field_expander_4"
+    },
+    "facing=north,page=803,slot=6": {
+      "model": "nucleolab:rim/field_expander_5"
+    },
+    "facing=north,page=803,slot=7": {
+      "model": "nucleolab:rim/field_expander_6"
+    },
+    "facing=north,page=803,slot=8": {
+      "model": "nucleolab:rim/field_expander_7"
+    },
+    "facing=north,page=803,slot=9": {
+      "model": "nucleolab:rim/field_expander_8"
+    },
+    "facing=north,page=804,slot=0": {
+      "model": "nucleolab:rim/field_expander_15"
+    },
+    "facing=north,page=804,slot=1": {
+      "model": "nucleolab:rim/field_expander_16"
+    },
+    "facing=north,page=804,slot=10": {
+      "model": "nucleolab:rim/field_expander_25"
+    },
+    "facing=north,page=804,slot=11": {
+      "model": "nucleolab:rim/field_expander_26"
+    },
+    "facing=north,page=804,slot=12": {
+      "model": "nucleolab:rim/field_expander_27"
+    },
+    "facing=north,page=804,slot=13": {
+      "model": "nucleolab:rim/field_expander_28"
+    },
+    "facing=north,page=804,slot=14": {
+      "model": "nucleolab:rim/field_expander_29"
+    },
+    "facing=north,page=804,slot=15": {
+      "model": "nucleolab:rim/field_expander_30"
+    },
+    "facing=north,page=804,slot=2": {
+      "model": "nucleolab:rim/field_expander_17"
+    },
+    "facing=north,page=804,slot=3": {
+      "model": "nucleolab:rim/field_expander_18"
+    },
+    "facing=north,page=804,slot=4": {
+      "model": "nucleolab:rim/field_expander_19"
+    },
+    "facing=north,page=804,slot=5": {
+      "model": "nucleolab:rim/field_expander_20"
+    },
+    "facing=north,page=804,slot=6": {
+      "model": "nucleolab:rim/field_expander_21"
+    },
+    "facing=north,page=804,slot=7": {
+      "model": "nucleolab:rim/field_expander_22"
+    },
+    "facing=north,page=804,slot=8": {
+      "model": "nucleolab:rim/field_expander_23"
+    },
+    "facing=north,page=804,slot=9": {
+      "model": "nucleolab:rim/field_expander_24"
+    },
+    "facing=north,page=805,slot=0": {
+      "model": "nucleolab:rim/field_expander_31"
+    },
+    "facing=north,page=805,slot=1": {
+      "model": "nucleolab:rim/field_expander_32"
+    },
+    "facing=north,page=805,slot=10": {
+      "model": "nucleolab:rim/field_expander_41"
+    },
+    "facing=north,page=805,slot=11": {
+      "model": "nucleolab:rim/field_expander_42"
+    },
+    "facing=north,page=805,slot=12": {
+      "model": "nucleolab:rim/field_expander_43"
+    },
+    "facing=north,page=805,slot=13": {
+      "model": "nucleolab:rim/field_expander_44"
+    },
+    "facing=north,page=805,slot=14": {
+      "model": "nucleolab:rim/field_expander_45"
+    },
+    "facing=north,page=805,slot=15": {
+      "model": "nucleolab:rim/field_expander_46"
+    },
+    "facing=north,page=805,slot=2": {
+      "model": "nucleolab:rim/field_expander_33"
+    },
+    "facing=north,page=805,slot=3": {
+      "model": "nucleolab:rim/field_expander_34"
+    },
+    "facing=north,page=805,slot=4": {
+      "model": "nucleolab:rim/field_expander_35"
+    },
+    "facing=north,page=805,slot=5": {
+      "model": "nucleolab:rim/field_expander_36"
+    },
+    "facing=north,page=805,slot=6": {
+      "model": "nucleolab:rim/field_expander_37"
+    },
+    "facing=north,page=805,slot=7": {
+      "model": "nucleolab:rim/field_expander_38"
+    },
+    "facing=north,page=805,slot=8": {
+      "model": "nucleolab:rim/field_expander_39"
+    },
+    "facing=north,page=805,slot=9": {
+      "model": "nucleolab:rim/field_expander_40"
+    },
+    "facing=north,page=806,slot=0": {
+      "model": "nucleolab:rim/field_expander_47"
+    },
+    "facing=north,page=806,slot=1": {
+      "model": "nucleolab:rim/field_expander_48"
+    },
+    "facing=north,page=806,slot=10": {
+      "model": "nucleolab:rim/field_expander_57"
+    },
+    "facing=north,page=806,slot=11": {
+      "model": "nucleolab:rim/field_expander_58"
+    },
+    "facing=north,page=806,slot=12": {
+      "model": "nucleolab:rim/field_expander_59"
+    },
+    "facing=north,page=806,slot=13": {
+      "model": "nucleolab:rim/field_expander_60"
+    },
+    "facing=north,page=806,slot=14": {
+      "model": "nucleolab:rim/field_expander_61"
+    },
+    "facing=north,page=806,slot=15": {
+      "model": "nucleolab:rim/field_expander_62"
+    },
+    "facing=north,page=806,slot=2": {
+      "model": "nucleolab:rim/field_expander_49"
+    },
+    "facing=north,page=806,slot=3": {
+      "model": "nucleolab:rim/field_expander_50"
+    },
+    "facing=north,page=806,slot=4": {
+      "model": "nucleolab:rim/field_expander_51"
+    },
+    "facing=north,page=806,slot=5": {
+      "model": "nucleolab:rim/field_expander_52"
+    },
+    "facing=north,page=806,slot=6": {
+      "model": "nucleolab:rim/field_expander_53"
+    },
+    "facing=north,page=806,slot=7": {
+      "model": "nucleolab:rim/field_expander_54"
+    },
+    "facing=north,page=806,slot=8": {
+      "model": "nucleolab:rim/field_expander_55"
+    },
+    "facing=north,page=806,slot=9": {
+      "model": "nucleolab:rim/field_expander_56"
+    },
+    "facing=north,page=807,slot=0": {
+      "model": "nucleolab:rim/field_expander_63"
+    },
+    "facing=north,page=807,slot=1": {
+      "model": "nucleolab:rim/field_expander_64"
+    },
+    "facing=north,page=807,slot=10": {
+      "model": "nucleolab:rim/field_expander_73"
+    },
+    "facing=north,page=807,slot=11": {
+      "model": "nucleolab:rim/field_expander_74"
+    },
+    "facing=north,page=807,slot=12": {
+      "model": "nucleolab:rim/field_expander_75"
+    },
+    "facing=north,page=807,slot=13": {
+      "model": "nucleolab:rim/field_expander_76"
+    },
+    "facing=north,page=807,slot=14": {
+      "model": "nucleolab:rim/field_expander_77"
+    },
+    "facing=north,page=807,slot=15": {
+      "model": "nucleolab:rim/field_expander_78"
+    },
+    "facing=north,page=807,slot=2": {
+      "model": "nucleolab:rim/field_expander_65"
+    },
+    "facing=north,page=807,slot=3": {
+      "model": "nucleolab:rim/field_expander_66"
+    },
+    "facing=north,page=807,slot=4": {
+      "model": "nucleolab:rim/field_expander_67"
+    },
+    "facing=north,page=807,slot=5": {
+      "model": "nucleolab:rim/field_expander_68"
+    },
+    "facing=north,page=807,slot=6": {
+      "model": "nucleolab:rim/field_expander_69"
+    },
+    "facing=north,page=807,slot=7": {
+      "model": "nucleolab:rim/field_expander_70"
+    },
+    "facing=north,page=807,slot=8": {
+      "model": "nucleolab:rim/field_expander_71"
+    },
+    "facing=north,page=807,slot=9": {
+      "model": "nucleolab:rim/field_expander_72"
+    },
+    "facing=north,page=808,slot=0": {
+      "model": "nucleolab:rim/field_expander_79"
+    },
+    "facing=north,page=808,slot=1": {
+      "model": "nucleolab:rim/field_expander_80"
+    },
+    "facing=north,page=808,slot=10": {
+      "model": "nucleolab:rim/field_expander_89"
+    },
+    "facing=north,page=808,slot=11": {
+      "model": "nucleolab:rim/field_expander_90"
+    },
+    "facing=north,page=808,slot=12": {
+      "model": "nucleolab:rim/field_expander_91"
+    },
+    "facing=north,page=808,slot=13": {
+      "model": "nucleolab:rim/field_expander_92"
+    },
+    "facing=north,page=808,slot=14": {
+      "model": "nucleolab:rim/field_expander_93"
+    },
+    "facing=north,page=808,slot=15": {
+      "model": "nucleolab:rim/field_expander_94"
+    },
+    "facing=north,page=808,slot=2": {
+      "model": "nucleolab:rim/field_expander_81"
+    },
+    "facing=north,page=808,slot=3": {
+      "model": "nucleolab:rim/field_expander_82"
+    },
+    "facing=north,page=808,slot=4": {
+      "model": "nucleolab:rim/field_expander_83"
+    },
+    "facing=north,page=808,slot=5": {
+      "model": "nucleolab:rim/field_expander_84"
+    },
+    "facing=north,page=808,slot=6": {
+      "model": "nucleolab:rim/field_expander_85"
+    },
+    "facing=north,page=808,slot=7": {
+      "model": "nucleolab:rim/field_expander_86"
+    },
+    "facing=north,page=808,slot=8": {
+      "model": "nucleolab:rim/field_expander_87"
+    },
+    "facing=north,page=808,slot=9": {
+      "model": "nucleolab:rim/field_expander_88"
+    },
+    "facing=north,page=809,slot=0": {
+      "model": "nucleolab:rim/field_expander_95"
+    },
+    "facing=north,page=809,slot=1": {
+      "model": "nucleolab:rim/field_expander_96"
+    },
+    "facing=north,page=809,slot=10": {
+      "model": "nucleolab:rim/field_expander_105"
+    },
+    "facing=north,page=809,slot=11": {
+      "model": "nucleolab:rim/field_expander_106"
+    },
+    "facing=north,page=809,slot=12": {
+      "model": "nucleolab:rim/field_expander_107"
+    },
+    "facing=north,page=809,slot=13": {
+      "model": "nucleolab:rim/field_expander_108"
+    },
+    "facing=north,page=809,slot=14": {
+      "model": "nucleolab:rim/field_sparc_0"
+    },
+    "facing=north,page=809,slot=15": {
+      "model": "nucleolab:rim/field_sparc_0"
+    },
+    "facing=north,page=809,slot=2": {
+      "model": "nucleolab:rim/field_expander_97"
+    },
+    "facing=north,page=809,slot=3": {
+      "model": "nucleolab:rim/field_expander_98"
+    },
+    "facing=north,page=809,slot=4": {
+      "model": "nucleolab:rim/field_expander_99"
+    },
+    "facing=north,page=809,slot=5": {
+      "model": "nucleolab:rim/field_expander_100"
+    },
+    "facing=north,page=809,slot=6": {
+      "model": "nucleolab:rim/field_expander_101"
+    },
+    "facing=north,page=809,slot=7": {
+      "model": "nucleolab:rim/field_expander_102"
+    },
+    "facing=north,page=809,slot=8": {
+      "model": "nucleolab:rim/field_expander_103"
+    },
+    "facing=north,page=809,slot=9": {
+      "model": "nucleolab:rim/field_expander_104"
     },
     "facing=north,page=81,slot=0": {
       "model": "nucleolab:rim/field_nif_245"
@@ -139216,6 +140448,70 @@
       "model": "nucleolab:rim/field_sparc_0",
       "y": 180
     },
+    "facing=south,page=799,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_0",
+      "y": 180
+    },
+    "facing=south,page=799,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_1",
+      "y": 180
+    },
+    "facing=south,page=799,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_10",
+      "y": 180
+    },
+    "facing=south,page=799,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_11",
+      "y": 180
+    },
+    "facing=south,page=799,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_12",
+      "y": 180
+    },
+    "facing=south,page=799,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_13",
+      "y": 180
+    },
+    "facing=south,page=799,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_14",
+      "y": 180
+    },
+    "facing=south,page=799,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_15",
+      "y": 180
+    },
+    "facing=south,page=799,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_2",
+      "y": 180
+    },
+    "facing=south,page=799,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_3",
+      "y": 180
+    },
+    "facing=south,page=799,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_4",
+      "y": 180
+    },
+    "facing=south,page=799,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_5",
+      "y": 180
+    },
+    "facing=south,page=799,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_6",
+      "y": 180
+    },
+    "facing=south,page=799,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_7",
+      "y": 180
+    },
+    "facing=south,page=799,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_8",
+      "y": 180
+    },
+    "facing=south,page=799,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_9",
+      "y": 180
+    },
     "facing=south,page=8,slot=0": {
       "model": "nucleolab:rim/field_sparc_128",
       "y": 180
@@ -139342,6 +140638,646 @@
     },
     "facing=south,page=80,slot=9": {
       "model": "nucleolab:rim/field_nif_238",
+      "y": 180
+    },
+    "facing=south,page=800,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_16",
+      "y": 180
+    },
+    "facing=south,page=800,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_17",
+      "y": 180
+    },
+    "facing=south,page=800,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_26",
+      "y": 180
+    },
+    "facing=south,page=800,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_27",
+      "y": 180
+    },
+    "facing=south,page=800,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_28",
+      "y": 180
+    },
+    "facing=south,page=800,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_29",
+      "y": 180
+    },
+    "facing=south,page=800,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_30",
+      "y": 180
+    },
+    "facing=south,page=800,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_31",
+      "y": 180
+    },
+    "facing=south,page=800,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_18",
+      "y": 180
+    },
+    "facing=south,page=800,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_19",
+      "y": 180
+    },
+    "facing=south,page=800,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_20",
+      "y": 180
+    },
+    "facing=south,page=800,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_21",
+      "y": 180
+    },
+    "facing=south,page=800,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_22",
+      "y": 180
+    },
+    "facing=south,page=800,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_23",
+      "y": 180
+    },
+    "facing=south,page=800,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_24",
+      "y": 180
+    },
+    "facing=south,page=800,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_25",
+      "y": 180
+    },
+    "facing=south,page=801,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_32",
+      "y": 180
+    },
+    "facing=south,page=801,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_33",
+      "y": 180
+    },
+    "facing=south,page=801,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_42",
+      "y": 180
+    },
+    "facing=south,page=801,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_43",
+      "y": 180
+    },
+    "facing=south,page=801,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_44",
+      "y": 180
+    },
+    "facing=south,page=801,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_45",
+      "y": 180
+    },
+    "facing=south,page=801,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_46",
+      "y": 180
+    },
+    "facing=south,page=801,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_47",
+      "y": 180
+    },
+    "facing=south,page=801,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_34",
+      "y": 180
+    },
+    "facing=south,page=801,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_35",
+      "y": 180
+    },
+    "facing=south,page=801,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_36",
+      "y": 180
+    },
+    "facing=south,page=801,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_37",
+      "y": 180
+    },
+    "facing=south,page=801,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_38",
+      "y": 180
+    },
+    "facing=south,page=801,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_39",
+      "y": 180
+    },
+    "facing=south,page=801,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_40",
+      "y": 180
+    },
+    "facing=south,page=801,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_41",
+      "y": 180
+    },
+    "facing=south,page=802,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_48",
+      "y": 180
+    },
+    "facing=south,page=802,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_49",
+      "y": 180
+    },
+    "facing=south,page=802,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_58",
+      "y": 180
+    },
+    "facing=south,page=802,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_59",
+      "y": 180
+    },
+    "facing=south,page=802,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_60",
+      "y": 180
+    },
+    "facing=south,page=802,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_61",
+      "y": 180
+    },
+    "facing=south,page=802,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_62",
+      "y": 180
+    },
+    "facing=south,page=802,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_63",
+      "y": 180
+    },
+    "facing=south,page=802,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_50",
+      "y": 180
+    },
+    "facing=south,page=802,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_51",
+      "y": 180
+    },
+    "facing=south,page=802,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_52",
+      "y": 180
+    },
+    "facing=south,page=802,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_53",
+      "y": 180
+    },
+    "facing=south,page=802,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_54",
+      "y": 180
+    },
+    "facing=south,page=802,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_55",
+      "y": 180
+    },
+    "facing=south,page=802,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_56",
+      "y": 180
+    },
+    "facing=south,page=802,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_57",
+      "y": 180
+    },
+    "facing=south,page=803,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_64",
+      "y": 180
+    },
+    "facing=south,page=803,slot=1": {
+      "model": "nucleolab:rim/field_expander_0",
+      "y": 180
+    },
+    "facing=south,page=803,slot=10": {
+      "model": "nucleolab:rim/field_expander_9",
+      "y": 180
+    },
+    "facing=south,page=803,slot=11": {
+      "model": "nucleolab:rim/field_expander_10",
+      "y": 180
+    },
+    "facing=south,page=803,slot=12": {
+      "model": "nucleolab:rim/field_expander_11",
+      "y": 180
+    },
+    "facing=south,page=803,slot=13": {
+      "model": "nucleolab:rim/field_expander_12",
+      "y": 180
+    },
+    "facing=south,page=803,slot=14": {
+      "model": "nucleolab:rim/field_expander_13",
+      "y": 180
+    },
+    "facing=south,page=803,slot=15": {
+      "model": "nucleolab:rim/field_expander_14",
+      "y": 180
+    },
+    "facing=south,page=803,slot=2": {
+      "model": "nucleolab:rim/field_expander_1",
+      "y": 180
+    },
+    "facing=south,page=803,slot=3": {
+      "model": "nucleolab:rim/field_expander_2",
+      "y": 180
+    },
+    "facing=south,page=803,slot=4": {
+      "model": "nucleolab:rim/field_expander_3",
+      "y": 180
+    },
+    "facing=south,page=803,slot=5": {
+      "model": "nucleolab:rim/field_expander_4",
+      "y": 180
+    },
+    "facing=south,page=803,slot=6": {
+      "model": "nucleolab:rim/field_expander_5",
+      "y": 180
+    },
+    "facing=south,page=803,slot=7": {
+      "model": "nucleolab:rim/field_expander_6",
+      "y": 180
+    },
+    "facing=south,page=803,slot=8": {
+      "model": "nucleolab:rim/field_expander_7",
+      "y": 180
+    },
+    "facing=south,page=803,slot=9": {
+      "model": "nucleolab:rim/field_expander_8",
+      "y": 180
+    },
+    "facing=south,page=804,slot=0": {
+      "model": "nucleolab:rim/field_expander_15",
+      "y": 180
+    },
+    "facing=south,page=804,slot=1": {
+      "model": "nucleolab:rim/field_expander_16",
+      "y": 180
+    },
+    "facing=south,page=804,slot=10": {
+      "model": "nucleolab:rim/field_expander_25",
+      "y": 180
+    },
+    "facing=south,page=804,slot=11": {
+      "model": "nucleolab:rim/field_expander_26",
+      "y": 180
+    },
+    "facing=south,page=804,slot=12": {
+      "model": "nucleolab:rim/field_expander_27",
+      "y": 180
+    },
+    "facing=south,page=804,slot=13": {
+      "model": "nucleolab:rim/field_expander_28",
+      "y": 180
+    },
+    "facing=south,page=804,slot=14": {
+      "model": "nucleolab:rim/field_expander_29",
+      "y": 180
+    },
+    "facing=south,page=804,slot=15": {
+      "model": "nucleolab:rim/field_expander_30",
+      "y": 180
+    },
+    "facing=south,page=804,slot=2": {
+      "model": "nucleolab:rim/field_expander_17",
+      "y": 180
+    },
+    "facing=south,page=804,slot=3": {
+      "model": "nucleolab:rim/field_expander_18",
+      "y": 180
+    },
+    "facing=south,page=804,slot=4": {
+      "model": "nucleolab:rim/field_expander_19",
+      "y": 180
+    },
+    "facing=south,page=804,slot=5": {
+      "model": "nucleolab:rim/field_expander_20",
+      "y": 180
+    },
+    "facing=south,page=804,slot=6": {
+      "model": "nucleolab:rim/field_expander_21",
+      "y": 180
+    },
+    "facing=south,page=804,slot=7": {
+      "model": "nucleolab:rim/field_expander_22",
+      "y": 180
+    },
+    "facing=south,page=804,slot=8": {
+      "model": "nucleolab:rim/field_expander_23",
+      "y": 180
+    },
+    "facing=south,page=804,slot=9": {
+      "model": "nucleolab:rim/field_expander_24",
+      "y": 180
+    },
+    "facing=south,page=805,slot=0": {
+      "model": "nucleolab:rim/field_expander_31",
+      "y": 180
+    },
+    "facing=south,page=805,slot=1": {
+      "model": "nucleolab:rim/field_expander_32",
+      "y": 180
+    },
+    "facing=south,page=805,slot=10": {
+      "model": "nucleolab:rim/field_expander_41",
+      "y": 180
+    },
+    "facing=south,page=805,slot=11": {
+      "model": "nucleolab:rim/field_expander_42",
+      "y": 180
+    },
+    "facing=south,page=805,slot=12": {
+      "model": "nucleolab:rim/field_expander_43",
+      "y": 180
+    },
+    "facing=south,page=805,slot=13": {
+      "model": "nucleolab:rim/field_expander_44",
+      "y": 180
+    },
+    "facing=south,page=805,slot=14": {
+      "model": "nucleolab:rim/field_expander_45",
+      "y": 180
+    },
+    "facing=south,page=805,slot=15": {
+      "model": "nucleolab:rim/field_expander_46",
+      "y": 180
+    },
+    "facing=south,page=805,slot=2": {
+      "model": "nucleolab:rim/field_expander_33",
+      "y": 180
+    },
+    "facing=south,page=805,slot=3": {
+      "model": "nucleolab:rim/field_expander_34",
+      "y": 180
+    },
+    "facing=south,page=805,slot=4": {
+      "model": "nucleolab:rim/field_expander_35",
+      "y": 180
+    },
+    "facing=south,page=805,slot=5": {
+      "model": "nucleolab:rim/field_expander_36",
+      "y": 180
+    },
+    "facing=south,page=805,slot=6": {
+      "model": "nucleolab:rim/field_expander_37",
+      "y": 180
+    },
+    "facing=south,page=805,slot=7": {
+      "model": "nucleolab:rim/field_expander_38",
+      "y": 180
+    },
+    "facing=south,page=805,slot=8": {
+      "model": "nucleolab:rim/field_expander_39",
+      "y": 180
+    },
+    "facing=south,page=805,slot=9": {
+      "model": "nucleolab:rim/field_expander_40",
+      "y": 180
+    },
+    "facing=south,page=806,slot=0": {
+      "model": "nucleolab:rim/field_expander_47",
+      "y": 180
+    },
+    "facing=south,page=806,slot=1": {
+      "model": "nucleolab:rim/field_expander_48",
+      "y": 180
+    },
+    "facing=south,page=806,slot=10": {
+      "model": "nucleolab:rim/field_expander_57",
+      "y": 180
+    },
+    "facing=south,page=806,slot=11": {
+      "model": "nucleolab:rim/field_expander_58",
+      "y": 180
+    },
+    "facing=south,page=806,slot=12": {
+      "model": "nucleolab:rim/field_expander_59",
+      "y": 180
+    },
+    "facing=south,page=806,slot=13": {
+      "model": "nucleolab:rim/field_expander_60",
+      "y": 180
+    },
+    "facing=south,page=806,slot=14": {
+      "model": "nucleolab:rim/field_expander_61",
+      "y": 180
+    },
+    "facing=south,page=806,slot=15": {
+      "model": "nucleolab:rim/field_expander_62",
+      "y": 180
+    },
+    "facing=south,page=806,slot=2": {
+      "model": "nucleolab:rim/field_expander_49",
+      "y": 180
+    },
+    "facing=south,page=806,slot=3": {
+      "model": "nucleolab:rim/field_expander_50",
+      "y": 180
+    },
+    "facing=south,page=806,slot=4": {
+      "model": "nucleolab:rim/field_expander_51",
+      "y": 180
+    },
+    "facing=south,page=806,slot=5": {
+      "model": "nucleolab:rim/field_expander_52",
+      "y": 180
+    },
+    "facing=south,page=806,slot=6": {
+      "model": "nucleolab:rim/field_expander_53",
+      "y": 180
+    },
+    "facing=south,page=806,slot=7": {
+      "model": "nucleolab:rim/field_expander_54",
+      "y": 180
+    },
+    "facing=south,page=806,slot=8": {
+      "model": "nucleolab:rim/field_expander_55",
+      "y": 180
+    },
+    "facing=south,page=806,slot=9": {
+      "model": "nucleolab:rim/field_expander_56",
+      "y": 180
+    },
+    "facing=south,page=807,slot=0": {
+      "model": "nucleolab:rim/field_expander_63",
+      "y": 180
+    },
+    "facing=south,page=807,slot=1": {
+      "model": "nucleolab:rim/field_expander_64",
+      "y": 180
+    },
+    "facing=south,page=807,slot=10": {
+      "model": "nucleolab:rim/field_expander_73",
+      "y": 180
+    },
+    "facing=south,page=807,slot=11": {
+      "model": "nucleolab:rim/field_expander_74",
+      "y": 180
+    },
+    "facing=south,page=807,slot=12": {
+      "model": "nucleolab:rim/field_expander_75",
+      "y": 180
+    },
+    "facing=south,page=807,slot=13": {
+      "model": "nucleolab:rim/field_expander_76",
+      "y": 180
+    },
+    "facing=south,page=807,slot=14": {
+      "model": "nucleolab:rim/field_expander_77",
+      "y": 180
+    },
+    "facing=south,page=807,slot=15": {
+      "model": "nucleolab:rim/field_expander_78",
+      "y": 180
+    },
+    "facing=south,page=807,slot=2": {
+      "model": "nucleolab:rim/field_expander_65",
+      "y": 180
+    },
+    "facing=south,page=807,slot=3": {
+      "model": "nucleolab:rim/field_expander_66",
+      "y": 180
+    },
+    "facing=south,page=807,slot=4": {
+      "model": "nucleolab:rim/field_expander_67",
+      "y": 180
+    },
+    "facing=south,page=807,slot=5": {
+      "model": "nucleolab:rim/field_expander_68",
+      "y": 180
+    },
+    "facing=south,page=807,slot=6": {
+      "model": "nucleolab:rim/field_expander_69",
+      "y": 180
+    },
+    "facing=south,page=807,slot=7": {
+      "model": "nucleolab:rim/field_expander_70",
+      "y": 180
+    },
+    "facing=south,page=807,slot=8": {
+      "model": "nucleolab:rim/field_expander_71",
+      "y": 180
+    },
+    "facing=south,page=807,slot=9": {
+      "model": "nucleolab:rim/field_expander_72",
+      "y": 180
+    },
+    "facing=south,page=808,slot=0": {
+      "model": "nucleolab:rim/field_expander_79",
+      "y": 180
+    },
+    "facing=south,page=808,slot=1": {
+      "model": "nucleolab:rim/field_expander_80",
+      "y": 180
+    },
+    "facing=south,page=808,slot=10": {
+      "model": "nucleolab:rim/field_expander_89",
+      "y": 180
+    },
+    "facing=south,page=808,slot=11": {
+      "model": "nucleolab:rim/field_expander_90",
+      "y": 180
+    },
+    "facing=south,page=808,slot=12": {
+      "model": "nucleolab:rim/field_expander_91",
+      "y": 180
+    },
+    "facing=south,page=808,slot=13": {
+      "model": "nucleolab:rim/field_expander_92",
+      "y": 180
+    },
+    "facing=south,page=808,slot=14": {
+      "model": "nucleolab:rim/field_expander_93",
+      "y": 180
+    },
+    "facing=south,page=808,slot=15": {
+      "model": "nucleolab:rim/field_expander_94",
+      "y": 180
+    },
+    "facing=south,page=808,slot=2": {
+      "model": "nucleolab:rim/field_expander_81",
+      "y": 180
+    },
+    "facing=south,page=808,slot=3": {
+      "model": "nucleolab:rim/field_expander_82",
+      "y": 180
+    },
+    "facing=south,page=808,slot=4": {
+      "model": "nucleolab:rim/field_expander_83",
+      "y": 180
+    },
+    "facing=south,page=808,slot=5": {
+      "model": "nucleolab:rim/field_expander_84",
+      "y": 180
+    },
+    "facing=south,page=808,slot=6": {
+      "model": "nucleolab:rim/field_expander_85",
+      "y": 180
+    },
+    "facing=south,page=808,slot=7": {
+      "model": "nucleolab:rim/field_expander_86",
+      "y": 180
+    },
+    "facing=south,page=808,slot=8": {
+      "model": "nucleolab:rim/field_expander_87",
+      "y": 180
+    },
+    "facing=south,page=808,slot=9": {
+      "model": "nucleolab:rim/field_expander_88",
+      "y": 180
+    },
+    "facing=south,page=809,slot=0": {
+      "model": "nucleolab:rim/field_expander_95",
+      "y": 180
+    },
+    "facing=south,page=809,slot=1": {
+      "model": "nucleolab:rim/field_expander_96",
+      "y": 180
+    },
+    "facing=south,page=809,slot=10": {
+      "model": "nucleolab:rim/field_expander_105",
+      "y": 180
+    },
+    "facing=south,page=809,slot=11": {
+      "model": "nucleolab:rim/field_expander_106",
+      "y": 180
+    },
+    "facing=south,page=809,slot=12": {
+      "model": "nucleolab:rim/field_expander_107",
+      "y": 180
+    },
+    "facing=south,page=809,slot=13": {
+      "model": "nucleolab:rim/field_expander_108",
+      "y": 180
+    },
+    "facing=south,page=809,slot=14": {
+      "model": "nucleolab:rim/field_sparc_0",
+      "y": 180
+    },
+    "facing=south,page=809,slot=15": {
+      "model": "nucleolab:rim/field_sparc_0",
+      "y": 180
+    },
+    "facing=south,page=809,slot=2": {
+      "model": "nucleolab:rim/field_expander_97",
+      "y": 180
+    },
+    "facing=south,page=809,slot=3": {
+      "model": "nucleolab:rim/field_expander_98",
+      "y": 180
+    },
+    "facing=south,page=809,slot=4": {
+      "model": "nucleolab:rim/field_expander_99",
+      "y": 180
+    },
+    "facing=south,page=809,slot=5": {
+      "model": "nucleolab:rim/field_expander_100",
+      "y": 180
+    },
+    "facing=south,page=809,slot=6": {
+      "model": "nucleolab:rim/field_expander_101",
+      "y": 180
+    },
+    "facing=south,page=809,slot=7": {
+      "model": "nucleolab:rim/field_expander_102",
+      "y": 180
+    },
+    "facing=south,page=809,slot=8": {
+      "model": "nucleolab:rim/field_expander_103",
+      "y": 180
+    },
+    "facing=south,page=809,slot=9": {
+      "model": "nucleolab:rim/field_expander_104",
       "y": 180
     },
     "facing=south,page=81,slot=0": {
@@ -190352,6 +192288,70 @@
       "model": "nucleolab:rim/field_sparc_0",
       "y": 270
     },
+    "facing=west,page=799,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_0",
+      "y": 270
+    },
+    "facing=west,page=799,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_1",
+      "y": 270
+    },
+    "facing=west,page=799,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_10",
+      "y": 270
+    },
+    "facing=west,page=799,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_11",
+      "y": 270
+    },
+    "facing=west,page=799,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_12",
+      "y": 270
+    },
+    "facing=west,page=799,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_13",
+      "y": 270
+    },
+    "facing=west,page=799,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_14",
+      "y": 270
+    },
+    "facing=west,page=799,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_15",
+      "y": 270
+    },
+    "facing=west,page=799,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_2",
+      "y": 270
+    },
+    "facing=west,page=799,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_3",
+      "y": 270
+    },
+    "facing=west,page=799,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_4",
+      "y": 270
+    },
+    "facing=west,page=799,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_5",
+      "y": 270
+    },
+    "facing=west,page=799,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_6",
+      "y": 270
+    },
+    "facing=west,page=799,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_7",
+      "y": 270
+    },
+    "facing=west,page=799,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_8",
+      "y": 270
+    },
+    "facing=west,page=799,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_9",
+      "y": 270
+    },
     "facing=west,page=8,slot=0": {
       "model": "nucleolab:rim/field_sparc_128",
       "y": 270
@@ -190478,6 +192478,646 @@
     },
     "facing=west,page=80,slot=9": {
       "model": "nucleolab:rim/field_nif_238",
+      "y": 270
+    },
+    "facing=west,page=800,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_16",
+      "y": 270
+    },
+    "facing=west,page=800,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_17",
+      "y": 270
+    },
+    "facing=west,page=800,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_26",
+      "y": 270
+    },
+    "facing=west,page=800,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_27",
+      "y": 270
+    },
+    "facing=west,page=800,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_28",
+      "y": 270
+    },
+    "facing=west,page=800,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_29",
+      "y": 270
+    },
+    "facing=west,page=800,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_30",
+      "y": 270
+    },
+    "facing=west,page=800,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_31",
+      "y": 270
+    },
+    "facing=west,page=800,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_18",
+      "y": 270
+    },
+    "facing=west,page=800,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_19",
+      "y": 270
+    },
+    "facing=west,page=800,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_20",
+      "y": 270
+    },
+    "facing=west,page=800,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_21",
+      "y": 270
+    },
+    "facing=west,page=800,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_22",
+      "y": 270
+    },
+    "facing=west,page=800,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_23",
+      "y": 270
+    },
+    "facing=west,page=800,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_24",
+      "y": 270
+    },
+    "facing=west,page=800,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_25",
+      "y": 270
+    },
+    "facing=west,page=801,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_32",
+      "y": 270
+    },
+    "facing=west,page=801,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_33",
+      "y": 270
+    },
+    "facing=west,page=801,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_42",
+      "y": 270
+    },
+    "facing=west,page=801,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_43",
+      "y": 270
+    },
+    "facing=west,page=801,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_44",
+      "y": 270
+    },
+    "facing=west,page=801,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_45",
+      "y": 270
+    },
+    "facing=west,page=801,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_46",
+      "y": 270
+    },
+    "facing=west,page=801,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_47",
+      "y": 270
+    },
+    "facing=west,page=801,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_34",
+      "y": 270
+    },
+    "facing=west,page=801,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_35",
+      "y": 270
+    },
+    "facing=west,page=801,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_36",
+      "y": 270
+    },
+    "facing=west,page=801,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_37",
+      "y": 270
+    },
+    "facing=west,page=801,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_38",
+      "y": 270
+    },
+    "facing=west,page=801,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_39",
+      "y": 270
+    },
+    "facing=west,page=801,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_40",
+      "y": 270
+    },
+    "facing=west,page=801,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_41",
+      "y": 270
+    },
+    "facing=west,page=802,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_48",
+      "y": 270
+    },
+    "facing=west,page=802,slot=1": {
+      "model": "nucleolab:rim/field_ironcore_49",
+      "y": 270
+    },
+    "facing=west,page=802,slot=10": {
+      "model": "nucleolab:rim/field_ironcore_58",
+      "y": 270
+    },
+    "facing=west,page=802,slot=11": {
+      "model": "nucleolab:rim/field_ironcore_59",
+      "y": 270
+    },
+    "facing=west,page=802,slot=12": {
+      "model": "nucleolab:rim/field_ironcore_60",
+      "y": 270
+    },
+    "facing=west,page=802,slot=13": {
+      "model": "nucleolab:rim/field_ironcore_61",
+      "y": 270
+    },
+    "facing=west,page=802,slot=14": {
+      "model": "nucleolab:rim/field_ironcore_62",
+      "y": 270
+    },
+    "facing=west,page=802,slot=15": {
+      "model": "nucleolab:rim/field_ironcore_63",
+      "y": 270
+    },
+    "facing=west,page=802,slot=2": {
+      "model": "nucleolab:rim/field_ironcore_50",
+      "y": 270
+    },
+    "facing=west,page=802,slot=3": {
+      "model": "nucleolab:rim/field_ironcore_51",
+      "y": 270
+    },
+    "facing=west,page=802,slot=4": {
+      "model": "nucleolab:rim/field_ironcore_52",
+      "y": 270
+    },
+    "facing=west,page=802,slot=5": {
+      "model": "nucleolab:rim/field_ironcore_53",
+      "y": 270
+    },
+    "facing=west,page=802,slot=6": {
+      "model": "nucleolab:rim/field_ironcore_54",
+      "y": 270
+    },
+    "facing=west,page=802,slot=7": {
+      "model": "nucleolab:rim/field_ironcore_55",
+      "y": 270
+    },
+    "facing=west,page=802,slot=8": {
+      "model": "nucleolab:rim/field_ironcore_56",
+      "y": 270
+    },
+    "facing=west,page=802,slot=9": {
+      "model": "nucleolab:rim/field_ironcore_57",
+      "y": 270
+    },
+    "facing=west,page=803,slot=0": {
+      "model": "nucleolab:rim/field_ironcore_64",
+      "y": 270
+    },
+    "facing=west,page=803,slot=1": {
+      "model": "nucleolab:rim/field_expander_0",
+      "y": 270
+    },
+    "facing=west,page=803,slot=10": {
+      "model": "nucleolab:rim/field_expander_9",
+      "y": 270
+    },
+    "facing=west,page=803,slot=11": {
+      "model": "nucleolab:rim/field_expander_10",
+      "y": 270
+    },
+    "facing=west,page=803,slot=12": {
+      "model": "nucleolab:rim/field_expander_11",
+      "y": 270
+    },
+    "facing=west,page=803,slot=13": {
+      "model": "nucleolab:rim/field_expander_12",
+      "y": 270
+    },
+    "facing=west,page=803,slot=14": {
+      "model": "nucleolab:rim/field_expander_13",
+      "y": 270
+    },
+    "facing=west,page=803,slot=15": {
+      "model": "nucleolab:rim/field_expander_14",
+      "y": 270
+    },
+    "facing=west,page=803,slot=2": {
+      "model": "nucleolab:rim/field_expander_1",
+      "y": 270
+    },
+    "facing=west,page=803,slot=3": {
+      "model": "nucleolab:rim/field_expander_2",
+      "y": 270
+    },
+    "facing=west,page=803,slot=4": {
+      "model": "nucleolab:rim/field_expander_3",
+      "y": 270
+    },
+    "facing=west,page=803,slot=5": {
+      "model": "nucleolab:rim/field_expander_4",
+      "y": 270
+    },
+    "facing=west,page=803,slot=6": {
+      "model": "nucleolab:rim/field_expander_5",
+      "y": 270
+    },
+    "facing=west,page=803,slot=7": {
+      "model": "nucleolab:rim/field_expander_6",
+      "y": 270
+    },
+    "facing=west,page=803,slot=8": {
+      "model": "nucleolab:rim/field_expander_7",
+      "y": 270
+    },
+    "facing=west,page=803,slot=9": {
+      "model": "nucleolab:rim/field_expander_8",
+      "y": 270
+    },
+    "facing=west,page=804,slot=0": {
+      "model": "nucleolab:rim/field_expander_15",
+      "y": 270
+    },
+    "facing=west,page=804,slot=1": {
+      "model": "nucleolab:rim/field_expander_16",
+      "y": 270
+    },
+    "facing=west,page=804,slot=10": {
+      "model": "nucleolab:rim/field_expander_25",
+      "y": 270
+    },
+    "facing=west,page=804,slot=11": {
+      "model": "nucleolab:rim/field_expander_26",
+      "y": 270
+    },
+    "facing=west,page=804,slot=12": {
+      "model": "nucleolab:rim/field_expander_27",
+      "y": 270
+    },
+    "facing=west,page=804,slot=13": {
+      "model": "nucleolab:rim/field_expander_28",
+      "y": 270
+    },
+    "facing=west,page=804,slot=14": {
+      "model": "nucleolab:rim/field_expander_29",
+      "y": 270
+    },
+    "facing=west,page=804,slot=15": {
+      "model": "nucleolab:rim/field_expander_30",
+      "y": 270
+    },
+    "facing=west,page=804,slot=2": {
+      "model": "nucleolab:rim/field_expander_17",
+      "y": 270
+    },
+    "facing=west,page=804,slot=3": {
+      "model": "nucleolab:rim/field_expander_18",
+      "y": 270
+    },
+    "facing=west,page=804,slot=4": {
+      "model": "nucleolab:rim/field_expander_19",
+      "y": 270
+    },
+    "facing=west,page=804,slot=5": {
+      "model": "nucleolab:rim/field_expander_20",
+      "y": 270
+    },
+    "facing=west,page=804,slot=6": {
+      "model": "nucleolab:rim/field_expander_21",
+      "y": 270
+    },
+    "facing=west,page=804,slot=7": {
+      "model": "nucleolab:rim/field_expander_22",
+      "y": 270
+    },
+    "facing=west,page=804,slot=8": {
+      "model": "nucleolab:rim/field_expander_23",
+      "y": 270
+    },
+    "facing=west,page=804,slot=9": {
+      "model": "nucleolab:rim/field_expander_24",
+      "y": 270
+    },
+    "facing=west,page=805,slot=0": {
+      "model": "nucleolab:rim/field_expander_31",
+      "y": 270
+    },
+    "facing=west,page=805,slot=1": {
+      "model": "nucleolab:rim/field_expander_32",
+      "y": 270
+    },
+    "facing=west,page=805,slot=10": {
+      "model": "nucleolab:rim/field_expander_41",
+      "y": 270
+    },
+    "facing=west,page=805,slot=11": {
+      "model": "nucleolab:rim/field_expander_42",
+      "y": 270
+    },
+    "facing=west,page=805,slot=12": {
+      "model": "nucleolab:rim/field_expander_43",
+      "y": 270
+    },
+    "facing=west,page=805,slot=13": {
+      "model": "nucleolab:rim/field_expander_44",
+      "y": 270
+    },
+    "facing=west,page=805,slot=14": {
+      "model": "nucleolab:rim/field_expander_45",
+      "y": 270
+    },
+    "facing=west,page=805,slot=15": {
+      "model": "nucleolab:rim/field_expander_46",
+      "y": 270
+    },
+    "facing=west,page=805,slot=2": {
+      "model": "nucleolab:rim/field_expander_33",
+      "y": 270
+    },
+    "facing=west,page=805,slot=3": {
+      "model": "nucleolab:rim/field_expander_34",
+      "y": 270
+    },
+    "facing=west,page=805,slot=4": {
+      "model": "nucleolab:rim/field_expander_35",
+      "y": 270
+    },
+    "facing=west,page=805,slot=5": {
+      "model": "nucleolab:rim/field_expander_36",
+      "y": 270
+    },
+    "facing=west,page=805,slot=6": {
+      "model": "nucleolab:rim/field_expander_37",
+      "y": 270
+    },
+    "facing=west,page=805,slot=7": {
+      "model": "nucleolab:rim/field_expander_38",
+      "y": 270
+    },
+    "facing=west,page=805,slot=8": {
+      "model": "nucleolab:rim/field_expander_39",
+      "y": 270
+    },
+    "facing=west,page=805,slot=9": {
+      "model": "nucleolab:rim/field_expander_40",
+      "y": 270
+    },
+    "facing=west,page=806,slot=0": {
+      "model": "nucleolab:rim/field_expander_47",
+      "y": 270
+    },
+    "facing=west,page=806,slot=1": {
+      "model": "nucleolab:rim/field_expander_48",
+      "y": 270
+    },
+    "facing=west,page=806,slot=10": {
+      "model": "nucleolab:rim/field_expander_57",
+      "y": 270
+    },
+    "facing=west,page=806,slot=11": {
+      "model": "nucleolab:rim/field_expander_58",
+      "y": 270
+    },
+    "facing=west,page=806,slot=12": {
+      "model": "nucleolab:rim/field_expander_59",
+      "y": 270
+    },
+    "facing=west,page=806,slot=13": {
+      "model": "nucleolab:rim/field_expander_60",
+      "y": 270
+    },
+    "facing=west,page=806,slot=14": {
+      "model": "nucleolab:rim/field_expander_61",
+      "y": 270
+    },
+    "facing=west,page=806,slot=15": {
+      "model": "nucleolab:rim/field_expander_62",
+      "y": 270
+    },
+    "facing=west,page=806,slot=2": {
+      "model": "nucleolab:rim/field_expander_49",
+      "y": 270
+    },
+    "facing=west,page=806,slot=3": {
+      "model": "nucleolab:rim/field_expander_50",
+      "y": 270
+    },
+    "facing=west,page=806,slot=4": {
+      "model": "nucleolab:rim/field_expander_51",
+      "y": 270
+    },
+    "facing=west,page=806,slot=5": {
+      "model": "nucleolab:rim/field_expander_52",
+      "y": 270
+    },
+    "facing=west,page=806,slot=6": {
+      "model": "nucleolab:rim/field_expander_53",
+      "y": 270
+    },
+    "facing=west,page=806,slot=7": {
+      "model": "nucleolab:rim/field_expander_54",
+      "y": 270
+    },
+    "facing=west,page=806,slot=8": {
+      "model": "nucleolab:rim/field_expander_55",
+      "y": 270
+    },
+    "facing=west,page=806,slot=9": {
+      "model": "nucleolab:rim/field_expander_56",
+      "y": 270
+    },
+    "facing=west,page=807,slot=0": {
+      "model": "nucleolab:rim/field_expander_63",
+      "y": 270
+    },
+    "facing=west,page=807,slot=1": {
+      "model": "nucleolab:rim/field_expander_64",
+      "y": 270
+    },
+    "facing=west,page=807,slot=10": {
+      "model": "nucleolab:rim/field_expander_73",
+      "y": 270
+    },
+    "facing=west,page=807,slot=11": {
+      "model": "nucleolab:rim/field_expander_74",
+      "y": 270
+    },
+    "facing=west,page=807,slot=12": {
+      "model": "nucleolab:rim/field_expander_75",
+      "y": 270
+    },
+    "facing=west,page=807,slot=13": {
+      "model": "nucleolab:rim/field_expander_76",
+      "y": 270
+    },
+    "facing=west,page=807,slot=14": {
+      "model": "nucleolab:rim/field_expander_77",
+      "y": 270
+    },
+    "facing=west,page=807,slot=15": {
+      "model": "nucleolab:rim/field_expander_78",
+      "y": 270
+    },
+    "facing=west,page=807,slot=2": {
+      "model": "nucleolab:rim/field_expander_65",
+      "y": 270
+    },
+    "facing=west,page=807,slot=3": {
+      "model": "nucleolab:rim/field_expander_66",
+      "y": 270
+    },
+    "facing=west,page=807,slot=4": {
+      "model": "nucleolab:rim/field_expander_67",
+      "y": 270
+    },
+    "facing=west,page=807,slot=5": {
+      "model": "nucleolab:rim/field_expander_68",
+      "y": 270
+    },
+    "facing=west,page=807,slot=6": {
+      "model": "nucleolab:rim/field_expander_69",
+      "y": 270
+    },
+    "facing=west,page=807,slot=7": {
+      "model": "nucleolab:rim/field_expander_70",
+      "y": 270
+    },
+    "facing=west,page=807,slot=8": {
+      "model": "nucleolab:rim/field_expander_71",
+      "y": 270
+    },
+    "facing=west,page=807,slot=9": {
+      "model": "nucleolab:rim/field_expander_72",
+      "y": 270
+    },
+    "facing=west,page=808,slot=0": {
+      "model": "nucleolab:rim/field_expander_79",
+      "y": 270
+    },
+    "facing=west,page=808,slot=1": {
+      "model": "nucleolab:rim/field_expander_80",
+      "y": 270
+    },
+    "facing=west,page=808,slot=10": {
+      "model": "nucleolab:rim/field_expander_89",
+      "y": 270
+    },
+    "facing=west,page=808,slot=11": {
+      "model": "nucleolab:rim/field_expander_90",
+      "y": 270
+    },
+    "facing=west,page=808,slot=12": {
+      "model": "nucleolab:rim/field_expander_91",
+      "y": 270
+    },
+    "facing=west,page=808,slot=13": {
+      "model": "nucleolab:rim/field_expander_92",
+      "y": 270
+    },
+    "facing=west,page=808,slot=14": {
+      "model": "nucleolab:rim/field_expander_93",
+      "y": 270
+    },
+    "facing=west,page=808,slot=15": {
+      "model": "nucleolab:rim/field_expander_94",
+      "y": 270
+    },
+    "facing=west,page=808,slot=2": {
+      "model": "nucleolab:rim/field_expander_81",
+      "y": 270
+    },
+    "facing=west,page=808,slot=3": {
+      "model": "nucleolab:rim/field_expander_82",
+      "y": 270
+    },
+    "facing=west,page=808,slot=4": {
+      "model": "nucleolab:rim/field_expander_83",
+      "y": 270
+    },
+    "facing=west,page=808,slot=5": {
+      "model": "nucleolab:rim/field_expander_84",
+      "y": 270
+    },
+    "facing=west,page=808,slot=6": {
+      "model": "nucleolab:rim/field_expander_85",
+      "y": 270
+    },
+    "facing=west,page=808,slot=7": {
+      "model": "nucleolab:rim/field_expander_86",
+      "y": 270
+    },
+    "facing=west,page=808,slot=8": {
+      "model": "nucleolab:rim/field_expander_87",
+      "y": 270
+    },
+    "facing=west,page=808,slot=9": {
+      "model": "nucleolab:rim/field_expander_88",
+      "y": 270
+    },
+    "facing=west,page=809,slot=0": {
+      "model": "nucleolab:rim/field_expander_95",
+      "y": 270
+    },
+    "facing=west,page=809,slot=1": {
+      "model": "nucleolab:rim/field_expander_96",
+      "y": 270
+    },
+    "facing=west,page=809,slot=10": {
+      "model": "nucleolab:rim/field_expander_105",
+      "y": 270
+    },
+    "facing=west,page=809,slot=11": {
+      "model": "nucleolab:rim/field_expander_106",
+      "y": 270
+    },
+    "facing=west,page=809,slot=12": {
+      "model": "nucleolab:rim/field_expander_107",
+      "y": 270
+    },
+    "facing=west,page=809,slot=13": {
+      "model": "nucleolab:rim/field_expander_108",
+      "y": 270
+    },
+    "facing=west,page=809,slot=14": {
+      "model": "nucleolab:rim/field_sparc_0",
+      "y": 270
+    },
+    "facing=west,page=809,slot=15": {
+      "model": "nucleolab:rim/field_sparc_0",
+      "y": 270
+    },
+    "facing=west,page=809,slot=2": {
+      "model": "nucleolab:rim/field_expander_97",
+      "y": 270
+    },
+    "facing=west,page=809,slot=3": {
+      "model": "nucleolab:rim/field_expander_98",
+      "y": 270
+    },
+    "facing=west,page=809,slot=4": {
+      "model": "nucleolab:rim/field_expander_99",
+      "y": 270
+    },
+    "facing=west,page=809,slot=5": {
+      "model": "nucleolab:rim/field_expander_100",
+      "y": 270
+    },
+    "facing=west,page=809,slot=6": {
+      "model": "nucleolab:rim/field_expander_101",
+      "y": 270
+    },
+    "facing=west,page=809,slot=7": {
+      "model": "nucleolab:rim/field_expander_102",
+      "y": 270
+    },
+    "facing=west,page=809,slot=8": {
+      "model": "nucleolab:rim/field_expander_103",
+      "y": 270
+    },
+    "facing=west,page=809,slot=9": {
+      "model": "nucleolab:rim/field_expander_104",
       "y": 270
     },
     "facing=west,page=81,slot=0": {

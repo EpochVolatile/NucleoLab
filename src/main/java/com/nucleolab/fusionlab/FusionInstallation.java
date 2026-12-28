@@ -42,7 +42,8 @@ public final class FusionInstallation {
     final Drawing drawing;
 
     private static boolean hasLayers(FusionDesign d) {
-        return d==FusionDesign.EAST||d==FusionDesign.ST||d==FusionDesign.W7X;
+        return d==FusionDesign.EAST||d==FusionDesign.ST||d==FusionDesign.W7X
+                ||d==FusionDesign.JTEXT||d==FusionDesign.MIRROR;
     }
     public FusionInstallation(FusionDesign design,BlockPos pos,Direction front) {
         this(design,pos,front,Drawing.CLASSROOM);
@@ -91,8 +92,9 @@ public final class FusionInstallation {
         var rig=new Rig();
         String id=switch(design){
             case SPARC -> "sparc"; case RFP -> "ktx"; case W7X -> drawing==Drawing.LAYERED?"windingpack":"w7x"; case NIF -> "nif";
-            case ITER -> "iter"; case EAST -> drawing==Drawing.LAYERED?"eastshield":"east"; case JTEXT -> "jtext"; case ST -> drawing==Drawing.LAYERED?"superx":"mast";
-            case MIRROR -> "gdt"; case Z -> "pulse"; case CRAFT -> "craft";
+            case ITER -> "iter"; case EAST -> drawing==Drawing.LAYERED?"eastshield":"east";
+            case JTEXT -> drawing==Drawing.LAYERED?"ironcore":"jtext"; case ST -> drawing==Drawing.LAYERED?"superx":"mast";
+            case MIRROR -> drawing==Drawing.LAYERED?"expander":"gdt"; case Z -> "pulse"; case CRAFT -> "craft";
         };
         FieldMeshes.draw(id,axis,(offset,state)->{
             var p=at(offset.getX(),offset.getY(),offset.getZ()+scale.center());
