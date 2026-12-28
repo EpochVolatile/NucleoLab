@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "fossil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:ancient_fossil_specimen"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/ae2/dating_astrophysics_lab_ae2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "fossil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/ae2/dating_astrophysics_lab_ae2"
+    ]
+  }
+}

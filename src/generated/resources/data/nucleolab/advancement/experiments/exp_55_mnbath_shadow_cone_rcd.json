@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "cadmium_ratio": {
+      "trigger": "minecraft:impossible"
+    },
+    "manganese_bath": {
+      "trigger": "minecraft:impossible"
+    },
+    "shadow_cone": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_55_mnbath_shadow_cone_rcd.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:manganese_bath_tank"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_55_mnbath_shadow_cone_rcd.title"
+    }
+  },
+  "requirements": [
+    [
+      "manganese_bath"
+    ],
+    [
+      "shadow_cone"
+    ],
+    [
+      "cadmium_ratio"
+    ]
+  ]
+}

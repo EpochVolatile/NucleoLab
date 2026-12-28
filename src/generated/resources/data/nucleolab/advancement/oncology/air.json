@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "oncology.nucleolab.goal.air"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:radon_exhaust"
+    },
+    "title": {
+      "translate": "oncology.nucleolab.ach.air"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

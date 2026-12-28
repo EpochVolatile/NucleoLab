@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/wu_parity_cryostat",
+  "textures": {
+    "back": "nucleolab:block/wu_parity_cryostat",
+    "deck": "nucleolab:block/wu_parity_cryostat",
+    "dial": "nucleolab:block/wu_parity_cryostat",
+    "particle": "nucleolab:block/wu_parity_cryostat"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/binding_energy_bench",
+  "textures": {
+    "back": "nucleolab:block/binding_energy_bench",
+    "deck": "nucleolab:block/binding_energy_bench",
+    "dial": "nucleolab:block/binding_energy_bench",
+    "particle": "nucleolab:block/binding_energy_bench"
+  }
+}

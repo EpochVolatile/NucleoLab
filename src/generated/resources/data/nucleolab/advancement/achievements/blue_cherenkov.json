@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/root",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.blue_cherenkov.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:pool_reactor_controller"
+    },
+    "title": {
+      "translate": "ach.nucleolab.blue_cherenkov.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

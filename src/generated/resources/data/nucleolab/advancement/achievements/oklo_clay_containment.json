@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/oklo_geyser_self_regulation",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.oklo_clay_containment.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:gabon_uraninite_core"
+    },
+    "title": {
+      "translate": "ach.nucleolab.oklo_clay_containment.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 160
+  }
+}

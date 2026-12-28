@@ -1,0 +1,40 @@
+{
+  "parent": "nucleolab:achievements/semf_binding_curve_master",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.doubly_magic_he4_ash.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "components": {
+        "nucleolab:sample": {
+          "composition": {
+            "he4": 10000.0
+          },
+          "identified": false,
+          "primary": "he4",
+          "updated": -1
+        }
+      },
+      "count": 1,
+      "id": "nucleolab:nuclide_sample"
+    },
+    "title": {
+      "translate": "ach.nucleolab.doubly_magic_he4_ash.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 140
+  }
+}

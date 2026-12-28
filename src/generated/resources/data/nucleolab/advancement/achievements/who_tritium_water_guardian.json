@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/five_gauss_magnet_sentinel",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.who_tritium_water_guardian.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:tritium_water_tester"
+    },
+    "title": {
+      "translate": "ach.nucleolab.who_tritium_water_guardian.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 160
+  }
+}

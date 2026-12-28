@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/cyclotron",
+  "textures": {
+    "back": "nucleolab:block/cyclotron",
+    "deck": "nucleolab:block/cyclotron",
+    "dial": "nucleolab:block/cyclotron",
+    "particle": "nucleolab:block/cyclotron"
+  }
+}

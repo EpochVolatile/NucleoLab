@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:calibration_source_alpha"
+    },
+    {
+      "item": "nucleolab:lead_block"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:pu238_cartridge"
+  }
+}

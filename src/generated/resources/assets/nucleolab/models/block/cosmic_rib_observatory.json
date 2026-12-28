@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/cosmic_rib_observatory",
+  "textures": {
+    "back": "nucleolab:block/cosmic_rib_observatory",
+    "deck": "nucleolab:block/cosmic_rib_observatory",
+    "dial": "nucleolab:block/cosmic_rib_observatory",
+    "particle": "nucleolab:block/cosmic_rib_observatory"
+  }
+}

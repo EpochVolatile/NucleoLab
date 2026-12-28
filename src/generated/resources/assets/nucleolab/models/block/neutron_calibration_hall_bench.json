@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/neutron_calibration_hall_bench",
+  "textures": {
+    "back": "nucleolab:block/neutron_calibration_hall_bench",
+    "deck": "nucleolab:block/neutron_calibration_hall_bench",
+    "dial": "nucleolab:block/neutron_calibration_hall_bench",
+    "particle": "nucleolab:block/neutron_calibration_hall_bench"
+  }
+}

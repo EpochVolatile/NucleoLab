@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/dosimetry_primary_standard",
+  "textures": {
+    "back": "nucleolab:block/dosimetry_primary_standard",
+    "deck": "nucleolab:block/dosimetry_primary_standard",
+    "dial": "nucleolab:block/dosimetry_primary_standard",
+    "particle": "nucleolab:block/dosimetry_primary_standard"
+  }
+}

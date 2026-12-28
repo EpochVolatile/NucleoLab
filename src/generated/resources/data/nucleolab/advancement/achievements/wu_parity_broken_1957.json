@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/wu_cryo_10mk_spin",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.wu_parity_broken_1957.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:wu_parity_cryostat"
+    },
+    "title": {
+      "translate": "ach.nucleolab.wu_parity_broken_1957.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 350
+  }
+}

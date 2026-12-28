@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/fuel_cascade_purex_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "uf6": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:uf6_cylinder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "uf6"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/fuel_cascade_purex_create"
+    ]
+  }
+}

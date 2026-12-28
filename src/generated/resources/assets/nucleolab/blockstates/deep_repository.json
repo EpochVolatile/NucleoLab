@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/deep_repository",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/deep_repository",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/deep_repository"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/deep_repository",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/deep_repository",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/deep_repository",
+      "y": 270
+    }
+  }
+}

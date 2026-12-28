@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "stirling_26pct": {
+      "trigger": "minecraft:impossible"
+    },
+    "voyager_45yr": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_95_voyager_mmrtg_and_stirling.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:space_rtg_bay_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_95_voyager_mmrtg_and_stirling.title"
+    }
+  },
+  "requirements": [
+    [
+      "voyager_45yr"
+    ],
+    [
+      "stirling_26pct"
+    ]
+  ]
+}

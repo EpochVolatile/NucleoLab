@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/tritium_fuel_plant_console",
+  "textures": {
+    "back": "nucleolab:block/tritium_fuel_plant_console",
+    "deck": "nucleolab:block/tritium_fuel_plant_console",
+    "dial": "nucleolab:block/tritium_fuel_plant_console",
+    "particle": "nucleolab:block/tritium_fuel_plant_console"
+  }
+}

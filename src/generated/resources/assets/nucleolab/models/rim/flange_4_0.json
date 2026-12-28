@@ -1,0 +1,105 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_gold"
+        },
+        "east": {
+          "texture": "#lab_gold"
+        },
+        "north": {
+          "texture": "#lab_gold"
+        },
+        "south": {
+          "texture": "#lab_gold"
+        },
+        "up": {
+          "texture": "#lab_gold"
+        },
+        "west": {
+          "texture": "#lab_gold"
+        }
+      },
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        2,
+        8,
+        4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_alloy"
+        },
+        "east": {
+          "texture": "#lab_alloy"
+        },
+        "north": {
+          "texture": "#lab_alloy"
+        },
+        "south": {
+          "texture": "#lab_alloy"
+        },
+        "up": {
+          "texture": "#lab_alloy"
+        },
+        "west": {
+          "texture": "#lab_alloy"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        2,
+        6,
+        2
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_gold"
+        },
+        "east": {
+          "texture": "#lab_gold"
+        },
+        "north": {
+          "texture": "#lab_gold"
+        },
+        "south": {
+          "texture": "#lab_gold"
+        },
+        "up": {
+          "texture": "#lab_gold"
+        },
+        "west": {
+          "texture": "#lab_gold"
+        }
+      },
+      "from": [
+        2,
+        0,
+        0
+      ],
+      "to": [
+        4,
+        8,
+        2
+      ]
+    }
+  ],
+  "textures": {
+    "lab_alloy": "nucleolab:block/lab_alloy",
+    "lab_gold": "nucleolab:block/lab_gold",
+    "particle": "nucleolab:block/lab_ceramic"
+  }
+}

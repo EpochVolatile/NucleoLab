@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/hohlraum_target_pedestal"
+    }
+  }
+}

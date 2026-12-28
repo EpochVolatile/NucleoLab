@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:rtg_generator"
+    },
+    {
+      "tag": "c:ingots/amethyst_bronze"
+    },
+    {
+      "item": "nucleolab:graphite_moderator"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "nucleolab:gphs_pu238_module"
+  }
+}

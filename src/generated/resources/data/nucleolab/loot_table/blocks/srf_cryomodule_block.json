@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "nucleolab:srf_cryomodule_block"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "nucleolab:blocks/srf_cryomodule_block"
+}

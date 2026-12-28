@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/rutherford_bench",
+  "textures": {
+    "back": "nucleolab:block/rutherford_bench",
+    "deck": "nucleolab:block/rutherford_bench_top",
+    "dial": "nucleolab:block/rutherford_bench",
+    "particle": "nucleolab:block/rutherford_bench"
+  }
+}

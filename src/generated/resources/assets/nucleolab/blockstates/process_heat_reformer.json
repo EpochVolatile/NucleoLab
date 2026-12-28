@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/process_heat_reformer"
+    }
+  }
+}

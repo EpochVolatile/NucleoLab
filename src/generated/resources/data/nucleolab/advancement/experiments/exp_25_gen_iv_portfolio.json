@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_21_sfr_fast_breeder",
+  "criteria": {
+    "gfr": {
+      "trigger": "minecraft:impossible"
+    },
+    "lfr": {
+      "trigger": "minecraft:impossible"
+    },
+    "scwr": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_25_gen_iv_portfolio.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:coolant_heater_unit"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_25_gen_iv_portfolio.title"
+    }
+  },
+  "requirements": [
+    [
+      "lfr"
+    ],
+    [
+      "gfr"
+    ],
+    [
+      "scwr"
+    ]
+  ]
+}

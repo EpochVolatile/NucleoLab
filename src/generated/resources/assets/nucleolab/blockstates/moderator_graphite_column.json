@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/moderator_graphite_column"
+    }
+  }
+}

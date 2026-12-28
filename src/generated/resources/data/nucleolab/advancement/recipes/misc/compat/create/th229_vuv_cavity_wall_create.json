@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/th229_vuv_cavity_wall_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "th229": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:th229_caf2_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "th229"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/th229_vuv_cavity_wall_create"
+    ]
+  }
+}

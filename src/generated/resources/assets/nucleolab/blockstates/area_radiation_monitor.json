@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "installation=compact": {
+      "model": "nucleolab:block/area_radiation_monitor"
+    },
+    "installation=east": {
+      "model": "nucleolab:instrument/cell/area_radiation_monitor_1_0_0",
+      "y": 90
+    },
+    "installation=north": {
+      "model": "nucleolab:instrument/cell/area_radiation_monitor_1_0_0"
+    },
+    "installation=south": {
+      "model": "nucleolab:instrument/cell/area_radiation_monitor_1_0_0",
+      "y": 180
+    },
+    "installation=west": {
+      "model": "nucleolab:instrument/cell/area_radiation_monitor_1_0_0",
+      "y": 270
+    }
+  }
+}

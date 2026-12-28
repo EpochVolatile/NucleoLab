@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/pet_ct_tof_radiologist",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.mri_zero_ionizing_larmor.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:mri_nmr_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.mri_zero_ionizing_larmor.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 260
+  }
+}

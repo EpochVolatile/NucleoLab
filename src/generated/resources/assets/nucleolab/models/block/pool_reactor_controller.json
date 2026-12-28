@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/pool_reactor_controller",
+  "textures": {
+    "back": "nucleolab:block/reactor_pool_wall",
+    "deck": "nucleolab:block/pool_reactor_controller",
+    "dial": "nucleolab:block/pool_reactor_controller",
+    "particle": "nucleolab:block/pool_reactor_controller"
+  }
+}

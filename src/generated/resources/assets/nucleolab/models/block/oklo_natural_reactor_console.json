@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/oklo_natural_reactor_console",
+  "textures": {
+    "back": "nucleolab:block/oklo_natural_reactor_console",
+    "deck": "nucleolab:block/oklo_natural_reactor_console",
+    "dial": "nucleolab:block/oklo_natural_reactor_console",
+    "particle": "nucleolab:block/oklo_natural_reactor_console"
+  }
+}

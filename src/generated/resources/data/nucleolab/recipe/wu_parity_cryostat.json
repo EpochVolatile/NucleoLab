@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:adiabatic_cryostat_wall"
+    },
+    {
+      "item": "nucleolab:cmn_cryo_crystal"
+    },
+    {
+      "item": "nucleolab:electromagnet_coil"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:wu_parity_cryostat"
+  }
+}

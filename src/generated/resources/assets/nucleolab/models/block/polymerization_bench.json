@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/polymerization_bench",
+  "textures": {
+    "back": "nucleolab:block/polymerization_bench",
+    "deck": "nucleolab:block/polymerization_bench",
+    "dial": "nucleolab:block/polymerization_bench",
+    "particle": "nucleolab:block/polymerization_bench"
+  }
+}

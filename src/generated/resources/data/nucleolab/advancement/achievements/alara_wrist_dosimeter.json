@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/antimatter_flask_guardian",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.alara_wrist_dosimeter.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:rad_dosimeter_watch"
+    },
+    "title": {
+      "translate": "ach.nucleolab.alara_wrist_dosimeter.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

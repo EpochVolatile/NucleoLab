@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/tconstruct/gphs_pu238_module_alloy"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "rtg": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:rtg_generator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "rtg"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/tconstruct/gphs_pu238_module_alloy"
+    ]
+  }
+}

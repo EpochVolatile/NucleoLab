@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "installation=compact": {
+      "model": "nucleolab:block/radiobiology_lab_console"
+    },
+    "installation=east": {
+      "model": "nucleolab:instrument/cell/radiobiology_lab_console_1_0_0",
+      "y": 90
+    },
+    "installation=north": {
+      "model": "nucleolab:instrument/cell/radiobiology_lab_console_1_0_0"
+    },
+    "installation=south": {
+      "model": "nucleolab:instrument/cell/radiobiology_lab_console_1_0_0",
+      "y": 180
+    },
+    "installation=west": {
+      "model": "nucleolab:instrument/cell/radiobiology_lab_console_1_0_0",
+      "y": 270
+    }
+  }
+}

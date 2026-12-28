@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:fission_chamber_probe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "ingredients": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:polished_metal_cylinder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ingredients"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:fission_chamber_probe"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/blue_cherenkov",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.semf_binding_curve_master.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:binding_energy_bench"
+    },
+    "title": {
+      "translate": "ach.nucleolab.semf_binding_curve_master.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

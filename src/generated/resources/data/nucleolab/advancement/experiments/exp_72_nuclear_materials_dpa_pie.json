@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "high_dpa_alloy": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_72_nuclear_materials_dpa_pie.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:materials_pie_hotcell"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_72_nuclear_materials_dpa_pie.title"
+    }
+  },
+  "requirements": [
+    [
+      "high_dpa_alloy"
+    ]
+  ]
+}

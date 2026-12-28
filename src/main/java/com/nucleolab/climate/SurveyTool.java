@@ -1,0 +1,97 @@
+package com.nucleolab.climate;
+
+import com.nucleolab.radiation.RadiationContent;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.*;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import static com.nucleolab.climate.ClimateContent.*;
+import static com.nucleolab.climate.School.*;
+
+public final class SurveyTool extends Item {
+    private final int mode;
+    SurveyTool(int mode){super(new Properties().stacksTo(1));this.mode=mode;}
+    @Override public InteractionResult useOn(UseOnContext ctx){
+        if(!(ctx.getPlayer() instanceof ServerPlayer p))return InteractionResult.SUCCESS;
+        if(mode!=0)return InteractionResult.PASS;
+        var l=p.serverLevel();var pos=ctx.getClickedPos();var be=l.getBlockEntity(pos);
+        var stack=ctx.getItemInHand();
+        if(ClimateUnit.turbine(be)!=null){
+            CustomData.update(DataComponents.CUSTOM_DATA,stack,t->{t.putLong("source",pos.asLong());t.putString("level",l.dimension().location().toString());});
+            say(p,"wired",pos.toShortString());
+        }else if(be instanceof ClimateUnit u && u.kind.consumer()){
+            var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            boolean ok=tag.contains("source") && l.dimension().location().toString().equals(tag.getString("level"))
+                && u.connect(BlockPos.of(tag.getLong("source")));
+            say(p,ok?"linked":"power");
+        }else{
+            if(be instanceof ClimateUnit u && u.kind==Kind.BOILER){learn(p,8);say(p,u.heated()?"district":"boiler");}
+            report(p,pos);
+        }
+        return InteractionResult.CONSUME;
+    }
+    public static void report(ServerPlayer p,BlockPos pos){
+        var l=p.serverLevel();var d=ClimateData.get(l);
+        int sources=0;
+        for(var be:ClimateEvents.nearby(l,pos,24)){
+            if(be instanceof ClimateUnit m && (m.kind==Kind.BOILER&&!m.heated()||m.kind==Kind.GENERATOR&&m.burning())
+                ||be instanceof AbstractFurnaceBlockEntity && be.getBlockState().getValue(AbstractFurnaceBlock.LIT)){
+                if(++sources<=4)say(p,"source",be.getBlockState().getBlock().getName(),be.getBlockPos().toShortString());
+            }
+        }
+        say(p,"report",Math.round(d.ppm()*100)/100.,Math.round(d.pm(l,pos)),text("stage"+d.stage().ordinal()),sources);
+    }
+    @Override public InteractionResultHolder<ItemStack> use(Level l,Player player,InteractionHand hand){
+        var stack=player.getItemInHand(hand);
+        if(player instanceof ServerPlayer p){
+            var pos=p.blockPosition();
+            if(mode==0)report(p,pos);
+            if(mode==2){say(p,"plan");say(p,"chapter2");}
+            if(mode==1){
+                int i=Math.floorMod(stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("ore"),3);
+                if(p.isShiftKeyDown())CustomData.update(DataComponents.CUSTOM_DATA,stack,t->t.putInt("ore",(i+1)%3));
+                var target=switch(p.isShiftKeyDown()?(i+1)%3:i){case 1->RadiationContent.GALENA.get();case 2->RadiationContent.BORAX.get();default->RadiationContent.URANINITE.get();};
+                if(p.isShiftKeyDown())say(p,"select",target.getName());
+                else{
+                    var q=find(p.serverLevel(),pos,target);
+                    if(q==null)say(p,"missing",target.getName());
+                    else{
+                        double yaw=Math.toDegrees(Math.atan2(pos.getX()-q.getX(),q.getZ()-pos.getZ()));
+                        int turn=Math.round(net.minecraft.util.Mth.wrapDegrees((float)yaw-p.getYRot()));
+                        say(p,"ore",target.getName(),q.toShortString(),Math.round(Math.sqrt(pos.distSqr(q))),turn);
+                    }
+                    p.getCooldowns().addCooldown(this,40);
+                }
+            }
+        }
+        return InteractionResultHolder.sidedSuccess(stack,l.isClientSide);
+    }
+    public static BlockPos find(ServerLevel l,BlockPos pos,Block block){
+        BlockPos best=null;double dist=96*96+1;
+        for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++){
+            int x=(pos.getX()>>4)+dx,z=(pos.getZ()>>4)+dz;
+            var chunk=l.getChunkSource().getChunkNow(x,z);
+            if(chunk==null)continue;
+            var sections=chunk.getSections();
+            for(int i=0;i<sections.length;i++){
+                var section=sections[i];
+                int y=l.getMinBuildHeight()+16*i;
+                if(section.hasOnlyAir() || y>pos.getY()+96 || y+15<pos.getY()-96 || !section.maybeHas(s->s.is(block)))continue;
+                for(int a=0;a<16;a++)for(int b=0;b<16;b++)for(int c=0;c<16;c++){
+                    if(!section.getBlockState(a,b,c).is(block))continue;
+                    BlockPos p=new BlockPos((x<<4)+a,y+b,(z<<4)+c);
+                    if(p.distSqr(pos)<dist){dist=p.distSqr(pos);best=p;}
+                }
+            }
+        }
+        return best;
+    }
+}

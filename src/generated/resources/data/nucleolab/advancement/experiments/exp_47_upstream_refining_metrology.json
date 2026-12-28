@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "cv_or_he_qa": {
+      "trigger": "minecraft:impossible"
+    },
+    "pmt_or_sipm_fab": {
+      "trigger": "minecraft:impossible"
+    },
+    "zone_12n_or_fz": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_47_upstream_refining_metrology.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:zone_refining_furnace"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_47_upstream_refining_metrology.title"
+    }
+  },
+  "requirements": [
+    [
+      "zone_12n_or_fz"
+    ],
+    [
+      "pmt_or_sipm_fab"
+    ],
+    [
+      "cv_or_he_qa"
+    ]
+  ]
+}

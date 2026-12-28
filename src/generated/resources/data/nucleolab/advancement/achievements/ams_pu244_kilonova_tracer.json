@@ -1,0 +1,39 @@
+{
+  "parent": "nucleolab:achievements/ams_al26_early_solar_heat",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.ams_pu244_kilonova_tracer.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "components": {
+        "nucleolab:sample": {
+          "composition": {
+            "pu244": 10000.0
+          },
+          "identified": false,
+          "primary": "pu244",
+          "updated": -1
+        }
+      },
+      "count": 1,
+      "id": "nucleolab:nuclide_sample"
+    },
+    "title": {
+      "translate": "ach.nucleolab.ams_pu244_kilonova_tracer.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 350
+  }
+}

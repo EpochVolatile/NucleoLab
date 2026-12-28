@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/standard_model_display"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_17_detectors": {
+      "trigger": "minecraft:impossible"
+    },
+    "arm_harsh_field": {
+      "trigger": "minecraft:impossible"
+    },
+    "scada_integrated": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_46_live_facility_ic_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:control_room_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_46_live_facility_ic_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "arm_harsh_field"
+    ],
+    [
+      "scada_integrated"
+    ],
+    [
+      "all_17_detectors"
+    ]
+  ]
+}

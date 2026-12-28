@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/iso_dosimetry_rail",
+  "textures": {
+    "back": "nucleolab:block/iso_dosimetry_rail",
+    "deck": "nucleolab:block/iso_dosimetry_rail",
+    "dial": "nucleolab:block/iso_dosimetry_rail",
+    "particle": "nucleolab:block/iso_dosimetry_rail"
+  }
+}

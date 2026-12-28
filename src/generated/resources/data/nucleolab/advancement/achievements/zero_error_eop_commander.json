@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/senior_reactor_operator",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.zero_error_eop_commander.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:emergency_drill_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.zero_error_eop_commander.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 400
+  }
+}

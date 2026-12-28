@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:borax_ore"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "components": {
+      "nucleolab:sample": {
+        "composition": {
+          "li11": 10000.0
+        },
+        "identified": false,
+        "primary": "li11",
+        "updated": -1
+      }
+    },
+    "count": 1,
+    "id": "nucleolab:nuclide_sample"
+  }
+}

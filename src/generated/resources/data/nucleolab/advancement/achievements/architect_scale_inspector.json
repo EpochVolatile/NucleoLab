@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/monumental_one_to_one",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.architect_scale_inspector.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:blueprint_scale_inspector"
+    },
+    "title": {
+      "translate": "ach.nucleolab.architect_scale_inspector.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "fodo_synchrotron": {
+      "trigger": "minecraft:impossible"
+    },
+    "lwfa_wakefield": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_58_synchrotron_fodo_and_lwfa.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:fodo_quadrupole_magnet"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_58_synchrotron_fodo_and_lwfa.title"
+    }
+  },
+  "requirements": [
+    [
+      "fodo_synchrotron"
+    ],
+    [
+      "lwfa_wakefield"
+    ]
+  ]
+}

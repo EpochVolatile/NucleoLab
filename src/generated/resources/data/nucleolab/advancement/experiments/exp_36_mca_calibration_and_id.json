@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "calibrated": {
+      "trigger": "minecraft:impossible"
+    },
+    "identified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_36_mca_calibration_and_id.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:mca_spectrometer_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_36_mca_calibration_and_id.title"
+    }
+  },
+  "requirements": [
+    [
+      "calibrated"
+    ],
+    [
+      "identified"
+    ]
+  ]
+}

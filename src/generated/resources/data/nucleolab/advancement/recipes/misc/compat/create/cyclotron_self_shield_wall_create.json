@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "borax": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:borax_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/cyclotron_self_shield_wall_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "borax"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/cyclotron_self_shield_wall_create"
+    ]
+  }
+}

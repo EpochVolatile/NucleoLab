@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "eluted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_07_medical_elution.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:medical_isotope_generator"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_07_medical_elution.title"
+    }
+  },
+  "requirements": [
+    [
+      "eluted"
+    ]
+  ]
+}

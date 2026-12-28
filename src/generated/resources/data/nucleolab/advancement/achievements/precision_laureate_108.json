@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/grand_historian_104",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.precision_laureate_108.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:academician_medallion"
+    },
+    "title": {
+      "translate": "ach.nucleolab.precision_laureate_108.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 7500
+  }
+}

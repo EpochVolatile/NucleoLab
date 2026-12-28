@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/nuclear_cogeneration_console",
+  "textures": {
+    "back": "nucleolab:block/nuclear_cogeneration_console",
+    "deck": "nucleolab:block/nuclear_cogeneration_console",
+    "dial": "nucleolab:block/nuclear_cogeneration_console",
+    "particle": "nucleolab:block/nuclear_cogeneration_console"
+  }
+}

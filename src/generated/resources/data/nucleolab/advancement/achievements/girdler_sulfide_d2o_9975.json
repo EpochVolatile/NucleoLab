@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/monumental_pwr_engineer",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.girdler_sulfide_d2o_9975.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:heavy_water_tower_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.girdler_sulfide_d2o_9975.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 260
+  }
+}

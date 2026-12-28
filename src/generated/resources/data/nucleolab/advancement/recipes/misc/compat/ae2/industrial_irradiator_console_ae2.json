@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/ae2/industrial_irradiator_console_ae2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "maze": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:irradiator_maze_concrete"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "maze"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/ae2/industrial_irradiator_console_ae2"
+    ]
+  }
+}

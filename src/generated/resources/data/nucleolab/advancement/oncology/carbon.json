@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:oncology/early",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "oncology.nucleolab.goal.carbon"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:radiotherapy_gantry_console"
+    },
+    "title": {
+      "translate": "oncology.nucleolab.ach.carbon"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

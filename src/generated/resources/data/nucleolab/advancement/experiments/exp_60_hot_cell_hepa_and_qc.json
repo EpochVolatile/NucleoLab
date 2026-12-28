@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "clinical_vial_released": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_60_hot_cell_hepa_and_qc.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:hot_cell_workstation"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_60_hot_cell_hepa_and_qc.title"
+    }
+  },
+  "requirements": [
+    [
+      "clinical_vial_released"
+    ]
+  ]
+}

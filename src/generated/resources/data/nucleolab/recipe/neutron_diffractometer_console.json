@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:neutron_supermirror_guide"
+    },
+    {
+      "item": "nucleolab:spallation_neutron_source"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:neutron_diffractometer_console"
+  }
+}

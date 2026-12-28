@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:gas_detector_test_bench"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "item": "nucleolab:ic_signal_cable"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:beam_profiler_2d"
+  }
+}

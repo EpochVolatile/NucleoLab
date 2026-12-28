@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/root",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.alara_initiate.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:geiger_counter"
+    },
+    "title": {
+      "translate": "ach.nucleolab.alara_initiate.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "processed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_08_gamma_irradiator.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:gamma_irradiator"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_08_gamma_irradiator.title"
+    }
+  },
+  "requirements": [
+    [
+      "processed"
+    ]
+  ]
+}

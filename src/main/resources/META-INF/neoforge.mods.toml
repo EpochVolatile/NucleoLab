@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mixins]]
+config="nucleolab.mixins.json"
+
+[[mods]]
+modId="nucleolab"
+version="${version}"
+displayName="NucleoLab / 核理视界"
+description='''
+NucleoLab · 24 stages, 128 guided experiments, 80 nuclides, 160 achievements, 42 monumental blueprints and 130 bilingual quiz questions. Includes 176 optional recipes for Create, AE2 and Tinkers’ Construct. No mandatory companion mods.
+核理视界 · 24 个阶段、128 项引导实验、80 种核素、160 项成就、42 座大型装置蓝图与 130 道双语考题。包含 176 条可选联动配方，无强制前置模组。
+'''
+
+[[dependencies.nucleolab]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.nucleolab]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft_version}]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/safety_rps_voter",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.all_22_detector_master.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:modern_spectrometer_bench"
+    },
+    "title": {
+      "translate": "ach.nucleolab.all_22_detector_master.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 400
+  }
+}

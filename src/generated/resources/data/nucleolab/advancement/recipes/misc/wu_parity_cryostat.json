@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:wu_parity_cryostat"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "ingredients": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:adiabatic_cryostat_wall"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ingredients"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:wu_parity_cryostat"
+    ]
+  }
+}

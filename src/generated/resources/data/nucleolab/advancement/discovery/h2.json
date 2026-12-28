@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "identified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "identified"
+    ]
+  ]
+}

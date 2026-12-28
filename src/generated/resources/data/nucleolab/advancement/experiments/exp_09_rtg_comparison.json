@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "pu238": {
+      "trigger": "minecraft:impossible"
+    },
+    "sr90": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_09_rtg_comparison.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:rtg_generator"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_09_rtg_comparison.title"
+    }
+  },
+  "requirements": [
+    [
+      "pu238"
+    ],
+    [
+      "sr90"
+    ]
+  ]
+}

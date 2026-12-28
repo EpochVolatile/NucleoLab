@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_10_cloud_chamber_tracks",
+  "criteria": {
+    "opposite": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_11_positron_deflection.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:electromagnet_coil"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_11_positron_deflection.title"
+    }
+  },
+  "requirements": [
+    [
+      "opposite"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/three_channel_shield",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.nuclide_explorer_25.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclide_analyzer"
+    },
+    "title": {
+      "translate": "ach.nucleolab.nuclide_explorer_25.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

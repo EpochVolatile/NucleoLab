@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/heavy_water_tower_console",
+  "textures": {
+    "back": "nucleolab:block/heavy_water_tower_console",
+    "deck": "nucleolab:block/heavy_water_tower_console",
+    "dial": "nucleolab:block/heavy_water_tower_console",
+    "particle": "nucleolab:block/heavy_water_tower_console"
+  }
+}

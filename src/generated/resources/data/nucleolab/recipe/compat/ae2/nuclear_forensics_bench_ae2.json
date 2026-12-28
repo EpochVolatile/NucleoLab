@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:forensic_seized_sample"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "item": "nucleolab:mca_spectrometer_controller"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:nuclear_forensics_bench"
+  }
+}

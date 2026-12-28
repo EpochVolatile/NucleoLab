@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:lhaaso_scintillator_tile"
+    },
+    {
+      "item": "nucleolab:calcium48_ion_capsule"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:cosmic_rib_observatory"
+  }
+}

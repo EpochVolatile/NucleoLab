@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/disruption_spi_console",
+  "textures": {
+    "back": "nucleolab:block/disruption_spi_console",
+    "deck": "nucleolab:block/disruption_spi_console",
+    "dial": "nucleolab:block/disruption_spi_console",
+    "particle": "nucleolab:block/disruption_spi_console"
+  }
+}

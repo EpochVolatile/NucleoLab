@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "installation=compact": {
+      "model": "nucleolab:block/penning_trap_spectrometer"
+    },
+    "installation=east": {
+      "model": "nucleolab:instrument/cell/penning_trap_spectrometer_1_0_0",
+      "y": 90
+    },
+    "installation=north": {
+      "model": "nucleolab:instrument/cell/penning_trap_spectrometer_1_0_0"
+    },
+    "installation=south": {
+      "model": "nucleolab:instrument/cell/penning_trap_spectrometer_1_0_0",
+      "y": 180
+    },
+    "installation=west": {
+      "model": "nucleolab:instrument/cell/penning_trap_spectrometer_1_0_0",
+      "y": 270
+    }
+  }
+}

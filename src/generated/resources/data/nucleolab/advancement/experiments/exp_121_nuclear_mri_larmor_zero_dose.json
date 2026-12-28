@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "mri_t1_ok": {
+      "trigger": "minecraft:impossible"
+    },
+    "mri_t2_ok": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_121_nuclear_mri_larmor_zero_dose.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:mri_nmr_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_121_nuclear_mri_larmor_zero_dose.title"
+    }
+  },
+  "requirements": [
+    [
+      "mri_t1_ok"
+    ],
+    [
+      "mri_t2_ok"
+    ]
+  ]
+}

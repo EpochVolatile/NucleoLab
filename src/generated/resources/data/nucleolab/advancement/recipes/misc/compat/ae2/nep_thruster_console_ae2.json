@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "hall": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:xenon_hall_thruster_ring"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/ae2/nep_thruster_console_ae2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "hall"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/ae2/nep_thruster_console_ae2"
+    ]
+  }
+}

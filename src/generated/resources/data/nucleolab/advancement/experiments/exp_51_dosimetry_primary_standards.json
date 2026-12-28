@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "faic_or_cavity": {
+      "trigger": "minecraft:impossible"
+    },
+    "water_calorimeter": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_51_dosimetry_primary_standards.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:dosimetry_primary_standard"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_51_dosimetry_primary_standards.title"
+    }
+  },
+  "requirements": [
+    [
+      "faic_or_cavity"
+    ],
+    [
+      "water_calorimeter"
+    ]
+  ]
+}

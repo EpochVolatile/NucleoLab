@@ -1,0 +1,20 @@
+package com.nucleolab;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/** Configuration declarations are safe on both distributions. Only clients consume the values. */
+public final class LabClientConfig {
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec.BooleanValue GEIGER = BUILDER.define("geigerEnabled", true);
+    public static final ModConfigSpec.DoubleValue CLICK_VOLUME =
+            BUILDER.defineInRange("geigerVolume", 0.20, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue MACHINE_VOLUME =
+            BUILDER.defineInRange("facilityVolume", 0.35, 0.0, 1.0);
+    public static final ModConfigSpec.BooleanValue CHAMBERS = BUILDER.define("chamberEffects", true);
+    public static final ModConfigSpec.IntValue RANGE = BUILDER.defineInRange("effectDistance", 40, 8, 96);
+    public static final ModConfigSpec.IntValue DETAIL = BUILDER.comment("1 = low, 2 = normal, 3 = high")
+            .defineInRange("effectDetail", 2, 1, 3);
+    public static final ModConfigSpec.BooleanValue PARTICLES = BUILDER.define("ambientParticles", true);
+    public static final ModConfigSpec SPEC = BUILDER.build();
+    private LabClientConfig() {}
+}

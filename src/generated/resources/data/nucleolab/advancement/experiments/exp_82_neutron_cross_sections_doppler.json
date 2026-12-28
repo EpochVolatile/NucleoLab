@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "u238_doppler": {
+      "trigger": "minecraft:impossible"
+    },
+    "xe135_resonance": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_82_neutron_cross_sections_doppler.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:neutron_cross_section_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_82_neutron_cross_sections_doppler.title"
+    }
+  },
+  "requirements": [
+    [
+      "u238_doppler"
+    ],
+    [
+      "xe135_resonance"
+    ]
+  ]
+}

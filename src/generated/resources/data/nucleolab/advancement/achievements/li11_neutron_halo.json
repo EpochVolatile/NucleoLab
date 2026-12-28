@@ -1,0 +1,40 @@
+{
+  "parent": "nucleolab:achievements/penning_trap_ppb",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.li11_neutron_halo.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "components": {
+        "nucleolab:sample": {
+          "composition": {
+            "li11": 10000.0
+          },
+          "identified": false,
+          "primary": "li11",
+          "updated": -1
+        }
+      },
+      "count": 1,
+      "id": "nucleolab:nuclide_sample"
+    },
+    "title": {
+      "translate": "ach.nucleolab.li11_neutron_halo.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 160
+  }
+}

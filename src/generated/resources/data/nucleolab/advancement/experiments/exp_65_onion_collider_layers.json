@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_six_layers": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_65_onion_collider_layers.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:onion_collider_hall"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_65_onion_collider_layers.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_six_layers"
+    ]
+  ]
+}

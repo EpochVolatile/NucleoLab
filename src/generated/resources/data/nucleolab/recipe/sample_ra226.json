@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:uraninite_ore"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "components": {
+      "nucleolab:sample": {
+        "composition": {
+          "ra226": 10000.0
+        },
+        "identified": false,
+        "primary": "ra226",
+        "updated": -1
+      }
+    },
+    "count": 1,
+    "id": "nucleolab:nuclide_sample"
+  }
+}

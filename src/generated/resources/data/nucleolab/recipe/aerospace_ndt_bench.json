@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:tmr_radhard_chip"
+    },
+    {
+      "item": "nucleolab:neutron_detector_bench"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:aerospace_ndt_bench"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/lunar_night_kilopower",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.waste_to_300_years_ads.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ads_transmutation_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.waste_to_300_years_ads.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

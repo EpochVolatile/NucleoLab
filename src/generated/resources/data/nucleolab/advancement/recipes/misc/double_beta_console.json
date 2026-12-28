@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:double_beta_console"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "ingredients": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:enriched_ge76_cryostat"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ingredients"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:double_beta_console"
+    ]
+  }
+}

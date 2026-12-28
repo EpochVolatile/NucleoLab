@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/muography_scanner_console",
+  "textures": {
+    "back": "nucleolab:block/muography_scanner_console",
+    "deck": "nucleolab:block/muography_scanner_console",
+    "dial": "nucleolab:block/muography_scanner_console",
+    "particle": "nucleolab:block/muography_scanner_console"
+  }
+}

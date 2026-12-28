@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_01_background",
+  "criteria": {
+    "alpha_wood": {
+      "trigger": "minecraft:impossible"
+    },
+    "beta_glass": {
+      "trigger": "minecraft:impossible"
+    },
+    "gamma_lead": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_02_alara_shielding.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:lead_glass"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_02_alara_shielding.title"
+    }
+  },
+  "requirements": [
+    [
+      "alpha_wood"
+    ],
+    [
+      "beta_glass"
+    ],
+    [
+      "gamma_lead"
+    ]
+  ]
+}

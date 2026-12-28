@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:undulator_magnet_array"
+    },
+    {
+      "item": "nucleolab:ring_accelerator_console"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:synchrotron_light_source"
+  }
+}

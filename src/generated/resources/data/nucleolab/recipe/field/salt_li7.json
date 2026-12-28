@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:lithium7_salt"
+    },
+    {
+      "item": "nucleolab:fluorite_cluster"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "nucleolab:flibe_enriched_salt"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": {
+      "item": "nucleolab:lead_block"
+    },
+    "P": {
+      "item": "nucleolab:paraffin_block"
+    }
+  },
+  "pattern": [
+    "L L",
+    "LPL",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:exosuit_chestplate"
+  }
+}

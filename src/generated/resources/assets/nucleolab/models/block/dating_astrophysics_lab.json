@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/dating_astrophysics_lab",
+  "textures": {
+    "back": "nucleolab:block/dating_astrophysics_lab",
+    "deck": "nucleolab:block/dating_astrophysics_lab",
+    "dial": "nucleolab:block/dating_astrophysics_lab",
+    "particle": "nucleolab:block/dating_astrophysics_lab"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/blue_cherenkov",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.oklo_1_7ga_criticality.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:oklo_natural_reactor_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.oklo_1_7ga_criticality.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 160
+  }
+}

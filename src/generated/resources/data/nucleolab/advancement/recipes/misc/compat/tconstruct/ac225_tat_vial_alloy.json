@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "alpha": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:calibration_source_alpha"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/tconstruct/ac225_tat_vial_alloy"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "alpha"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/tconstruct/ac225_tat_vial_alloy"
+    ]
+  }
+}

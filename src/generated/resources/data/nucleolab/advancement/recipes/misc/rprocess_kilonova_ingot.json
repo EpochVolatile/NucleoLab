@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:rprocess_kilonova_ingot"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "ingredients": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gold_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ingredients"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:rprocess_kilonova_ingot"
+    ]
+  }
+}

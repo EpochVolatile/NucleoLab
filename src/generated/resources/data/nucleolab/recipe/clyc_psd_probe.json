@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:purified_halide_salt"
+    },
+    {
+      "item": "nucleolab:cerium_dopant"
+    },
+    {
+      "item": "nucleolab:sipm_sensor"
+    },
+    {
+      "item": "nucleolab:hermetic_window_seal"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:clyc_psd_probe"
+  }
+}

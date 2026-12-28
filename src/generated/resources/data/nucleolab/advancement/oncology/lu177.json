@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:oncology/early",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "oncology.nucleolab.goal.lu177"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:lutetium_rlt"
+    },
+    "title": {
+      "translate": "oncology.nucleolab.ach.lu177"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

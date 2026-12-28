@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:microbeam_cell_chamber"
+    },
+    {
+      "item": "nucleolab:radiotherapy_gantry_console"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:radiobiology_lab_console"
+  }
+}

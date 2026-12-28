@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:tmr_radhard_chip"
+    },
+    {
+      "tag": "c:ingots/amethyst_bronze"
+    },
+    {
+      "item": "nucleolab:neutron_detector_bench"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:aerospace_ndt_bench"
+  }
+}

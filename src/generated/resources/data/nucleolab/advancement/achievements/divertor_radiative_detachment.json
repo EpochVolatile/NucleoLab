@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/grand_fusion_pioneer",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.divertor_radiative_detachment.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:tungsten_monoblock_tile"
+    },
+    "title": {
+      "translate": "ach.nucleolab.divertor_radiative_detachment.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 260
+  }
+}

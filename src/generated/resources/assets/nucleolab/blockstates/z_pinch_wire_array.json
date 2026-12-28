@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/z_pinch_wire_array"
+    }
+  }
+}

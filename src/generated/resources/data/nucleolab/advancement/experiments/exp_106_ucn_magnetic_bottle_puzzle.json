@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "ucn_beam_887": {
+      "trigger": "minecraft:impossible"
+    },
+    "ucn_bottle_877": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_106_ucn_magnetic_bottle_puzzle.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ucn_lifetime_bottle_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_106_ucn_magnetic_bottle_puzzle.title"
+    }
+  },
+  "requirements": [
+    [
+      "ucn_bottle_877"
+    ],
+    [
+      "ucn_beam_887"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:onion_solenoid_coil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:solenoid_cryostat_ring"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "core"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:solenoid_cryostat_ring"
+    ]
+  }
+}

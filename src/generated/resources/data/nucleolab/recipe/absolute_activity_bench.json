@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:nim_electronics_crate"
+    },
+    {
+      "item": "nucleolab:pmt_tube"
+    },
+    {
+      "item": "nucleolab:lsc_vial"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:absolute_activity_bench"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/breeding_chamber",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/breeding_chamber",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/breeding_chamber"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/breeding_chamber",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/breeding_chamber",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/breeding_chamber",
+      "y": 270
+    }
+  }
+}

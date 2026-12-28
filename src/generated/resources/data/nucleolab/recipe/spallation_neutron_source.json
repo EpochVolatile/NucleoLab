@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:tungsten_spallation_target"
+    },
+    {
+      "item": "nucleolab:ring_accelerator_console"
+    },
+    {
+      "item": "minecraft:blue_ice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:spallation_neutron_source"
+  }
+}

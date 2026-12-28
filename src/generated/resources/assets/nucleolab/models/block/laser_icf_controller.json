@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/laser_icf_controller",
+  "textures": {
+    "back": "nucleolab:block/target_chamber_hull",
+    "deck": "nucleolab:block/target_chamber_hull",
+    "dial": "nucleolab:block/laser_icf_controller",
+    "particle": "nucleolab:block/laser_icf_controller"
+  }
+}

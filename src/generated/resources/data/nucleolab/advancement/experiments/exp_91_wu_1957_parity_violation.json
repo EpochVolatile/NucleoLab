@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "b_down_reversal": {
+      "trigger": "minecraft:impossible"
+    },
+    "b_up_asymmetry": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_91_wu_1957_parity_violation.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:wu_parity_cryostat"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_91_wu_1957_parity_violation.title"
+    }
+  },
+  "requirements": [
+    [
+      "b_up_asymmetry"
+    ],
+    [
+      "b_down_reversal"
+    ]
+  ]
+}

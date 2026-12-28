@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "started": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "nucleolab:textures/block/containment_concrete_dome.png",
+    "description": {
+      "translate": "ach.nucleolab.root.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:academician_medallion"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "ach.nucleolab.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "started"
+    ]
+  ]
+}

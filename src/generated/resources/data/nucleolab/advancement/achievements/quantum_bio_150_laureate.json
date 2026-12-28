@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/grand_sanctuary_120_laureate",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.quantum_bio_150_laureate.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:academician_medallion"
+    },
+    "title": {
+      "translate": "ach.nucleolab.quantum_bio_150_laureate.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 20000
+  }
+}

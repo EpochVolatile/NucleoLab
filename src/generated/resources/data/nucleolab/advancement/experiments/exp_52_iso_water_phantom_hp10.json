@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "hp10_phantom_cert": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_52_iso_water_phantom_hp10.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:iso_water_phantom"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_52_iso_water_phantom_hp10.title"
+    }
+  },
+  "requirements": [
+    [
+      "hp10_phantom_cert"
+    ]
+  ]
+}

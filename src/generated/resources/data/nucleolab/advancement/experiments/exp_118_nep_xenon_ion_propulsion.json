@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "nep_gridded_5600": {
+      "trigger": "minecraft:impossible"
+    },
+    "nep_jupiter_ok": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_118_nep_xenon_ion_propulsion.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nep_thruster_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_118_nep_xenon_ion_propulsion.title"
+    }
+  },
+  "requirements": [
+    [
+      "nep_jupiter_ok"
+    ],
+    [
+      "nep_gridded_5600"
+    ]
+  ]
+}

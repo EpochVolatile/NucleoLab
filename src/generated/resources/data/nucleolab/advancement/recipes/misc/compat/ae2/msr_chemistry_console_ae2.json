@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/ae2/msr_chemistry_console_ae2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "hastelloy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:hastelloy_salt_vessel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "hastelloy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/ae2/msr_chemistry_console_ae2"
+    ]
+  }
+}

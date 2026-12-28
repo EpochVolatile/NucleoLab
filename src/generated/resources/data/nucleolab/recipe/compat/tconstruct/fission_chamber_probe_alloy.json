@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:polished_metal_cylinder"
+    },
+    {
+      "item": "nucleolab:uraninite_ore"
+    },
+    {
+      "tag": "c:ingots/amethyst_bronze"
+    },
+    {
+      "item": "nucleolab:ceramic_feedthrough"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "nucleolab:fission_chamber_probe"
+  }
+}

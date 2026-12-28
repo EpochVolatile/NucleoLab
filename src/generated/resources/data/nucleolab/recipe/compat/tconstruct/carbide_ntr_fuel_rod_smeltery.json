@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:enriched_uranium_pellet"
+    },
+    {
+      "tag": "c:ingots/amethyst_bronze"
+    },
+    {
+      "item": "nucleolab:graphite_moderator"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "nucleolab:carbide_ntr_fuel_rod"
+  }
+}

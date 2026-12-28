@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/medical_cyclotron_vault_console",
+  "textures": {
+    "back": "nucleolab:block/medical_cyclotron_vault_console",
+    "deck": "nucleolab:block/medical_cyclotron_vault_console",
+    "dial": "nucleolab:block/medical_cyclotron_vault_console",
+    "particle": "nucleolab:block/medical_cyclotron_vault_console"
+  }
+}

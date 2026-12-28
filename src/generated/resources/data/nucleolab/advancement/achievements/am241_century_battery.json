@@ -1,0 +1,40 @@
+{
+  "parent": "nucleolab:achievements/voyager_45yr_mmrtg",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.am241_century_battery.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "components": {
+        "nucleolab:sample": {
+          "composition": {
+            "am241": 10000.0
+          },
+          "identified": false,
+          "primary": "am241",
+          "updated": -1
+        }
+      },
+      "count": 1,
+      "id": "nucleolab:nuclide_sample"
+    },
+    "title": {
+      "translate": "ach.nucleolab.am241_century_battery.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

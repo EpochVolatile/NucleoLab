@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/medical_isotope_generator"
+    }
+  }
+}

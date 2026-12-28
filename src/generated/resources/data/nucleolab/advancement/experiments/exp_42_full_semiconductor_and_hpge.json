@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_four_semiconductors": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_42_full_semiconductor_and_hpge.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cvd_reactor_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_42_full_semiconductor_and_hpge.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_four_semiconductors"
+    ]
+  ]
+}

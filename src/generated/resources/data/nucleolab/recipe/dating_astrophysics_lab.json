@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:ancient_fossil_specimen"
+    },
+    {
+      "item": "nucleolab:nuclide_analyzer"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:dating_astrophysics_lab"
+  }
+}

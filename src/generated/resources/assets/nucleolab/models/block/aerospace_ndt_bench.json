@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/aerospace_ndt_bench",
+  "textures": {
+    "back": "nucleolab:block/aerospace_ndt_bench",
+    "deck": "nucleolab:block/aerospace_ndt_bench",
+    "dial": "nucleolab:block/aerospace_ndt_bench",
+    "particle": "nucleolab:block/aerospace_ndt_bench"
+  }
+}

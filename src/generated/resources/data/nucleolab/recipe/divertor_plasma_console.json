@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:tungsten_monoblock_tile"
+    },
+    {
+      "item": "nucleolab:tungsten_divertor_block"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:divertor_plasma_console"
+  }
+}

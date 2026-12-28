@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/turbine_controller",
+  "textures": {
+    "back": "nucleolab:block/turbine_casing",
+    "deck": "nucleolab:block/turbine_casing",
+    "dial": "nucleolab:block/turbine_controller",
+    "particle": "nucleolab:block/turbine_controller"
+  }
+}

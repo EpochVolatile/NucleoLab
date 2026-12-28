@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "sustained_q": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_15_tokamak_breakeven.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:tokamak_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_15_tokamak_breakeven.title"
+    }
+  },
+  "requirements": [
+    [
+      "sustained_q"
+    ]
+  ]
+}

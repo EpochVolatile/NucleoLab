@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/facility_survey_tablet_auditor",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.five_gauss_magnet_sentinel.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:gauss_magnetometer_wand"
+    },
+    "title": {
+      "translate": "ach.nucleolab.five_gauss_magnet_sentinel.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

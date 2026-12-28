@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/divertor_radiative_detachment",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.rmp_elm_suppression_master.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:divertor_plasma_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.rmp_elm_suppression_master.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 450
+  }
+}

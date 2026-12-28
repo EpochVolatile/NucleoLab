@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/tconstruct/tritium_water_tester_alloy"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "med": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:med_desalination_evaporator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "med"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/tconstruct/tritium_water_tester_alloy"
+    ]
+  }
+}

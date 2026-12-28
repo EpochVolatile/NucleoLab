@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "climate.nucleolab.goal.capture"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:stored_carbonate"
+    },
+    "title": {
+      "translate": "climate.nucleolab.ach.capture"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/tandem_linac_injector",
+  "textures": {
+    "back": "nucleolab:block/tandem_linac_injector",
+    "deck": "nucleolab:block/tandem_linac_injector",
+    "dial": "nucleolab:block/tandem_linac_injector",
+    "particle": "nucleolab:block/tandem_linac_injector"
+  }
+}

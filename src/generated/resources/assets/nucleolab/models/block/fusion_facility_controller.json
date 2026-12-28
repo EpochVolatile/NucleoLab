@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/fusion_facility_controller",
+  "textures": {
+    "back": "nucleolab:block/fusion_cryostat_wall",
+    "deck": "nucleolab:block/fusion_cryostat_wall",
+    "dial": "nucleolab:block/fusion_facility_controller",
+    "particle": "nucleolab:block/fusion_facility_controller"
+  }
+}

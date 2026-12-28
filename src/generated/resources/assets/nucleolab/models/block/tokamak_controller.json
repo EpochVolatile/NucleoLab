@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/tokamak_controller",
+  "textures": {
+    "back": "nucleolab:block/tritium_blanket",
+    "deck": "nucleolab:block/tritium_blanket_top",
+    "dial": "nucleolab:block/tokamak_controller",
+    "particle": "nucleolab:block/tokamak_controller"
+  }
+}

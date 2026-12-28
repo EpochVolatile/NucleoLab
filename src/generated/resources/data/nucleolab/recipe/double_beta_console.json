@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:enriched_ge76_cryostat"
+    },
+    {
+      "item": "nucleolab:hpge_cryostat_controller"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:double_beta_console"
+  }
+}

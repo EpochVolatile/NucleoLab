@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/gen_iv_innovator",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.fission_fleet_admiral.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:turbine_controller"
+    },
+    "title": {
+      "translate": "ach.nucleolab.fission_fleet_admiral.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 350
+  }
+}

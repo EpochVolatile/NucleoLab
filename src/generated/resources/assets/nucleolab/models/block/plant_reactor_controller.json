@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/plant_reactor_controller",
+  "textures": {
+    "back": "nucleolab:block/vessel_hull",
+    "deck": "nucleolab:block/vessel_hull",
+    "dial": "nucleolab:block/plant_reactor_controller",
+    "particle": "nucleolab:block/plant_reactor_controller"
+  }
+}

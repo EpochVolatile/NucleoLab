@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "czochralski_probe": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_37_high_z_lyso_bgo.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:crystal_puller_head"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_37_high_z_lyso_bgo.title"
+    }
+  },
+  "requirements": [
+    [
+      "czochralski_probe"
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:tungsten_anode_wire"
+    },
+    {
+      "item": "nucleolab:tungsten_anode_wire"
+    },
+    {
+      "item": "nucleolab:ceramic_feedthrough"
+    },
+    {
+      "item": "nucleolab:p10_gas_cylinder"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:mwpc_wire_plane"
+  }
+}

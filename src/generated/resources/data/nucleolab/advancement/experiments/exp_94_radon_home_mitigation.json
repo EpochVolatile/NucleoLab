@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "granite_detected": {
+      "trigger": "minecraft:impossible"
+    },
+    "subslab_safe_who": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_94_radon_home_mitigation.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:radon_mitigation_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_94_radon_home_mitigation.title"
+    }
+  },
+  "requirements": [
+    [
+      "granite_detected"
+    ],
+    [
+      "subslab_safe_who"
+    ]
+  ]
+}

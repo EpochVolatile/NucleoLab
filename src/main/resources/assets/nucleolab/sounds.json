@@ -1,0 +1,50 @@
+{
+  "geiger_click": {
+    "subtitle": "subtitles.nucleolab.geiger_click",
+    "sounds": [
+      "nucleolab:geiger_click"
+    ]
+  },
+  "reactor_scram_alarm": {
+    "subtitle": "subtitles.nucleolab.reactor_scram_alarm",
+    "sounds": [
+      "nucleolab:reactor_scram_alarm"
+    ]
+  },
+  "mri_larmor_pulse": {
+    "subtitle": "subtitles.nucleolab.mri_larmor_pulse",
+    "sounds": [
+      "nucleolab:mri_larmor_pulse"
+    ]
+  },
+  "turbine_hum": {
+    "subtitle": "subtitles.nucleolab.turbine_hum",
+    "sounds": [
+      "nucleolab:turbine_hum"
+    ]
+  },
+  "tokamak_ignite": {
+    "subtitle": "subtitles.nucleolab.tokamak_ignite",
+    "sounds": [
+      "nucleolab:tokamak_ignite"
+    ]
+  },
+  "cryo_ln2_hiss": {
+    "subtitle": "subtitles.nucleolab.cryo_ln2_hiss",
+    "sounds": [
+      "nucleolab:cryo_ln2_hiss"
+    ]
+  },
+  "beam_pulse": {
+    "subtitle": "subtitles.nucleolab.beam_pulse",
+    "sounds": [
+      "nucleolab:beam_pulse"
+    ]
+  },
+  "calibration_chime": {
+    "subtitle": "subtitles.nucleolab.calibration_chime",
+    "sounds": [
+      "nucleolab:calibration_chime"
+    ]
+  }
+}

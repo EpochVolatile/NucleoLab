@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "sno_nc_100pct": {
+      "trigger": "minecraft:impossible"
+    },
+    "super_k_upward": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_86_super_k_and_sno_neutrinos.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:solar_neutrino_observatory"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_86_super_k_and_sno_neutrinos.title"
+    }
+  },
+  "requirements": [
+    [
+      "super_k_upward"
+    ],
+    [
+      "sno_nc_100pct"
+    ]
+  ]
+}

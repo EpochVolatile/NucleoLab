@@ -1,0 +1,40 @@
+{
+  "parent": "nucleolab:achievements/semf_binding_curve_master",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.iron_peak_supernova_wall.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "components": {
+        "nucleolab:sample": {
+          "composition": {
+            "fe56": 10000.0
+          },
+          "identified": false,
+          "primary": "fe56",
+          "updated": -1
+        }
+      },
+      "count": 1,
+      "id": "nucleolab:nuclide_sample"
+    },
+    "title": {
+      "translate": "ach.nucleolab.iron_peak_supernova_wall.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

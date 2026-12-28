@@ -1,0 +1,40 @@
+{
+  "parent": "nucleolab:achievements/doppler_negative_feedback",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.xenon_poison_spectrum.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "components": {
+        "nucleolab:sample": {
+          "composition": {
+            "xe135": 10000.0
+          },
+          "identified": false,
+          "primary": "xe135",
+          "updated": -1
+        }
+      },
+      "count": 1,
+      "id": "nucleolab:nuclide_sample"
+    },
+    "title": {
+      "translate": "ach.nucleolab.xenon_poison_spectrum.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

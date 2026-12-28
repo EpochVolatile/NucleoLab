@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/nuclide_analyzer",
+  "textures": {
+    "back": "nucleolab:block/nuclide_analyzer",
+    "deck": "nucleolab:block/nuclide_analyzer",
+    "dial": "nucleolab:block/nuclide_analyzer",
+    "particle": "nucleolab:block/nuclide_analyzer"
+  }
+}

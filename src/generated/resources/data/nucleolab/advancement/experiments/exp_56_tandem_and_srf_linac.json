@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "srf_linac_2k": {
+      "trigger": "minecraft:impossible"
+    },
+    "tandem_stripper": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_56_tandem_and_srf_linac.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:tandem_linac_injector"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_56_tandem_and_srf_linac.title"
+    }
+  },
+  "requirements": [
+    [
+      "tandem_stripper"
+    ],
+    [
+      "srf_linac_2k"
+    ]
+  ]
+}

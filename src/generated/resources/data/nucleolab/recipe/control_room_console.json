@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:rps_voting_cabinet"
+    },
+    {
+      "item": "nucleolab:auto_crdm_controller"
+    },
+    {
+      "item": "nucleolab:area_radiation_monitor"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:control_room_console"
+  }
+}

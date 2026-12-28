@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:oncology/early",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "oncology.nucleolab.goal.bnct"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:boron_bpa"
+    },
+    "title": {
+      "translate": "oncology.nucleolab.ach.bnct"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

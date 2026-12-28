@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:flibe_enriched_salt"
+    },
+    {
+      "item": "minecraft:lime_dye"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "components": {
+      "nucleolab:sample": {
+        "composition": {
+          "li7": 10000.0
+        },
+        "identified": false,
+        "primary": "li7",
+        "updated": -1
+      }
+    },
+    "count": 1,
+    "id": "nucleolab:nuclide_sample"
+  }
+}

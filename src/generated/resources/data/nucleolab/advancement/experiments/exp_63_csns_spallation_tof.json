@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "spallation_tof": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_63_csns_spallation_tof.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:spallation_neutron_source"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_63_csns_spallation_tof.title"
+    }
+  },
+  "requirements": [
+    [
+      "spallation_tof"
+    ]
+  ]
+}

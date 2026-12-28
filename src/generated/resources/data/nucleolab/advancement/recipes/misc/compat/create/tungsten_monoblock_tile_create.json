@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/tungsten_monoblock_tile_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "scrap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:netherite_scrap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "scrap"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/tungsten_monoblock_tile_create"
+    ]
+  }
+}

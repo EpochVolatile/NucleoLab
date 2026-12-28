@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/irradiator_maze_concrete"
+    }
+  }
+}

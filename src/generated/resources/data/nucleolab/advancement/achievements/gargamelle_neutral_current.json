@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/bubble_pair_spirals",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.gargamelle_neutral_current.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:bubble_chamber_window"
+    },
+    "title": {
+      "translate": "ach.nucleolab.gargamelle_neutral_current.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "nucleolab:block/reference_graphite",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/reference_graphite"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/reference_graphite",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nucleolab:block/reference_graphite",
+      "y": 270
+    }
+  }
+}

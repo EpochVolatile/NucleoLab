@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/grand_fusion_pioneer",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.dhe3_aneutronic_direct.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:aneutronic_frc_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.dhe3_aneutronic_direct.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

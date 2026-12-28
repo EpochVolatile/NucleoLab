@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "c12_hypoxia_ok": {
+      "trigger": "minecraft:impossible"
+    },
+    "let_window_ok": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_122_radiobiology_let_rbe_hypoxia.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:radiobiology_lab_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_122_radiobiology_let_rbe_hypoxia.title"
+    }
+  },
+  "requirements": [
+    [
+      "let_window_ok"
+    ],
+    [
+      "c12_hypoxia_ok"
+    ]
+  ]
+}

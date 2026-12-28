@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:mca_spectrometer_controller"
+    },
+    {
+      "item": "nucleolab:charge_sensitive_preamp"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:modern_spectrometer_bench"
+  }
+}

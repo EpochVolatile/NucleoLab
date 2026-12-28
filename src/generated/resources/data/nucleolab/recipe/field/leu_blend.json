@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:haleu_pellet"
+    },
+    {
+      "item": "nucleolab:depleted_uranium_ingot"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "nucleolab:enriched_uranium_pellet"
+  }
+}

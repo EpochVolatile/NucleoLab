@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/ucn_lifetime_bottle_console",
+  "textures": {
+    "back": "nucleolab:block/ucn_lifetime_bottle_console",
+    "deck": "nucleolab:block/ucn_lifetime_bottle_console",
+    "dial": "nucleolab:block/ucn_lifetime_bottle_console",
+    "particle": "nucleolab:block/ucn_lifetime_bottle_console"
+  }
+}

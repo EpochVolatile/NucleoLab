@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "sn132_or_superheavy": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_69_hiaf_rib_and_superheavy.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cosmic_rib_observatory"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_69_hiaf_rib_and_superheavy.title"
+    }
+  },
+  "requirements": [
+    [
+      "sn132_or_superheavy"
+    ]
+  ]
+}

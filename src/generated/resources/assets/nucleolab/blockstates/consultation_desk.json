@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/consultation_desk",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/consultation_desk",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/consultation_desk"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/consultation_desk",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/consultation_desk",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/consultation_desk",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/solar_core_console",
+  "textures": {
+    "back": "nucleolab:block/solar_core_console",
+    "deck": "nucleolab:block/solar_core_console",
+    "dial": "nucleolab:block/solar_core_console",
+    "particle": "nucleolab:block/solar_core_console"
+  }
+}

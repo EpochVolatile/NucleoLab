@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/cosmos_supreme_laureate_112",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.engineering_supreme_116.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:academician_medallion"
+    },
+    "title": {
+      "translate": "ach.nucleolab.engineering_supreme_116.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 12000
+  }
+}

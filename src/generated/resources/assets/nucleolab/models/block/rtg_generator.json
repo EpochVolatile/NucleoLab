@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/rtg_generator",
+  "textures": {
+    "back": "nucleolab:block/rtg_generator",
+    "deck": "nucleolab:block/rtg_generator_top",
+    "dial": "nucleolab:block/rtg_generator",
+    "particle": "nucleolab:block/rtg_generator"
+  }
+}

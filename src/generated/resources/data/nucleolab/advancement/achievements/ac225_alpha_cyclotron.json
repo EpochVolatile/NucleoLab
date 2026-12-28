@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/hminus_stripper_cyclotron",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.ac225_alpha_cyclotron.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cyclotron_self_shield_wall"
+    },
+    "title": {
+      "translate": "ach.nucleolab.ac225_alpha_cyclotron.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

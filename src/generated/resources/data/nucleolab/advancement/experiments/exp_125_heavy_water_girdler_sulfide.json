@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "d2o_1to1_tower": {
+      "trigger": "minecraft:impossible"
+    },
+    "d2o_9975_ok": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_125_heavy_water_girdler_sulfide.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:heavy_water_tower_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_125_heavy_water_girdler_sulfide.title"
+    }
+  },
+  "requirements": [
+    [
+      "d2o_9975_ok"
+    ],
+    [
+      "d2o_1to1_tower"
+    ]
+  ]
+}

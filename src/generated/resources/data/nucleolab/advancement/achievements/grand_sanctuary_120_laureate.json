@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/engineering_supreme_116",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.grand_sanctuary_120_laureate.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:academician_medallion"
+    },
+    "title": {
+      "translate": "ach.nucleolab.grand_sanctuary_120_laureate.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 15000
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/optical_polishing_bench_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "quartz": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:quartz_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "quartz"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/optical_polishing_bench_create"
+    ]
+  }
+}

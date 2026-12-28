@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/alara_initiate",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.geochron_field_hammer.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:oklo_geochron_hammer"
+    },
+    "title": {
+      "translate": "ach.nucleolab.geochron_field_hammer.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/med_zero_bq_desalination",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.warm_nuclear_city_chp.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:med_desalination_evaporator"
+    },
+    "title": {
+      "translate": "ach.nucleolab.warm_nuclear_city_chp.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

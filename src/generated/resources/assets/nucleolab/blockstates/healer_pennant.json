@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/healer_pennant",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/healer_pennant",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/healer_pennant"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/healer_pennant",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/healer_pennant",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/healer_pennant",
+      "y": 270
+    }
+  }
+}

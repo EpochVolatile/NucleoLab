@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/blue_cherenkov",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.monumental_pwr_engineer.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:plant_reactor_controller"
+    },
+    "title": {
+      "translate": "ach.nucleolab.monumental_pwr_engineer.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

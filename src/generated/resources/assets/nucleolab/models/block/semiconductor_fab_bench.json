@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/semiconductor_fab_bench",
+  "textures": {
+    "back": "nucleolab:block/semiconductor_fab_bench",
+    "deck": "nucleolab:block/semiconductor_fab_bench",
+    "dial": "nucleolab:block/semiconductor_fab_bench",
+    "particle": "nucleolab:block/semiconductor_fab_bench"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "g2_1to1_ring": {
+      "trigger": "minecraft:impossible"
+    },
+    "g2_magic_wiggle": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_107_muon_g2_magic_momentum.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:muon_g2_ring_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_107_muon_g2_magic_momentum.title"
+    }
+  },
+  "requirements": [
+    [
+      "g2_magic_wiggle"
+    ],
+    [
+      "g2_1to1_ring"
+    ]
+  ]
+}

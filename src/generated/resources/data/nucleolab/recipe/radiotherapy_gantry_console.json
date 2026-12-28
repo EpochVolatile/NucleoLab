@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:fodo_quadrupole_magnet"
+    },
+    {
+      "item": "minecraft:iron_block"
+    },
+    {
+      "item": "nucleolab:borax_ore"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:radiotherapy_gantry_console"
+  }
+}

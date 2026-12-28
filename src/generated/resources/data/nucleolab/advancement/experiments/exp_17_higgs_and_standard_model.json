@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_16_detector_signatures",
+  "criteria": {
+    "diphoton": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_17_higgs_and_standard_model.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:standard_model_display"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_17_higgs_and_standard_model.title"
+    }
+  },
+  "requirements": [
+    [
+      "diphoton"
+    ]
+  ]
+}

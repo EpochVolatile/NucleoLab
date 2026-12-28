@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/spallation_neutron_source",
+  "textures": {
+    "back": "nucleolab:block/spallation_neutron_source",
+    "deck": "nucleolab:block/spallation_neutron_source",
+    "dial": "nucleolab:block/spallation_neutron_source",
+    "particle": "nucleolab:block/spallation_neutron_source"
+  }
+}

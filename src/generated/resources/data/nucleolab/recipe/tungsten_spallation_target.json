@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_block"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "nucleolab:lead_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:tungsten_spallation_target"
+  }
+}

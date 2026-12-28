@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "glove": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:glovebox_assembly_bench"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/semiconductor_fab_bench_stage"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "glove"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/semiconductor_fab_bench_stage"
+    ]
+  }
+}

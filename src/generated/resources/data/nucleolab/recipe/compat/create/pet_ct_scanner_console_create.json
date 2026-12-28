@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:pet_lyso_detector_ring"
+    },
+    {
+      "item": "nucleolab:ct_helical_gantry_arch"
+    },
+    {
+      "tag": "c:ingots/brass"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:pet_ct_scanner_console"
+  }
+}

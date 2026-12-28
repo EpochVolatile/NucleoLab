@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:rtg_generator"
+    },
+    {
+      "item": "nucleolab:gphs_pu238_module"
+    },
+    {
+      "item": "nucleolab:thermal_vac_chamber_wall"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:space_rtg_bay_console"
+  }
+}

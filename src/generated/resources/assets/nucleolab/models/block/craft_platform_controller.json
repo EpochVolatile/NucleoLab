@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/craft_platform_controller",
+  "textures": {
+    "back": "nucleolab:block/fusion_cryostat_wall",
+    "deck": "nucleolab:block/fusion_cryostat_wall",
+    "dial": "nucleolab:block/craft_platform_controller",
+    "particle": "nucleolab:block/craft_platform_controller"
+  }
+}

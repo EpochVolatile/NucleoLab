@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:th229_vuv_cavity_wall"
+    },
+    {
+      "item": "nucleolab:th229_caf2_crystal"
+    },
+    {
+      "item": "minecraft:clock"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:nuclear_clock_console"
+  }
+}

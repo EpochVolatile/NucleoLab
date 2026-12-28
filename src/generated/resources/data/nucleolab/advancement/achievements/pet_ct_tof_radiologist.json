@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/bragg_zero_exit_surgeon",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.pet_ct_tof_radiologist.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:pet_ct_scanner_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.pet_ct_tof_radiologist.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/isotope_monitor",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/isotope_monitor",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/isotope_monitor"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/isotope_monitor",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/isotope_monitor",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/isotope_monitor",
+      "y": 270
+    }
+  }
+}

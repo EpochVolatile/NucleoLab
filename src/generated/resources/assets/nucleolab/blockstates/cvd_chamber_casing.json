@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/cvd_chamber_casing"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/penning_electrode_ring"
+    }
+  }
+}

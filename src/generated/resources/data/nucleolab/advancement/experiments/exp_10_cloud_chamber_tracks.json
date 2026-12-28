@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "alpha": {
+      "trigger": "minecraft:impossible"
+    },
+    "cosmic_muon": {
+      "trigger": "minecraft:impossible"
+    },
+    "electron": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_10_cloud_chamber_tracks.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cloud_chamber"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_10_cloud_chamber_tracks.title"
+    }
+  },
+  "requirements": [
+    [
+      "alpha"
+    ],
+    [
+      "electron"
+    ],
+    [
+      "cosmic_muon"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/cryo_24k_distillation",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.zrco_hydride_safety.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cryo_distillation_column"
+    },
+    "title": {
+      "translate": "ach.nucleolab.zrco_hydride_safety.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

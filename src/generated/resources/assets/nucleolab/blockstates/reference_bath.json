@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "nucleolab:block/reference_bath",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/reference_bath"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/reference_bath",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nucleolab:block/reference_bath",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "cp1_critical": {
+      "trigger": "minecraft:impossible"
+    },
+    "cp1_scram_axe": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_102_chicago_pile_1942.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cp1_historic_pile_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_102_chicago_pile_1942.title"
+    }
+  },
+  "requirements": [
+    [
+      "cp1_critical"
+    ],
+    [
+      "cp1_scram_axe"
+    ]
+  ]
+}

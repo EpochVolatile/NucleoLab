@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "identified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_03_nuclide_chart.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclide_analyzer"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_03_nuclide_chart.title"
+    }
+  },
+  "requirements": [
+    [
+      "identified"
+    ]
+  ]
+}

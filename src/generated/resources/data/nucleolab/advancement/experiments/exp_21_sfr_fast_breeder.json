@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "breeding": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_21_sfr_fast_breeder.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:intermediate_hx_unit"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_21_sfr_fast_breeder.title"
+    }
+  },
+  "requirements": [
+    [
+      "breeding"
+    ]
+  ]
+}

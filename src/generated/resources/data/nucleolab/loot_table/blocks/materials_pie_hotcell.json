@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "nucleolab:materials_pie_hotcell"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "nucleolab:blocks/materials_pie_hotcell"
+}

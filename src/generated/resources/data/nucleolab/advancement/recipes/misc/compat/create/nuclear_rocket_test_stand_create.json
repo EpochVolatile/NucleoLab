@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/nuclear_rocket_test_stand_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "ntr": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:carbide_ntr_fuel_rod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ntr"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/nuclear_rocket_test_stand_create"
+    ]
+  }
+}

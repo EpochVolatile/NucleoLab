@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:irradiated_target_capsule"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "nucleolab:lead_block"
+    },
+    {
+      "item": "minecraft:hopper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:isotope_target_station"
+  }
+}

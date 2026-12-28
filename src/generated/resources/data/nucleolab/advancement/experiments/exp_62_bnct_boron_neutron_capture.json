@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "bnct_qualified": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_62_bnct_boron_neutron_capture.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:lu177_psma_vial"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_62_bnct_boron_neutron_capture.title"
+    }
+  },
+  "requirements": [
+    [
+      "bnct_qualified"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/manganese_bath_tank",
+  "textures": {
+    "back": "nucleolab:block/manganese_bath_tank",
+    "deck": "nucleolab:block/manganese_bath_tank",
+    "dial": "nucleolab:block/manganese_bath_tank",
+    "particle": "nucleolab:block/manganese_bath_tank"
+  }
+}

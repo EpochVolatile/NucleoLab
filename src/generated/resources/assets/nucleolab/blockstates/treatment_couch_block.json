@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/treatment_couch_block"
+    }
+  }
+}

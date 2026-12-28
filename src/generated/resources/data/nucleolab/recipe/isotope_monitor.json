@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:gamma_prospector"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    },
+    {
+      "item": "minecraft:observer"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:isotope_monitor"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/neutron_logging_rig",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/neutron_logging_rig",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/neutron_logging_rig"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/neutron_logging_rig",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/neutron_logging_rig",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/neutron_logging_rig",
+      "y": 270
+    }
+  }
+}

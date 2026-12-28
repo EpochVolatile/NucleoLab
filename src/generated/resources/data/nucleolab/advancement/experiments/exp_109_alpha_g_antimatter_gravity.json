@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "antimatter_falls_down": {
+      "trigger": "minecraft:impossible"
+    },
+    "laser_1s2s_cpt": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_109_alpha_g_antimatter_gravity.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:antimatter_trap_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_109_alpha_g_antimatter_gravity.title"
+    }
+  },
+  "requirements": [
+    [
+      "antimatter_falls_down"
+    ],
+    [
+      "laser_1s2s_cpt"
+    ]
+  ]
+}

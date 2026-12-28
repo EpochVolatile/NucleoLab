@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/standard_model_17",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.csns_spallation_director.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:spallation_neutron_source"
+    },
+    "title": {
+      "translate": "ach.nucleolab.csns_spallation_director.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 130
+  }
+}

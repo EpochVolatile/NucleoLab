@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:hpge_crystal_core"
+    },
+    {
+      "item": "minecraft:copper_block"
+    },
+    {
+      "item": "nucleolab:ceramic_feedthrough"
+    },
+    {
+      "item": "nucleolab:coaxial_signal_cable"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:hpge_detector_head"
+  }
+}

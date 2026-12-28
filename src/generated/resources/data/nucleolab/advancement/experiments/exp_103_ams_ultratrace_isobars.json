@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "ams_al26_pu244": {
+      "trigger": "minecraft:impossible"
+    },
+    "ams_isobar_kill": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_103_ams_ultratrace_isobars.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ams_spectrometer_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_103_ams_ultratrace_isobars.title"
+    }
+  },
+  "requirements": [
+    [
+      "ams_isobar_kill"
+    ],
+    [
+      "ams_al26_pu244"
+    ]
+  ]
+}

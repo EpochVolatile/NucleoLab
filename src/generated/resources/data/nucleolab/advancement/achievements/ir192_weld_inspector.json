@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/dual_beam_ndt_inspector",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.ir192_weld_inspector.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:gamma_radiography_camera"
+    },
+    "title": {
+      "translate": "ach.nucleolab.ir192_weld_inspector.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 140
+  }
+}

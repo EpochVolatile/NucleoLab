@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_28_grand_tokamak",
+  "criteria": {
+    "all_pillars": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_33_craft_engineering.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:craft_platform_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_33_craft_engineering.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_pillars"
+    ]
+  ]
+}

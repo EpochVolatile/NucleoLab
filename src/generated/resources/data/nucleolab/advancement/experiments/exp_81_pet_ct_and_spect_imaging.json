@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "spect_collimated": {
+      "trigger": "minecraft:impossible"
+    },
+    "tof_pet_ct": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_81_pet_ct_and_spect_imaging.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:pet_ct_scanner_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_81_pet_ct_and_spect_imaging.title"
+    }
+  },
+  "requirements": [
+    [
+      "tof_pet_ct"
+    ],
+    [
+      "spect_collimated"
+    ]
+  ]
+}

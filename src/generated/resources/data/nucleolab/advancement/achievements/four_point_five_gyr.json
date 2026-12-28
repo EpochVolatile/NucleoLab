@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/iaea_chief_inspector",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.four_point_five_gyr.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ancient_fossil_specimen"
+    },
+    "title": {
+      "translate": "ach.nucleolab.four_point_five_gyr.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

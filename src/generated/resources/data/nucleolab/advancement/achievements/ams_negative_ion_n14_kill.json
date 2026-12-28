@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/four_point_five_gyr",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.ams_negative_ion_n14_kill.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ams_spectrometer_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.ams_negative_ion_n14_kill.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 160
+  }
+}

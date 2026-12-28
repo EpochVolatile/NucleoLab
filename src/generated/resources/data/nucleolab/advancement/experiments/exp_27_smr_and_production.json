@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_18_pwr_secondary_loop",
+  "criteria": {
+    "production_pile": {
+      "trigger": "minecraft:impossible"
+    },
+    "smr_integral": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_27_smr_and_production.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:fertile_blanket_column"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_27_smr_and_production.title"
+    }
+  },
+  "requirements": [
+    [
+      "smr_integral"
+    ],
+    [
+      "production_pile"
+    ]
+  ]
+}

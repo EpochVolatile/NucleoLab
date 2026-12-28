@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/kilopower_space_reactor",
+  "textures": {
+    "back": "nucleolab:block/kilopower_space_reactor",
+    "deck": "nucleolab:block/kilopower_space_reactor",
+    "dial": "nucleolab:block/kilopower_space_reactor",
+    "particle": "nucleolab:block/kilopower_space_reactor"
+  }
+}

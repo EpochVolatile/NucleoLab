@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "installation=compact": {
+      "model": "nucleolab:block/clinical_calibrator_tcs_bench"
+    },
+    "installation=east": {
+      "model": "nucleolab:instrument/cell/clinical_calibrator_tcs_bench_1_0_0",
+      "y": 90
+    },
+    "installation=north": {
+      "model": "nucleolab:instrument/cell/clinical_calibrator_tcs_bench_1_0_0"
+    },
+    "installation=south": {
+      "model": "nucleolab:instrument/cell/clinical_calibrator_tcs_bench_1_0_0",
+      "y": 180
+    },
+    "installation=west": {
+      "model": "nucleolab:instrument/cell/clinical_calibrator_tcs_bench_1_0_0",
+      "y": 270
+    }
+  }
+}

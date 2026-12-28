@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/quiz_90_scholar",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.quiz_100_centurion.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_quiz_terminal"
+    },
+    "title": {
+      "translate": "ach.nucleolab.quiz_100_centurion.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

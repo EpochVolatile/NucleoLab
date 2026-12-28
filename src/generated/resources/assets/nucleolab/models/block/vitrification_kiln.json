@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/vitrification_kiln",
+  "textures": {
+    "back": "nucleolab:block/vitrification_kiln",
+    "deck": "nucleolab:block/vitrification_kiln",
+    "dial": "nucleolab:block/vitrification_kiln",
+    "particle": "nucleolab:block/vitrification_kiln"
+  }
+}

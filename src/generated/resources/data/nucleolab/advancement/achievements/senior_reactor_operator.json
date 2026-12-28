@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/zero_ac_sbo_survivor",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.senior_reactor_operator.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:operator_license_badge"
+    },
+    "title": {
+      "translate": "ach.nucleolab.senior_reactor_operator.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

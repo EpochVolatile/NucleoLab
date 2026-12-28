@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_28_grand_tokamak",
+  "criteria": {
+    "spherical_tokamak": {
+      "trigger": "minecraft:impossible"
+    },
+    "stellarator": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_29_stellarator_and_st.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:twisted_stellarator_coil"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_29_stellarator_and_st.title"
+    }
+  },
+  "requirements": [
+    [
+      "stellarator"
+    ],
+    [
+      "spherical_tokamak"
+    ]
+  ]
+}

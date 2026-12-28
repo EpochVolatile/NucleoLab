@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:brewing_stand"
+    },
+    {
+      "item": "minecraft:cauldron"
+    },
+    {
+      "item": "nucleolab:hafnium_rod"
+    },
+    {
+      "item": "nucleolab:heps_dipole"
+    },
+    {
+      "item": "nucleolab:coolant_heater_unit"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:iodine_plant"
+  }
+}

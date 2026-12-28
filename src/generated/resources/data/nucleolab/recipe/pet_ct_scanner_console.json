@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:pet_lyso_detector_ring"
+    },
+    {
+      "item": "nucleolab:ct_helical_gantry_arch"
+    },
+    {
+      "item": "nucleolab:radiotherapy_gantry_console"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:pet_ct_scanner_console"
+  }
+}

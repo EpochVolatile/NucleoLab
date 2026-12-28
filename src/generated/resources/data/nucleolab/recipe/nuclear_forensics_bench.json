@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:forensic_seized_sample"
+    },
+    {
+      "item": "nucleolab:mca_spectrometer_controller"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:nuclear_forensics_bench"
+  }
+}

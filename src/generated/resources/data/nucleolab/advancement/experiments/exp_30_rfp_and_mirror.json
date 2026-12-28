@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_28_grand_tokamak",
+  "criteria": {
+    "mirror": {
+      "trigger": "minecraft:impossible"
+    },
+    "rfp": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_30_rfp_and_mirror.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:copper_tf_coil"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_30_rfp_and_mirror.title"
+    }
+  },
+  "requirements": [
+    [
+      "rfp"
+    ],
+    [
+      "mirror"
+    ]
+  ]
+}

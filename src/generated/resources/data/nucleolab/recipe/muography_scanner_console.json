@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:muon_hodoscope_plane"
+    },
+    {
+      "item": "nucleolab:cosmic_rib_observatory"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:muography_scanner_console"
+  }
+}

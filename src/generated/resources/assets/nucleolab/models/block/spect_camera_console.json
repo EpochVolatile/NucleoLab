@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/spect_camera_console",
+  "textures": {
+    "back": "nucleolab:block/spect_camera_console",
+    "deck": "nucleolab:block/spect_camera_console",
+    "dial": "nucleolab:block/spect_camera_console",
+    "particle": "nucleolab:block/spect_camera_console"
+  }
+}

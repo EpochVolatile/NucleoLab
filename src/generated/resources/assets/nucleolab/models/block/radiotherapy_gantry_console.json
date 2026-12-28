@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/radiotherapy_gantry_console",
+  "textures": {
+    "back": "nucleolab:block/radiotherapy_gantry_console",
+    "deck": "nucleolab:block/radiotherapy_gantry_console",
+    "dial": "nucleolab:block/radiotherapy_gantry_console",
+    "particle": "nucleolab:block/radiotherapy_gantry_console"
+  }
+}

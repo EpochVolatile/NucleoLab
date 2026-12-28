@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/blue_cherenkov",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.cp1_agot_pure_graphite.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cp1_graphite_brick"
+    },
+    "title": {
+      "translate": "ach.nucleolab.cp1_agot_pure_graphite.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

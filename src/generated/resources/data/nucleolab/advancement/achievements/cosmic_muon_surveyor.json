@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/alara_initiate",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.cosmic_muon_surveyor.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:muon_pocket_scanner"
+    },
+    "title": {
+      "translate": "ach.nucleolab.cosmic_muon_surveyor.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/th229_vuv_nuclear_clock",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.sub_millimeter_gravity_clock.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:th229_caf2_crystal"
+    },
+    "title": {
+      "translate": "ach.nucleolab.sub_millimeter_gravity_clock.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 580
+  }
+}

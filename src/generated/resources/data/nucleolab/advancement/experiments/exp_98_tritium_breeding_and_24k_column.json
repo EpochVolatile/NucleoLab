@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "cryo_24k_dt_closed": {
+      "trigger": "minecraft:impossible"
+    },
+    "li6_tbr_above_105": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_98_tritium_breeding_and_24k_column.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:tritium_fuel_plant_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_98_tritium_breeding_and_24k_column.title"
+    }
+  },
+  "requirements": [
+    [
+      "li6_tbr_above_105"
+    ],
+    [
+      "cryo_24k_dt_closed"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/nep_thruster_console",
+  "textures": {
+    "back": "nucleolab:block/nep_thruster_console",
+    "deck": "nucleolab:block/nep_thruster_console",
+    "dial": "nucleolab:block/nep_thruster_console",
+    "particle": "nucleolab:block/nep_thruster_console"
+  }
+}

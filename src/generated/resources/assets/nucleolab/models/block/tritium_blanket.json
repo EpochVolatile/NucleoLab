@@ -1,0 +1,236 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#teal"
+        },
+        "east": {
+          "texture": "#teal"
+        },
+        "north": {
+          "texture": "#teal"
+        },
+        "south": {
+          "texture": "#teal"
+        },
+        "up": {
+          "texture": "#teal"
+        },
+        "west": {
+          "texture": "#teal"
+        }
+      },
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        9,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#satin"
+        },
+        "east": {
+          "texture": "#satin"
+        },
+        "north": {
+          "texture": "#satin"
+        },
+        "south": {
+          "texture": "#satin"
+        },
+        "up": {
+          "texture": "#satin"
+        },
+        "west": {
+          "texture": "#satin"
+        }
+      },
+      "from": [
+        0.25,
+        9,
+        0
+      ],
+      "to": [
+        3.75,
+        15,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#satin"
+        },
+        "east": {
+          "texture": "#satin"
+        },
+        "north": {
+          "texture": "#satin"
+        },
+        "south": {
+          "texture": "#satin"
+        },
+        "up": {
+          "texture": "#satin"
+        },
+        "west": {
+          "texture": "#satin"
+        }
+      },
+      "from": [
+        4.25,
+        9,
+        0
+      ],
+      "to": [
+        7.75,
+        15,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#satin"
+        },
+        "east": {
+          "texture": "#satin"
+        },
+        "north": {
+          "texture": "#satin"
+        },
+        "south": {
+          "texture": "#satin"
+        },
+        "up": {
+          "texture": "#satin"
+        },
+        "west": {
+          "texture": "#satin"
+        }
+      },
+      "from": [
+        8.25,
+        9,
+        0
+      ],
+      "to": [
+        11.75,
+        15,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#satin"
+        },
+        "east": {
+          "texture": "#satin"
+        },
+        "north": {
+          "texture": "#satin"
+        },
+        "south": {
+          "texture": "#satin"
+        },
+        "up": {
+          "texture": "#satin"
+        },
+        "west": {
+          "texture": "#satin"
+        }
+      },
+      "from": [
+        12.25,
+        9,
+        0
+      ],
+      "to": [
+        15.75,
+        15,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#winding"
+        },
+        "east": {
+          "texture": "#winding"
+        },
+        "north": {
+          "texture": "#winding"
+        },
+        "south": {
+          "texture": "#winding"
+        },
+        "up": {
+          "texture": "#winding"
+        },
+        "west": {
+          "texture": "#winding"
+        }
+      },
+      "from": [
+        3,
+        2,
+        0
+      ],
+      "to": [
+        6,
+        6,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#winding"
+        },
+        "east": {
+          "texture": "#winding"
+        },
+        "north": {
+          "texture": "#winding"
+        },
+        "south": {
+          "texture": "#winding"
+        },
+        "up": {
+          "texture": "#winding"
+        },
+        "west": {
+          "texture": "#winding"
+        }
+      },
+      "from": [
+        10,
+        2,
+        0
+      ],
+      "to": [
+        13,
+        6,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "dial": "nucleolab:block/tritium_blanket",
+    "particle": "nucleolab:block/tritium_blanket",
+    "satin": "nucleolab:block/lab_satin",
+    "teal": "nucleolab:block/lab_teal",
+    "winding": "nucleolab:block/lab_winding"
+  }
+}

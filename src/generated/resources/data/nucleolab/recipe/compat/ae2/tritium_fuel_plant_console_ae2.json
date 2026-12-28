@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:cryo_distillation_column"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "item": "nucleolab:li6_breeder_pebble"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:tritium_fuel_plant_console"
+  }
+}

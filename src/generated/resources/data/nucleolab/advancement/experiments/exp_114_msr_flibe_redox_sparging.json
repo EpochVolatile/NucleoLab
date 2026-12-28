@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "he_sparge_pa233": {
+      "trigger": "minecraft:impossible"
+    },
+    "li7_redox_ok": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_114_msr_flibe_redox_sparging.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:msr_chemistry_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_114_msr_flibe_redox_sparging.title"
+    }
+  },
+  "requirements": [
+    [
+      "li7_redox_ok"
+    ],
+    [
+      "he_sparge_pa233"
+    ]
+  ]
+}

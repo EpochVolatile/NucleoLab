@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:mca_spectrometer_controller"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "item": "nucleolab:charge_sensitive_preamp"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:modern_spectrometer_bench"
+  }
+}

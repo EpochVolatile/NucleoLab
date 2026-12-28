@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:rare_earth_oxide"
+    },
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "components": {
+      "nucleolab:sample": {
+        "composition": {
+          "eu152": 10000.0
+        },
+        "identified": false,
+        "primary": "eu152",
+        "updated": -1
+      }
+    },
+    "count": 1,
+    "id": "nucleolab:nuclide_sample"
+  }
+}

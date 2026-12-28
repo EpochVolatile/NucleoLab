@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "drained": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_20_msr_freeze_plug.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:freeze_plug_block"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_20_msr_freeze_plug.title"
+    }
+  },
+  "requirements": [
+    [
+      "drained"
+    ]
+  ]
+}

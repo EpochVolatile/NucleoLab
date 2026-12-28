@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/csns_spallation_director",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.ssrf_xfel_photon_master.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:synchrotron_light_source"
+    },
+    "title": {
+      "translate": "ach.nucleolab.ssrf_xfel_photon_master.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 130
+  }
+}

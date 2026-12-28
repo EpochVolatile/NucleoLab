@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/radon_mitigation_bench",
+  "textures": {
+    "back": "nucleolab:block/radon_mitigation_bench",
+    "deck": "nucleolab:block/radon_mitigation_bench_top",
+    "dial": "nucleolab:block/radon_mitigation_bench",
+    "particle": "nucleolab:block/radon_mitigation_bench"
+  }
+}

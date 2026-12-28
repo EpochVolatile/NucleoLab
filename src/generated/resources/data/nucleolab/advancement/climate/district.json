@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "climate.nucleolab.goal.district"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:district_grid"
+    },
+    "title": {
+      "translate": "climate.nucleolab.ach.district"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

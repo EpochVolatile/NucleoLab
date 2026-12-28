@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:neutron_detector_bench"
+    },
+    {
+      "tag": "c:gems/certus_quartz"
+    },
+    {
+      "item": "nucleolab:graphite_moderator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:neutron_cross_section_bench"
+  }
+}

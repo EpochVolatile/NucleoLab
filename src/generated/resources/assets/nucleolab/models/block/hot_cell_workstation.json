@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/hot_cell_workstation",
+  "textures": {
+    "back": "nucleolab:block/hot_cell_workstation",
+    "deck": "nucleolab:block/hot_cell_workstation",
+    "dial": "nucleolab:block/hot_cell_workstation",
+    "particle": "nucleolab:block/hot_cell_workstation"
+  }
+}

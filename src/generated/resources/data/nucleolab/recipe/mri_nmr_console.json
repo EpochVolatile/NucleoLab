@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:superconducting_mri_bore"
+    },
+    {
+      "item": "nucleolab:pet_ct_scanner_console"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:mri_nmr_console"
+  }
+}

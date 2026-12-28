@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:lead_glass"
+    },
+    {
+      "item": "nucleolab:vessel_hull"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "nucleolab:vessel_window"
+  }
+}

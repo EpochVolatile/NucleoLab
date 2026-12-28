@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "ntr_900s_lh2": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_77_nerva_nuclear_rocket.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_rocket_test_stand"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_77_nerva_nuclear_rocket.title"
+    }
+  },
+  "requirements": [
+    [
+      "ntr_900s_lh2"
+    ]
+  ]
+}

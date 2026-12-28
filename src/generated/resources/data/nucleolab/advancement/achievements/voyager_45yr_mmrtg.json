@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/lunar_night_kilopower",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.voyager_45yr_mmrtg.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:space_rtg_bay_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.voyager_45yr_mmrtg.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 180
+  }
+}

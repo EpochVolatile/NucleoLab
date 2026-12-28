@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:heavy_water_d2o_drum"
+    },
+    {
+      "item": "nucleolab:pmt_array_wall"
+    },
+    {
+      "item": "nucleolab:deep_underground_lab"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:solar_neutrino_observatory"
+  }
+}

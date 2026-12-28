@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/ams_negative_ion_n14_kill",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.ams_5mv_molecular_shatter.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ams_magnet_yoke"
+    },
+    "title": {
+      "translate": "ach.nucleolab.ams_5mv_molecular_shatter.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 180
+  }
+}

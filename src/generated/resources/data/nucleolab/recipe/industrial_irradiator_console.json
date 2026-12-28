@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:gamma_irradiator"
+    },
+    {
+      "item": "nucleolab:irradiator_maze_concrete"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:industrial_irradiator_console"
+  }
+}

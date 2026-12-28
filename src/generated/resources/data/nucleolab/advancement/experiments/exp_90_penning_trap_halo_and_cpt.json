@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "li11_halo": {
+      "trigger": "minecraft:impossible"
+    },
+    "sn132_or_cpt": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_90_penning_trap_halo_and_cpt.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:penning_trap_spectrometer"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_90_penning_trap_halo_and_cpt.title"
+    }
+  },
+  "requirements": [
+    [
+      "li11_halo"
+    ],
+    [
+      "sn132_or_cpt"
+    ]
+  ]
+}

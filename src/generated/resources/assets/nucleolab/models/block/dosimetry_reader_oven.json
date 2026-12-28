@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/dosimetry_reader_oven",
+  "textures": {
+    "back": "nucleolab:block/dosimetry_reader_oven",
+    "deck": "nucleolab:block/dosimetry_reader_oven",
+    "dial": "nucleolab:block/dosimetry_reader_oven",
+    "particle": "nucleolab:block/dosimetry_reader_oven"
+  }
+}

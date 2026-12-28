@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:cauldron"
+    },
+    {
+      "item": "nucleolab:mnso4_bath_solution"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "nucleolab:mca_spectrometer_controller"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:manganese_bath_tank"
+  }
+}

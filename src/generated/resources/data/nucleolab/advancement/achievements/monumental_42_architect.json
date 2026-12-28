@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/monumental_39_architect",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.monumental_42_architect.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_trophy_pedestal"
+    },
+    "title": {
+      "translate": "ach.nucleolab.monumental_42_architect.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 2400
+  }
+}

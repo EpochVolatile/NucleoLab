@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "czt_frisch": {
+      "trigger": "minecraft:impossible"
+    },
+    "labr3_la138": {
+      "trigger": "minecraft:impossible"
+    },
+    "sdd_xrf": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_48_czt_labr3_sdd_modern_specs.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:modern_spectrometer_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_48_czt_labr3_sdd_modern_specs.title"
+    }
+  },
+  "requirements": [
+    [
+      "czt_frisch"
+    ],
+    [
+      "labr3_la138"
+    ],
+    [
+      "sdd_xrf"
+    ]
+  ]
+}

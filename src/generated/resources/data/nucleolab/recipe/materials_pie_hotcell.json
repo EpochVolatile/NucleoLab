@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:irradiated_alloy_coupon"
+    },
+    {
+      "item": "nucleolab:lead_glass"
+    },
+    {
+      "item": "minecraft:piston"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:materials_pie_hotcell"
+  }
+}

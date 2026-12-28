@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/lhaaso_pevatron_hunter",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.scanpyramids_big_void.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:muography_scanner_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.scanpyramids_big_void.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 180
+  }
+}

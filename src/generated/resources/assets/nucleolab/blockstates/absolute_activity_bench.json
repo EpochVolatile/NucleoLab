@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "installation=compact": {
+      "model": "nucleolab:block/absolute_activity_bench"
+    },
+    "installation=east": {
+      "model": "nucleolab:instrument/cell/absolute_activity_bench_1_0_0",
+      "y": 90
+    },
+    "installation=north": {
+      "model": "nucleolab:instrument/cell/absolute_activity_bench_1_0_0"
+    },
+    "installation=south": {
+      "model": "nucleolab:instrument/cell/absolute_activity_bench_1_0_0",
+      "y": 180
+    },
+    "installation=west": {
+      "model": "nucleolab:instrument/cell/absolute_activity_bench_1_0_0",
+      "y": 270
+    }
+  }
+}

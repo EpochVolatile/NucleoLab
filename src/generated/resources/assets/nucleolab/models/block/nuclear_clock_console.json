@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/nuclear_clock_console",
+  "textures": {
+    "back": "nucleolab:block/nuclear_clock_console",
+    "deck": "nucleolab:block/nuclear_clock_console",
+    "dial": "nucleolab:block/nuclear_clock_console",
+    "particle": "nucleolab:block/nuclear_clock_console"
+  }
+}

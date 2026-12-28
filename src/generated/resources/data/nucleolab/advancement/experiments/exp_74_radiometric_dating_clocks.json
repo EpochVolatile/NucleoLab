@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "zircon_or_c14_age": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_74_radiometric_dating_clocks.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ancient_fossil_specimen"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_74_radiometric_dating_clocks.title"
+    }
+  },
+  "requirements": [
+    [
+      "zircon_or_c14_age"
+    ]
+  ]
+}

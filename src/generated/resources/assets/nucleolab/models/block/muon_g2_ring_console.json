@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/muon_g2_ring_console",
+  "textures": {
+    "back": "nucleolab:block/muon_g2_ring_console",
+    "deck": "nucleolab:block/muon_g2_ring_console",
+    "dial": "nucleolab:block/muon_g2_ring_console",
+    "particle": "nucleolab:block/muon_g2_ring_console"
+  }
+}

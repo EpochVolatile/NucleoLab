@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/msr_flibe_redox_master",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.msr_xenon_sparging_zero_pit.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:msr_chemistry_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.msr_xenon_sparging_zero_pit.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 400
+  }
+}

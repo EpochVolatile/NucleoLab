@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/magnet_quench_bay"
+    }
+  }
+}

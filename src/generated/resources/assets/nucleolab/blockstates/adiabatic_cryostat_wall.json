@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/adiabatic_cryostat_wall"
+    }
+  }
+}

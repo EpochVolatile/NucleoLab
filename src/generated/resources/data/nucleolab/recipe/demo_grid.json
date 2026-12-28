@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:heps_dipole"
+    },
+    {
+      "item": "nucleolab:heps_dipole"
+    },
+    {
+      "item": "nucleolab:lithium6_blanket"
+    },
+    {
+      "item": "nucleolab:rare_core"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "nucleolab:zircon_cladding"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:demo_grid"
+  }
+}

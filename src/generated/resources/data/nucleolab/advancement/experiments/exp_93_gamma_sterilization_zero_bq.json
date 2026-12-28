@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "food_3kgy_zero_bq": {
+      "trigger": "minecraft:impossible"
+    },
+    "medical_25kgy_sal": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_93_gamma_sterilization_zero_bq.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:industrial_irradiator_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_93_gamma_sterilization_zero_bq.title"
+    }
+  },
+  "requirements": [
+    [
+      "food_3kgy_zero_bq"
+    ],
+    [
+      "medical_25kgy_sal"
+    ]
+  ]
+}

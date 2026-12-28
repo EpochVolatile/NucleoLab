@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/nep_jupiter_1mwe_hall",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.nep_gridded_ion_5600s.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:xenon_hall_thruster_ring"
+    },
+    "title": {
+      "translate": "ach.nucleolab.nep_gridded_ion_5600s.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 420
+  }
+}

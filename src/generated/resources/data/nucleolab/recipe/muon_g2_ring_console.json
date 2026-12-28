@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:muon_storage_magnet"
+    },
+    {
+      "item": "nucleolab:ring_accelerator_console"
+    },
+    {
+      "item": "minecraft:clock"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:muon_g2_ring_console"
+  }
+}

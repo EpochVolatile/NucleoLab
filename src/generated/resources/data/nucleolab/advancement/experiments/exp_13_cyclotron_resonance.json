@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_12_rutherford_nucleus",
+  "criteria": {
+    "synthesized": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_13_cyclotron_resonance.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cyclotron"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_13_cyclotron_resonance.title"
+    }
+  },
+  "requirements": [
+    [
+      "synthesized"
+    ]
+  ]
+}

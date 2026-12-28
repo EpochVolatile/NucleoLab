@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "item": "nucleolab:lead_glass"
+    },
+    "L": {
+      "item": "nucleolab:lead_block"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "LGL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:exosuit_helmet"
+  }
+}

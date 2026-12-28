@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/coolant_heater_unit"
+    }
+  }
+}

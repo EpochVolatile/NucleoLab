@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/cold_neutron_sans_hydrogen",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.polarized_spin_vortex.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:neutron_supermirror_guide"
+    },
+    "title": {
+      "translate": "ach.nucleolab.polarized_spin_vortex.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 190
+  }
+}

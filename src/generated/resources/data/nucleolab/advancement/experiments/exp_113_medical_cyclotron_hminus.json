@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "ac225_alpha_run": {
+      "trigger": "minecraft:impossible"
+    },
+    "f18_stripper_run": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_113_medical_cyclotron_hminus.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:medical_cyclotron_vault_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_113_medical_cyclotron_hminus.title"
+    }
+  },
+  "requirements": [
+    [
+      "f18_stripper_run"
+    ],
+    [
+      "ac225_alpha_run"
+    ]
+  ]
+}

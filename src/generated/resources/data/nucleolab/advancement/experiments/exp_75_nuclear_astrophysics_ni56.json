@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "stellar_nucleosynthesis": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_75_nuclear_astrophysics_ni56.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:dating_astrophysics_lab"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_75_nuclear_astrophysics_ni56.title"
+    }
+  },
+  "requirements": [
+    [
+      "stellar_nucleosynthesis"
+    ]
+  ]
+}

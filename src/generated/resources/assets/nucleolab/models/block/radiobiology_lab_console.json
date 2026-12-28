@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/radiobiology_lab_console",
+  "textures": {
+    "back": "nucleolab:block/radiobiology_lab_console",
+    "deck": "nucleolab:block/radiobiology_lab_console",
+    "dial": "nucleolab:block/radiobiology_lab_console",
+    "particle": "nucleolab:block/radiobiology_lab_console"
+  }
+}

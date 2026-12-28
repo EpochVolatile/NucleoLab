@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/mossbauer_recoilless_fe57",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.pound_rebka_gravity_shift.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:mossbauer_gravity_tower"
+    },
+    "title": {
+      "translate": "ach.nucleolab.pound_rebka_gravity_shift.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 350
+  }
+}

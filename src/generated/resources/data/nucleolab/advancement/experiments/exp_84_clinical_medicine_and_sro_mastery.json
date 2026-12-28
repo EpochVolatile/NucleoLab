@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "medicine_sro_complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_84_clinical_medicine_and_sro_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:operator_license_badge"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_84_clinical_medicine_and_sro_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "medicine_sro_complete"
+    ]
+  ]
+}

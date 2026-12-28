@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "enabled=false,facing=east": {
+      "model": "nucleolab:block/fusion_aux_lh_off",
+      "y": 90
+    },
+    "enabled=false,facing=north": {
+      "model": "nucleolab:block/fusion_aux_lh_off"
+    },
+    "enabled=false,facing=south": {
+      "model": "nucleolab:block/fusion_aux_lh_off",
+      "y": 180
+    },
+    "enabled=false,facing=west": {
+      "model": "nucleolab:block/fusion_aux_lh_off",
+      "y": 270
+    },
+    "enabled=true,facing=east": {
+      "model": "nucleolab:block/fusion_aux_lh",
+      "y": 90
+    },
+    "enabled=true,facing=north": {
+      "model": "nucleolab:block/fusion_aux_lh"
+    },
+    "enabled=true,facing=south": {
+      "model": "nucleolab:block/fusion_aux_lh",
+      "y": 180
+    },
+    "enabled=true,facing=west": {
+      "model": "nucleolab:block/fusion_aux_lh",
+      "y": 270
+    }
+  }
+}

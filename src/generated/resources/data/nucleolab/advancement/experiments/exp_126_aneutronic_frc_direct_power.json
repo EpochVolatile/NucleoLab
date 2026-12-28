@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "dhe3_direct_ok": {
+      "trigger": "minecraft:impossible"
+    },
+    "pb11_hot_ion": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_126_aneutronic_frc_direct_power.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:aneutronic_frc_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_126_aneutronic_frc_direct_power.title"
+    }
+  },
+  "requirements": [
+    [
+      "dhe3_direct_ok"
+    ],
+    [
+      "pb11_hot_ion"
+    ]
+  ]
+}

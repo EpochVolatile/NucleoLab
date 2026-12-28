@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/gen_iv_innovator",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.msr_flibe_redox_master.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:flibe_enriched_salt"
+    },
+    "title": {
+      "translate": "ach.nucleolab.msr_flibe_redox_master.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 240
+  }
+}

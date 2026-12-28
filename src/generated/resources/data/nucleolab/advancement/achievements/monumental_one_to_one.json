@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/island_of_stability",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.monumental_one_to_one.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_trophy_pedestal"
+    },
+    "title": {
+      "translate": "ach.nucleolab.monumental_one_to_one.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

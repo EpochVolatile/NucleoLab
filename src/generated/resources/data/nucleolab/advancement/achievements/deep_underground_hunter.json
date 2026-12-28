@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/standard_model_17",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.deep_underground_hunter.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:deep_underground_lab"
+    },
+    "title": {
+      "translate": "ach.nucleolab.deep_underground_hunter.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

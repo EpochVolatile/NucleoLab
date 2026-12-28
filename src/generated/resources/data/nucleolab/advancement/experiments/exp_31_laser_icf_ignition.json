@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_28_grand_tokamak",
+  "criteria": {
+    "target_ignition": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_31_laser_icf_ignition.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:laser_icf_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_31_laser_icf_ignition.title"
+    }
+  },
+  "requirements": [
+    [
+      "target_ignition"
+    ]
+  ]
+}

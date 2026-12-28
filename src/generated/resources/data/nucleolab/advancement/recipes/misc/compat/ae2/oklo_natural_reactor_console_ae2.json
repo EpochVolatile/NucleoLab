@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/ae2/oklo_natural_reactor_console_ae2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "oklo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:oklo_sandstone_matrix"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "oklo"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/ae2/oklo_natural_reactor_console_ae2"
+    ]
+  }
+}

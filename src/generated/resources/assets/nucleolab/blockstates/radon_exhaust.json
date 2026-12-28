@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/radon_exhaust",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/radon_exhaust",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/radon_exhaust"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/radon_exhaust",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/radon_exhaust",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/radon_exhaust",
+      "y": 270
+    }
+  }
+}

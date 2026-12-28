@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/heps_diffraction",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/heps_diffraction",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/heps_diffraction"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/heps_diffraction",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/heps_diffraction",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/heps_diffraction",
+      "y": 270
+    }
+  }
+}

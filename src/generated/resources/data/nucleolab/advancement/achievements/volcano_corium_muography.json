@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/scanpyramids_big_void",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.volcano_corium_muography.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:muon_hodoscope_plane"
+    },
+    "title": {
+      "translate": "ach.nucleolab.volcano_corium_muography.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 180
+  }
+}

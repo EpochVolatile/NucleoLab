@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "sro_licensed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_83_control_room_emergency_drills.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:emergency_drill_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_83_control_room_emergency_drills.title"
+    }
+  },
+  "requirements": [
+    [
+      "sro_licensed"
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:heat_exchanger"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "nucleolab:cooling_tower_shell"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:condenser_basin"
+  }
+}

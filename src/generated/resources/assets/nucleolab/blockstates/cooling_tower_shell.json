@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/cooling_tower_shell"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "nucleolab:block/purex_pulse_column"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/cp1_first_chain_reaction",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.cp1_scram_axe_man.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:crdm_drive"
+    },
+    "title": {
+      "translate": "ach.nucleolab.cp1_scram_axe_man.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 160
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "online_refuel": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_22_phwr_natural_uranium.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:online_refuel_machine"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_22_phwr_natural_uranium.title"
+    }
+  },
+  "requirements": [
+    [
+      "online_refuel"
+    ]
+  ]
+}

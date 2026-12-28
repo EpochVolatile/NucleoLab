@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:tungsten_divertor_block"
+    },
+    {
+      "item": "nucleolab:nbi_heating_injector"
+    },
+    {
+      "item": "minecraft:iron_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:divertor_heat_testbed"
+  }
+}

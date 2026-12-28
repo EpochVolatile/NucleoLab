@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "sustained": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_18_pwr_secondary_loop.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:plant_reactor_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_18_pwr_secondary_loop.title"
+    }
+  },
+  "requirements": [
+    [
+      "sustained"
+    ]
+  ]
+}

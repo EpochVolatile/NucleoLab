@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "monumental_1to1": {
+      "trigger": "minecraft:impossible"
+    },
+    "physics_quiz_pass": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_80_monumental_and_quiz_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_trophy_pedestal"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_80_monumental_and_quiz_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "monumental_1to1"
+    ],
+    [
+      "physics_quiz_pass"
+    ]
+  ]
+}

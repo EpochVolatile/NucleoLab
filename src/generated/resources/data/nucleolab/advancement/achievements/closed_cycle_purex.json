@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/zero_ac_sbo_survivor",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.closed_cycle_purex.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:recycled_mox_pellet"
+    },
+    "title": {
+      "translate": "ach.nucleolab.closed_cycle_purex.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

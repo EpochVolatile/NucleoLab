@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "nucleolab:block/hpge_cryostat_controller",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/hpge_cryostat_controller"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/hpge_cryostat_controller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nucleolab:block/hpge_cryostat_controller",
+      "y": 270
+    }
+  }
+}

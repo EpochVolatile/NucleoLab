@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:cyclotron_self_shield_wall"
+    },
+    {
+      "item": "nucleolab:cyclotron"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:medical_cyclotron_vault_console"
+  }
+}

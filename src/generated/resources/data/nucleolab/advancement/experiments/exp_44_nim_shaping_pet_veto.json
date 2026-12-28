@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "cosmic_veto": {
+      "trigger": "minecraft:impossible"
+    },
+    "pet_coincidence": {
+      "trigger": "minecraft:impossible"
+    },
+    "shaping_opt": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_44_nim_shaping_pet_veto.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nim_electronics_crate"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_44_nim_shaping_pet_veto.title"
+    }
+  },
+  "requirements": [
+    [
+      "shaping_opt"
+    ],
+    [
+      "pet_coincidence"
+    ],
+    [
+      "cosmic_veto"
+    ]
+  ]
+}

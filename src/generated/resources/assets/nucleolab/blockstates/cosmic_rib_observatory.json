@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "installation=compact": {
+      "model": "nucleolab:block/cosmic_rib_observatory"
+    },
+    "installation=east": {
+      "model": "nucleolab:instrument/cell/cosmic_rib_observatory_1_0_0",
+      "y": 90
+    },
+    "installation=north": {
+      "model": "nucleolab:instrument/cell/cosmic_rib_observatory_1_0_0"
+    },
+    "installation=south": {
+      "model": "nucleolab:instrument/cell/cosmic_rib_observatory_1_0_0",
+      "y": 180
+    },
+    "installation=west": {
+      "model": "nucleolab:instrument/cell/cosmic_rib_observatory_1_0_0",
+      "y": 270
+    }
+  }
+}

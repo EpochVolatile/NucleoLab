@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/nuclear_forensics_bench",
+  "textures": {
+    "back": "nucleolab:block/nuclear_forensics_bench",
+    "deck": "nucleolab:block/nuclear_forensics_bench",
+    "dial": "nucleolab:block/nuclear_forensics_bench",
+    "particle": "nucleolab:block/nuclear_forensics_bench"
+  }
+}

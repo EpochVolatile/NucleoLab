@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "oscillation_ibd": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_66_juno_reactor_neutrinos.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:deep_underground_lab"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_66_juno_reactor_neutrinos.title"
+    }
+  },
+  "requirements": [
+    [
+      "oscillation_ibd"
+    ]
+  ]
+}

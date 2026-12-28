@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/nuclear_quiz_terminal",
+  "textures": {
+    "back": "nucleolab:block/nuclear_quiz_terminal",
+    "deck": "nucleolab:block/nuclear_quiz_terminal",
+    "dial": "nucleolab:block/nuclear_quiz_terminal",
+    "particle": "nucleolab:block/nuclear_quiz_terminal"
+  }
+}

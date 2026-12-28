@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/mars_in_115_days",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.lunar_night_kilopower.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:kilopower_space_reactor"
+    },
+    "title": {
+      "translate": "ach.nucleolab.lunar_night_kilopower.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

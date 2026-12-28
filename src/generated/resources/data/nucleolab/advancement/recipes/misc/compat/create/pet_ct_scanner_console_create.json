@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/pet_ct_scanner_console_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "lyso": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:pet_lyso_detector_ring"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "lyso"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/pet_ct_scanner_console_create"
+    ]
+  }
+}

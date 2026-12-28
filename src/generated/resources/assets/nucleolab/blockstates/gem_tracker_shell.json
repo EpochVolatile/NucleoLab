@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/gem_tracker_shell"
+    }
+  }
+}

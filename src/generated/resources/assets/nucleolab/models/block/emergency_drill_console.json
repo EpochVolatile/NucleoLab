@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/emergency_drill_console",
+  "textures": {
+    "back": "nucleolab:block/emergency_drill_console",
+    "deck": "nucleolab:block/emergency_drill_console",
+    "dial": "nucleolab:block/emergency_drill_console",
+    "particle": "nucleolab:block/emergency_drill_console"
+  }
+}

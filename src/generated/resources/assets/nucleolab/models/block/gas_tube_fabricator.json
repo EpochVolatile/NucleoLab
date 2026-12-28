@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/gas_tube_fabricator",
+  "textures": {
+    "back": "nucleolab:block/gas_tube_fabricator",
+    "deck": "nucleolab:block/gas_tube_fabricator",
+    "dial": "nucleolab:block/gas_tube_fabricator",
+    "particle": "nucleolab:block/gas_tube_fabricator"
+  }
+}

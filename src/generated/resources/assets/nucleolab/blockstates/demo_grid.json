@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/demo_grid",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/demo_grid",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/demo_grid"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/demo_grid",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/demo_grid",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/demo_grid",
+      "y": 270
+    }
+  }
+}

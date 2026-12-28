@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/ae2/cosmic_rib_observatory_ae2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "tile": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:lhaaso_scintillator_tile"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "tile"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/ae2/cosmic_rib_observatory_ae2"
+    ]
+  }
+}

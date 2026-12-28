@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "legend_1e28_run": {
+      "trigger": "minecraft:impossible"
+    },
+    "legend_1to1_scale": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_117_legend_ge76_double_beta.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:double_beta_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_117_legend_ge76_double_beta.title"
+    }
+  },
+  "requirements": [
+    [
+      "legend_1e28_run"
+    ],
+    [
+      "legend_1to1_scale"
+    ]
+  ]
+}

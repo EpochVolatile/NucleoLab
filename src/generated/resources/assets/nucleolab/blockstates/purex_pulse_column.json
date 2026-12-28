@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/purex_pulse_column"
+    }
+  }
+}

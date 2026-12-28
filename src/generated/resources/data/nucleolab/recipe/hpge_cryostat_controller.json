@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:mca_spectrometer_controller"
+    },
+    {
+      "item": "nucleolab:hpge_detector_head"
+    },
+    {
+      "item": "nucleolab:ln2_dewar_tank"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:hpge_cryostat_controller"
+  }
+}

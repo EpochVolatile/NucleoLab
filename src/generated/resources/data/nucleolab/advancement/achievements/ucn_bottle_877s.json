@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/penning_trap_ppb",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.ucn_bottle_877s.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ucn_lifetime_bottle_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.ucn_bottle_877s.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 180
+  }
+}

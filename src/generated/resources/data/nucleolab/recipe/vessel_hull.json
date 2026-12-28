@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:reactor_pool_wall"
+    },
+    {
+      "item": "minecraft:iron_block"
+    },
+    {
+      "item": "nucleolab:heavy_concrete"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "nucleolab:vessel_hull"
+  }
+}

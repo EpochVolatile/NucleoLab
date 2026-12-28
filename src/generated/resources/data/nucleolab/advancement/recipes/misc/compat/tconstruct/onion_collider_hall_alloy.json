@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/tconstruct/onion_collider_hall_alloy"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "sol": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:onion_solenoid_coil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "sol"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/tconstruct/onion_collider_hall_alloy"
+    ]
+  }
+}

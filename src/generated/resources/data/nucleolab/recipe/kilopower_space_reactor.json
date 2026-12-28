@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:carbide_ntr_fuel_rod"
+    },
+    {
+      "item": "nucleolab:space_radiator_panel"
+    },
+    {
+      "item": "nucleolab:rtg_generator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:kilopower_space_reactor"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "hts_or_copper": {
+      "trigger": "minecraft:impossible"
+    },
+    "superconducting": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_28_grand_tokamak.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:fusion_facility_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_28_grand_tokamak.title"
+    }
+  },
+  "requirements": [
+    [
+      "superconducting"
+    ],
+    [
+      "hts_or_copper"
+    ]
+  ]
+}

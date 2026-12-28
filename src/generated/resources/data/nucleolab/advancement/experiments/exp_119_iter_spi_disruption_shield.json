@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "rosenbluth_safe": {
+      "trigger": "minecraft:impossible"
+    },
+    "spi_pellet_ok": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_119_iter_spi_disruption_shield.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:disruption_spi_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_119_iter_spi_disruption_shield.title"
+    }
+  },
+  "requirements": [
+    [
+      "spi_pellet_ok"
+    ],
+    [
+      "rosenbluth_safe"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/pet_ct_scanner_console",
+  "textures": {
+    "back": "nucleolab:block/pet_ct_scanner_console",
+    "deck": "nucleolab:block/pet_ct_scanner_console",
+    "dial": "nucleolab:block/pet_ct_scanner_console",
+    "particle": "nucleolab:block/pet_ct_scanner_console"
+  }
+}

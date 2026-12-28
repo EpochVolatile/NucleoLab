@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:fluorite_cluster"
+    },
+    {
+      "item": "nucleolab:yellowcake"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:uf6_feed"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "city_chp_82pct": {
+      "trigger": "minecraft:impossible"
+    },
+    "med_zero_bq": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_127_nuclear_desalination_chp.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_cogeneration_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_127_nuclear_desalination_chp.title"
+    }
+  },
+  "requirements": [
+    [
+      "med_zero_bq"
+    ],
+    [
+      "city_chp_82pct"
+    ]
+  ]
+}

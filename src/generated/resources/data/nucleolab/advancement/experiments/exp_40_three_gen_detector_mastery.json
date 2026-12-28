@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_three_families": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_40_three_gen_detector_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:detector_probe"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_40_three_gen_detector_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_three_families"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "depleted": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:depleted_uranium_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:sample_u238_from_depleted"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "depleted"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:sample_u238_from_depleted"
+    ]
+  }
+}

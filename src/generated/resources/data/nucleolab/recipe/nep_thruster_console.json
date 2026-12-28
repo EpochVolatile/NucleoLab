@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:xenon_hall_thruster_ring"
+    },
+    {
+      "item": "nucleolab:nuclear_rocket_test_stand"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:nep_thruster_console"
+  }
+}

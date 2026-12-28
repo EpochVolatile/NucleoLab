@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "gravity_redshift_proven": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_87_mossbauer_pound_rebka_gravity.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:mossbauer_gravity_tower"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_87_mossbauer_pound_rebka_gravity.title"
+    }
+  },
+  "requirements": [
+    [
+      "gravity_redshift_proven"
+    ]
+  ]
+}

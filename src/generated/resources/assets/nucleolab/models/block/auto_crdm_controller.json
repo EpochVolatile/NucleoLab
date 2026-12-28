@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/auto_crdm_controller",
+  "textures": {
+    "back": "nucleolab:block/auto_crdm_controller",
+    "deck": "nucleolab:block/auto_crdm_controller",
+    "dial": "nucleolab:block/auto_crdm_controller",
+    "particle": "nucleolab:block/auto_crdm_controller"
+  }
+}

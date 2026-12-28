@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/super_k_cherenkov_ring",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.sno_solar_neutrino_solved.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:heavy_water_d2o_drum"
+    },
+    "title": {
+      "translate": "ach.nucleolab.sno_solar_neutrino_solved.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

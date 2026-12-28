@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "kilonova_gold": {
+      "trigger": "minecraft:impossible"
+    },
+    "sn1987a_co56": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_110_gw170817_kilonova_and_sn1987a.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:gw_kilonova_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_110_gw170817_kilonova_and_sn1987a.title"
+    }
+  },
+  "requirements": [
+    [
+      "kilonova_gold"
+    ],
+    [
+      "sn1987a_co56"
+    ]
+  ]
+}

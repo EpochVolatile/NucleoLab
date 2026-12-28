@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "khufu_big_void": {
+      "trigger": "minecraft:impossible"
+    },
+    "volcano_or_corium": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_97_cosmic_muography_tomography.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:muography_scanner_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_97_cosmic_muography_tomography.title"
+    }
+  },
+  "requirements": [
+    [
+      "khufu_big_void"
+    ],
+    [
+      "volcano_or_corium"
+    ]
+  ]
+}

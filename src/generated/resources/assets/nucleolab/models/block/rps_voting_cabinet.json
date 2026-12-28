@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/rps_voting_cabinet",
+  "textures": {
+    "back": "nucleolab:block/rps_voting_cabinet",
+    "deck": "nucleolab:block/rps_voting_cabinet",
+    "dial": "nucleolab:block/rps_voting_cabinet",
+    "particle": "nucleolab:block/rps_voting_cabinet"
+  }
+}

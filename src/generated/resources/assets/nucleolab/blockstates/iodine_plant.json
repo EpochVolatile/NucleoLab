@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/iodine_plant",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/iodine_plant",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/iodine_plant"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/iodine_plant",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/iodine_plant",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/iodine_plant",
+      "y": 270
+    }
+  }
+}

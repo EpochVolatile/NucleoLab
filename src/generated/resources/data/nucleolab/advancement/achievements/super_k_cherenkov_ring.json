@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/deep_underground_hunter",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.super_k_cherenkov_ring.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:solar_neutrino_observatory"
+    },
+    "title": {
+      "translate": "ach.nucleolab.super_k_cherenkov_ring.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

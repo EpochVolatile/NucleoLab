@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/national_metrologist",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.dual_beam_ndt_inspector.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:aerospace_ndt_bench"
+    },
+    "title": {
+      "translate": "ach.nucleolab.dual_beam_ndt_inspector.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/ads_transmutation_console",
+  "textures": {
+    "back": "nucleolab:block/ads_transmutation_console",
+    "deck": "nucleolab:block/ads_transmutation_console",
+    "dial": "nucleolab:block/ads_transmutation_console",
+    "particle": "nucleolab:block/ads_transmutation_console"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:heps_dipole"
+    },
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "item": "nucleolab:rare_earth"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:observer"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:neutron_chamber"
+  }
+}

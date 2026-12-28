@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/blue_cherenkov",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.doppler_negative_feedback.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:neutron_cross_section_bench"
+    },
+    "title": {
+      "translate": "ach.nucleolab.doppler_negative_feedback.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/bubble_chamber_console_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "win": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:bubble_chamber_window"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "win"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/bubble_chamber_console_create"
+    ]
+  }
+}

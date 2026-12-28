@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/optical_polishing_bench",
+  "textures": {
+    "back": "nucleolab:block/optical_polishing_bench",
+    "deck": "nucleolab:block/optical_polishing_bench",
+    "dial": "nucleolab:block/optical_polishing_bench",
+    "particle": "nucleolab:block/optical_polishing_bench"
+  }
+}

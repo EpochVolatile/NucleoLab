@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/z_pinch_controller",
+  "textures": {
+    "back": "nucleolab:block/fusion_cryostat_wall",
+    "deck": "nucleolab:block/fusion_cryostat_wall",
+    "dial": "nucleolab:block/z_pinch_controller",
+    "particle": "nucleolab:block/z_pinch_controller"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:uf6_cylinder"
+    },
+    {
+      "item": "nucleolab:tbp_solvent_reagent"
+    },
+    {
+      "item": "nucleolab:gas_centrifuge"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:fuel_cascade_purex_bench"
+  }
+}

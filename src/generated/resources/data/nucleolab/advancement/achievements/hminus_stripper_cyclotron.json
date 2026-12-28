@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/pet_ct_tof_radiologist",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.hminus_stripper_cyclotron.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:medical_cyclotron_vault_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.hminus_stripper_cyclotron.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 220
+  }
+}

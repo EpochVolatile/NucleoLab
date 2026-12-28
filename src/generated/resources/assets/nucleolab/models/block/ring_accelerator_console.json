@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/ring_accelerator_console",
+  "textures": {
+    "back": "nucleolab:block/ring_accelerator_console",
+    "deck": "nucleolab:block/ring_accelerator_console",
+    "dial": "nucleolab:block/ring_accelerator_console",
+    "particle": "nucleolab:block/ring_accelerator_console"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:nim_electronics_crate"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "item": "nucleolab:pmt_tube"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:absolute_activity_bench"
+  }
+}

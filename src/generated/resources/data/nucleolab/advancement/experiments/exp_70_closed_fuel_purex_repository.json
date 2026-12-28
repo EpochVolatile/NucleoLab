@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "geo_repository": {
+      "trigger": "minecraft:impossible"
+    },
+    "purex_mox": {
+      "trigger": "minecraft:impossible"
+    },
+    "uf6_swu": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_70_closed_fuel_purex_repository.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:fuel_cascade_purex_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_70_closed_fuel_purex_repository.title"
+    }
+  },
+  "requirements": [
+    [
+      "uf6_swu"
+    ],
+    [
+      "purex_mox"
+    ],
+    [
+      "geo_repository"
+    ]
+  ]
+}

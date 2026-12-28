@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "centennial_triad_complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_100_centennial_grand_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:academician_medallion"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_100_centennial_grand_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "centennial_triad_complete"
+    ]
+  ]
+}

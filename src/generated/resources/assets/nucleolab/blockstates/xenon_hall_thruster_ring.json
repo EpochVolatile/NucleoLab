@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/xenon_hall_thruster_ring"
+    }
+  }
+}

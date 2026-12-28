@@ -1,0 +1,289 @@
+{
+  "variants": {
+    "facing=east,segment=0": {
+      "model": "nucleolab:block/flash_suite_0",
+      "y": 90
+    },
+    "facing=east,segment=1": {
+      "model": "nucleolab:block/flash_suite_1",
+      "y": 90
+    },
+    "facing=east,segment=10": {
+      "model": "nucleolab:block/flash_suite_10",
+      "y": 90
+    },
+    "facing=east,segment=11": {
+      "model": "nucleolab:block/flash_suite_11",
+      "y": 90
+    },
+    "facing=east,segment=12": {
+      "model": "nucleolab:block/flash_suite_12",
+      "y": 90
+    },
+    "facing=east,segment=13": {
+      "model": "nucleolab:block/flash_suite_13",
+      "y": 90
+    },
+    "facing=east,segment=14": {
+      "model": "nucleolab:block/flash_suite_14",
+      "y": 90
+    },
+    "facing=east,segment=15": {
+      "model": "nucleolab:block/flash_suite_15",
+      "y": 90
+    },
+    "facing=east,segment=16": {
+      "model": "nucleolab:block/flash_suite_16",
+      "y": 90
+    },
+    "facing=east,segment=17": {
+      "model": "nucleolab:block/flash_suite_17",
+      "y": 90
+    },
+    "facing=east,segment=18": {
+      "model": "nucleolab:block/flash_suite_18",
+      "y": 90
+    },
+    "facing=east,segment=2": {
+      "model": "nucleolab:block/flash_suite_2",
+      "y": 90
+    },
+    "facing=east,segment=3": {
+      "model": "nucleolab:block/flash_suite_3",
+      "y": 90
+    },
+    "facing=east,segment=4": {
+      "model": "nucleolab:block/flash_suite_4",
+      "y": 90
+    },
+    "facing=east,segment=5": {
+      "model": "nucleolab:block/flash_suite_5",
+      "y": 90
+    },
+    "facing=east,segment=6": {
+      "model": "nucleolab:block/flash_suite_6",
+      "y": 90
+    },
+    "facing=east,segment=7": {
+      "model": "nucleolab:block/flash_suite_7",
+      "y": 90
+    },
+    "facing=east,segment=8": {
+      "model": "nucleolab:block/flash_suite_8",
+      "y": 90
+    },
+    "facing=east,segment=9": {
+      "model": "nucleolab:block/flash_suite_9",
+      "y": 90
+    },
+    "facing=north,segment=0": {
+      "model": "nucleolab:block/flash_suite_0"
+    },
+    "facing=north,segment=1": {
+      "model": "nucleolab:block/flash_suite_1"
+    },
+    "facing=north,segment=10": {
+      "model": "nucleolab:block/flash_suite_10"
+    },
+    "facing=north,segment=11": {
+      "model": "nucleolab:block/flash_suite_11"
+    },
+    "facing=north,segment=12": {
+      "model": "nucleolab:block/flash_suite_12"
+    },
+    "facing=north,segment=13": {
+      "model": "nucleolab:block/flash_suite_13"
+    },
+    "facing=north,segment=14": {
+      "model": "nucleolab:block/flash_suite_14"
+    },
+    "facing=north,segment=15": {
+      "model": "nucleolab:block/flash_suite_15"
+    },
+    "facing=north,segment=16": {
+      "model": "nucleolab:block/flash_suite_16"
+    },
+    "facing=north,segment=17": {
+      "model": "nucleolab:block/flash_suite_17"
+    },
+    "facing=north,segment=18": {
+      "model": "nucleolab:block/flash_suite_18"
+    },
+    "facing=north,segment=2": {
+      "model": "nucleolab:block/flash_suite_2"
+    },
+    "facing=north,segment=3": {
+      "model": "nucleolab:block/flash_suite_3"
+    },
+    "facing=north,segment=4": {
+      "model": "nucleolab:block/flash_suite_4"
+    },
+    "facing=north,segment=5": {
+      "model": "nucleolab:block/flash_suite_5"
+    },
+    "facing=north,segment=6": {
+      "model": "nucleolab:block/flash_suite_6"
+    },
+    "facing=north,segment=7": {
+      "model": "nucleolab:block/flash_suite_7"
+    },
+    "facing=north,segment=8": {
+      "model": "nucleolab:block/flash_suite_8"
+    },
+    "facing=north,segment=9": {
+      "model": "nucleolab:block/flash_suite_9"
+    },
+    "facing=south,segment=0": {
+      "model": "nucleolab:block/flash_suite_0",
+      "y": 180
+    },
+    "facing=south,segment=1": {
+      "model": "nucleolab:block/flash_suite_1",
+      "y": 180
+    },
+    "facing=south,segment=10": {
+      "model": "nucleolab:block/flash_suite_10",
+      "y": 180
+    },
+    "facing=south,segment=11": {
+      "model": "nucleolab:block/flash_suite_11",
+      "y": 180
+    },
+    "facing=south,segment=12": {
+      "model": "nucleolab:block/flash_suite_12",
+      "y": 180
+    },
+    "facing=south,segment=13": {
+      "model": "nucleolab:block/flash_suite_13",
+      "y": 180
+    },
+    "facing=south,segment=14": {
+      "model": "nucleolab:block/flash_suite_14",
+      "y": 180
+    },
+    "facing=south,segment=15": {
+      "model": "nucleolab:block/flash_suite_15",
+      "y": 180
+    },
+    "facing=south,segment=16": {
+      "model": "nucleolab:block/flash_suite_16",
+      "y": 180
+    },
+    "facing=south,segment=17": {
+      "model": "nucleolab:block/flash_suite_17",
+      "y": 180
+    },
+    "facing=south,segment=18": {
+      "model": "nucleolab:block/flash_suite_18",
+      "y": 180
+    },
+    "facing=south,segment=2": {
+      "model": "nucleolab:block/flash_suite_2",
+      "y": 180
+    },
+    "facing=south,segment=3": {
+      "model": "nucleolab:block/flash_suite_3",
+      "y": 180
+    },
+    "facing=south,segment=4": {
+      "model": "nucleolab:block/flash_suite_4",
+      "y": 180
+    },
+    "facing=south,segment=5": {
+      "model": "nucleolab:block/flash_suite_5",
+      "y": 180
+    },
+    "facing=south,segment=6": {
+      "model": "nucleolab:block/flash_suite_6",
+      "y": 180
+    },
+    "facing=south,segment=7": {
+      "model": "nucleolab:block/flash_suite_7",
+      "y": 180
+    },
+    "facing=south,segment=8": {
+      "model": "nucleolab:block/flash_suite_8",
+      "y": 180
+    },
+    "facing=south,segment=9": {
+      "model": "nucleolab:block/flash_suite_9",
+      "y": 180
+    },
+    "facing=west,segment=0": {
+      "model": "nucleolab:block/flash_suite_0",
+      "y": 270
+    },
+    "facing=west,segment=1": {
+      "model": "nucleolab:block/flash_suite_1",
+      "y": 270
+    },
+    "facing=west,segment=10": {
+      "model": "nucleolab:block/flash_suite_10",
+      "y": 270
+    },
+    "facing=west,segment=11": {
+      "model": "nucleolab:block/flash_suite_11",
+      "y": 270
+    },
+    "facing=west,segment=12": {
+      "model": "nucleolab:block/flash_suite_12",
+      "y": 270
+    },
+    "facing=west,segment=13": {
+      "model": "nucleolab:block/flash_suite_13",
+      "y": 270
+    },
+    "facing=west,segment=14": {
+      "model": "nucleolab:block/flash_suite_14",
+      "y": 270
+    },
+    "facing=west,segment=15": {
+      "model": "nucleolab:block/flash_suite_15",
+      "y": 270
+    },
+    "facing=west,segment=16": {
+      "model": "nucleolab:block/flash_suite_16",
+      "y": 270
+    },
+    "facing=west,segment=17": {
+      "model": "nucleolab:block/flash_suite_17",
+      "y": 270
+    },
+    "facing=west,segment=18": {
+      "model": "nucleolab:block/flash_suite_18",
+      "y": 270
+    },
+    "facing=west,segment=2": {
+      "model": "nucleolab:block/flash_suite_2",
+      "y": 270
+    },
+    "facing=west,segment=3": {
+      "model": "nucleolab:block/flash_suite_3",
+      "y": 270
+    },
+    "facing=west,segment=4": {
+      "model": "nucleolab:block/flash_suite_4",
+      "y": 270
+    },
+    "facing=west,segment=5": {
+      "model": "nucleolab:block/flash_suite_5",
+      "y": 270
+    },
+    "facing=west,segment=6": {
+      "model": "nucleolab:block/flash_suite_6",
+      "y": 270
+    },
+    "facing=west,segment=7": {
+      "model": "nucleolab:block/flash_suite_7",
+      "y": 270
+    },
+    "facing=west,segment=8": {
+      "model": "nucleolab:block/flash_suite_8",
+      "y": 270
+    },
+    "facing=west,segment=9": {
+      "model": "nucleolab:block/flash_suite_9",
+      "y": 270
+    }
+  }
+}

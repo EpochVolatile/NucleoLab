@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/lawson_breakeven",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.grand_fusion_pioneer.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:fusion_facility_controller"
+    },
+    "title": {
+      "translate": "ach.nucleolab.grand_fusion_pioneer.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 350
+  }
+}

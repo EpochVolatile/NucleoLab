@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_cosmos": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_112_cosmos_antimatter_grand_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:antimatter_containment_flask"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_112_cosmos_antimatter_grand_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_cosmos"
+    ]
+  ]
+}

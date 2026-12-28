@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/standard_model_17",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.bubble_pair_spirals.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:bubble_chamber_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.bubble_pair_spirals.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

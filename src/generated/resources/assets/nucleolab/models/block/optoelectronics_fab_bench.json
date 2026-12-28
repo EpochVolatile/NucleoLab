@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/optoelectronics_fab_bench",
+  "textures": {
+    "back": "nucleolab:block/optoelectronics_fab_bench",
+    "deck": "nucleolab:block/optoelectronics_fab_bench",
+    "dial": "nucleolab:block/optoelectronics_fab_bench",
+    "particle": "nucleolab:block/optoelectronics_fab_bench"
+  }
+}

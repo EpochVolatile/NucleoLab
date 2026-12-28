@@ -1,0 +1,88 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.147'
+}
+
+group = 'com.nucleolab'
+version = mod_version
+base.archivesName = 'nucleolab'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+jar {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from('LICENSE') { into 'META-INF' }
+}
+
+repositories { mavenCentral() }
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache/**'
+}
+
+neoForge {
+    version = project.neo_version
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        data {
+            data()
+            gameDirectory = file('run-data')
+            programArguments.addAll '--mod', 'nucleolab', '--all',
+                '--output', file('src/generated/resources').absolutePath,
+                '--existing', file('src/main/resources').absolutePath
+            systemProperty 'nucleolab.templates', file('src/main/templates').absolutePath
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('run-gametest')
+        }
+        configureEach {
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'nucleolab'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+    mods {
+        nucleolab { sourceSet sourceSets.main }
+    }
+    unitTest {
+        enable()
+        testedMod = mods.nucleolab
+    }
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def metadata = [version: project.version, minecraft_version: project.minecraft_version, neo_version: project.neo_version]
+processResources {
+    inputs.properties(metadata)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand metadata
+    }
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'nucleolab.projectRoot', projectDir.absolutePath
+    inputs.dir('src/main/java')
+    inputs.dir('src/main/resources')
+    inputs.files(fileTree('src/generated/resources') { exclude '.cache/**' })
+    testLogging { events 'failed', 'skipped' }
+    afterSuite { suite, result ->
+        if (!suite.parent) {
+            println "JUnit: ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped"
+        }
+    }
+}

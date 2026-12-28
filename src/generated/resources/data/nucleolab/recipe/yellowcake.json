@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:uranium_grain"
+    },
+    {
+      "item": "nucleolab:uranium_grain"
+    },
+    {
+      "item": "nucleolab:uranium_grain"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:yellowcake"
+  }
+}

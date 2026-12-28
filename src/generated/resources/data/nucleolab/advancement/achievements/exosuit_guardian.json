@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/three_channel_shield",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.exosuit_guardian.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:exosuit_chestplate"
+    },
+    "title": {
+      "translate": "ach.nucleolab.exosuit_guardian.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

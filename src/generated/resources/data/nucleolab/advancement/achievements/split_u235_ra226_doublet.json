@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/gamma_spectroscopist",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.split_u235_ra226_doublet.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:hpge_cryostat_controller"
+    },
+    "title": {
+      "translate": "ach.nucleolab.split_u235_ra226_doublet.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

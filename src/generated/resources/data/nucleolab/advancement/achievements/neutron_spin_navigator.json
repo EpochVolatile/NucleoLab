@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/geochron_field_hammer",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.neutron_spin_navigator.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:neutron_spin_compass"
+    },
+    "title": {
+      "translate": "ach.nucleolab.neutron_spin_navigator.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 110
+  }
+}

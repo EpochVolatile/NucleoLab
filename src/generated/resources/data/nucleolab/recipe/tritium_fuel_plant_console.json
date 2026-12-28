@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:cryo_distillation_column"
+    },
+    {
+      "item": "nucleolab:li6_breeder_pebble"
+    },
+    {
+      "item": "nucleolab:tritium_blanket"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:tritium_fuel_plant_console"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "muon_overburden_scan": {
+      "trigger": "minecraft:impossible"
+    },
+    "scale_1to1_audit": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_99_field_muon_and_scale_inspector.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:muon_pocket_scanner"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_99_field_muon_and_scale_inspector.title"
+    }
+  },
+  "requirements": [
+    [
+      "muon_overburden_scan"
+    ],
+    [
+      "scale_1to1_audit"
+    ]
+  ]
+}

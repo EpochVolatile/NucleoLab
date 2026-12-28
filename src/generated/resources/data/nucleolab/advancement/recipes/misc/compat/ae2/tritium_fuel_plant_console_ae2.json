@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/ae2/tritium_fuel_plant_console_ae2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "li6": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:li6_breeder_pebble"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "li6"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/ae2/tritium_fuel_plant_console_ae2"
+    ]
+  }
+}

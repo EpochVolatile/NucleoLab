@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:fusion_facility_controller"
+    },
+    {
+      "item": "nucleolab:target_chamber_hull"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:laser_icf_controller"
+  }
+}

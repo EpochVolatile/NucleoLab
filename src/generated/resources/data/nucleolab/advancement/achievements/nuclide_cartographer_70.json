@@ -1,0 +1,39 @@
+{
+  "parent": "nucleolab:achievements/nuclide_cartographer_68",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.nuclide_cartographer_70.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "components": {
+        "nucleolab:sample": {
+          "composition": {
+            "be7": 10000.0
+          },
+          "identified": false,
+          "primary": "be7",
+          "updated": -1
+        }
+      },
+      "count": 1,
+      "id": "nucleolab:nuclide_sample"
+    },
+    "title": {
+      "translate": "ach.nucleolab.nuclide_cartographer_70.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 1600
+  }
+}

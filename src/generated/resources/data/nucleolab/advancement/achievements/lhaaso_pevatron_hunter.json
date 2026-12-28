@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/ssrf_xfel_photon_master",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.lhaaso_pevatron_hunter.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:lhaaso_scintillator_tile"
+    },
+    "title": {
+      "translate": "ach.nucleolab.lhaaso_pevatron_hunter.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 140
+  }
+}

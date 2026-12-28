@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/alara_initiate",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.three_channel_shield.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:lead_block"
+    },
+    "title": {
+      "translate": "ach.nucleolab.three_channel_shield.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

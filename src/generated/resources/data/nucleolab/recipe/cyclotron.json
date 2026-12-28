@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:electromagnet_coil"
+    },
+    {
+      "item": "nucleolab:electromagnet_coil"
+    },
+    {
+      "item": "nucleolab:energy_buffer"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "minecraft:copper_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:cyclotron"
+  }
+}

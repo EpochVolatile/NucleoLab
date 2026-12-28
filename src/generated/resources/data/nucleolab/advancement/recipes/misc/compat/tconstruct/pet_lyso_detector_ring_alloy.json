@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/tconstruct/pet_lyso_detector_ring_alloy"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "oxide": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:rare_earth_oxide"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "oxide"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/tconstruct/pet_lyso_detector_ring_alloy"
+    ]
+  }
+}

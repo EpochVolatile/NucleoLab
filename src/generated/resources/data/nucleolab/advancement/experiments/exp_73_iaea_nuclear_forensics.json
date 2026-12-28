@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "forensics_case_solved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_73_iaea_nuclear_forensics.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_forensics_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_73_iaea_nuclear_forensics.title"
+    }
+  },
+  "requirements": [
+    [
+      "forensics_case_solved"
+    ]
+  ]
+}

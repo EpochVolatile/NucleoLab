@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/three_channel_shield",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.radon_basement_detective.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:radon_mitigation_bench"
+    },
+    "title": {
+      "translate": "ach.nucleolab.radon_basement_detective.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

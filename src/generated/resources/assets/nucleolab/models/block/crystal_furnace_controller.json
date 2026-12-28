@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/crystal_furnace_controller",
+  "textures": {
+    "back": "nucleolab:block/crystal_furnace_casing",
+    "deck": "nucleolab:block/crystal_furnace_casing",
+    "dial": "nucleolab:block/crystal_furnace_controller",
+    "particle": "nucleolab:block/crystal_furnace_controller"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_05_criticality",
+  "criteria": {
+    "cool_or_peak": {
+      "trigger": "minecraft:impossible"
+    },
+    "enrich_or_peak": {
+      "trigger": "minecraft:impossible"
+    },
+    "vitrify_or_peak": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_14_xenon_and_fuel_cycle.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:spent_fuel_rack"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_14_xenon_and_fuel_cycle.title"
+    }
+  },
+  "requirements": [
+    [
+      "enrich_or_peak"
+    ],
+    [
+      "cool_or_peak"
+    ],
+    [
+      "vitrify_or_peak"
+    ]
+  ]
+}

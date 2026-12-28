@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "co2_online_refuel": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_26_magnox_agr_co2.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:fuel_column_natural_u"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_26_magnox_agr_co2.title"
+    }
+  },
+  "requirements": [
+    [
+      "co2_online_refuel"
+    ]
+  ]
+}

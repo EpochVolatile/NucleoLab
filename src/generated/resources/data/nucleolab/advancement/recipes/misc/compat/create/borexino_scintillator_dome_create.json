@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/borexino_scintillator_dome_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "lsc": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:lsc_vial"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "lsc"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/borexino_scintillator_dome_create"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "coinc_4pi": {
+      "trigger": "minecraft:impossible"
+    },
+    "tdcr_lsc": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_53_4pi_coincidence_and_tdcr.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:absolute_activity_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_53_4pi_coincidence_and_tdcr.title"
+    }
+  },
+  "requirements": [
+    [
+      "coinc_4pi"
+    ],
+    [
+      "tdcr_lsc"
+    ]
+  ]
+}

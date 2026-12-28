@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:mca_spectrometer_controller"
+    },
+    {
+      "item": "nucleolab:gas_detector_test_bench"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:clinical_calibrator_tcs_bench"
+  }
+}

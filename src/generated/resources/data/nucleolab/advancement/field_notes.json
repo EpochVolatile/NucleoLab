@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "started": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "nucleolab:textures/block/reactor_pool_wall.png",
+    "description": {
+      "translate": "guide.nucleolab.intro"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:lab_notebook"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "itemGroup.nucleolab"
+    }
+  },
+  "requirements": [
+    [
+      "started"
+    ]
+  ]
+}

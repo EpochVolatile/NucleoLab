@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/industrial_irradiator_console",
+  "textures": {
+    "back": "nucleolab:block/industrial_irradiator_console",
+    "deck": "nucleolab:block/industrial_irradiator_console",
+    "dial": "nucleolab:block/industrial_irradiator_console",
+    "particle": "nucleolab:block/industrial_irradiator_console"
+  }
+}

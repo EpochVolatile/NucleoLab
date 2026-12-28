@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/inert_gas_cylinder_pressurized"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "ice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:blue_ice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/inert_gas_cylinder_pressurized"
+    ]
+  }
+}

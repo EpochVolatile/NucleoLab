@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:green_ammonia"
+    }
+  ],
+  "result": {
+    "count": 12,
+    "id": "minecraft:bone_meal"
+  }
+}

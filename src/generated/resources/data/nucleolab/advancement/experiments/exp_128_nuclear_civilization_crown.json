@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_civ_22": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_128_nuclear_civilization_crown.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:tritium_water_tester"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_128_nuclear_civilization_crown.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_civ_22"
+    ]
+  ]
+}

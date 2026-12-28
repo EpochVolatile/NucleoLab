@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:observer"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "nucleolab:lead_glass"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:detector_chamber"
+  }
+}

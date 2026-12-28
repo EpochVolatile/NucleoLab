@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/isotope_target_station",
+  "textures": {
+    "back": "nucleolab:block/isotope_target_station",
+    "deck": "nucleolab:block/isotope_target_station",
+    "dial": "nucleolab:block/isotope_target_station",
+    "particle": "nucleolab:block/isotope_target_station"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_qbio_21": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_124_quantum_bio_grand_laureate.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:gauss_magnetometer_wand"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_124_quantum_bio_grand_laureate.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_qbio_21"
+    ]
+  ]
+}

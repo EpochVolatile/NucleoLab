@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "nucleolab:block/xenon_hall_thruster_ring"
+  }
+}

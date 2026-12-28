@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "nucleolab:block/reference_hpge",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/reference_hpge"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/reference_hpge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nucleolab:block/reference_hpge",
+      "y": 270
+    }
+  }
+}

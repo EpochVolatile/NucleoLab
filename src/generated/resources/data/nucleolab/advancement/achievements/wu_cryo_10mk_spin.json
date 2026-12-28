@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/gargamelle_neutral_current",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.wu_cryo_10mk_spin.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cmn_cryo_crystal"
+    },
+    "title": {
+      "translate": "ach.nucleolab.wu_cryo_10mk_spin.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 160
+  }
+}

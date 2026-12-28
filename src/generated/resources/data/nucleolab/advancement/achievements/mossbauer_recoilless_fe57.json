@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/four_point_five_gyr",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.mossbauer_recoilless_fe57.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:co57_mossbauer_foil"
+    },
+    "title": {
+      "translate": "ach.nucleolab.mossbauer_recoilless_fe57.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 140
+  }
+}

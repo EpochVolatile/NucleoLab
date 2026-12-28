@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/shadow_cone_assembly_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "paraffin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:paraffin_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "paraffin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/shadow_cone_assembly_create"
+    ]
+  }
+}

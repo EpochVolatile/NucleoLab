@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/hot_cell_workstation_manipulator"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "hepa": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:hepa_filter_cartridge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "hepa"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/hot_cell_workstation_manipulator"
+    ]
+  }
+}

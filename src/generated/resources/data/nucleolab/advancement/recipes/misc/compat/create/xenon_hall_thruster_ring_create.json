@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/xenon_hall_thruster_ring_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "xe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:liquid_xenon_bottle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "xe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/xenon_hall_thruster_ring_create"
+    ]
+  }
+}

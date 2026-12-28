@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "field.nucleolab.goal.nobel"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:oklo_seam"
+    },
+    "title": {
+      "translate": "field.nucleolab.nobel"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

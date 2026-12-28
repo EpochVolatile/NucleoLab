@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/control_room_console",
+  "textures": {
+    "back": "nucleolab:block/control_room_console",
+    "deck": "nucleolab:block/control_room_console",
+    "dial": "nucleolab:block/control_room_console",
+    "particle": "nucleolab:block/control_room_console"
+  }
+}

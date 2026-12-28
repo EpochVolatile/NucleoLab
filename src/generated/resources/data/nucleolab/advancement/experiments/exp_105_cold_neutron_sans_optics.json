@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "sans_cold_ni58": {
+      "trigger": "minecraft:impossible"
+    },
+    "sans_mag_spin": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_105_cold_neutron_sans_optics.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:neutron_diffractometer_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_105_cold_neutron_sans_optics.title"
+    }
+  },
+  "requirements": [
+    [
+      "sans_cold_ni58"
+    ],
+    [
+      "sans_mag_spin"
+    ]
+  ]
+}

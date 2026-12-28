@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "accel_high_flux": {
+      "trigger": "minecraft:impossible"
+    },
+    "reactor_rabbit": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_59_reactor_rabbit_and_accel_target.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:isotope_target_station"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_59_reactor_rabbit_and_accel_target.title"
+    }
+  },
+  "requirements": [
+    [
+      "reactor_rabbit"
+    ],
+    [
+      "accel_high_flux"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "nucleolab:block/village_boiler",
+  "textures": {
+    "dial": "nucleolab:block/lab_signal",
+    "shell": "nucleolab:block/climate_observatory",
+    "trim": "nucleolab:block/lab_teal"
+  }
+}

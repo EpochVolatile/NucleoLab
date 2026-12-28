@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/tconstruct/aerospace_ndt_bench_alloy"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "tmr": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:tmr_radhard_chip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "tmr"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/tconstruct/aerospace_ndt_bench_alloy"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "undulator_bragg": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_64_ssrf_undulator_bragg.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:synchrotron_light_source"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_64_ssrf_undulator_bragg.title"
+    }
+  },
+  "requirements": [
+    [
+      "undulator_bragg"
+    ]
+  ]
+}

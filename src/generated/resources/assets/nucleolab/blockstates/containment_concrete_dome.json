@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/containment_concrete_dome"
+    }
+  }
+}

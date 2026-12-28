@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "interlock_trip": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_24_rbmk_positive_void.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:moderator_graphite_column"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_24_rbmk_positive_void.title"
+    }
+  },
+  "requirements": [
+    [
+      "interlock_trip"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/cp1_historic_pile_console",
+  "textures": {
+    "back": "nucleolab:block/cp1_historic_pile_console",
+    "deck": "nucleolab:block/cp1_historic_pile_console",
+    "dial": "nucleolab:block/cp1_historic_pile_console",
+    "particle": "nucleolab:block/cp1_historic_pile_console"
+  }
+}

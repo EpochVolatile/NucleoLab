@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "hydrogen": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_23_vhtr_process_heat.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:hydrogen_cell"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_23_vhtr_process_heat.title"
+    }
+  },
+  "requirements": [
+    [
+      "hydrogen"
+    ]
+  ]
+}

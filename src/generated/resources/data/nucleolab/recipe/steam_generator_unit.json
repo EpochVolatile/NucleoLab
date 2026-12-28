@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:heat_exchanger"
+    },
+    {
+      "item": "minecraft:copper_block"
+    },
+    {
+      "item": "nucleolab:vessel_hull"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:steam_generator_unit"
+  }
+}

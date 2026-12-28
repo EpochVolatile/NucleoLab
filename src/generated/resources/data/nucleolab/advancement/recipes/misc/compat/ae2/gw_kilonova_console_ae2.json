@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/ae2/gw_kilonova_console_ae2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "ligo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:ligo_vacuum_beam_tube"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ligo"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/ae2/gw_kilonova_console_ae2"
+    ]
+  }
+}

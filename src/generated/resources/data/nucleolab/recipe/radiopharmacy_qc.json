@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:brewing_stand"
+    },
+    {
+      "item": "minecraft:cauldron"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "nucleolab:lead_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:radiopharmacy_qc"
+  }
+}

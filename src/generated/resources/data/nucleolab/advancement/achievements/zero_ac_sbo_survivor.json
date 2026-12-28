@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/monumental_pwr_engineer",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.zero_ac_sbo_survivor.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:containment_safety_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.zero_ac_sbo_survivor.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

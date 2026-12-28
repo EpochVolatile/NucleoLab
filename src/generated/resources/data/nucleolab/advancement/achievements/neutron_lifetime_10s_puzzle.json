@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/ucn_bottle_877s",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.neutron_lifetime_10s_puzzle.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ucn_magnetic_trap_coil"
+    },
+    "title": {
+      "translate": "ach.nucleolab.neutron_lifetime_10s_puzzle.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 380
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:inert_gas_cylinder"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "nucleolab:borax_ore"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "nucleolab:halogen_quench_gas"
+  }
+}

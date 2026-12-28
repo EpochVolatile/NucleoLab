@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/area_radiation_monitor",
+  "textures": {
+    "back": "nucleolab:block/area_radiation_monitor",
+    "deck": "nucleolab:block/area_radiation_monitor",
+    "dial": "nucleolab:block/area_radiation_monitor",
+    "particle": "nucleolab:block/area_radiation_monitor"
+  }
+}

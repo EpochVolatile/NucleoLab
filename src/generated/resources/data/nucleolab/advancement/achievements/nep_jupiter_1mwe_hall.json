@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/mars_in_115_days",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.nep_jupiter_1mwe_hall.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nep_thruster_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.nep_jupiter_1mwe_hall.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 260
+  }
+}

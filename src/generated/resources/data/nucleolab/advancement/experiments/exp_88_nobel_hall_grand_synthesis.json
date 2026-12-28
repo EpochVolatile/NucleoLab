@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "nobel_triad_complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_88_nobel_hall_grand_synthesis.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:blueprint_scale_inspector"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_88_nobel_hall_grand_synthesis.title"
+    }
+  },
+  "requirements": [
+    [
+      "nobel_triad_complete"
+    ]
+  ]
+}

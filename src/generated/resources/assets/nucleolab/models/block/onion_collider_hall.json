@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/onion_collider_hall",
+  "textures": {
+    "back": "nucleolab:block/onion_collider_hall",
+    "deck": "nucleolab:block/onion_collider_hall",
+    "dial": "nucleolab:block/onion_collider_hall",
+    "particle": "nucleolab:block/onion_collider_hall"
+  }
+}

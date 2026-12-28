@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "pevatron_gamma": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_68_lhaaso_pev_cosmic_array.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:lhaaso_scintillator_tile"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_68_lhaaso_pev_cosmic_array.title"
+    }
+  },
+  "requirements": [
+    [
+      "pevatron_gamma"
+    ]
+  ]
+}

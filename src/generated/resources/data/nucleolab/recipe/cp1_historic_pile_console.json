@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:cp1_graphite_brick"
+    },
+    {
+      "item": "nucleolab:pool_reactor_controller"
+    },
+    {
+      "item": "minecraft:iron_axe"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:cp1_historic_pile_console"
+  }
+}

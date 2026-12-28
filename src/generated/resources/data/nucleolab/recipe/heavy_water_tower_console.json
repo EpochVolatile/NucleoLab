@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:girdler_sulfide_column"
+    },
+    {
+      "item": "nucleolab:deuterated_water_ampoule"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:heavy_water_tower_console"
+  }
+}

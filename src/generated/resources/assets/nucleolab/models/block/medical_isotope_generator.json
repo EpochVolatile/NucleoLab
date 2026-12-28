@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/medical_isotope_generator",
+  "textures": {
+    "back": "nucleolab:block/medical_isotope_generator",
+    "deck": "nucleolab:block/medical_isotope_generator_top",
+    "dial": "nucleolab:block/medical_isotope_generator",
+    "particle": "nucleolab:block/medical_isotope_generator"
+  }
+}

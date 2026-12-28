@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:heavy_concrete"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "nucleolab:lead_block"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "nucleolab:salt_drain_tank"
+  }
+}

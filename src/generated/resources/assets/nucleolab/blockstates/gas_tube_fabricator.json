@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "installation=compact": {
+      "model": "nucleolab:block/gas_tube_fabricator"
+    },
+    "installation=east": {
+      "model": "nucleolab:instrument/cell/gas_tube_fabricator_1_0_0",
+      "y": 90
+    },
+    "installation=north": {
+      "model": "nucleolab:instrument/cell/gas_tube_fabricator_1_0_0"
+    },
+    "installation=south": {
+      "model": "nucleolab:instrument/cell/gas_tube_fabricator_1_0_0",
+      "y": 180
+    },
+    "installation=west": {
+      "model": "nucleolab:instrument/cell/gas_tube_fabricator_1_0_0",
+      "y": 270
+    }
+  }
+}

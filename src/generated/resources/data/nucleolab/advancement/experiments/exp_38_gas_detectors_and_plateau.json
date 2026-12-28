@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "gm_plateau": {
+      "trigger": "minecraft:impossible"
+    },
+    "ion_chamber": {
+      "trigger": "minecraft:impossible"
+    },
+    "proportional": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_38_gas_detectors_and_plateau.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:gas_detector_test_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_38_gas_detectors_and_plateau.title"
+    }
+  },
+  "requirements": [
+    [
+      "ion_chamber"
+    ],
+    [
+      "proportional"
+    ],
+    [
+      "gm_plateau"
+    ]
+  ]
+}

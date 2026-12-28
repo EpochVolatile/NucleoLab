@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/gamma_irradiator",
+  "textures": {
+    "back": "nucleolab:block/gamma_irradiator",
+    "deck": "nucleolab:block/gamma_irradiator",
+    "dial": "nucleolab:block/gamma_irradiator",
+    "particle": "nucleolab:block/gamma_irradiator"
+  }
+}

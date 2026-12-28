@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/manganese_bath_tank_pump"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "mnso4": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:mnso4_bath_solution"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "mnso4"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/manganese_bath_tank_pump"
+    ]
+  }
+}

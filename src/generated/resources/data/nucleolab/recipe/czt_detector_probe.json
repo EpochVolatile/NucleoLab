@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:rare_earth_oxide"
+    },
+    {
+      "item": "nucleolab:charge_sensitive_preamp"
+    },
+    {
+      "item": "nucleolab:gold_evaporation_target"
+    },
+    {
+      "item": "nucleolab:ceramic_feedthrough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:czt_detector_probe"
+  }
+}

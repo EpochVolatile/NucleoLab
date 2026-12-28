@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/cp1_graphite_brick"
+    }
+  }
+}

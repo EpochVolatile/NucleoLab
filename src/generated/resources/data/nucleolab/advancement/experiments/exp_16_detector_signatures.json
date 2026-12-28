@@ -1,0 +1,44 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "ecal": {
+      "trigger": "minecraft:impossible"
+    },
+    "jet": {
+      "trigger": "minecraft:impossible"
+    },
+    "missing": {
+      "trigger": "minecraft:impossible"
+    },
+    "track": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_16_detector_signatures.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:collider_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_16_detector_signatures.title"
+    }
+  },
+  "requirements": [
+    [
+      "track"
+    ],
+    [
+      "ecal"
+    ],
+    [
+      "jet"
+    ],
+    [
+      "missing"
+    ]
+  ]
+}

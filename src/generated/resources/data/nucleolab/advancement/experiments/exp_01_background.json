@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "measured": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_01_background.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:geiger_counter"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_01_background.title"
+    }
+  },
+  "requirements": [
+    [
+      "measured"
+    ]
+  ]
+}

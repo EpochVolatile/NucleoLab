@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:lead_glass"
+    },
+    {
+      "item": "nucleolab:lead_block"
+    },
+    {
+      "item": "nucleolab:hepa_filter_cartridge"
+    },
+    {
+      "item": "minecraft:piston"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:hot_cell_workstation"
+  }
+}

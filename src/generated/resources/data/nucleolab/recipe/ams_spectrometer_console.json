@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:ams_magnet_yoke"
+    },
+    {
+      "item": "nucleolab:tandem_linac_injector"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:ams_spectrometer_console"
+  }
+}

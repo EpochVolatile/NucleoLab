@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/cp1_agot_pure_graphite",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.cp1_first_chain_reaction.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:cp1_historic_pile_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.cp1_first_chain_reaction.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 350
+  }
+}

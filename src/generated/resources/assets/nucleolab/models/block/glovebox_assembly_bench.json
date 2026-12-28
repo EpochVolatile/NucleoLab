@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/glovebox_assembly_bench",
+  "textures": {
+    "back": "nucleolab:block/glovebox_assembly_bench",
+    "deck": "nucleolab:block/glovebox_assembly_bench",
+    "dial": "nucleolab:block/glovebox_assembly_bench",
+    "particle": "nucleolab:block/glovebox_assembly_bench"
+  }
+}

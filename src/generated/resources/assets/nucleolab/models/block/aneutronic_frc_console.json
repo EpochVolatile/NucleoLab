@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/aneutronic_frc_console",
+  "textures": {
+    "back": "nucleolab:block/aneutronic_frc_console",
+    "deck": "nucleolab:block/aneutronic_frc_console",
+    "dial": "nucleolab:block/aneutronic_frc_console",
+    "particle": "nucleolab:block/aneutronic_frc_console"
+  }
+}

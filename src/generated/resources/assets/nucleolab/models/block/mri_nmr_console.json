@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/mri_nmr_console",
+  "textures": {
+    "back": "nucleolab:block/mri_nmr_console",
+    "deck": "nucleolab:block/mri_nmr_console",
+    "dial": "nucleolab:block/mri_nmr_console",
+    "particle": "nucleolab:block/mri_nmr_console"
+  }
+}

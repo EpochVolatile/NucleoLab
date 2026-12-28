@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:borexino_scintillator_dome"
+    },
+    {
+      "item": "nucleolab:solar_neutrino_observatory"
+    },
+    {
+      "item": "minecraft:glowstone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:solar_core_console"
+  }
+}

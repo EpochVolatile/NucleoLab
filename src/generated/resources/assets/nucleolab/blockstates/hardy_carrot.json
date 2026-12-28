@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "nucleolab:block/hardy_carrot_0"
+    },
+    "age=1": {
+      "model": "nucleolab:block/hardy_carrot_0"
+    },
+    "age=2": {
+      "model": "nucleolab:block/hardy_carrot_0"
+    },
+    "age=3": {
+      "model": "nucleolab:block/hardy_carrot_1"
+    },
+    "age=4": {
+      "model": "nucleolab:block/hardy_carrot_1"
+    },
+    "age=5": {
+      "model": "nucleolab:block/hardy_carrot_2"
+    },
+    "age=6": {
+      "model": "nucleolab:block/hardy_carrot_2"
+    },
+    "age=7": {
+      "model": "nucleolab:block/hardy_carrot_3"
+    }
+  }
+}

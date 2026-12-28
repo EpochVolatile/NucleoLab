@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/pet_ct_tof_radiologist",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.spect_vs_pet_sensitivity.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:pet_lyso_detector_ring"
+    },
+    "title": {
+      "translate": "ach.nucleolab.spect_vs_pet_sensitivity.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

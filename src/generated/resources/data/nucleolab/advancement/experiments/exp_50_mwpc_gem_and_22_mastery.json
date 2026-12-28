@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_five_families": {
+      "trigger": "minecraft:impossible"
+    },
+    "gem_or_mwpc_2d": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_50_mwpc_gem_and_22_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:beam_profiler_2d"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_50_mwpc_gem_and_22_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "gem_or_mwpc_2d"
+    ],
+    [
+      "all_five_families"
+    ]
+  ]
+}

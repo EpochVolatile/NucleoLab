@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/med_desalination_evaporator_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "water": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:water_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "water"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/med_desalination_evaporator_create"
+    ]
+  }
+}

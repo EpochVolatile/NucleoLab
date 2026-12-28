@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:rail"
+    },
+    {
+      "tag": "c:ingots/brass"
+    },
+    {
+      "item": "nucleolab:iso_water_phantom"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:iso_dosimetry_rail"
+  }
+}

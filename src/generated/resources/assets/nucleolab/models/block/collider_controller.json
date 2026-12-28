@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/collider_controller",
+  "textures": {
+    "back": "nucleolab:block/beam_pipe",
+    "deck": "nucleolab:block/beam_pipe_top",
+    "dial": "nucleolab:block/collider_controller",
+    "particle": "nucleolab:block/collider_controller"
+  }
+}

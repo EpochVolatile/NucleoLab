@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/metrology_characterization_bench",
+  "textures": {
+    "back": "nucleolab:block/metrology_characterization_bench",
+    "deck": "nucleolab:block/metrology_characterization_bench",
+    "dial": "nucleolab:block/metrology_characterization_bench",
+    "particle": "nucleolab:block/metrology_characterization_bench"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "climate.nucleolab.goal.graphite"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_graphite"
+    },
+    "title": {
+      "translate": "climate.nucleolab.ach.graphite"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

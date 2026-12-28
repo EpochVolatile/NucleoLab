@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/mossbauer_gravity_tower",
+  "textures": {
+    "back": "nucleolab:block/mossbauer_gravity_tower",
+    "deck": "nucleolab:block/mossbauer_gravity_tower",
+    "dial": "nucleolab:block/mossbauer_gravity_tower",
+    "particle": "nucleolab:block/mossbauer_gravity_tower"
+  }
+}

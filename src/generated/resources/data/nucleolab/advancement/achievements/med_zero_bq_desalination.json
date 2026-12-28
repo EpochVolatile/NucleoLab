@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/monumental_pwr_engineer",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.med_zero_bq_desalination.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_cogeneration_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.med_zero_bq_desalination.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 260
+  }
+}

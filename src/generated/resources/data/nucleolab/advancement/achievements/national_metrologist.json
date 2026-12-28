@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/gamma_spectroscopist",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.national_metrologist.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:calibration_certificate"
+    },
+    "title": {
+      "translate": "ach.nucleolab.national_metrologist.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

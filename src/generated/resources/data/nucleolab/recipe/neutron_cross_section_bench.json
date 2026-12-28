@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:neutron_detector_bench"
+    },
+    {
+      "item": "nucleolab:graphite_moderator"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "nucleolab:uraninite_ore"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:neutron_cross_section_bench"
+  }
+}

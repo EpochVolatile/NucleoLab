@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/absolute_activity_bench",
+  "textures": {
+    "back": "nucleolab:block/absolute_activity_bench",
+    "deck": "nucleolab:block/absolute_activity_bench",
+    "dial": "nucleolab:block/absolute_activity_bench",
+    "particle": "nucleolab:block/absolute_activity_bench"
+  }
+}

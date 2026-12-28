@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:minor_actinide_target"
+    },
+    {
+      "item": "nucleolab:srf_cryomodule_block"
+    },
+    {
+      "item": "nucleolab:spallation_neutron_source"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:ads_transmutation_console"
+  }
+}

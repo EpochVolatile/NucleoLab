@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:neutron_detector_bench"
+    },
+    {
+      "item": "nucleolab:shadow_cone_assembly"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    },
+    {
+      "item": "nucleolab:graphite_moderator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:neutron_calibration_hall_bench"
+  }
+}

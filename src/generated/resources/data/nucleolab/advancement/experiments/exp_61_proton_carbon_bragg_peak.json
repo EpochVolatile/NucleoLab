@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "bragg_zero_exit": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_61_proton_carbon_bragg_peak.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:radiotherapy_gantry_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_61_proton_carbon_bragg_peak.title"
+    }
+  },
+  "requirements": [
+    [
+      "bragg_zero_exit"
+    ]
+  ]
+}

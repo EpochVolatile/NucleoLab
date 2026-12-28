@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/hpge_cryostat_controller",
+  "textures": {
+    "back": "nucleolab:block/mca_lead_castle",
+    "deck": "nucleolab:block/mca_lead_castle",
+    "dial": "nucleolab:block/hpge_cryostat_controller",
+    "particle": "nucleolab:block/hpge_cryostat_controller"
+  }
+}

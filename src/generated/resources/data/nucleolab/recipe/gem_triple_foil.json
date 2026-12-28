@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    },
+    {
+      "item": "nucleolab:mica_entrance_window"
+    },
+    {
+      "item": "nucleolab:p10_gas_cylinder"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:gem_triple_foil"
+  }
+}

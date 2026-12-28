@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_18_pwr_secondary_loop",
+  "criteria": {
+    "n16_turbine": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_19_bwr_direct_cycle.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:turbine_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_19_bwr_direct_cycle.title"
+    }
+  },
+  "requirements": [
+    [
+      "n16_turbine"
+    ]
+  ]
+}

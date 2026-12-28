@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:liquid_xenon_bottle"
+    },
+    {
+      "item": "nucleolab:lsc_vial"
+    },
+    {
+      "item": "nucleolab:heavy_concrete"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:deep_underground_lab"
+  }
+}

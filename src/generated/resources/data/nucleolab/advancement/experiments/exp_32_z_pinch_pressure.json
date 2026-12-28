@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_28_grand_tokamak",
+  "criteria": {
+    "megabar_pinch": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_32_z_pinch_pressure.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:z_pinch_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_32_z_pinch_pressure.title"
+    }
+  },
+  "requirements": [
+    [
+      "megabar_pinch"
+    ]
+  ]
+}

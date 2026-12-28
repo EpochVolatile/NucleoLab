@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/neutron_supermirror_guide_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "ni58": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:ni58_supermirror_wafer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ni58"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/neutron_supermirror_guide_create"
+    ]
+  }
+}

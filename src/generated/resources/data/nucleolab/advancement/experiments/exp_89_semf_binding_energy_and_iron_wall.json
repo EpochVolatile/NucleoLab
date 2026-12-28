@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "fusion_or_fission": {
+      "trigger": "minecraft:impossible"
+    },
+    "iron_wall_fe56": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_89_semf_binding_energy_and_iron_wall.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:binding_energy_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_89_semf_binding_energy_and_iron_wall.title"
+    }
+  },
+  "requirements": [
+    [
+      "fusion_or_fission"
+    ],
+    [
+      "iron_wall_fe56"
+    ]
+  ]
+}

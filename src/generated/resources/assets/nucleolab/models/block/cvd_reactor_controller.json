@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/cvd_reactor_controller",
+  "textures": {
+    "back": "nucleolab:block/cvd_chamber_casing",
+    "deck": "nucleolab:block/cvd_chamber_casing",
+    "dial": "nucleolab:block/cvd_reactor_controller",
+    "particle": "nucleolab:block/cvd_reactor_controller"
+  }
+}

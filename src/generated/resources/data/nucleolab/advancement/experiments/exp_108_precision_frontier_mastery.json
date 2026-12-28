@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_precision": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_108_precision_frontier_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:neutron_spin_compass"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_108_precision_frontier_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_precision"
+    ]
+  ]
+}

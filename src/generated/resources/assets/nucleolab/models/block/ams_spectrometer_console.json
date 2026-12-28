@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/ams_spectrometer_console",
+  "textures": {
+    "back": "nucleolab:block/ams_spectrometer_console",
+    "deck": "nucleolab:block/ams_spectrometer_console",
+    "dial": "nucleolab:block/ams_spectrometer_console",
+    "particle": "nucleolab:block/ams_spectrometer_console"
+  }
+}

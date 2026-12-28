@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:heavy_water_d2o_drum"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "item": "nucleolab:pmt_array_wall"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:solar_neutrino_observatory"
+  }
+}

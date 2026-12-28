@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/nucleolab_academician_80",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.grand_laureate_84.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:operator_license_badge"
+    },
+    "title": {
+      "translate": "ach.nucleolab.grand_laureate_84.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 1500
+  }
+}

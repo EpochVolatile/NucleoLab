@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "nucleolab:block/nuclear_trophy_pedestal_top",
+    "side": "nucleolab:block/nuclear_trophy_pedestal",
+    "top": "nucleolab:block/nuclear_trophy_pedestal_top"
+  }
+}

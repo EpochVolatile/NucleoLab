@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/oklo_sandstone_matrix_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "oklo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:gabon_uraninite_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "oklo"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/oklo_sandstone_matrix_create"
+    ]
+  }
+}

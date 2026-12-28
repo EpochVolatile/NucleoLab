@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:calibration_source_alpha"
+    },
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "item": "nucleolab:lead_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:ambe_neutron_source"
+  }
+}

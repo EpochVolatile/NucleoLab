@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:penning_electrode_ring"
+    },
+    {
+      "item": "nucleolab:solenoid_cryostat_ring"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:penning_trap_spectrometer"
+  }
+}

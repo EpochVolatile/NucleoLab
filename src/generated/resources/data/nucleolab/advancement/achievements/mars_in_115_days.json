@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/lawson_breakeven",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.mars_in_115_days.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_rocket_test_stand"
+    },
+    "title": {
+      "translate": "ach.nucleolab.mars_in_115_days.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

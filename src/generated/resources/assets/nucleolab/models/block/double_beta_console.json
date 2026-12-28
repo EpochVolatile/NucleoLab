@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/double_beta_console",
+  "textures": {
+    "back": "nucleolab:block/double_beta_console",
+    "deck": "nucleolab:block/double_beta_console",
+    "dial": "nucleolab:block/double_beta_console",
+    "particle": "nucleolab:block/double_beta_console"
+  }
+}

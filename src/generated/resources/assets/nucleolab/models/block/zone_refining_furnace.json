@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/zone_refining_furnace",
+  "textures": {
+    "back": "nucleolab:block/zone_refining_furnace",
+    "deck": "nucleolab:block/zone_refining_furnace",
+    "dial": "nucleolab:block/zone_refining_furnace",
+    "particle": "nucleolab:block/zone_refining_furnace"
+  }
+}

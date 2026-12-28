@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:nuclear_graphite"
+    },
+    {
+      "item": "nucleolab:enriched_uranium_pellet"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "result": {
+    "count": 6,
+    "id": "nucleolab:fuel_column_triso"
+  }
+}

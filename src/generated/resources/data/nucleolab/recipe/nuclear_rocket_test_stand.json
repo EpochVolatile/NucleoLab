@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:carbide_ntr_fuel_rod"
+    },
+    {
+      "item": "nucleolab:liquid_hydrogen_tank"
+    },
+    {
+      "item": "nucleolab:ntr_graphite_nozzle"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:nuclear_rocket_test_stand"
+  }
+}

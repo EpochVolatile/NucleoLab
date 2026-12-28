@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/fuel_cascade_purex_bench",
+  "textures": {
+    "back": "nucleolab:block/fuel_cascade_purex_bench",
+    "deck": "nucleolab:block/fuel_cascade_purex_bench",
+    "dial": "nucleolab:block/fuel_cascade_purex_bench",
+    "particle": "nucleolab:block/fuel_cascade_purex_bench"
+  }
+}

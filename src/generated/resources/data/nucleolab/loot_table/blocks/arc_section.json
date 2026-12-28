@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "functions": [
+    {
+      "block": "nucleolab:arc_section",
+      "function": "minecraft:copy_state",
+      "properties": [
+        "sector",
+        "facing"
+      ]
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "nucleolab:arc_section"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "nucleolab:blocks/arc_section"
+}

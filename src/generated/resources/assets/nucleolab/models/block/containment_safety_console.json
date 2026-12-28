@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/containment_safety_console",
+  "textures": {
+    "back": "nucleolab:block/containment_safety_console",
+    "deck": "nucleolab:block/containment_safety_console",
+    "dial": "nucleolab:block/containment_safety_console",
+    "particle": "nucleolab:block/containment_safety_console"
+  }
+}

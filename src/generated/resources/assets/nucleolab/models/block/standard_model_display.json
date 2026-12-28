@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "nucleolab:block/standard_model_display_top",
+    "side": "nucleolab:block/standard_model_display",
+    "top": "nucleolab:block/standard_model_display_top"
+  }
+}

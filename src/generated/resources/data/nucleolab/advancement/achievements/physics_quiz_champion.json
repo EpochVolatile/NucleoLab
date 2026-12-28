@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/four_point_five_gyr",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.physics_quiz_champion.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_quiz_terminal"
+    },
+    "title": {
+      "translate": "ach.nucleolab.physics_quiz_champion.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

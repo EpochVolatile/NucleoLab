@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/li6_tritium_breeder",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.cryo_24k_distillation.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:tritium_fuel_plant_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.cryo_24k_distillation.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

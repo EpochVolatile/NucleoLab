@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/msr_chemistry_console",
+  "textures": {
+    "back": "nucleolab:block/msr_chemistry_console",
+    "deck": "nucleolab:block/msr_chemistry_console",
+    "dial": "nucleolab:block/msr_chemistry_console",
+    "particle": "nucleolab:block/msr_chemistry_console"
+  }
+}

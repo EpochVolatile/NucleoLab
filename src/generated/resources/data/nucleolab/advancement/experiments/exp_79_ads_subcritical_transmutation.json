@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "ads_minor_actinide": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_79_ads_subcritical_transmutation.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ads_transmutation_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_79_ads_subcritical_transmutation.title"
+    }
+  },
+  "requirements": [
+    [
+      "ads_minor_actinide"
+    ]
+  ]
+}

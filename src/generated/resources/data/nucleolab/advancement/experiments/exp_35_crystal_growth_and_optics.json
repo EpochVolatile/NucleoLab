@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "assembled": {
+      "trigger": "minecraft:impossible"
+    },
+    "grown": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_35_crystal_growth_and_optics.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:crystal_furnace_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_35_crystal_growth_and_optics.title"
+    }
+  },
+  "requirements": [
+    [
+      "grown"
+    ],
+    [
+      "assembled"
+    ]
+  ]
+}

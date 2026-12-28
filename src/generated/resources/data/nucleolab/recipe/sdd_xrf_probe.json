@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:high_resistivity_silicon_wafer"
+    },
+    {
+      "item": "nucleolab:sio2_passivation_film"
+    },
+    {
+      "item": "nucleolab:charge_sensitive_preamp"
+    },
+    {
+      "item": "minecraft:blue_ice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:sdd_xrf_probe"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "coil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:electromagnet_coil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/create/antiproton_decelerator_ring_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "coil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/create/antiproton_decelerator_ring_create"
+    ]
+  }
+}

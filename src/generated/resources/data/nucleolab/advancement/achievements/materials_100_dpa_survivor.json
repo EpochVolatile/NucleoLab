@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/closed_cycle_purex",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.materials_100_dpa_survivor.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:materials_pie_hotcell"
+    },
+    "title": {
+      "translate": "ach.nucleolab.materials_100_dpa_survivor.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 140
+  }
+}

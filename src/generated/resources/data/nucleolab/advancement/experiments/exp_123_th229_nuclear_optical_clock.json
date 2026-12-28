@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "sub_mm_gravity": {
+      "trigger": "minecraft:impossible"
+    },
+    "th229_vuv_lock": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_123_th229_nuclear_optical_clock.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_clock_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_123_th229_nuclear_optical_clock.title"
+    }
+  },
+  "requirements": [
+    [
+      "th229_vuv_lock"
+    ],
+    [
+      "sub_mm_gravity"
+    ]
+  ]
+}

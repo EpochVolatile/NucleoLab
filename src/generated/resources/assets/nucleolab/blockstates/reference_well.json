@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "nucleolab:block/reference_well",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/reference_well"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/reference_well",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nucleolab:block/reference_well",
+      "y": 270
+    }
+  }
+}

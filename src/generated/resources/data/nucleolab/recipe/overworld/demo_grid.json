@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:heps_dipole"
+    },
+    {
+      "item": "nucleolab:heps_dipole"
+    },
+    {
+      "item": "nucleolab:lithium6_blanket"
+    },
+    {
+      "item": "nucleolab:rare_core"
+    },
+    {
+      "item": "nucleolab:zircon_cladding"
+    },
+    {
+      "item": "nucleolab:hts_rebco_coil"
+    },
+    {
+      "item": "minecraft:diamond_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:demo_grid"
+  }
+}

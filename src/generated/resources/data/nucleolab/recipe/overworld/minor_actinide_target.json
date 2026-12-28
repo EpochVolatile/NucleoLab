@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:uraninite_ore"
+    },
+    {
+      "item": "nucleolab:lead_block"
+    },
+    {
+      "item": "nucleolab:rare_earth"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "nucleolab:minor_actinide_target"
+  }
+}

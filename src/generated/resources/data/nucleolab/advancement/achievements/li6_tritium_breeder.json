@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/grand_fusion_pioneer",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.li6_tritium_breeder.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:li6_breeder_pebble"
+    },
+    "title": {
+      "translate": "ach.nucleolab.li6_tritium_breeder.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 160
+  }
+}

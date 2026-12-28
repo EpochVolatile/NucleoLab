@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "auto_crdm_pid": {
+      "trigger": "minecraft:impossible"
+    },
+    "rps_1of3_no_scram": {
+      "trigger": "minecraft:impossible"
+    },
+    "rps_2of3_scram": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_45_rps_2of3_and_pid_control.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:rps_voting_cabinet"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_45_rps_2of3_and_pid_control.title"
+    }
+  },
+  "requirements": [
+    [
+      "rps_1of3_no_scram"
+    ],
+    [
+      "rps_2of3_scram"
+    ],
+    [
+      "auto_crdm_pid"
+    ]
+  ]
+}

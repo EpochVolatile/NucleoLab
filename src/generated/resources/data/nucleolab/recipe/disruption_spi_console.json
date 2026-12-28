@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:shattered_pellet_gun_wall"
+    },
+    {
+      "item": "nucleolab:divertor_plasma_console"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:disruption_spi_console"
+  }
+}

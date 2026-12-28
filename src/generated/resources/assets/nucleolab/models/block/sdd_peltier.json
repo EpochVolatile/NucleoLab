@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/sdd_peltier",
+  "textures": {
+    "back": "nucleolab:block/modern_spectrometer_bench",
+    "deck": "nucleolab:block/modern_spectrometer_bench",
+    "dial": "nucleolab:block/modern_spectrometer_bench",
+    "particle": "nucleolab:block/modern_spectrometer_bench"
+  }
+}

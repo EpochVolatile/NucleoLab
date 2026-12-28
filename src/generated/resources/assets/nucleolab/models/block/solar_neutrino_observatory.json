@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/solar_neutrino_observatory",
+  "textures": {
+    "back": "nucleolab:block/solar_neutrino_observatory",
+    "deck": "nucleolab:block/solar_neutrino_observatory",
+    "dial": "nucleolab:block/solar_neutrino_observatory",
+    "particle": "nucleolab:block/solar_neutrino_observatory"
+  }
+}

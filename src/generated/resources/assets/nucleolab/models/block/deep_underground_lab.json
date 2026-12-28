@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/deep_underground_lab",
+  "textures": {
+    "back": "nucleolab:block/deep_underground_lab",
+    "deck": "nucleolab:block/deep_underground_lab",
+    "dial": "nucleolab:block/deep_underground_lab",
+    "particle": "nucleolab:block/deep_underground_lab"
+  }
+}

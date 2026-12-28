@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/legend_ge76_majorana",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.cdex_lar_psd_zero_bg.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:enriched_ge76_boule"
+    },
+    "title": {
+      "translate": "ach.nucleolab.cdex_lar_psd_zero_bg.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 260
+  }
+}

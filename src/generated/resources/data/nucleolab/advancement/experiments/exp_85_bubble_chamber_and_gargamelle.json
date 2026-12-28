@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "gargamelle_nc": {
+      "trigger": "minecraft:impossible"
+    },
+    "pair_or_vee": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_85_bubble_chamber_and_gargamelle.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:bubble_chamber_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_85_bubble_chamber_and_gargamelle.title"
+    }
+  },
+  "requirements": [
+    [
+      "pair_or_vee"
+    ],
+    [
+      "gargamelle_nc"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "oklo_1_7ga": {
+      "trigger": "minecraft:impossible"
+    },
+    "oklo_geyser_clay": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_101_oklo_natural_reactor.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:oklo_natural_reactor_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_101_oklo_natural_reactor.title"
+    }
+  },
+  "requirements": [
+    [
+      "oklo_1_7ga"
+    ],
+    [
+      "oklo_geyser_clay"
+    ]
+  ]
+}

@@ -1,0 +1,101 @@
+package com.nucleolab.power;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.EnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+
+public final class SteamTurbineBlock extends com.nucleolab.machine.EquipmentBlock implements EntityBlock {
+    public SteamTurbineBlock() { super("steam_turbine", Properties.ofFullCopy(Blocks.IRON_BLOCK)); }
+
+    @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new Entity(pos, state); }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide || type != PowerContent.TURBINE_ENTITY.get()) return null;
+        return (world, pos, block, entity) -> ((Entity) entity).push();
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof Entity be) {
+            player.displayClientMessage(Component.translatable("power.nucleolab.stored",
+                    be.output().getEnergyStored(), be.output().getMaxEnergyStored()), true);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    public static final class Entity extends BlockEntity {
+        private final Generator output = new Generator();
+
+        public Entity(BlockPos pos, BlockState state) { super(PowerContent.TURBINE_ENTITY.get(), pos, state); }
+
+        public IEnergyStorage output() { return output; }
+        int space() { return output.getMaxEnergyStored() - output.getEnergyStored(); }
+        int generate(int amount) {
+            if(!(level instanceof net.minecraft.server.level.ServerLevel s))return output.generate(amount);
+            int spare=com.nucleolab.climate.CleanGrid.dispatch(s,worldPosition,amount);
+            int n=amount-spare+output.generate(spare);
+            if(n>0)com.nucleolab.climate.ClimateData.get(s).power(n,true);
+            return n;
+        }
+
+        private void push() {
+            if (level == null || output.getEnergyStored() == 0) return;
+            int budget = output.extractEnergy(512, true);
+            for (Direction dir : Direction.values()) {
+                if (budget == 0) break;
+                BlockPos next = worldPosition.relative(dir);
+                if (!level.isLoaded(next)) continue;
+                var receiver = level.getCapability(Capabilities.EnergyStorage.BLOCK, next, dir.getOpposite());
+                if (receiver == null || !receiver.canReceive()) continue;
+                int accepted = receiver.receiveEnergy(budget, false);
+                budget -= output.extractEnergy(accepted, false);
+            }
+        }
+
+        private final class Generator extends EnergyStorage {
+            Generator() { super(120000, 0, 512); }
+
+            int generate(int amount) {
+                int accepted = Math.clamp(amount, 0, capacity - energy);
+                if (accepted > 0) {
+                    energy += accepted;
+                    setChanged();
+                }
+                return accepted;
+            }
+
+            @Override public int extractEnergy(int amount, boolean simulate) {
+                int extracted = super.extractEnergy(amount, simulate);
+                if (!simulate && extracted > 0) setChanged();
+                return extracted;
+            }
+        }
+
+        @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+            super.loadAdditional(tag, lookup);
+            if (tag.contains("energy")) output.deserializeNBT(lookup, tag.get("energy"));
+        }
+
+        @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+            super.saveAdditional(tag, lookup);
+            tag.put("energy", output.serializeNBT(lookup));
+        }
+    }
+}

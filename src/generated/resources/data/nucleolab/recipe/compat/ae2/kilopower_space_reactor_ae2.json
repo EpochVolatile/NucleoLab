@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:carbide_ntr_fuel_rod"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "item": "nucleolab:space_radiator_panel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:kilopower_space_reactor"
+  }
+}

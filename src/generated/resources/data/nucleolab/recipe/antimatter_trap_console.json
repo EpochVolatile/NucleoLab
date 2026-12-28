@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:antiproton_decelerator_ring"
+    },
+    {
+      "item": "nucleolab:penning_trap_spectrometer"
+    },
+    {
+      "item": "minecraft:blue_ice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:antimatter_trap_console"
+  }
+}

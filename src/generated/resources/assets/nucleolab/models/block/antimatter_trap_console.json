@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/antimatter_trap_console",
+  "textures": {
+    "back": "nucleolab:block/antimatter_trap_console",
+    "deck": "nucleolab:block/antimatter_trap_console",
+    "dial": "nucleolab:block/antimatter_trap_console",
+    "particle": "nucleolab:block/antimatter_trap_console"
+  }
+}

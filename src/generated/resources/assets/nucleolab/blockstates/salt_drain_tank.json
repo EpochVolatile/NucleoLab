@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/salt_drain_tank"
+    }
+  }
+}

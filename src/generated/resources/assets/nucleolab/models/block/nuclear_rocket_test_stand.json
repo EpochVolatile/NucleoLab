@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/nuclear_rocket_test_stand",
+  "textures": {
+    "back": "nucleolab:block/nuclear_rocket_test_stand",
+    "deck": "nucleolab:block/nuclear_rocket_test_stand",
+    "dial": "nucleolab:block/nuclear_rocket_test_stand",
+    "particle": "nucleolab:block/nuclear_rocket_test_stand"
+  }
+}

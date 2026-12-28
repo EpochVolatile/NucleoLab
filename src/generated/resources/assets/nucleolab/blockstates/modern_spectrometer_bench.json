@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "head=0,installation=compact": {
+      "model": "nucleolab:block/modern_spectrometer_bench"
+    },
+    "head=0,installation=east": {
+      "model": "nucleolab:instrument/cell/modern_spectrometer_bench_1_0_0",
+      "y": 90
+    },
+    "head=0,installation=north": {
+      "model": "nucleolab:instrument/cell/modern_spectrometer_bench_1_0_0"
+    },
+    "head=0,installation=south": {
+      "model": "nucleolab:instrument/cell/modern_spectrometer_bench_1_0_0",
+      "y": 180
+    },
+    "head=0,installation=west": {
+      "model": "nucleolab:instrument/cell/modern_spectrometer_bench_1_0_0",
+      "y": 270
+    },
+    "head=1,installation=compact": {
+      "model": "nucleolab:block/czt_collimator"
+    },
+    "head=1,installation=east": {
+      "model": "nucleolab:block/czt_collimator",
+      "y": 90
+    },
+    "head=1,installation=north": {
+      "model": "nucleolab:block/czt_collimator"
+    },
+    "head=1,installation=south": {
+      "model": "nucleolab:block/czt_collimator",
+      "y": 180
+    },
+    "head=1,installation=west": {
+      "model": "nucleolab:block/czt_collimator",
+      "y": 270
+    },
+    "head=2,installation=compact": {
+      "model": "nucleolab:block/labr_phototube"
+    },
+    "head=2,installation=east": {
+      "model": "nucleolab:block/labr_phototube",
+      "y": 90
+    },
+    "head=2,installation=north": {
+      "model": "nucleolab:block/labr_phototube"
+    },
+    "head=2,installation=south": {
+      "model": "nucleolab:block/labr_phototube",
+      "y": 180
+    },
+    "head=2,installation=west": {
+      "model": "nucleolab:block/labr_phototube",
+      "y": 270
+    },
+    "head=3,installation=compact": {
+      "model": "nucleolab:block/sdd_peltier"
+    },
+    "head=3,installation=east": {
+      "model": "nucleolab:block/sdd_peltier",
+      "y": 90
+    },
+    "head=3,installation=north": {
+      "model": "nucleolab:block/sdd_peltier"
+    },
+    "head=3,installation=south": {
+      "model": "nucleolab:block/sdd_peltier",
+      "y": 180
+    },
+    "head=3,installation=west": {
+      "model": "nucleolab:block/sdd_peltier",
+      "y": 270
+    }
+  }
+}

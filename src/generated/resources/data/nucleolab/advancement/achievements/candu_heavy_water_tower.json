@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/girdler_sulfide_d2o_9975",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.candu_heavy_water_tower.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:girdler_sulfide_column"
+    },
+    "title": {
+      "translate": "ach.nucleolab.candu_heavy_water_tower.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 280
+  }
+}

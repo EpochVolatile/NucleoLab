@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/neutron_spin_navigator",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.antimatter_flask_guardian.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:antimatter_containment_flask"
+    },
+    "title": {
+      "translate": "ach.nucleolab.antimatter_flask_guardian.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

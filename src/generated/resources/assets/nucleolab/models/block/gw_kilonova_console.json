@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/gw_kilonova_console",
+  "textures": {
+    "back": "nucleolab:block/gw_kilonova_console",
+    "deck": "nucleolab:block/gw_kilonova_console",
+    "dial": "nucleolab:block/gw_kilonova_console",
+    "particle": "nucleolab:block/gw_kilonova_console"
+  }
+}

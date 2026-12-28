@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "radiative_detached": {
+      "trigger": "minecraft:impossible"
+    },
+    "rmp_elm_free": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_115_divertor_detachment_elm.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:divertor_plasma_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_115_divertor_detachment_elm.title"
+    }
+  },
+  "requirements": [
+    [
+      "radiative_detached"
+    ],
+    [
+      "rmp_elm_free"
+    ]
+  ]
+}

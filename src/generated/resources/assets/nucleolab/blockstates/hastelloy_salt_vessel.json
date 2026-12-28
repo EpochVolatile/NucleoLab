@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/hastelloy_salt_vessel"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/heps_dipole",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/heps_dipole",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/heps_dipole"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/heps_dipole",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/heps_dipole",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/heps_dipole",
+      "y": 270
+    }
+  }
+}

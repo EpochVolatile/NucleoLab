@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:compat/ae2/absolute_activity_bench_ae2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "nim": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:nim_electronics_crate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "nim"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:compat/ae2/absolute_activity_bench_ae2"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/mri_zero_ionizing_larmor",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.mri_t2_fluid_contrast.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:superconducting_mri_bore"
+    },
+    "title": {
+      "translate": "ach.nucleolab.mri_t2_fluid_contrast.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 240
+  }
+}

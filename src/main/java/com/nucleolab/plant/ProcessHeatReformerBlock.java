@@ -1,0 +1,51 @@
+package com.nucleolab.plant;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+
+/** Industrial high-temperature process-heat & thermochemical hydrogen reformer for VHTR/GFR loops. */
+public final class ProcessHeatReformerBlock extends com.nucleolab.machine.EquipmentBlock implements EntityBlock {
+    public ProcessHeatReformerBlock() {
+        super("process_heat_reformer", BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(4, 12));
+    }
+
+    @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ProcessHeatReformerBlockEntity(pos, state);
+    }
+
+    @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                                         Player player, BlockHitResult hit) {
+        if (!level.isClientSide && player instanceof ServerPlayer sp
+                && level.getBlockEntity(pos) instanceof ProcessHeatReformerBlockEntity be) {
+            var stack = be.extractHydrogen();
+            if (!stack.isEmpty()) {
+                sp.getInventory().placeItemBackInInventory(stack);
+            }
+            sp.displayClientMessage(Component.translatable("plant.nucleolab.reformer_status",
+                    String.format(java.util.Locale.ROOT, "%.0f", be.outletK()),
+                    String.format(java.util.Locale.ROOT, "%.1f", be.processHeatMW()),
+                    Math.round(be.hydrogenProgress() * 100f),
+                    be.storedHydrogen()), true);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+        if (!next.is(this) && !level.isClientSide && level.getBlockEntity(pos) instanceof ProcessHeatReformerBlockEntity be) {
+            var stack = be.extractHydrogen();
+            if (!stack.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
+        }
+        super.onRemove(state, level, pos, next, moving);
+    }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:flibe_enriched_salt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:hastelloy_salt_vessel"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "core"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:hastelloy_salt_vessel"
+    ]
+  }
+}

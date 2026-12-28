@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/cosmogenic_ice_core_clock",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.targeted_alpha_therapy.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ac225_tat_vial"
+    },
+    "title": {
+      "translate": "ach.nucleolab.targeted_alpha_therapy.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 140
+  }
+}

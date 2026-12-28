@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:bubble_chamber_window"
+    },
+    {
+      "item": "nucleolab:liquid_hydrogen_tank"
+    },
+    {
+      "item": "nucleolab:electromagnet_coil"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:bubble_chamber_console"
+  }
+}

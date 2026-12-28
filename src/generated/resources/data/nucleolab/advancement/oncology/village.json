@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:oncology/early",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "oncology.nucleolab.goal.village"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:healer_pennant"
+    },
+    "title": {
+      "translate": "oncology.nucleolab.ach.village"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

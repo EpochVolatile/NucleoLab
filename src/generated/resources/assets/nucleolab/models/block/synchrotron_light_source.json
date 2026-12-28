@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/synchrotron_light_source",
+  "textures": {
+    "back": "nucleolab:block/synchrotron_light_source",
+    "deck": "nucleolab:block/synchrotron_light_source",
+    "dial": "nucleolab:block/synchrotron_light_source",
+    "particle": "nucleolab:block/synchrotron_light_source"
+  }
+}

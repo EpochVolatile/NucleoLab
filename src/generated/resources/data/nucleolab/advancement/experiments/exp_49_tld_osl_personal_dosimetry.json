@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "badge_anneal_zero": {
+      "trigger": "minecraft:impossible"
+    },
+    "badge_readout": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_49_tld_osl_personal_dosimetry.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:dosimetry_reader_oven"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_49_tld_osl_personal_dosimetry.title"
+    }
+  },
+  "requirements": [
+    [
+      "badge_readout"
+    ],
+    [
+      "badge_anneal_zero"
+    ]
+  ]
+}

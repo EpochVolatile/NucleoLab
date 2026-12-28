@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/root",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.gamma_spectroscopist.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:mca_spectrometer_controller"
+    },
+    "title": {
+      "translate": "ach.nucleolab.gamma_spectroscopist.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

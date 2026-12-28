@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/radon_mitigation_bench"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/materials_pie_hotcell",
+  "textures": {
+    "back": "nucleolab:block/materials_pie_hotcell",
+    "deck": "nucleolab:block/materials_pie_hotcell",
+    "dial": "nucleolab:block/materials_pie_hotcell",
+    "particle": "nucleolab:block/materials_pie_hotcell"
+  }
+}

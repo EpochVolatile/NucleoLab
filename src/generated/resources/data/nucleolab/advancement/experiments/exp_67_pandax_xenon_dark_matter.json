@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "wimp_s1_s2": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_67_pandax_xenon_dark_matter.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:liquid_xenon_bottle"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_67_pandax_xenon_dark_matter.title"
+    }
+  },
+  "requirements": [
+    [
+      "wimp_s1_s2"
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:control_room_console"
+    },
+    {
+      "item": "nucleolab:rps_voting_cabinet"
+    },
+    {
+      "item": "minecraft:redstone_lamp"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:emergency_drill_console"
+  }
+}

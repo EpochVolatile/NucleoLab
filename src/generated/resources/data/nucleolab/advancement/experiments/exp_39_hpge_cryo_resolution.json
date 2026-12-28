@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "cooled_77k": {
+      "trigger": "minecraft:impossible"
+    },
+    "doublet_split": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_39_hpge_cryo_resolution.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:hpge_cryostat_controller"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_39_hpge_cryo_resolution.title"
+    }
+  },
+  "requirements": [
+    [
+      "cooled_77k"
+    ],
+    [
+      "doublet_split"
+    ]
+  ]
+}

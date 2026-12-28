@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/beam_profiler_2d",
+  "textures": {
+    "back": "nucleolab:block/beam_profiler_2d",
+    "deck": "nucleolab:block/beam_profiler_2d",
+    "dial": "nucleolab:block/beam_profiler_2d",
+    "particle": "nucleolab:block/beam_profiler_2d"
+  }
+}

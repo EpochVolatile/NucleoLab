@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "lsc": {
+      "trigger": "minecraft:impossible"
+    },
+    "plastic": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_34_plastic_and_lsc.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:lsc_vial"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_34_plastic_and_lsc.title"
+    }
+  },
+  "requirements": [
+    [
+      "plastic"
+    ],
+    [
+      "lsc"
+    ]
+  ]
+}

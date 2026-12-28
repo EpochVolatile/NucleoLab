@@ -1,0 +1,8 @@
+{
+  "feature": "nucleolab:discovery",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "forward_and_back": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_12_rutherford_nucleus.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:rutherford_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_12_rutherford_nucleus.title"
+    }
+  },
+  "requirements": [
+    [
+      "forward_and_back"
+    ]
+  ]
+}

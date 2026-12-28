@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/bubble_chamber_console",
+  "textures": {
+    "back": "nucleolab:block/bubble_chamber_console",
+    "deck": "nucleolab:block/bubble_chamber_console",
+    "dial": "nucleolab:block/bubble_chamber_console",
+    "particle": "nucleolab:block/bubble_chamber_console"
+  }
+}

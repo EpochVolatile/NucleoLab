@@ -1,0 +1,30 @@
+{
+  "parent": "nucleolab:achievements/physics_quiz_champion",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.quiz_90_scholar.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_quiz_terminal"
+    },
+    "title": {
+      "translate": "ach.nucleolab.quiz_90_scholar.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

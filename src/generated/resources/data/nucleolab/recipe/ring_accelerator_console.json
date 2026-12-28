@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:fodo_quadrupole_magnet"
+    },
+    {
+      "item": "nucleolab:cyclotron"
+    },
+    {
+      "item": "nucleolab:beam_dump_shield"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:ring_accelerator_console"
+  }
+}

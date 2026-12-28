@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:onion_solenoid_coil"
+    },
+    {
+      "item": "nucleolab:detector_chamber"
+    },
+    {
+      "item": "nucleolab:beam_profiler_2d"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:onion_collider_hall"
+  }
+}

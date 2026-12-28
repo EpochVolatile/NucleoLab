@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "diamond_harsh": {
+      "trigger": "minecraft:impossible"
+    },
+    "pin_xray": {
+      "trigger": "minecraft:impossible"
+    },
+    "sbd_alpha": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_41_semiconductor_sbd_pin_diamond.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:semiconductor_test_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_41_semiconductor_sbd_pin_diamond.title"
+    }
+  },
+  "requirements": [
+    [
+      "sbd_alpha"
+    ],
+    [
+      "pin_xray"
+    ],
+    [
+      "diamond_harsh"
+    ]
+  ]
+}

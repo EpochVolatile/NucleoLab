@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:energy_buffer"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "nucleolab:lead_glass"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:tokamak_controller"
+  }
+}

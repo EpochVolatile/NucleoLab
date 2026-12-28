@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/antiproton_cpt_symmetry",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ach.nucleolab.alpha_g_antimatter_falls_down.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:antimatter_trap_console"
+    },
+    "title": {
+      "translate": "ach.nucleolab.alpha_g_antimatter_falls_down.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 400
+  }
+}

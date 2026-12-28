@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/penning_trap_spectrometer",
+  "textures": {
+    "back": "nucleolab:block/penning_trap_spectrometer",
+    "deck": "nucleolab:block/penning_trap_spectrometer",
+    "dial": "nucleolab:block/penning_trap_spectrometer",
+    "particle": "nucleolab:block/penning_trap_spectrometer"
+  }
+}

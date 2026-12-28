@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/borexino_scintillator_dome"
+    }
+  }
+}

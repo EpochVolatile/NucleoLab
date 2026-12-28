@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "neutron_ndt_water": {
+      "trigger": "minecraft:impossible"
+    },
+    "tmr_radhard_see": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_76_aerospace_see_and_dual_ndt.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:aerospace_ndt_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_76_aerospace_see_and_dual_ndt.title"
+    }
+  },
+  "requirements": [
+    [
+      "tmr_radhard_see"
+    ],
+    [
+      "neutron_ndt_water"
+    ]
+  ]
+}

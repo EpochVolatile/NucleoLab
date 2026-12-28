@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/space_rtg_bay_console",
+  "textures": {
+    "back": "nucleolab:block/space_rtg_bay_console",
+    "deck": "nucleolab:block/space_rtg_bay_console",
+    "dial": "nucleolab:block/space_rtg_bay_console",
+    "particle": "nucleolab:block/space_rtg_bay_console"
+  }
+}

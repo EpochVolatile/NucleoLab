@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/gas_centrifuge",
+  "textures": {
+    "back": "nucleolab:block/gas_centrifuge",
+    "deck": "nucleolab:block/gas_centrifuge",
+    "dial": "nucleolab:block/gas_centrifuge",
+    "particle": "nucleolab:block/gas_centrifuge"
+  }
+}

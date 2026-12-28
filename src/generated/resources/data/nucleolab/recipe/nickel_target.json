@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "nucleolab:rare_earth"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:nickel_target"
+  }
+}

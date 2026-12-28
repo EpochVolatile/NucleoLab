@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "applied_triad_complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_96_applied_nuclear_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:gamma_radiography_camera"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_96_applied_nuclear_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "applied_triad_complete"
+    ]
+  ]
+}

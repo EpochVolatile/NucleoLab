@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:oncology/early",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "oncology.nucleolab.goal.flash"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:flash_suite"
+    },
+    "title": {
+      "translate": "oncology.nucleolab.ach.flash"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

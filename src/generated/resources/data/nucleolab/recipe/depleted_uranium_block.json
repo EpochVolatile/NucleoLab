@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:depleted_uranium_ingot"
+    },
+    {
+      "item": "nucleolab:depleted_uranium_ingot"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:depleted_uranium_block"
+  }
+}

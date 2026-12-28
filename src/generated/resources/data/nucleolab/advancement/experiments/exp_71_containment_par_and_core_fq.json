@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "core_loading_fq": {
+      "trigger": "minecraft:impossible"
+    },
+    "passive_containment": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_71_containment_par_and_core_fq.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:containment_safety_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_71_containment_par_and_core_fq.title"
+    }
+  },
+  "requirements": [
+    [
+      "passive_containment"
+    ],
+    [
+      "core_loading_fq"
+    ]
+  ]
+}

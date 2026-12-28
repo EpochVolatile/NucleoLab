@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "lunar_radiator_t4": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_78_kilopower_space_reactor.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:kilopower_space_reactor"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_78_kilopower_space_reactor.title"
+    }
+  },
+  "requirements": [
+    [
+      "lunar_radiator_t4"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/clinical_calibrator_tcs_bench",
+  "textures": {
+    "back": "nucleolab:block/clinical_calibrator_tcs_bench",
+    "deck": "nucleolab:block/clinical_calibrator_tcs_bench",
+    "dial": "nucleolab:block/clinical_calibrator_tcs_bench",
+    "particle": "nucleolab:block/clinical_calibrator_tcs_bench"
+  }
+}

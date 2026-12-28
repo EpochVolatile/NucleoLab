@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "reversed=false": {
+      "model": "nucleolab:block/electromagnet_coil"
+    },
+    "reversed=true": {
+      "model": "nucleolab:block/electromagnet_coil_reverse"
+    }
+  }
+}

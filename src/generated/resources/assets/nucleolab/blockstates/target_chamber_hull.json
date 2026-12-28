@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nucleolab:block/target_chamber_hull"
+    }
+  }
+}

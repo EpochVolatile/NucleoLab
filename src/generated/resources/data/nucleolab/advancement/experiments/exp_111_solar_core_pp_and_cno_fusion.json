@@ -1,0 +1,32 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "massive_cno_t17": {
+      "trigger": "minecraft:impossible"
+    },
+    "solar_be7_pp": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_111_solar_core_pp_and_cno_fusion.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:solar_core_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_111_solar_core_pp_and_cno_fusion.title"
+    }
+  },
+  "requirements": [
+    [
+      "solar_be7_pp"
+    ],
+    [
+      "massive_cno_t17"
+    ]
+  ]
+}

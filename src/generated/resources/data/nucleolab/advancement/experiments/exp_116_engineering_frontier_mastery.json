@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "all_eng_frontier": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_116_engineering_frontier_mastery.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:rad_dosimeter_watch"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_116_engineering_frontier_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "all_eng_frontier"
+    ]
+  ]
+}

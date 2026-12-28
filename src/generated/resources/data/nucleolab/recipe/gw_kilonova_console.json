@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:ligo_vacuum_beam_tube"
+    },
+    {
+      "item": "nucleolab:rprocess_kilonova_ingot"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:gw_kilonova_console"
+  }
+}

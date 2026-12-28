@@ -1,0 +1,38 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "au198_hpge": {
+      "trigger": "minecraft:impossible"
+    },
+    "bonner_he3": {
+      "trigger": "minecraft:impossible"
+    },
+    "fission_or_clyc": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_43_neutron_bonner_fission_psd.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:neutron_detector_bench"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_43_neutron_bonner_fission_psd.title"
+    }
+  },
+  "requirements": [
+    [
+      "bonner_he3"
+    ],
+    [
+      "fission_or_clyc"
+    ],
+    [
+      "au198_hpge"
+    ]
+  ]
+}

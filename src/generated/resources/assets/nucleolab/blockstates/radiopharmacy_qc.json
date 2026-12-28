@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "nucleolab:block/radiopharmacy_qc",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "nucleolab:block/radiopharmacy_qc",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/radiopharmacy_qc"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/radiopharmacy_qc",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "nucleolab:block/radiopharmacy_qc",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "nucleolab:block/radiopharmacy_qc",
+      "y": 270
+    }
+  }
+}

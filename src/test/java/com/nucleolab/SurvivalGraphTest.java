@@ -1,0 +1,246 @@
+package com.nucleolab;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Supply / existence graph. Every ingredient on one edge is required.
+ * Different edges to the same product are alternatives. Never seed a machine output. */
+class SurvivalGraphTest {
+    private static final Path ROOT = Path.of(System.getProperty("nucleolab.projectRoot", "."));
+    private static final Path GENERATED = ROOT.resolve("src/generated/resources");
+    private static final Path DATA = GENERATED.resolve("data/nucleolab");
+    private static final Path ASSETS = GENERATED.resolve("assets/nucleolab");
+    private static final String ORES =
+            "galena_ore borax_ore uraninite_ore monazite_sand zircon_ore fluorite_cluster brine_ore";
+    private static final Map<String, Set<String>> TAGS = Map.of(
+            "ae2", Set.of("c:gems/fluix","c:gems/certus_quartz","c:silicon"),
+            "create", Set.of("c:plates/copper","c:plates/iron","c:ingots/brass"),
+            "tconstruct", Set.of("c:ingots/amethyst_bronze","c:gems/quartz"));
+
+    private record Edge(String product, List<String> needs, String source) {}
+    private final List<Edge> edges = new ArrayList<>();
+
+    private static List<Path> files(Path dir) throws IOException {
+        try (var stream = Files.walk(dir)) {
+            return stream.filter(p -> p.toString().endsWith(".json")).sorted().toList();
+        }
+    }
+    private static JsonObject read(Path path) throws IOException {
+        return JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+    }
+    private static Set<String> ids(Path dir) throws IOException {
+        Set<String> result = new TreeSet<>();
+        for (var file : files(dir)) result.add(file.getFileName().toString().replace(".json",""));
+        return result;
+    }
+
+    private void processes(String products, String inputs) {
+        for (String id : products.split(" ")) edges.add(new Edge(id, List.of(inputs.split(" ")), "process"));
+    }
+
+    private void machines() {
+        // @ nodes distinguish installed facilities, samples, batches and energy provenance.
+        processes("minecraft:comparator minecraft:observer", "minecraft:quartz minecraft:redstone");
+        processes("@pool", "pool_reactor_controller reactor_pool_wall reactor_core_grid graphite_moderator leu_fuel_assembly control_rod_assembly minecraft:water_bucket");
+        processes("@clean", "@pool heat_exchanger steam_turbine minecraft:water_bucket");
+        processes("@power", "coal_generator minecraft:coal");
+        processes("@power", "@clean");
+        processes("@course", "science_lectern mist_lab geiger_desk science_board village_boiler carbon_analyzer");
+        processes("nuclear_graphite", "@clean graphite_kiln minecraft:coal");
+        processes("stored_carbonate", "@clean dac_tower");
+        processes("@transition", "@course induction_furnace district_grid nuclear_graphite stored_carbonate");
+        processes("enriched_uranium_pellet depleted_uranium_ingot", "gas_centrifuge uraninite_ore @power");
+        processes("spent_fuel_assembly", "@pool");
+        processes("vitrified_waste_block", "spent_fuel_assembly spent_fuel_rack minecraft:water_bucket vitrification_kiln minecraft:glass borax_ore @power");
+        processes("tc99m_tracer", "medical_isotope_generator @mo99");
+        processes("selected_seeds", "gamma_irradiator @co60 minecraft:wheat_seeds");
+        processes("operator_license_badge", "emergency_drill_console");
+        processes("lsc_vial scintillator_ingot", "polymerization_bench purified_styrene organic_fluor_powder inert_gas_cylinder @power");
+        processes("detector_probe", "scintillator_ingot optical_polishing_bench glovebox_assembly_bench pmt_tube optical_silicone_grease hermetic_window_seal light_tight_housing");
+        processes("gas_detector_assembly", "gas_tube_fabricator polished_metal_cylinder tungsten_anode_wire ceramic_feedthrough guard_ring_assembly inert_gas_cylinder");
+        processes("hpge_12n_ingot", "zone_refining_furnace raw_ge_6n_ingot @power");
+        processes("poly_cvd_diamond_wafer sc_cvd_diamond_wafer", "cvd_reactor_controller cvd_chamber_casing diamond_seed_substrate methane_hydrogen_gas @power");
+        processes("semiconductor_detector_assembly", "semiconductor_fab_bench n_type_silicon_wafer dopant_implant_kit gold_evaporation_target sio2_passivation_film guard_ring_assembly ceramic_feedthrough");
+        processes("@qc", "absolute_activity_bench calibration_certificate @co60");
+        processes("@hot", "@qc hot_cell_workstation lead_glass lead_block hepa_filter_cartridge");
+        processes("@target", "isotope_target_station minecraft:iron_ingot minecraft:water_bucket");
+        processes("fdg_f18_vial at211_tat_vial", "@target @hot");
+        processes("lu177_psma_vial", "@target @hot yb_target");
+        processes("iodine_capsule", "@target @hot reference_well clinical_calibrator_tcs_bench radiopharmacy_qc");
+        processes("lutetium_rlt", "lu177_psma_vial reference_well clinical_calibrator_tcs_bench radiopharmacy_qc");
+        processes("actinium_rlt", "medical_cyclotron_vault_console @ra226 @hot reference_well clinical_calibrator_tcs_bench radiopharmacy_qc");
+        processes("boron_bpa", "borax_ore minecraft:sugar radiopharmacy_qc");
+        processes("@prevention", "radon_monitor radon_exhaust minecraft:redstone_block consultation_desk");
+        processes("diagnosis_report", "@prevention pet_ct_scanner_console @f18 reference_well clinical_calibrator_tcs_bench");
+        processes("recovery_certificate healer_pennant", "diagnosis_report radiotherapy_gantry_console");
+        processes("@clinic", "recovery_certificate spect_camera_console @tc99m mri_nmr_console flash_suite boron_bpa iodine_capsule lutetium_rlt actinium_rlt");
+        processes("rare_earth yb_target mineral_tailings", "separation_tower @power monazite_sand");
+        processes("zircon_cladding hafnium_rod", "separation_tower @power zircon_ore");
+        processes("lithium6_blanket lithium7_salt", "separation_tower @power brine_ore");
+        processes("yellowcake", "isl_wellhead injection_well uraninite_ore minecraft:water_bucket @power");
+        processes("uranium_grain", "pgna_sorter mineral_tailings @power");
+        processes("haleu_pellet", "gas_centrifuge uf6_feed @power");
+        processes("@mine", "gamma_prospector neutron_logging_rig haleu_pellet uranium_grain lithium7_salt fluorite_cluster yellowcake hafnium_rod zircon_cladding");
+        processes("mapped_case", "ancient_case neutron_chamber");
+        processes("relic_plan rare_core", "mapped_case heps_diffraction");
+        processes("mapped_fuel", "cracked_assembly heps_nano");
+        processes("long_life_fuel", "mapped_fuel heps_nano zircon_cladding");
+        processes("@breeder", "breeding_chamber @co60");
+        processes("hardy_wheat", "@breeder minecraft:wheat_seeds");
+        processes("hardy_oak", "@breeder minecraft:oak_sapling");
+        processes("hardy_potato", "@breeder minecraft:potato");
+        processes("hardy_carrot", "@breeder minecraft:carrot");
+        processes("sterile_ration", "@breeder minecraft:bread");
+        processes("sealed_nickel_source", "@pool nickel_target");
+        processes("@helium", "plant_reactor_controller vessel_hull fuel_column_triso moderator_graphite_column coolant_port coolant_pump coolant_pipe crdm_drive intermediate_hx_unit turbine_controller turbine_casing turbine_shaft turbine_blade_rotor generator_coil_block condenser_basin cooling_tower_shell @power");
+        processes("hydrogen_cell", "@helium process_heat_reformer");
+        processes("clean_hydrogen", "@helium iodine_plant minecraft:water_bucket");
+        processes("@backend", "vitrified_waste_block disposal_canister deep_repository monitoring_well bentonite minecraft:granite");
+        processes("@grid", "sealed_nickel_source demo_grid deuterium_cell lithium6_blanket nickel_diamond_cell isotope_monitor clean_hydrogen");
+    }
+
+    @Test void standaloneOverworldClosure() throws IOException {
+        Set<String> items = ids(ASSETS.resolve("models/item"));
+        Set<String> goals = new TreeSet<>(items);
+        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid"));
+        Set<String> known = new TreeSet<>();
+        // Explicit vanilla supply. Quartz blocks and brewing stands come from villages.
+        for (String id : ("""
+                amethyst_shard apple arrow black_dye black_wool blast_furnace blue_dye blue_ice bone bone_block bone_meal book
+                brewing_stand brick bricks bucket cauldron charcoal clay_ball clock coal coal_block compass copper_block copper_ingot
+                cyan_dye deepslate deepslate_bricks diamond diamond_block dispenser emerald ender_pearl furnace glass glass_bottle
+                glass_pane glow_ink_sac glowstone glowstone_dust gold_block gold_ingot gold_nugget golden_apple granite gravel gray_dye
+                green_dye honeycomb hopper ice ink_sac iron_axe iron_bars iron_block iron_door iron_ingot iron_nugget iron_pickaxe
+                iron_trapdoor kelp lantern lapis_lazuli lectern lever light_blue_dye light_gray_dye lightning_rod lime_dye magenta_dye
+                oak_planks obsidian orange_dye packed_ice painting paper pink_dye piston potato prismarine_shard purple_dye quartz_block
+                rail red_dye redstone redstone_block redstone_lamp redstone_torch repeater sand sandstone slime_ball snow_block snowball
+                spyglass sticky_piston stonecutter string sugar tinted_glass tripwire_hook water_bucket wheat_seeds white_concrete
+                white_dye white_wool yellow_dye bread carrot oak_sapling
+                """).strip().split("\\s+")) known.add("minecraft:" + id);
+        known.addAll(List.of(ORES.split(" ")));
+        // DiscoveryFeature -> FieldSites.stock, including the underground cache.
+        known.addAll(List.of("ancient_case","cracked_assembly","broken_meter","field_journal","muon_record","oklo_seam"));
+        machines();
+        var optional = new TreeMap<String,Integer>();
+        var shapeless = new HashMap<List<String>,Path>();
+        Path root = DATA.resolve("recipe");
+        for (var path : files(root)) {
+            var json = read(path);
+            var relative = root.relativize(path);
+            boolean compat = relative.startsWith("compat");
+            String mod = compat ? relative.getName(1).toString() : "";
+            assertEquals(compat, json.has("neoforge:conditions"), path.toString());
+            if (compat) {
+                var conditions = json.getAsJsonArray("neoforge:conditions");
+                assertEquals(1,conditions.size());
+                var test = conditions.get(0).getAsJsonObject();
+                assertEquals("neoforge:mod_loaded",test.get("type").getAsString());
+                assertEquals(mod,test.get("modid").getAsString());
+                optional.merge(mod,1,Integer::sum);
+            }
+            var parts = new ArrayList<JsonObject>();
+            switch (json.get("type").getAsString()) {
+                case "minecraft:crafting_shapeless" -> json.getAsJsonArray("ingredients").forEach(a -> parts.add(a.getAsJsonObject()));
+                case "minecraft:crafting_shaped" -> {
+                    var key = json.getAsJsonObject("key");
+                    var rows = json.getAsJsonArray("pattern");
+                    assertTrue(rows.size() <= 3);
+                    for (var row : rows) {
+                        assertEquals(rows.get(0).getAsString().length(),row.getAsString().length());
+                        assertTrue(row.getAsString().length() <= 3);
+                        for (char c : row.getAsString().toCharArray())
+                            if (c != ' ') parts.add(key.getAsJsonObject(String.valueOf(c)));
+                    }
+                }
+                default -> fail(path.toString());
+            }
+            assertTrue(!parts.isEmpty() && parts.size() <= 9, path.toString());
+            var needs = new ArrayList<String>();
+            for (var part : parts) {
+                assertEquals(1,part.size());
+                if (part.has("tag")) {
+                    String tag = part.get("tag").getAsString();
+                    assertTrue(compat && TAGS.get(mod).contains(tag), path + " " + tag);
+                    needs.add("#" + tag);
+                } else {
+                    String id = part.get("item").getAsString();
+                    assertTrue(id.startsWith("minecraft:") || id.startsWith("nucleolab:") && items.contains(id.substring(10)), id);
+                    needs.add(id.replace("nucleolab:",""));
+                }
+            }
+            var result = json.getAsJsonObject("result");
+            String product = result.get("id").getAsString().replace("nucleolab:","");
+            assertTrue(items.contains(product) || product.startsWith("minecraft:"),path.toString());
+            assertTrue(result.get("count").getAsInt() > 0 && result.get("count").getAsInt() <= 64);
+            if (json.has("ingredients")) {
+                Collections.sort(needs);
+                assertNull(shapeless.put(needs,path),path.toString());
+            }
+            if (compat) {
+                assertTrue(needs.stream().anyMatch(n -> n.startsWith("#")),path.toString());
+                continue;
+            }
+            edges.add(new Edge(product,needs,relative.toString()));
+            if (product.equals("nuclide_sample")) {
+                // NuclideSampleItem defaults to fresh U-238. Its codec omits the default patch.
+                String id = "u238";
+                if (result.has("components")) {
+                    var sample = result.getAsJsonObject("components").getAsJsonObject("nucleolab:sample");
+                    id = sample.get("primary").getAsString();
+                    assertTrue(sample.getAsJsonObject("composition").get(id).getAsDouble() > 0);
+                } else assertTrue(path.getFileName().toString().startsWith("sample_u238"));
+                edges.add(new Edge("@" + id,needs,relative.toString()));
+                goals.add("@" + id);
+            }
+        }
+        assertEquals(TAGS.keySet(),optional.keySet());
+        int before;
+        do {
+            before = known.size();
+            for (var edge : edges) if (known.containsAll(edge.needs)) known.add(edge.product);
+        } while (known.size() != before);
+        goals.removeAll(known);
+        assertTrue(goals.isEmpty(), () -> goals + " blocked by " + edges.stream().filter(e -> goals.contains(e.product))
+                .map(e -> e.product + " <- " + e.needs.stream().filter(n -> !known.contains(n)).toList()).toList());
+        System.out.println("Overworld items=" + items.size() + " edges=" + edges.size() + " optional=" + optional);
+    }
+
+    @Test void dropsAndWorldgen() throws IOException {
+        Path loot = DATA.resolve("loot_table/blocks");
+        var blocks = ids(ASSETS.resolve("blockstates"));
+        var items = ids(ASSETS.resolve("models/item"));
+        var sections = Set.of("instrument_section", "station_top");
+        assertEquals(sections, blocks.stream().filter(b -> !items.contains(b))
+                .collect(java.util.stream.Collectors.toSet()));
+        assertEquals(blocks,ids(loot));
+        for (String id : blocks) {
+            var table = read(loot.resolve(id + ".json"));
+            if (sections.contains(id)) {
+                assertTrue(!table.has("pools") || table.getAsJsonArray("pools").isEmpty(), id);
+                continue; // Only the controller may drop the item.
+            }
+            assertTrue(table.toString().contains("\"name\":\"nucleolab:" + id + "\""),id);
+        }
+        var pickaxe = read(GENERATED.resolve("data/minecraft/tags/block/mineable/pickaxe.json")).toString();
+        for (String id : ORES.split(" ")) {
+            assertTrue(pickaxe.contains("nucleolab:" + id));
+            var drop = read(loot.resolve(id + ".json")).toString();
+            for (var key : List.of("minecraft:fortune","minecraft:silk_touch","natural"))
+                assertTrue(drop.contains(key),id + " " + key);
+            String feature = id.equals("monazite_sand") || id.equals("brine_ore") ? "discovery" : id;
+            var configured = read(DATA.resolve("worldgen/configured_feature/" + feature + ".json"));
+            if (!feature.equals("discovery")) assertTrue(configured.toString().contains("\"natural\":\"true\""));
+            assertTrue(Files.exists(DATA.resolve("worldgen/placed_feature/" + feature + ".json")));
+            assertTrue(files(DATA.resolve("neoforge/biome_modifier")).stream().map(p -> {
+                try { return read(p).toString(); } catch (IOException ex) { throw new java.io.UncheckedIOException(ex); }
+            }).anyMatch(s -> s.contains("nucleolab:" + feature)));
+        }
+    }
+}

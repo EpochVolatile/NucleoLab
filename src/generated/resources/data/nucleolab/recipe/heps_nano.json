@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:heps_dipole"
+    },
+    {
+      "item": "nucleolab:heps_dipole"
+    },
+    {
+      "item": "minecraft:spyglass"
+    },
+    {
+      "item": "nucleolab:rare_earth"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:heps_nano"
+  }
+}

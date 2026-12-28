@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:uraninite_ore"
+    },
+    {
+      "item": "nucleolab:borax_ore"
+    },
+    {
+      "item": "nucleolab:lithium7_salt"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "nucleolab:fuel_column_thorium_salt"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "nucleolab:experiments/exp_34_plastic_and_lsc",
+  "criteria": {
+    "isochronous_avf": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "guide.nucleolab.exp_57_isochronous_spiral_cyclotron.goal"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:ring_accelerator_console"
+    },
+    "title": {
+      "translate": "guide.nucleolab.exp_57_isochronous_spiral_cyclotron.title"
+    }
+  },
+  "requirements": [
+    [
+      "isochronous_avf"
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "district_heat=false": {
+      "model": "nucleolab:block/village_boiler"
+    },
+    "district_heat=true": {
+      "model": "nucleolab:block/district_boiler"
+    }
+  }
+}

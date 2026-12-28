@@ -1,0 +1,29 @@
+{
+  "parent": "nucleolab:achievements/exosuit_guardian",
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ach.nucleolab.alara_emergency_medic.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:nuclear_emergency_kit"
+    },
+    "title": {
+      "translate": "ach.nucleolab.alara_emergency_medic.title"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

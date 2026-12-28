@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/divertor_plasma_console",
+  "textures": {
+    "back": "nucleolab:block/divertor_plasma_console",
+    "deck": "nucleolab:block/divertor_plasma_console",
+    "dial": "nucleolab:block/divertor_plasma_console",
+    "particle": "nucleolab:block/divertor_plasma_console"
+  }
+}

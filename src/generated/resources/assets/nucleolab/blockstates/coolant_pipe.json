@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "nucleolab:block/coolant_pipe",
+      "y": 270
+    },
+    "axis=y": {
+      "model": "nucleolab:block/coolant_pipe",
+      "x": 90
+    },
+    "axis=z": {
+      "model": "nucleolab:block/coolant_pipe"
+    }
+  }
+}

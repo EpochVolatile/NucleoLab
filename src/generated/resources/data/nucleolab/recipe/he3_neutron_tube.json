@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:polished_metal_cylinder"
+    },
+    {
+      "item": "nucleolab:tungsten_anode_wire"
+    },
+    {
+      "item": "nucleolab:helium3_cell"
+    },
+    {
+      "item": "nucleolab:ceramic_feedthrough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:he3_neutron_tube"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "nucleolab:turbine_shaft"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "nucleolab:turbine_blade_rotor"
+  }
+}
