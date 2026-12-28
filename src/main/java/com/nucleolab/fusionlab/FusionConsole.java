@@ -1,5 +1,6 @@
 package com.nucleolab.fusionlab;
 
+import com.nucleolab.fusionlab.FusionInstallation.Drawing;
 import com.nucleolab.machine.LabMachine;
 import com.nucleolab.machine.MachineMenu;
 import net.minecraft.core.BlockPos;
@@ -27,11 +28,10 @@ public abstract class FusionConsole extends LabMachine {
         if (console.rig == null) {
             var d = FusionInstallation.identify(level, pos, direction, console.getBlockState().getBlock());
             if (d == null) return null; // Original free-form scanner, including compact survival builds
-            console.rig = new FusionInstallation(d, pos, direction,FusionInstallation.scaled(level,pos,direction),
-                    FusionInstallation.sectional(level,pos,direction));
+            console.rig = new FusionInstallation(d, pos, direction,FusionInstallation.drawingAt(level,pos,direction));
             console.setChanged();
         }
-        if (console.rig.front != direction) console.rig = new FusionInstallation(console.rig.design, pos, direction,console.rig.scale!=null,console.rig.sectional);
+        if (console.rig.front != direction) console.rig = new FusionInstallation(console.rig.design, pos, direction,console.rig.drawing);
         console.rig.inspect(level);
         return console.rig;
     }
@@ -45,6 +45,7 @@ public abstract class FusionConsole extends LabMachine {
             tag.putString("FusionDesign", rig.design.id);
             if(rig.scale!=null)tag.putBoolean("ScaleHall",true);
             if(rig.sectional)tag.putBoolean("SectionalHall",true);
+            if(rig.drawing==Drawing.LAYERED)tag.putBoolean("LayeredHall",true);
         }
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
@@ -53,7 +54,10 @@ public abstract class FusionConsole extends LabMachine {
         String id = tag.getString("FusionDesign");
         for (var d : FusionDesign.values()) {
             if (d.id.equals(id) && FusionInstallation.control(d) == getBlockState().getBlock()) {
-                rig = new FusionInstallation(d, worldPosition, front(),tag.getBoolean("ScaleHall"),tag.getBoolean("SectionalHall"));
+                Drawing drawing=!tag.getBoolean("ScaleHall")?Drawing.CLASSROOM:
+                        !tag.getBoolean("SectionalHall")?Drawing.ENVELOPE:
+                        tag.getBoolean("LayeredHall")?Drawing.LAYERED:Drawing.SECTION;
+                rig = new FusionInstallation(d, worldPosition, front(),drawing);
                 break;
             }
         }

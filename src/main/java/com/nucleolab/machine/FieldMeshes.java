@@ -144,6 +144,10 @@ public final class FieldMeshes {
         raster(out,"supplyreel",2,2,0,5,WorkshopSections::reel);
         raster(out,"straightener",1,1,0,3,WorkshopSections::rollers);
         raster(out,"bogie",1,1,0,1,WorkshopSections::bogie);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"eastshield",2,4,0,11,MagnetSections::east);
+        raster(out,"superx",1,3,0,6,MagnetSections::mast);
+        raster(out,"windingpack",2,8,2,7,MagnetSections::wendelstein);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.18.0 · MIT · [WP-215](#wp-215)** · 242 JUnit tests · 273 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.19.0 · MIT · [WP-216](#wp-216)** · 242 JUnit tests · 273 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-216"></a>
+
+## WP-216 · 24.19.0 · 磁体剖面与排热区 / Magnet and divertor cutaways
+
+- EAST 内外冷屏错层开窗，MAST-U 上下偏滤器分开挡板与靶瓦，W7-X 的扭曲线圈与平面线圈改用独立径向层。独立机与聚变园共用新图。[原型资料及观察路线](docs/RELEASE-24.19.0.md)
+- 新版主机控制台和地面识别块记录所用图纸。旧存档继续识别原分段。四朝向回归覆盖拆换控制台、旧图识别、缺件存档及维修重启。
+- New builds use the layered magnet drawings in both standalone halls and the full park. The existing controllers, sections, repair rules and compact classroom builds remain available.
 
 <a id="wp-215"></a>
 

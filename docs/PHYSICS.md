@@ -1,4 +1,10 @@
 # Physics and interpretation / 物理模型与适用范围
+### 24.19.0 · 低温屏、偏滤器与线圈 / Magnetic systems
+
+[设备参考与剖面](RELEASE-24.19.0.md)分开列出 EAST 主机及两层冷屏、MAST-U 真空室与外靶位置、W7-X 低温容器与线圈高度。靶面上的亮色环是示意位置。改变网格精度会改变方块数，物理内核仍使用既有的教学半径、加热设置与排热面积约定。
+
+A segment is a voxelised part of a drawing. Its count is not a measurement of coil turns or cooling power. The cutaway exposes the inner geometry without changing the teaching model.
+
 ### 24.11.0 · 探测器与核电子学 / Detector stations
 
 [探头、机架及硅炉的尺寸口径](RELEASE-24.11.0.md)区分敏感体、封装和整机。展示模型放大了电极、芯片、晶体和倍增结构。谱线计算与读出响应沿用原模型，显示尺寸不参与计数或能量分辨率计算。

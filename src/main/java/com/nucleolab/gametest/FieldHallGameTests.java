@@ -139,6 +139,7 @@ public final class FieldHallGameTests {
                     var c=(FusionConsole)l.getBlockEntity(ctrl);
                     var rig=c.installation();
                     h.assertTrue(rig!=null && rig.sectional && rig.ready(),"Binding "+d+f);
+                    if(d==EAST||d==ST||d==W7X)checkLayers(h,rig,(FusionFacilityControllerBlockEntity)c);
                     if(d==NIF){
                         for(int z=35;z<=156;z++)for(int side:new int[]{-1,1}){
                             int stacks=0;
@@ -224,6 +225,54 @@ public final class FieldHallGameTests {
             }
         }
         h.succeed();
+    }
+
+    private static void checkLayers(GameTestHelper h,FusionInstallation rig,FusionFacilityControllerBlockEntity c){
+        var world=h.getLevel();
+        var d=rig.design;
+        String tag=d==EAST?"eastshield":d==ST?"superx":"windingpack";
+        String old=d==EAST?"east":d==ST?"mast":"w7x";
+        var key=rig.at(0,0,1);
+        h.assertTrue(world.getBlockState(key).is(Blocks.CHISELED_DEEPSLATE),"Layered inlay "+d);
+        var saved=c.saveWithFullMetadata(world.registryAccess());
+        var legacy=saved.copy();
+        legacy.remove("LayeredHall");
+        c.loadWithComponents(legacy,world.registryAccess());
+        var prior=c.installation();
+        var before=prior.parts().stream().filter(e->e.state().getBlock() instanceof ArcSection.Field).toList();
+        h.assertTrue(!before.isEmpty()&&before.stream().allMatch(e->
+                ArcSection.key(e.state()).startsWith("field_"+old+"_")),"Legacy drawing "+d);
+        prior.inspect(world);
+        h.assertFalse(prior.ready(),"Wrong drawing accepted "+d);
+        c.loadWithComponents(saved,world.registryAccess());
+        c.inspect();
+        h.assertTrue(c.installation().ready()&&c.installation().count(Part.W)==rig.count(Part.W),
+                "Load and recover "+d);
+        // A replacement console has no saved design. Both inlays must identify their own drawing.
+        var blank=saved.copy();
+        blank.remove("FusionDesign");
+        world.setBlock(key,Blocks.CHISELED_TUFF.defaultBlockState(),18);
+        c.loadWithComponents(blank,world.registryAccess());
+        c.inspect();
+        h.assertTrue(c.installation().parts().equals(prior.parts()),"Recover old drawing "+d);
+        world.setBlock(key,Blocks.CHISELED_DEEPSLATE.defaultBlockState(),18);
+        c.loadWithComponents(blank,world.registryAccess());
+        c.inspect();
+        h.assertTrue(c.installation().ready()&&c.installation().parts().equals(rig.parts()),"Rebind "+d);
+        int bottom=d==W7X?2:0,top=d==EAST?10:d==ST?5:6;
+        boolean[] slices=new boolean[top+1];
+        for(var part:rig.parts())if(part.state().getBlock() instanceof ArcSection.Field){
+            h.assertTrue(ArcSection.key(part.state()).startsWith("field_"+tag+"_"),"Mixed layers "+d);
+            slices[part.pos().getY()-key.getY()]=true;
+        }
+        for(int y=bottom;y<=top;y++)h.assertTrue(slices[y],"Empty layer "+d+" y="+y);
+        if(d!=W7X){
+            int center=rig.scale.center();
+            int nose=d==ST?2:4;
+            int mid=d==ST?3:5;
+            for(int z=1;z<=nose;z++)
+                h.assertTrue(world.isEmptyBlock(rig.at(0,mid,center-z)),"Obscured central column "+d);
+        }
     }
 
     @GameTest(template="lab",timeoutTicks=400)

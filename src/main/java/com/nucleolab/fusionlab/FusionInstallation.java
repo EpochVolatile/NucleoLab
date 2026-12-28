@@ -36,14 +36,24 @@ public final class FusionInstallation {
 
     public final FusionEnvelope scale;
     public final boolean sectional;
+    // A controller can be reinstalled after either its drawing or its inlay is lost.
+    // New saves keep the older flags too. Earlier sectional saves omit LayeredHall.
+    enum Drawing { CLASSROOM, ENVELOPE, SECTION, LAYERED }
+    final Drawing drawing;
+
+    private static boolean hasLayers(FusionDesign d) {
+        return d==FusionDesign.EAST||d==FusionDesign.ST||d==FusionDesign.W7X;
+    }
     public FusionInstallation(FusionDesign design,BlockPos pos,Direction front) {
-        this(design,pos,front,false);
+        this(design,pos,front,Drawing.CLASSROOM);
     }
     public FusionInstallation(FusionDesign design,BlockPos pos,Direction front,boolean full) {
-        this(design,pos,front,full,full);
+        this(design,pos,front,!full?Drawing.CLASSROOM:hasLayers(design)?Drawing.LAYERED:Drawing.SECTION);
     }
-    FusionInstallation(FusionDesign design,BlockPos pos,Direction front,boolean full,boolean revised) {
-        sectional=full && revised;
+    FusionInstallation(FusionDesign design,BlockPos pos,Direction front,Drawing drawing) {
+        this.drawing=drawing;
+        sectional=drawing==Drawing.SECTION||drawing==Drawing.LAYERED;
+        boolean full=drawing!=Drawing.CLASSROOM;
         scale=full?FusionEnvelope.of(design):null;
         this.front=front;
         this.controller=pos;
@@ -80,8 +90,8 @@ public final class FusionInstallation {
         }
         var rig=new Rig();
         String id=switch(design){
-            case SPARC -> "sparc"; case RFP -> "ktx"; case W7X -> "w7x"; case NIF -> "nif";
-            case ITER -> "iter"; case EAST -> "east"; case JTEXT -> "jtext"; case ST -> "mast";
+            case SPARC -> "sparc"; case RFP -> "ktx"; case W7X -> drawing==Drawing.LAYERED?"windingpack":"w7x"; case NIF -> "nif";
+            case ITER -> "iter"; case EAST -> drawing==Drawing.LAYERED?"eastshield":"east"; case JTEXT -> "jtext"; case ST -> drawing==Drawing.LAYERED?"superx":"mast";
             case MIRROR -> "gdt"; case Z -> "pulse"; case CRAFT -> "craft";
         };
         FieldMeshes.draw(id,axis,(offset,state)->{
@@ -189,7 +199,8 @@ public final class FusionInstallation {
         }
         rig.put(0,0,-scale.center(),Part.BASE);
         var key=at(0,0,1);
-        cells.put(key,new Component(key,CHISELED_TUFF.defaultBlockState(),Part.KEY));
+        var inlay=drawing==Drawing.LAYERED?CHISELED_DEEPSLATE:CHISELED_TUFF;
+        cells.put(key,new Component(key,inlay.defaultBlockState(),Part.KEY));
         parts.addAll(cells.values());
     }
 
@@ -257,18 +268,26 @@ public final class FusionInstallation {
             default -> FusionAuxiliary.Port.valueOf(part.name()).block.get();
         };
     }
-    public static boolean scaled(net.minecraft.world.level.BlockGetter level,BlockPos pos,Direction front) {
+    static Drawing drawingAt(net.minecraft.world.level.BlockGetter level,BlockPos pos,Direction front) {
         var key=level.getBlockState(pos.below().relative(front.getOpposite()));
-        return key.is(CHISELED_TUFF_BRICKS)||key.is(CHISELED_TUFF);
+        if(key.is(CHISELED_DEEPSLATE))return Drawing.LAYERED;
+        if(key.is(CHISELED_TUFF))return Drawing.SECTION;
+        if(key.is(CHISELED_TUFF_BRICKS))return Drawing.ENVELOPE;
+        return Drawing.CLASSROOM;
+    }
+    public static boolean scaled(net.minecraft.world.level.BlockGetter level,BlockPos pos,Direction front) {
+        return drawingAt(level,pos,front)!=Drawing.CLASSROOM;
     }
     public static boolean sectional(net.minecraft.world.level.BlockGetter level,BlockPos pos,Direction front) {
-        return level.getBlockState(pos.below().relative(front.getOpposite())).is(CHISELED_TUFF);
+        var drawing=drawingAt(level,pos,front);
+        return drawing==Drawing.SECTION||drawing==Drawing.LAYERED;
     }
     static FusionDesign identify(ServerLevel level, BlockPos pos, Direction front, Block block) {
         var key=pos.below().relative(front.getOpposite());
         if(!level.isLoaded(key)||(!level.getBlockState(key).is(material(Part.KEY,null))&&!scaled(level,pos,front)))return null;
         var state=level.getBlockState(pos.below());
-        for(var d:FusionDesign.values())if(state.is(base(d))&&control(d)==block)return d;
+        for(var d:FusionDesign.values())if(state.is(base(d))&&control(d)==block)
+            return drawingAt(level,pos,front)==Drawing.LAYERED&&!hasLayers(d)?null:d;
         return null;
     }
     private void problem(BlockPos at,Block block,int code){
