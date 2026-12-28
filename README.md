@@ -2,11 +2,6 @@
   <img src="docs/images/first-light.svg" width="100%" alt="NucleoLab 核理视界 · First Light — 像素托卡马克剖面">
 </p>
 
-<p align="center">
-  项目主理与玩法设计　<a href="https://github.com/EpochVolatile"><strong>EpochVolatile</strong></a>
- 　×　AI 开发协作　<a href="#contributors"><strong>Codex</strong></a>
-</p>
-
 <h3 align="center">从云室里的一道白线，到直径 433 格的光源储存环。</h3>
 <p align="center">Trace a particle. Power a village. Walk the beamline.</p>
 
@@ -31,12 +26,12 @@
 
 <br clear="left">
 
-这是一个能从主世界起步的核科学与工程模组。带着寻矿仪下矿，用测井钻机确定矿层，再把第一批材料做成发电设备。喜欢多人协作的话，可以让一名玩家守着主控台，另一名玩家沿检修廊排查故障，修好缺件后一起重启。
+你可以在主世界从零起步。跟着手札完成 **128 项实验**，从村庄教室一路走到聚变大厅。喜欢自己摸索？带上寻矿仪，沿着读数升高的方向去找第一条矿脉。
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/village-school.png" alt="圆顶学校内，导师站在黑板与云室旁"><br><b>01 / 村庄课堂</b><br>空手找导师，借一台仪表。试试把铅板放到射线和探头之间，读数变了多少？</td>
-<td width="50%"><img src="docs/images/beamline.png" alt="玩家站在沿束流方向排列的磁铁旁"><br><b>02 / 光源线站</b><br>在遗迹里找到封闭古匣？先用中子照相看内部，再把扫描结果送到 HEPS 衍射线站。</td>
+<td width="50%"><img src="docs/images/village-school.png" alt="圆顶学校内，导师站在黑板与云室旁"><br><b>01 / 村庄课堂</b><br>在盖革桌上先读本底，再空手蹲下右键。加上铅屏蔽后，计数变了多少？</td>
+<td width="50%"><img src="docs/images/beamline.png" alt="玩家站在沿束流方向排列的磁铁旁"><br><b>02 / 光源线站</b><br>把受损的燃料组件送到 HEPS 检查。找到裂纹后，副手拿锆包壳，再操作一次就能修复。</td>
 </tr>
 <tr>
 <td><img src="docs/images/flash-suite.png" alt="玩家身旁的青色环形 FLASH 机架与治疗床"><br><b>03 / 核医学中心</b><br>陪村民完成检查，读懂影像报告，再去机房核对设备状态。每位患者都有自己的随访记录。</td>
@@ -53,6 +48,26 @@
 3. **没遇见学校也能先找矿。** 铜锭、紫水晶碎片、指南针、红石粉各一份，合成便携 γ 能谱寻矿仪。主手拿稳，沿计数升高的方向走，再用钻机看矿层深度。[从矿脉到电网 →](docs/RELEASE-24.3.0.md)
 
 > **老玩家升级**　先备份存档，再替换旧 JAR。24.4.1 修复了 [13 台高设备](docs/RELEASE-24.4.1.md) 的上格占用和其中 4 台的点击穿透。旧箱子照常保留，移走遮挡后设备上部自动恢复。
+
+## 第一座电站，先给谁供电？
+
+| 还在烧煤 | 接入电网以后 |
+|:---:|:---:|
+| ![从拱门看向冒烟的燃煤锅炉](docs/images/boiler.png) | ![从同一扇拱门看向接入电网的供热设备](docs/images/district-heat.png) |
+
+1. **留下改造前的读数。** 用碳足迹检测仪右键扫描锅炉，走出门，对着空气右键记下区块的 PM2.5。等村庄改用电网供暖后，回到同一个位置再测。
+2. **接管锅炉。** 照手札搭好池堆、换热器和汽轮机。在锅炉旁放配电站，拿检测仪蹲下右键汽轮机，再右键配电站。等它蓄上电，空手右键接管锅炉。留意村民的反应。
+3. **给下一台机器留够电。** 供暖每秒消耗 120 FE。把余电送进感应炉熔矿，或接上空气碳捕集塔，把捕集的碳变成能盖房子的碳酸盐方块。如果锅炉又冒烟了，先查配电站还有多少电。
+
+[接线距离、供电方式与课堂奖励 →](docs/RELEASE-24.0.0.md)
+
+## 带上朋友，挑一项任务
+
+**开一只古匣。** 去高地观测亭或深洞里的奥克洛遗迹找封闭古匣。带到中子照相室或 HEPS 任一线站，第一次定位暗锁，再拿着已定位的古匣操作一次。里面有蓝图、稀有元素核心和两颗钻石。一路找到的损坏监测仪也值得带回去，中子照相室能修好它。[野外发现与探伤 →](docs/RELEASE-24.3.0.md)
+
+**接一趟校医委托。** 在学校黑板上查坐标，拿着监测仪右键选中村民。过河和上楼时别甩开患者，检查时要让他留在你身边 12 格内。拿到影像报告后，右键翻开诊断书，按游戏中的提示选择下一间机房。[从会诊到随访 →](docs/RELEASE-24.2.0.md)
+
+**两人抢修一座停机的电站。** 一人留在控制台，读出缺件名称和世界坐标。另一人带着备件沿检修廊找位置。如果面板提示区块未加载，先让同伴走近机组。补齐后检查是否需要复位，再启动，分头盯住转速和发电量。[14 种堆型与控制台操作 →](docs/RELEASE-23.12.0.md)
 
 ## 想先看一座巨构？
 
@@ -76,13 +91,4 @@
 
 Create、AE2 和 Tinkers’ Construct 提供可选配方联动。游戏中的测量、医疗与工程参数经过教学简化，仅用于游戏。
 
-## Contributors
-
-| 署名 | 在核理视界做了什么 |
-|:---|:---|
-| [**EpochVolatile**](https://github.com/EpochVolatile) | 项目主理、玩法设计与美术方向。提出用玩家身高校准装置比例，让玩家能沿着楼梯走进巨构，找到故障并亲手修复。 |
-| **Codex** · OpenAI 的生成式 AI 助手 | 协助实现多方块联动、碰撞与交互，编写回归测试，复验旧存档，并参与像素美术、双语文案和发布。 |
-
-[查看 GitHub 贡献记录](https://github.com/EpochVolatile/NucleoLab/graphs/contributors)
-
-<sub><a href="docs/images/nucleolab.png">像素图标</a>与封面为插画，图册使用游戏原始截图，部分画面启用了光影。NucleoLab 以 <a href="LICENSE">MIT</a> 许可发布，与 Mojang 或 Microsoft 无隶属关系。</sub>
+<sub>代码、美术与文案有生成式 AI 参与。<a href="docs/images/nucleolab.png">像素图标</a>与封面为插画，图册使用游戏原始截图，部分画面启用了光影。NucleoLab 以 <a href="LICENSE">MIT</a> 许可发布，与 Mojang 或 Microsoft 无隶属关系。</sub>
