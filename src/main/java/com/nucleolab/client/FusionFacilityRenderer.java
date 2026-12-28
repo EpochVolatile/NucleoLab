@@ -59,15 +59,30 @@ public final class FusionFacilityRenderer implements BlockEntityRenderer<FusionF
             case DD -> DD_COLORS;
         };
 
+        boolean revised=com.nucleolab.fusionlab.FusionInstallation.sectional(be.getLevel(),be.getBlockPos(),be.front());
+        var arch=be.visualArchetype();
+        if(revised){
+            int depth=arch==FusionArchetype.STELLARATOR?16:12;
+            center=net.minecraft.core.BlockPos.ZERO.relative(be.front().getOpposite(),depth)
+                    .above(arch==FusionArchetype.REVERSED_FIELD_PINCH?0:3);
+        }
         var out = buffers.getBuffer(LIGHT);
         poses.pushPose();
         poses.translate(center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5);
         var pose = poses.last();
 
-        var arch = be.visualArchetype();
+
         double majorR = Math.max(1.8, (w - 2.4) * 0.36);
         double minorA = Math.max(0.55, Math.min((w - 4.0) * 0.16, (h - 2.6) * 0.28));
 
+        if(revised){
+            // Rotate the five-lobed ribbon with the installation, including its cutaway.
+            poses.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180-be.front().getOpposite().toYRot()));
+            poses.scale(1,1,-1);
+            if(arch==FusionArchetype.STELLARATOR){majorR=5.5;minorA=.53;}
+            if(arch==FusionArchetype.REVERSED_FIELD_PINCH){majorR=1.4;minorA=.4;}
+            if(arch==FusionArchetype.TOKAMAK_HTS_COMPACT){majorR=1.85;minorA=.57;poses.translate(0,-.5,0);}
+        }
         switch (arch) {
             case STELLARATOR -> renderStellaratorRibbon(out, pose, majorR, minorA, glow, time, colors);
             case SPHERICAL_TOKAMAK -> {
@@ -79,7 +94,7 @@ public final class FusionFacilityRenderer implements BlockEntityRenderer<FusionF
             case REVERSED_FIELD_PINCH -> {
                 double rfpR = Math.max(2.6, (w - 2.2) * 0.40);
                 double rfpA = Math.max(0.50, (h - 2.2) * 0.30);
-                renderReversedFieldPinch(out, pose, rfpR, rfpA, glow, time, colors, be.visualFieldReversal() < 0f);
+                renderReversedFieldPinch(out, pose, revised?majorR:rfpR, revised?minorA:rfpA, glow, time, colors, be.visualFieldReversal() < 0f);
             }
             case MAGNETIC_MIRROR -> renderMagneticMirror(out, pose, be.front(), (d - 2.4) * 0.5,
                     Math.max(0.75, (w - 2.4) * 0.30), be.visualMirrorRatio(), glow, time, colors);

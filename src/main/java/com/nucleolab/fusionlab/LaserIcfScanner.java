@@ -70,7 +70,9 @@ public final class LaserIcfScanner {
                         continue;
                     }
                     if (r >= RADIUS - 0.85 && r <= RADIUS + 0.55) {
-                        if (isChamberBlock(st)) {
+                        if (isChamberBlock(st) || (site!=null && site.sectional
+                                && st.getBlock() instanceof com.nucleolab.machine.ArcSection
+                                && st.getValue(com.nucleolab.machine.ArcSection.PART).startsWith("field_nif_"))) {
                             hullBlocks++;
                             if (st.is(LASER_BEAMLINE_PORT.get())) ports.add(pos.immutable());
                         }

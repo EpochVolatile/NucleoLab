@@ -64,8 +64,12 @@ public final class MonumentalScanner {
         if (base.is(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)) return HumanScaleLayout.prior(kind);
         if (base.is(Blocks.PINK_GLAZED_TERRACOTTA) && kind==MonumentalKind.PET_CT_SUITE_1TO1) return FacilityLayout.spect();
         if(base.is(Blocks.PURPLE_GLAZED_TERRACOTTA) && kind==MonumentalKind.PET_CT_SUITE_1TO1)return ClinicalRooms.spect();
-        if(base.is(Blocks.MAGENTA_GLAZED_TERRACOTTA) && ClinicalRooms.revised(kind))return ClinicalRooms.previous(kind);
+        if(base.is(Blocks.MAGENTA_GLAZED_TERRACOTTA) && legacyEquipment(kind))return ClinicalRooms.previous(kind);
         return HumanScaleLayout.of(kind);
+    }
+
+    private static boolean legacyEquipment(MonumentalKind kind){
+        return ClinicalRooms.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1;
     }
 
     static Shape assembly(MonumentalKind kind, Block plinth, boolean variant) {
@@ -81,7 +85,7 @@ public final class MonumentalScanner {
             return PRIOR.computeIfAbsent(kind,k -> outline(k,HumanScaleLayout.prior(k)));
         if (plinth==Blocks.PINK_GLAZED_TERRACOTTA && kind==MonumentalKind.PET_CT_SUITE_1TO1) return Camera.SHAPE;
         if(plinth==Blocks.PURPLE_GLAZED_TERRACOTTA && kind==MonumentalKind.PET_CT_SUITE_1TO1)return Camera.CURRENT;
-        if(plinth==Blocks.MAGENTA_GLAZED_TERRACOTTA && ClinicalRooms.revised(kind))
+        if(plinth==Blocks.MAGENTA_GLAZED_TERRACOTTA && legacyEquipment(kind))
             return LEGACY_CLINICS.computeIfAbsent(kind,k->outline(k,ClinicalRooms.previous(k)));
         return PHYSICAL.computeIfAbsent(kind, k -> outline(k, HumanScaleLayout.of(k)));
     }
@@ -95,6 +99,7 @@ public final class MonumentalScanner {
         var consoles = new java.util.ArrayList<Part>();
         plan.hardware().forEach((p, block) -> {
             String sector=block instanceof ArcSection && (kind==MonumentalKind.MUON_G2_RING_1TO1
+                    || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1 && plan.blocks().get(p).getValue(ArcSection.PART).startsWith("field_")
                     || kind==MonumentalKind.NEP_THRUSTER_BAY_1TO1)?plan.blocks().get(p).getValue(ArcSection.PART):null;
             var item = new Part(p,block,matchBit(kind,block),sector);
             parts.add(item);

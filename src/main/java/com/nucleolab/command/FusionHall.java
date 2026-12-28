@@ -2,6 +2,7 @@ package com.nucleolab.command;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.fusionlab.*;
+import com.nucleolab.machine.Vault;
 import com.nucleolab.power.PowerContent;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -78,16 +79,129 @@ final class FusionHall {
             case EAST,ST -> 2;
             default -> 1;
         };
-        for(int j=1;j<=floors;j++)gallery(r,j*5);
-        if(design==NIF||design==CRAFT)hallRoof(r,design==NIF?22:17);
+        switch(design){
+            case SPARC -> highFieldHall();
+            case RFP -> pinchLab();
+            case W7X -> stellaratorHall();
+            case NIF -> targetHall();
+            default -> {
+                for(int j=1;j<=floors;j++)gallery(r,j*5);
+                if(design==CRAFT)hallRoof(r,17);
+            }
+        }
         for(var p:site.parts())b.blocks.put(p.pos(),p.state());
         b.blocks.put(site.controller,FusionInstallation.control(design).defaultBlockState().setValue(HORIZONTAL_FACING,site.front));
         b.blocks.put(site.at(0,0,-1),PowerContent.BUFFER.get().defaultBlockState());
-        b.plaque(site.at(3,1,-2),site.front,design.label,"原型 / Ref.",envelope.label());
+        b.plaque(site.at(3,1,-2),site.front,design.label,"原型 / Ref.",switch(design){
+            case SPARC -> "R1.85 a0.57 m";
+            case RFP -> "R1.4 a0.4 m";
+            default -> envelope.label();
+        });
         b.stations.add(site);
     }
     private void set(int x,int y,int z,Block block){set(x,y,z,block.defaultBlockState());}
     private void set(int x,int y,int z,BlockState state){builder.blocks.put(site.at(x,y,z+center),state);}
+
+    private Vault frame(){
+        return new Vault(builder.forward,(x,y,z,s)->set(x,y,z,s));
+    }
+
+    private void highFieldHall(){
+        var v=frame();
+        // Blue structural ribs and a rear maintenance mezzanine leave the low front open.
+        for(int s:SIDES){
+            for(int z=-6;z<=6;z++){
+                if(z%6==0)v.column(s*8,z,0,9,Vault.STEEL);
+                else for(int y=0;y<9;y++)set(s*8,y,z,y<2?DEEPSLATE_TILES:y==6?BLUE_CONCRETE:LIGHT_BLUE_STAINED_GLASS);
+                set(s*8,9,z,BLUE_CONCRETE);
+            }
+            for(int y=0;y<=4;y++)set(6*s,y,5,POLISHED_ANDESITE);
+            for(int z=0;z<=5;z++)set(s*6,4,z,GRATE);
+            for(int z=-1;z<5;z++)set(s*6,5,z,IRON_BARS);
+        }
+        for(int z:new int[]{-6,0,6})v.bow(0,9,z,8,2,false,false);
+        for(int x=-7;x<=7;x++){
+            for(int z=5;z<=7;z++)set(x,4,z,GRATE);
+            set(x,5,5,IRON_BARS);
+            if(x<-4||x>2)set(x,5,7,IRON_BARS);
+            set(x,9,2,x%4==0?SEA_LANTERN:YELLOW_CONCRETE);
+        }
+        for(int x=-4;x<=3;x++)for(int z=8;z<=9;z++){
+            if(x>1)set(x,4,z,GRATE);
+            else if(x==-4)continue;
+            else set(x,x+3,z,SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,builder.right));
+        }
+        v.ring(0,-1,0,4.15,4.15);
+    }
+
+    private void pinchLab(){
+        // Open pulse-power lab. Opposite buses lead to two capacitor banks.
+        var v=frame();
+        for(int s:SIDES){
+            for(int z=-4;z<=5;z++){
+                set(s*6,0,z,POLISHED_DEEPSLATE);
+                set(s*6,1,z,z%3==0?WAXED_COPPER_BULB:WAXED_CUT_COPPER);
+                set(s*6,2,z,z%3==0?SEA_LANTERN:IRON_TRAPDOOR);
+                if(z==-4||z%3==0)v.column(s*7,z,0,4,Vault.MAGNET);
+                set(s*7,5,z,OXIDIZED_COPPER);
+            }
+            for(int x=3;x<=5;x++)set(s*x,0,1,TRIM);
+        }
+        for(int x=-7;x<=7;x++){
+            for(int z=4;z<=6;z++)set(x,5,z,x%3==0?TRIM:CYAN_STAINED_GLASS);
+            for(int y=0;y<5;y++)set(x,y,6,x%3==0?DEEPSLATE_TILES:y==0?TRIM:CYAN_STAINED_GLASS);
+        }
+        v.bow(0,5,5,7,2,false,false);
+        v.bow(0,5,-4,7,2,false,false);
+        for(int s:SIDES)for(int z=-4;z<=5;z++)set(5*s,6,z,TRIM);
+    }
+
+    private void stellaratorHall(){
+        var v=frame();
+        // Five radial ribs stand over separate support shoes, leaving the central well clear.
+        for(int i=0;i<10;i++){
+            double a=Math.PI*i/5;
+            int x=(int)Math.round(5.5*Math.cos(a)),z=(int)Math.round(5.5*Math.sin(a));
+            set(x,0,z,DEEPSLATE_TILES);set(x,1,z,IRON_BLOCK);
+            if(i%2==1)continue;
+            int u=(int)Math.round(11*Math.cos(a)),w=(int)Math.round(11*Math.sin(a));
+            v.column(u,w,0,8,Vault.CLINIC);
+            v.strut(u,8,w,x,11,z,CYAN_CONCRETE);
+            set(x,11,z,SEA_LANTERN);
+        }
+        v.ring(0,11,0,5.5,5.5);
+        v.ring(0,8,0,11,11);
+        for(int x=-12;x<=12;x++)for(int z=-12;z<=12;z++){
+            double r=Math.hypot(x,z);
+            if(r>9.7&&r<10.45)set(x,-1,z,CYAN_TERRACOTTA);
+            if(r<11.3||r>12.45||z<0)continue;
+            for(int y=0;y<6;y++)set(x,y,z,y==5?CYAN_CONCRETE:y<2?POLISHED_ANDESITE:
+                    x%5==0?QUARTZ_PILLAR:LIGHT_BLUE_STAINED_GLASS);
+        }
+    }
+
+    private void targetHall(){
+        // Three levels around the target. Omit the front sectors to expose the chamber.
+        for(int j=1;j<=3;j++)gallery(6,5*j);
+        var v=frame();
+        for(int s:SIDES){
+            for(int t:SIDES){
+                v.column(s*10,t*6,0,19,Vault.IVORY);
+                for(int y=2;y<=18;y++){
+                    set(s*7,y,t*4,y%4==0?SEA_LANTERN:QUARTZ_PILLAR);
+                    if(y%3==0)set(s*6,y,t*4,TRIM);
+                }
+                v.strut(s*7,18,t*4,s*3,15,t*2,SMOOTH_QUARTZ);
+                v.strut(s*7,3,t*4,s*3,7,t*2,SMOOTH_QUARTZ);
+                v.strut(s*5,2,t*3,s*2,7,t*2,POLISHED_ANDESITE);
+            }
+            for(int z=-6;z<=6;z++)set(s*10,19,z,TRIM);
+            for(int x=-10;x<=10;x++)set(x,19,s*6,x%4==0?SEA_LANTERN:SMOOTH_QUARTZ);
+        }
+        for(int z:new int[]{-6,6})v.bow(0,19,z,10,3,false,false);
+        v.ring(0,18,0,6,6);
+        for(int y=0;y<11;y++)set(0,y,0,y>6?IRON_BARS:POLISHED_DEEPSLATE);
+    }
 
     private void gallery(int r,int floor) {
         int outer=r+6;
@@ -95,7 +209,7 @@ final class FusionHall {
         // galleries terminate at guarded bays so the cutaway stays visible.
         int bay=switch(site.design){
             case ITER -> floor==10||floor==20?12:0;
-            case NIF -> floor>5?9:0;
+            case NIF -> floor>5?9:6;
             case EAST,ST -> floor==10?6:4;
             case W7X,MIRROR,CRAFT -> r;
             case Z -> 0;

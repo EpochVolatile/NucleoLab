@@ -271,6 +271,50 @@ public class FacilityLayout {
         put(2,2,6,WAXED_COPPER_BULB);
         put(2,1,6,STEEL);
     }
+    static HumanScaleLayout.Plan uprightCyclotron(){
+        var d=new FacilityLayout();
+        var vault=new com.nucleolab.machine.Vault(Direction.SOUTH,(x,y,z,s)->
+                d.blocks.putIfAbsent(new BlockPos(x,y,z),s));
+        var shield=com.nucleolab.engfrontier.EngFrontierContent.CYCLOTRON_SELF_SHIELD_WALL.get();
+        d.apron(-7,7,16,CYAN_TERRACOTTA);
+        d.console(new BlockPos(0,1,3),com.nucleolab.engfrontier.EngFrontierContent.MEDICAL_CYCLOTRON_CONSOLE.get(),
+                WHITE_GLAZED_TERRACOTTA);
+        // A shielded horseshoe cell with a dogleg service entrance and open viewing cut.
+        for(int x=-6;x<=6;x++)for(int z=4;z<=15;z++){
+            double r=Math.hypot(x,z-9);
+            if(r<=4.95&&r>4.1)d.put(x,0,z,WAXED_CUT_COPPER);
+            if(r>6.45||r<5.35||z<9&&Math.abs(x)<4||x<0&&z>=9&&z<=10)continue;
+            for(int y=1;y<=5;y++)d.put(x,y,z,y==5?MINT:y==4?TILE:
+                    y==3&&z<12?LIGHT_BLUE_STAINED_GLASS:y==1||z>=12?shield:WHITE_CONCRETE);
+        }
+        vault.ring(0,6,9,5.85,5.85);
+        vault.bow(0,4,9,6,3,false,false);
+        d.box(-4,1,10,1,3,3,shield);
+        d.box(-3,1,12,7,2,1,STEEL_LINER_WALL.get());
+        for(int x=-3;x<=3;x++)d.put(x,3,12,Math.abs(x)%3==0?LIGHT:MINT);
+        for(int s:SIDES){
+            d.box(4*s,1,5,1,4,1,TILE);
+            d.put(4*s,4,5,LIGHT);
+            d.box(s*4,5,5,1,1,4,MINT);
+        }
+        // Shield and target plumbing are separate from the 1.91 m magnet.
+        com.nucleolab.machine.FieldMeshes.draw("pettrace",Direction.SOUTH,(offset,state)->{
+            var p=offset.offset(0,1,9);
+            d.blocks.put(p,state);
+            d.parts.put(p,state.getBlock());
+        });
+        d.box(2,1,9,2,1,1,STEEL);
+        d.put(2,2,9,COPPER);d.put(3,2,9,HEAVY_CORE);
+        d.box(3,1,10,1,2,1,ORANGE_TERRACOTTA);
+        d.box(5,1,10,1,4,1,TILE);
+        d.put(5,5,10,WAXED_EXPOSED_COPPER_BULB);
+        // This window is also the last transparent section of the pharmacy transfer tube.
+        d.put(6,5,10,CYAN_STAINED_GLASS);
+        d.put(-3,1,7,DARK);d.put(-3,2,7,WAXED_COPPER_BULB);
+        d.box(-3,1,8,1,2,2,CYAN_TERRACOTTA);
+        return d.plan();
+    }
+
     private void target() {
         // Return yokes and laminated pole shoes support the split cyclotron magnet.
         posts(0,10,3,2,4,POLISHED_DEEPSLATE);

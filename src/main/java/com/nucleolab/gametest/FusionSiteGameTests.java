@@ -133,7 +133,7 @@ public final class FusionSiteGameTests {
             default -> false;
         };
     }
-    private static void verify(GameTestHelper h,LabTestPlayer p,BlockPos ctrl,FusionDesign d) {
+    static void verify(GameTestHelper h,LabTestPlayer p,BlockPos ctrl,FusionDesign d) {
         ServerLevel world=h.getLevel();
         var console=(FusionConsole)world.getBlockEntity(ctrl);
         var rig=console.installation();

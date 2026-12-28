@@ -1,6 +1,9 @@
 package com.nucleolab.fusionlab;
 
 import com.nucleolab.fusion.FusionContent;
+import com.nucleolab.machine.ArcSection;
+import com.nucleolab.machine.FieldMeshes;
+import java.util.LinkedHashMap;
 import com.nucleolab.physics.fusionlab.FusionArchetype;
 import com.nucleolab.physics.fusionlab.McfFacilitySpec;
 import com.nucleolab.power.EnergyBufferBlock;
@@ -32,20 +35,101 @@ public final class FusionInstallation {
     public int reason;
 
     public final FusionEnvelope scale;
+    public final boolean sectional;
+    private static boolean upgraded(FusionDesign d){
+        return switch(d){case SPARC, RFP, W7X, NIF -> true; default -> false;};
+    }
     public FusionInstallation(FusionDesign design,BlockPos pos,Direction front) {
         this(design,pos,front,false);
     }
     public FusionInstallation(FusionDesign design,BlockPos pos,Direction front,boolean full) {
+        this(design,pos,front,full,full && upgraded(design));
+    }
+    FusionInstallation(FusionDesign design,BlockPos pos,Direction front,boolean full,boolean revised) {
+        sectional=full && revised && upgraded(design);
         scale=full?FusionEnvelope.of(design):null;
         this.front=front;
         this.controller=pos;
         this.design=design;
+        if(sectional){
+            drawSections();
+            return;
+        }
         (full?scale.draw(design):design.draw()).forEach((p,part)->{
             var state=(full && part==Part.KEY?CHISELED_TUFF_BRICKS:material(part,design)).defaultBlockState();
             if(state.hasProperty(HORIZONTAL_FACING)) state=state.setValue(HORIZONTAL_FACING,front);
             parts.add(new Component(at(p.x(),p.y(),p.z()),state,part));
         });
     }
+    private void drawSections(){
+        var cells=new LinkedHashMap<BlockPos,Component>();
+        var axis=front.getOpposite();
+        class Rig {
+            // Keep the existing teaching heat-exhaust area by assigning the bottom
+            // liner sectors first, independently of pixel resolution.
+            int liners=design==FusionDesign.NIF?0:java.util.Collections.frequency(scale.draw(design).values(),Part.W);
+            void put(int x,int y,int z,Part part){
+                var p=at(x,y,scale.center()+z);
+                var state=material(part,design).defaultBlockState();
+                if(state.hasProperty(HORIZONTAL_FACING))state=state.setValue(HORIZONTAL_FACING,front);
+                cells.put(p,new Component(p,state,part));
+            }
+            void stand(int x,int z,Part part){
+                put(x,0,z,Part.STRUT);
+                put(x,1,z,part);
+            }
+        }
+        var rig=new Rig();
+        String id=switch(design){
+            case SPARC -> "sparc"; case RFP -> "ktx"; case W7X -> "w7x"; case NIF -> "nif";
+            default -> throw new IllegalStateException(design.id);
+        };
+        FieldMeshes.draw(id,axis,(offset,state)->{
+            var p=at(offset.getX(),offset.getY(),offset.getZ()+scale.center());
+            Part role=switch(design){
+                case SPARC -> offset.getX()==0&&offset.getZ()==0?Part.CS:Part.HTS;
+                case W7X -> Part.TWIST;
+                case RFP -> Part.CU;
+                default -> Part.HULL;
+            };
+            if(role!=Part.CS && rig.liners>0){
+                rig.liners--;
+                role=Part.W;
+            }
+            cells.put(p,new Component(p,state,role));
+        });
+        if(design==FusionDesign.NIF){
+            // One visible beam-line fitting represents a group of four beams.
+            for(int dy:new int[]{-4,-3,3,4}){
+                int count=Math.abs(dy)==4?8:16;
+                int radius=Math.abs(dy)==4?3:4;
+                for(int i=0;i<count;i++){
+                    double a=i*2*Math.PI/count;
+                    rig.put((int)Math.round(radius*Math.cos(a)),11+dy,
+                            (int)Math.round(radius*Math.sin(a)),Part.PORT);
+                }
+            }
+            rig.put(0,11,0,Part.POD);
+            for(int x:new int[]{-5,5})for(int z:new int[]{-3,3}){
+                rig.put(x,0,z,Part.BANK);
+                rig.put(x,1,z,Part.BANK);
+            }
+            rig.stand(-6,-5,Part.LASER);rig.stand(6,-5,Part.LASER);
+            rig.stand(-2,-6,Part.SPECTRUM);rig.stand(2,-6,Part.TARGET);
+        }else if(design==FusionDesign.W7X){
+            rig.stand(7,-6,Part.EC);rig.stand(-7,-6,Part.HELIUM);rig.stand(4,-8,Part.OPTICS);
+        }else{
+            int side=design==FusionDesign.RFP?4:5;
+            rig.stand(-side,0,Part.RF);rig.stand(side,0,Part.BEAM);
+            rig.stand(-side,-3,design==FusionDesign.RFP?Part.PROBE:Part.HELIUM);
+            rig.stand(side,-3,Part.OPTICS);
+        }
+        rig.put(0,0,-scale.center(),Part.BASE);
+        var key=at(0,0,1);
+        cells.put(key,new Component(key,CHISELED_TUFF.defaultBlockState(),Part.KEY));
+        parts.addAll(cells.values());
+    }
+
     public List<Component> parts() {return List.copyOf(parts);}
     public BlockPos at(int x,int y,int z) {
         return controller.relative(front.getCounterClockWise(),x).above(y-1).relative(front.getOpposite(),z);
@@ -111,7 +195,11 @@ public final class FusionInstallation {
         };
     }
     public static boolean scaled(net.minecraft.world.level.BlockGetter level,BlockPos pos,Direction front) {
-        return level.getBlockState(pos.below().relative(front.getOpposite())).is(CHISELED_TUFF_BRICKS);
+        var key=level.getBlockState(pos.below().relative(front.getOpposite()));
+        return key.is(CHISELED_TUFF_BRICKS)||key.is(CHISELED_TUFF);
+    }
+    public static boolean sectional(net.minecraft.world.level.BlockGetter level,BlockPos pos,Direction front) {
+        return level.getBlockState(pos.below().relative(front.getOpposite())).is(CHISELED_TUFF);
     }
     static FusionDesign identify(ServerLevel level, BlockPos pos, Direction front, Block block) {
         var key=pos.below().relative(front.getOpposite());
@@ -140,9 +228,10 @@ public final class FusionInstallation {
             if(device)total++;
             if(!level.isLoaded(p)){problem(p,block,4);continue;}
             var state=level.getBlockState(p);
-            if(!state.is(block)){problem(p,block,1);continue;}
+            if(!state.is(block) || (block instanceof ArcSection &&
+                    !state.getValue(ArcSection.PART).equals(part.state.getValue(ArcSection.PART)))){problem(p,block,1);continue;}
             if(device)installed++;
-            if(state.hasProperty(HORIZONTAL_FACING)&&state.getValue(HORIZONTAL_FACING)!=front){
+            if(state.hasProperty(HORIZONTAL_FACING)&&state.getValue(HORIZONTAL_FACING)!=part.state.getValue(HORIZONTAL_FACING)){
                 problem(p,block,5);continue;
             }
             if(device) {
@@ -217,6 +306,6 @@ public final class FusionInstallation {
         var spec=new McfFacilitySpec(a,a.defaultMagnet,w,h,d,major,minor,coils,count(Part.BLANKET),count(Part.W),
                 heating,cold,count(Part.CS)>0,count(Part.TWIST)>0,design==FusionDesign.MIRROR&&ready(),
                 ready(),design==FusionDesign.MIRROR?10:1);
-        return new FusionFacilityScanner.ScanResult(spec,at(-w/2,0,0),scale==null?at(0,h/2,d/2):at(0,scale.mid(design),scale.center()),1);
+        return new FusionFacilityScanner.ScanResult(spec,at(-w/2,0,0),scale==null?at(0,h/2,d/2):at(0,sectional && design==FusionDesign.RFP?1:scale.mid(design),scale.center()),1);
     }
 }

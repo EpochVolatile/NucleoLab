@@ -172,6 +172,7 @@ public final class ArcSection extends Block {
         profiles.put("mast_vane",List.of(new Strip(6,0,6,10,16,10,"lab_alloy"),
                 new Strip(0,7,7,16,9,9,"lab_navy"),new Strip(0,3,6,5,13,10,"lab_amber")));
         BeamSections.register(profiles);
+        FieldMeshes.register(profiles);
         CELLS=Collections.unmodifiableMap(profiles);
     }
     public static final Property<String> PART=new Property<>("sector",String.class){

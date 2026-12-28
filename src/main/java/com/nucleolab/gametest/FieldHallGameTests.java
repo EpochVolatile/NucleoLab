@@ -1,0 +1,127 @@
+package com.nucleolab.gametest;
+
+import com.nucleolab.NucleoLab;
+import com.nucleolab.command.ScaleSites;
+import com.nucleolab.frontier.HallConsole;
+import com.nucleolab.frontier.MonumentalScanner;
+import com.nucleolab.fusionlab.*;
+import com.nucleolab.machine.ArcSection;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import static com.nucleolab.gametest.EndToEndMvpGameTests.run;
+import static com.nucleolab.fusionlab.FusionDesign.*;
+
+@GameTestHolder(NucleoLab.MODID)
+@PrefixGameTestTemplate(false)
+public final class FieldHallGameTests {
+    @GameTest(template="lab",timeoutTicks=1200)
+    public static void sectionalFusionHalls(GameTestHelper h){
+        var l=h.getLevel();
+        var base=h.absolutePos(new BlockPos(3,1,3)).atY(243);
+        try(var user=new LabTestPlayer(l)){
+            for(var f:Direction.Plane.HORIZONTAL){
+                var right=f.getClockWise();
+                var lo=base.relative(right,-16).relative(f,2).below();
+                var hi=base.relative(right,16).relative(f,40).above(24);
+                for(int x=Math.min(lo.getX(),hi.getX())>>4;x<=(Math.max(lo.getX(),hi.getX())>>4);x++)
+                    for(int z=Math.min(lo.getZ(),hi.getZ())>>4;z<=(Math.max(lo.getZ(),hi.getZ())>>4);z++)l.getChunk(x,z);
+                for(var d:List.of(SPARC,RFP,W7X,NIF)){
+                    user.setPos(base.getBottomCenter());
+                    user.setYRot(f.toYRot());
+                    var ctrl=base.relative(f,5).above();
+                    String cmd="scale "+d.id;
+                    var occupied=base.relative(f,16);
+                    l.setBlock(occupied,Blocks.CHEST.defaultBlockState(),18);
+                    var chest=l.getBlockEntity(occupied);
+                    h.assertTrue(run(user,cmd)==0 && l.getBlockEntity(occupied)==chest
+                            && l.isEmptyBlock(ctrl),"Do not build over chest "+d);
+                    l.removeBlockEntity(occupied);
+                    l.setBlock(occupied,Blocks.AIR.defaultBlockState(),18);
+                    h.assertTrue(run(user,cmd)==1,"Scale "+d+f);
+                    var c=(FusionConsole)l.getBlockEntity(ctrl);
+                    var rig=c.installation();
+                    h.assertTrue(rig!=null && rig.sectional && rig.ready(),"Binding "+d+f);
+                    if(d==NIF)h.assertTrue(((LaserIcfControllerBlockEntity)c).inspect().beamlineCount()==48,"48 groups");
+                    if(d==SPARC||d==W7X)h.assertTrue(rig.count(Part.W)>=4,"Heat exhaust area "+d);
+                    var piece=rig.parts().stream().filter(u->u.state().getBlock() instanceof ArcSection)
+                            .findFirst().orElseThrow();
+                    var original=piece.state();
+                    var p=piece.pos();
+                    l.setBlock(p,original.setValue(ArcSection.FACE,f.getOpposite()),18);
+                    rig.inspect(l);
+                    h.assertTrue(p.equals(rig.fault)&&rig.reason==5,"Facing "+d);
+                    l.setBlock(p,original.setValue(ArcSection.PART,"scan_3_6"),18);
+                    rig.inspect(l);
+                    h.assertTrue(p.equals(rig.fault)&&rig.reason==1,"Wrong sector "+d);
+                    // The drawing must survive a reload even with a missing inlay.
+                    var key=rig.at(0,0,1);
+                    var stone=l.getBlockState(key);
+                    l.setBlock(key,Blocks.AIR.defaultBlockState(),18);
+                    var saved=c.saveWithFullMetadata(l.registryAccess());
+                    c.loadWithComponents(saved,l.registryAccess());
+                    h.assertTrue(c.installation().sectional,"Drawing after reload "+d);
+                    l.setBlock(key,stone,18);
+                    l.setBlock(p,original,18);
+                    FusionSiteGameTests.verify(h,user,ctrl,d);
+                    user.closeContainer();
+                    for(var cell:BlockPos.betweenClosed(lo,hi))if(!l.isEmptyBlock(cell)){
+                        l.removeBlockEntity(cell);
+                        l.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+                    }
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab",timeoutTicks=400)
+    public static void uprightCyclotronInterlocks(GameTestHelper h){
+        try(var user=new LabTestPlayer(h.getLevel())){
+            for(var dir:Direction.Plane.HORIZONTAL){
+                try(var site=new ResearchCampusGameTests.Plot(h,user,dir,"medical_cyclotron")){
+                    var ctrl=site.at(0,1,3);
+                    var c=(HallConsole)site.level.getBlockEntity(ctrl);
+                    var menu=user.inspect(c);
+                    var kind=ScaleSites.halls("medical_cyclotron").getFirst().kind();
+                    h.assertTrue(MonumentalScanner.scan(site.level,ctrl,kind).fullOneToOneScale()
+                            &&menu.clickMenuButton(user,5)&&c.running(),"Tune "+dir);
+                    h.assertTrue(site.level.getBlockState(site.at(6,5,10)).is(
+                            com.nucleolab.command.ResearchCampus.tube(7)),"Pharmacy tube clearance "+dir);
+                    var pos=site.at(0,2,9);
+                    var saved=site.level.getBlockState(pos);
+                    site.level.setBlock(pos,saved.setValue(ArcSection.FACE,dir.getOpposite()),18);
+                    menu=user.inspect(c);
+                    var gap=MonumentalScanner.nextPart(site.level,ctrl,kind,dir);
+                    h.assertTrue(!c.running()&&gap!=null&&gap.pos().equals(pos)&&gap.remaining()==1,"Magnet "+dir);
+                    h.assertFalse(menu.clickMenuButton(user,HallConsole.RESTART),"Unsafe reset");
+                    site.level.setBlock(pos,saved,18);
+                    h.assertTrue(menu.clickMenuButton(user,HallConsole.RESTART)&&!c.running()
+                            &&menu.clickMenuButton(user,5)&&c.running(),"Reset "+dir);
+                    user.closeContainer();
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab",timeoutTicks=400)
+    public static void sectorSelection(GameTestHelper h){
+        var p=h.absolutePos(BlockPos.ZERO);
+        for(var state:NucleoLab.ARC_SECTION.get().getStateDefinition().getPossibleStates()){
+            if(!state.getValue(ArcSection.PART).startsWith("field_"))continue;
+            var solid=state.getCollisionShape(h.getLevel(),p);
+            h.assertTrue(!solid.isEmpty()&&!Shapes.joinIsNotEmpty(solid,state.getShape(h.getLevel(),p),BooleanOp.NOT_SAME),
+                    "Sector "+state);
+        }
+        h.succeed();
+    }
+}

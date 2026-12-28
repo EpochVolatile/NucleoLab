@@ -27,10 +27,11 @@ public abstract class FusionConsole extends LabMachine {
         if (console.rig == null) {
             var d = FusionInstallation.identify(level, pos, direction, console.getBlockState().getBlock());
             if (d == null) return null; // Original free-form scanner, including compact survival builds
-            console.rig = new FusionInstallation(d, pos, direction,FusionInstallation.scaled(level,pos,direction));
+            console.rig = new FusionInstallation(d, pos, direction,FusionInstallation.scaled(level,pos,direction),
+                    FusionInstallation.sectional(level,pos,direction));
             console.setChanged();
         }
-        if (console.rig.front != direction) console.rig = new FusionInstallation(console.rig.design, pos, direction,console.rig.scale!=null);
+        if (console.rig.front != direction) console.rig = new FusionInstallation(console.rig.design, pos, direction,console.rig.scale!=null,console.rig.sectional);
         console.rig.inspect(level);
         return console.rig;
     }
@@ -43,6 +44,7 @@ public abstract class FusionConsole extends LabMachine {
         if (rig != null) {
             tag.putString("FusionDesign", rig.design.id);
             if(rig.scale!=null)tag.putBoolean("ScaleHall",true);
+            if(rig.sectional)tag.putBoolean("SectionalHall",true);
         }
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
@@ -51,7 +53,7 @@ public abstract class FusionConsole extends LabMachine {
         String id = tag.getString("FusionDesign");
         for (var d : FusionDesign.values()) {
             if (d.id.equals(id) && FusionInstallation.control(d) == getBlockState().getBlock()) {
-                rig = new FusionInstallation(d, worldPosition, front(),tag.getBoolean("ScaleHall"));
+                rig = new FusionInstallation(d, worldPosition, front(),tag.getBoolean("ScaleHall"),tag.getBoolean("SectionalHall"));
                 break;
             }
         }

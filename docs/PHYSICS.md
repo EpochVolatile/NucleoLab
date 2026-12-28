@@ -1,4 +1,10 @@
 # Physics and interpretation / 物理模型与适用范围
+### 24.8.0 · 聚变装置的尺度 / Plasma and hardware dimensions
+
+SPARC 和 KTX 的 R、a 分别指等离子体主半径与小半径。W7-X 的平均主半径、线圈高度及低温容器直径属于不同的几何量。NIF 标称直径取靶室的参考球面，外侧还要加上壳体及光束口。医用回旋机的厂家数据只用于主机。详见[24.8.0 尺寸与简化](RELEASE-24.8.0.md)。
+
+These dimensions locate the display meshes and the visible plasma. The pre-existing teaching model still determines plasma performance, heat exhaust, pulses and isotope yield. A finer voxel mesh does not give extra heat removal. NIF uses 48 visual groups for 192 beams. The cutaways show internal parts and cannot serve as engineering or shielding specifications.
+
 ### 24.7.0 · 轨道和机械外廓 / Orbits and envelopes
 
 HEPS 用设计周长除以 2π 后取整，游戏中心线半径 217 格。μ 子环用 7.112 m 作为理想轨道半径，以双像素采样磁轭截面。检验对象是轨道周围的狭缝，不能从磁体外径反推束流半径。氙舱的筒壁、外法兰和观察剖口分别处理。详见[尺寸来源与教学简化](RELEASE-24.7.0.md)。

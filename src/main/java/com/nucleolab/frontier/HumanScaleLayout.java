@@ -31,7 +31,8 @@ public final class HumanScaleLayout {
     private static final Map<MonumentalKind,Plan> ALL = new ConcurrentHashMap<>();
     private static final Map<MonumentalKind,Plan> CURRENT = new ConcurrentHashMap<>();
     public static Plan of(MonumentalKind kind) {
-        return CURRENT.computeIfAbsent(kind,k -> ClinicalRooms.revised(k) ? ClinicalRooms.draw(k) : FacilityLayout.upgrade(k,prior(k)));
+        return CURRENT.computeIfAbsent(kind,k -> k==MonumentalKind.MEDICAL_CYCLOTRON_1TO1
+                ? FacilityLayout.uprightCyclotron() : ClinicalRooms.revised(k) ? ClinicalRooms.draw(k) : FacilityLayout.upgrade(k,prior(k)));
     }
 
     public static Plan prior(MonumentalKind kind) {

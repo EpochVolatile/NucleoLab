@@ -69,7 +69,8 @@ public abstract class HallConsole extends LabMachine {
         return block==Blocks.PINK_GLAZED_TERRACOTTA || block==Blocks.PURPLE_GLAZED_TERRACOTTA;
     }
     private void attach(ServerLevel server) {
-        if(panel!=null || station!=null || (!clinicalFloor() && plinth!=Blocks.MAGENTA_GLAZED_TERRACOTTA && plinth!=Blocks.PINK_GLAZED_TERRACOTTA))return;
+        boolean vault=kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1 && plinth==Blocks.WHITE_GLAZED_TERRACOTTA;
+        if(panel!=null || station!=null || (!vault && !clinicalFloor() && plinth!=Blocks.MAGENTA_GLAZED_TERRACOTTA && plinth!=Blocks.PINK_GLAZED_TERRACOTTA))return;
         int id=switch(kind) {
             case PET_CT_SUITE_1TO1 -> cameraBase(plinth)?FacilityPanel.CAMERA:FacilityPanel.PET;
             case MRI_3T_SUITE_1TO1 -> FacilityPanel.MRI;

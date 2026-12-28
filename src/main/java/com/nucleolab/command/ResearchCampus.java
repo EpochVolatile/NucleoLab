@@ -249,6 +249,7 @@ public final class ResearchCampus {
             }
         });
         String reference=switch(name){
+            case "medical_cyclotron" -> "PET H1.91 m";
             case "muon_g2_ring" -> "g−2 R7.112 m";
             case "nep_thruster_bay" -> "Xe Ø4.6 m";
             case "bubble_chamber" -> "LH₂";
