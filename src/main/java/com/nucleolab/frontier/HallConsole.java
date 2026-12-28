@@ -69,7 +69,7 @@ public abstract class HallConsole extends LabMachine {
         return block==Blocks.PINK_GLAZED_TERRACOTTA || block==Blocks.PURPLE_GLAZED_TERRACOTTA;
     }
     private void attach(ServerLevel server) {
-        boolean vault=(BeamlineHalls.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1 || kind==MonumentalKind.DIVERTOR_TESTBED_1TO1
+        boolean vault=(IndustrialHalls.revised(kind) || BeamlineHalls.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1 || kind==MonumentalKind.DIVERTOR_TESTBED_1TO1
                 || kind==MonumentalKind.LEGEND_GE76_1TO1) && plinth==Blocks.WHITE_GLAZED_TERRACOTTA;
         if(panel!=null || station!=null || (!vault && !clinicalFloor() && plinth!=Blocks.MAGENTA_GLAZED_TERRACOTTA && plinth!=Blocks.PINK_GLAZED_TERRACOTTA))return;
         int id=switch(kind) {

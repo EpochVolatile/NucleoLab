@@ -5404,6 +5404,10 @@
       "model": "nucleolab:rim/xe_head",
       "y": 90
     },
+    "facing=east,sector=xe_nested": {
+      "model": "nucleolab:rim/xe_nested",
+      "y": 90
+    },
     "facing=east,sector=xe_skin_1_1": {
       "model": "nucleolab:rim/xe_skin_1_1",
       "y": 90
@@ -9544,6 +9548,9 @@
     },
     "facing=north,sector=xe_head": {
       "model": "nucleolab:rim/xe_head"
+    },
+    "facing=north,sector=xe_nested": {
+      "model": "nucleolab:rim/xe_nested"
     },
     "facing=north,sector=xe_skin_1_1": {
       "model": "nucleolab:rim/xe_skin_1_1"
@@ -15013,6 +15020,10 @@
     },
     "facing=south,sector=xe_head": {
       "model": "nucleolab:rim/xe_head",
+      "y": 180
+    },
+    "facing=south,sector=xe_nested": {
+      "model": "nucleolab:rim/xe_nested",
       "y": 180
     },
     "facing=south,sector=xe_skin_1_1": {
@@ -20505,6 +20516,10 @@
     },
     "facing=west,sector=xe_head": {
       "model": "nucleolab:rim/xe_head",
+      "y": 270
+    },
+    "facing=west,sector=xe_nested": {
+      "model": "nucleolab:rim/xe_nested",
       "y": 270
     },
     "facing=west,sector=xe_skin_1_1": {

@@ -431,9 +431,21 @@ public final class ResearchCampus {
     private void bench(int x,int z,Block table,ItemStack item,Block trim,String text) {
         put(x,1,z,table);
         label(at(x-2,1,z),f,text);
-        for(int i=-1;i<=2;i++)put(x+i,1,z+2,trim);
-        put(x+2,2,z+2,SEA_LANTERN);
-        put(x-1,2,z+2,TINTED_GLASS);
+        int mode=table==MATERIALS_PIE_HOTCELL.get()?0:table==NUCLEAR_FORENSICS_BENCH.get()?1:
+                table==DATING_ASTROPHYSICS_LAB.get()?2:3;
+        exhibitMesh("sample"+mode,x,z+2);
+        for(int i=-1;i<=1;i++){
+            put(x+i,1,z+3,trim);
+            if(mode==0){
+                put(x+i,2,z+3,ORANGE_STAINED_GLASS);
+                put(x+i,3,z+3,i==0?SEA_LANTERN:trim);
+            }else if(mode==1)put(x+i,2,z+3,i==1?SEA_LANTERN:BLACK_STAINED_GLASS);
+            else if(mode==2)put(x+i,2,z+3,i<0?DRIPSTONE_BLOCK:i==0?CALCITE:SEA_LANTERN);
+        }
+        if(mode==3){
+            put(x-1,2,z+3,trim);
+            put(x-1,3,z+3,SEA_LANTERN);
+        }
         setup.add(()->{
             var lab=(LabMachine)level.getBlockEntity(at(x,1,z));
             lab.installSampleBench();

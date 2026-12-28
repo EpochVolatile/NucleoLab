@@ -79,6 +79,21 @@ public final class FieldMeshes {
             raster(out,"station"+mode,1,1,0,3,(x,y,z)->BeamlineSections.station(mode,x,y,z));
             raster(out,"cold"+mode,2,1,0,3,(x,y,z)->abs(x)<.5?BeamlineSections.cold(mode,x,y,z):null);
         }
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"med9",4,4,0,39,(x,y,z)->IndustrialSections.evaporator(4.5,x,y,z));
+        raster(out,"med11",4,5,0,39,(x,y,z)->IndustrialSections.evaporator(5.5,x,y,z));
+        raster(out,"slim",2,2,0,37,(x,y,z)->IndustrialSections.historical(false,x,y,z));
+        raster(out,"wide",2,2,0,37,(x,y,z)->IndustrialSections.historical(true,x,y,z));
+        raster(out,"jacket",2,1,0,7,IndustrialSections::column);
+        raster(out,"engine",1,1,0,7,IndustrialSections::engine);
+        raster(out,"deflector",2,3,0,2,IndustrialSections::duct);
+        raster(out,"condenser",2,3,0,3,IndustrialSections::exchanger);
+        raster(out,"hoist",2,1,0,4,IndustrialSections::cask);
+        raster(out,"balance",1,1,0,1,IndustrialSections::balance);
+        for(int i=0;i<4;i++){
+            int mode=i;
+            raster(out,"sample"+mode,1,1,0,3,(x,y,z)->IndustrialSections.sample(mode,x,y,z));
+        }
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

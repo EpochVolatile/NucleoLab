@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.13.0 · MIT · [WP-210](#wp-210)** · 242 JUnit tests · 267 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.14.0 · MIT · [WP-211](#wp-211)** · 242 JUnit tests · 268 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-211"></a>
+
+## WP-211 · 24.14.0 · 从塔底到试验台 / From the pump floor to the test stand
+
+- 燃料峡谷、重水双塔、四塔海淡、低温柱、核热试车台和电推真空舱同步到四处园区。核能城四张样品台增加独立展示件。沿用旧基座和库存。
+- Six new cutaway halls share their section geometry with targeting and collision. The new GameTest exercises rotated parts, repair and stair access. [Dimensions and layouts / 实物参照](docs/RELEASE-24.14.0.md)
 
 <a id="wp-210"></a>
 

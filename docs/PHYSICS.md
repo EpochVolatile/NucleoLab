@@ -1034,3 +1034,9 @@ Borexino 的两层球囊对应不同缓冲边界。对撞探测器沿用六种�
 For a circular reference orbit, use r = C / (2π) before rounding coordinates. The quoted circumference belongs to the orbit, not the outer building. For axial lengths we round the end positions, so all 32 display sections together span 198 blocks. Sample pins, coils and optical features are enlarged. Beam behaviour, the two live flight paths and the selection of the eight AMS positions keep the same simulation.
 
 比例标注以参考轨道和设备外形为准。参观剖口与实验室支架经过简化，游戏联锁只代表装置完整程度。[逐台尺寸及依据 / Dimensions and references](RELEASE-24.13.0.md)
+
+## WP-211 · 24.14.0 · 工业展厅的尺度 / Industrial exhibits
+
+以 1 格约 1 m 和 1.8 m 玩家作比例参照。海淡塔约 39 m，塔底另设 5 m 泵层。发动机与真空舱分别按单机外廓、舱体外廓估算。塔内层板、吊具、样品、管束、测量支承和展厅通路用于辨认构造。外观分段不参与热力学计算，不改变原有产率或科学读数。各项引用、测量对象和近似范围见 [尺寸与布局](RELEASE-24.14.0.md)。
+
+These changes affect display geometry and multiblock inspection. Existing numerical models and units are unchanged.

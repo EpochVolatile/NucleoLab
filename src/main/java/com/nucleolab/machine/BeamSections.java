@@ -97,6 +97,19 @@ public final class BeamSections {
                 new Strip(4,8,9,12,13,11,IRON),new Strip(6,13,9,10,14,11,IRON),
                 new Strip(6,9,11,10,13,12,GOLD),new Strip(7,10,12,9,12,13,BLACK),
                 new Strip(12,9,5,14,11,13,CYAN),new Strip(3,9,6,4,11,11,GOLD)));
+        // Three visible concentric channels on the VF-5 exhibit. Keep xe_head for old saves.
+        var nested=new ArrayList<Strip>();
+        nested.add(new Strip(6,0,6,10,4,10,BLACK));
+        nested.add(new Strip(4,4,10,12,12,14,IRON));
+        for(int j=1;j<15;j++)for(int i=1;i<15;i++){
+            double radius=Math.hypot(i-7.5,j-7.5);
+            if(radius>6.5)continue;
+            int band=(int)radius;
+            boolean recess=band%2!=0;
+            nested.add(new Strip(i,j,recess?4:2,i+1,j+1,11,
+                    recess?COIL:band==0?BLACK:band==6?BLUE:WHITE));
+        }
+        out.put("xe_nested",List.copyOf(nested));
         var foot=new ArrayList<>(out.get(key("skin",0,-2)));
         foot.add(new Strip(4,7,4,12,16,12,IRON));
         foot.add(new Strip(2,13,2,14,16,4,BLUE));
