@@ -215,6 +215,22 @@ public final class FieldMeshes {
         raster(out,"neck",2,2,0,3,StationFittings::condenser);
         raster(out,"equipmentdoor",2,3,0,6,StationFittings::hatch);
         raster(out,"penetration",2,1,0,3,StationFittings::sleeve);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"dewarchamber",2,1,0,4,EnergySections::dewar);
+        raster(out,"ionchamber",2,3,0,4,EnergySections::thruster);
+        raster(out,"hotcolumn",2,1,0,5,(x,y,z)->EnergySections.exchangeTower(true,x,y,z));
+        raster(out,"coldcolumn",2,1,0,5,(x,y,z)->EnergySections.exchangeTower(false,x,y,z));
+        raster(out,"effecttube",2,1,0,5,(x,y,z)->EnergySections.desalination(false,x,y,z));
+        raster(out,"effectvessel",2,1,0,5,(x,y,z)->EnergySections.desalination(true,x,y,z));
+        raster(out,"bell",2,2,0,3,EnergySections::bell);
+        raster(out,"rolllid",4,4,0,2,EnergySections::lid);
+        raster(out,"testport",2,1,0,3,EnergySections::port);
+        raster(out,"cryopump",2,1,0,3,EnergySections::cryopump);
+        raster(out,"bridgecart",2,2,0,2,EnergySections::trolley);
+        raster(out,"metrestick",1,0,0,1,EnergySections::gauge);
+        raster(out,"transfer",1,1,0,3,EnergySections::transfer);
+        raster(out,"contactbed",2,1,0,3,EnergySections::cell);
+        raster(out,"ovaldoor",2,1,0,3,EnergySections::hatch);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

@@ -28,10 +28,10 @@ final class HallAssembly {
     final int size;
 
     HallAssembly(MonumentalKind kind, BlockPos center, Block controller, Direction forward,
-                 Block plinth, boolean variant) {
+                 Block plinth, boolean variant, boolean previous) {
         this.forward = forward;
         this.plinth = plinth;
-        var drawing = MonumentalScanner.assembly(kind, plinth, variant);
+        var drawing = MonumentalScanner.assembly(kind, plinth, variant, previous);
         var origin = drawing.consoles().stream().filter(c -> c.block() == controller)
                 .findFirst().orElseThrow().position();
         var indexed = new LinkedHashMap<ChunkPos, List<Member>>();

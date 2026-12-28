@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 24.25.0 · 参观池与应用展台 / Observation pool and power exhibits
+
+水池的 4 × 9 × 8 格源水是展厅尺寸。底层采用同一个 3 × 3 教学网格，沿用已有的反应性、停堆、散热和发电计算。源位置移到池底，发光在水面以下。观察窗、池底、水面、实体堆芯或水源不完整时禁止继续供电。水深不直接换算成屏蔽剂量或真实堆功率。课堂模型、燃料、配方和旧池宽度判定保持原样。
+
+The gallery checks physical source water, the shell, the teaching grid and free surface. It relocates the visual and radiation origins without deriving power or shielding from the display volume. The heat exchanger, turbine and buffer remain live blocks. Bench props, pumps, bridge and transfer cabinet do not provide additional energy or isotope output. See [reference dimensions](RELEASE-24.25.0.md).
+
 ### 24.24.0 · 汽机与安全壳 / Turbines and containment
 
 [轴系格数与参考尺寸](RELEASE-24.24.0.md)分别记录。新增汽机级参与结构检查和转动显示。两列汽机使用同一套热功率与发电计算，第二列没有独立电力接口。气冷快堆的发电部分沿用游戏模型。冷端外罩、空心门框和检修平台不改变热力参数。

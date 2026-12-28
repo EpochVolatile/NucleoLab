@@ -222,7 +222,8 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
     public Optional<PointRadiationSource> emission() {
         if (structure == null || state.neutronFlux() <= 0) return Optional.empty();
         int n = structure.size();
-        BlockPos core = PoolStructure.at(worldPosition, front(), n, (n - 1) / 2, 1, (n - 1) / 2);
+        BlockPos core = GalleryPool.large(level, worldPosition) ? GalleryPool.at(worldPosition, front(), 0, 1, 5)
+                : PoolStructure.at(worldPosition, front(), n, (n - 1) / 2, 1, (n - 1) / 2);
         return Optional.of(new PointRadiationSource(RadiationField.center(core), ReactorSimulator.radiation(state)));
     }
 

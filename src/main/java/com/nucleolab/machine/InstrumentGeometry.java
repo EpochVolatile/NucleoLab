@@ -193,7 +193,7 @@ public final class InstrumentGeometry {
         switch (type) {
             case "nuclide_analyzer" -> p.emit(scaled(m, 13, 10, 12));
             case "medical_isotope_generator" -> p.emit(scaled(m, 9, 11, 9));
-            case "rtg_generator" -> p.emit(scaled(m, 12, 14, 12));
+            case "rtg_generator" -> p.emit(scaled(m, 11, 13, 11));
             case "rutherford_bench" -> p.emit(scaled(m, 16, 10, 16));
             case "nim_electronics_crate" -> p.emit(scaled(m, 12, 9, 13));
             case "radon_mitigation_bench" -> p.emit(scaled(m, 13, 15, 14));
@@ -224,9 +224,17 @@ public final class InstrumentGeometry {
     private static void poolReactorController(InstrumentPixels p) {
         p.mount(14, 3);
         p.plinth(STEEL, 16, 14, 2);
-        p.drum(PORCELAIN, 8, 2, 7, 12, 6);
+        // Open horseshoe console around a recessed pool diagram.
+        p.ring(PORCELAIN, 8, 2, 7, 12, 8, 6);
+        p.drum(TEAL, 8, 2, 7, 8, 3);
+        p.drum(GLASS, 8, 5, 7, 8, 1);
         p.ring(TEAL, 8, 7, 7, 12, 8, 2);
-        p.drum(GLASS, 8, 8, 7, 8, 1);
+        for (int side : new int[]{1,13}) {
+            p.box(STEEL, side, 2, 5, 2, 8, 4);
+            p.box(AMBER, side, 9, 4, 2, 1, 6);
+        }
+        p.box(STEEL, 2, 2, 13, 2, 9, 1);
+        p.box(STEEL, 12, 2, 13, 2, 9, 1);
         p.panel(4, 2, 0, 8, 5);
         p.box(STEEL, 1, 9, 6, 14, 1, 2);
         p.box(AMBER, 8, 10, 5, 3, 2, 4);
@@ -236,17 +244,21 @@ public final class InstrumentGeometry {
     }
 
     private static void medicalIsotopeGenerator(InstrumentPixels p) {
-        p.plinth(GRAPHITE, 12, 12, 2);
-        p.drum(PORCELAIN, 8, 2, 8, 10, 9);
-        p.drum(TEAL, 8, 3, 8, 10, 2);
-        p.drum(STEEL, 8, 11, 8, 10, 1);
-        p.panel(5, 5, 2, 6, 5);
-        p.box(COBALT, 5, 12, 7, 2, 2, 2);
-        p.box(RED, 9, 12, 7, 2, 2, 2);
-        for (int x : new int[]{3, 12}) {
-            p.box(ALLOY, x, 10, 7, 1, 6, 2);
+        // Shielded transport caddy and lift handle behind a stepped insert.
+        p.plinth(STEEL, 14, 12, 2);
+        p.drum(TEAL, 8, 2, 9, 12, 3);
+        p.ring(PORCELAIN, 8, 5, 9, 12, 8, 6);
+        p.ring(COPPER, 8, 11, 9, 12, 8, 1);
+        p.box(null, 4, 5, 2, 8, 8, 5);
+        p.drum(ALLOY, 8, 5, 8, 4, 6);
+        p.box(COBALT, 6, 11, 7, 2, 2, 2);
+        p.box(RED, 8, 11, 7, 2, 2, 2);
+        for(int x:new int[]{2,13}){
+            p.box(AMBER, x, 10, 8, 1, 2, 2);
+            p.box(STEEL, x, 12, 8, 1, 4, 2);
         }
-        p.box(ALLOY, 3, 15, 7, 10, 1, 2);
+        p.box(STEEL, 3, 15, 8, 10, 1, 2);
+        p.panel(5, 2, 2, 6, 3);
     }
 
     private static void gammaIrradiator(InstrumentPixels p) {
@@ -264,20 +276,21 @@ public final class InstrumentGeometry {
 
     private static void rtgGenerator(InstrumentPixels p) {
         p.plinth(STEEL, 12, 12, 2);
-        p.drum(ALLOY, 8, 2, 8, 8, 12);
-        p.drum(AMBER, 8, 4, 8, 8, 1);
-        p.drum(AMBER, 8, 12, 8, 8, 1);
-        p.box(GRAPHITE, 7, 2, 0, 2, 12, 4);
-        p.box(GRAPHITE, 7, 2, 12, 2, 12, 4);
-        p.box(GRAPHITE, 0, 2, 7, 4, 12, 2);
-        p.box(GRAPHITE, 12, 2, 7, 4, 12, 2);
-        for (int x : new int[]{2, 11}) {
-            for (int z : new int[]{2, 11}) {
-                p.box(STEEL, x, 2, z, 3, 12, 3);
+        p.drum(COPPER, 8, 2, 8, 7, 1);
+        p.drum(GRAPHITE, 8, 3, 8, 7, 10);
+        // Eight radial fins with stepped shoulders, leaving air between blades.
+        for(int i=0;i<8;i++){
+            double a=i*Math.PI/4;
+            for(int j=3;j<=7;j++){
+                int x=(int)Math.floor(8+j*Math.cos(a)+.001);
+                int z=(int)Math.floor(8+j*Math.sin(a)+.001);
+                p.box(j==7?ALLOY:STEEL,x,3+(j==7?1:0),z,1,j==7?8:10,1);
+                if((i&1)==1 && j<7)p.box(STEEL,x+(Math.cos(a)>0?1:-1),3,z,1,10,1);
             }
         }
-        p.ring(COPPER, 8, 14, 8, 8, 4, 1);
-        p.drum(DISPLAY, 8, 14, 8, 4, 2);
+        p.ring(AMBER,8,13,8,8,4,1);
+        p.drum(ALLOY,8,13,8,4,2);
+        p.box(TRACE,7,1,1,2,2,2);
     }
 
     private static void cyclotron(InstrumentPixels p) {

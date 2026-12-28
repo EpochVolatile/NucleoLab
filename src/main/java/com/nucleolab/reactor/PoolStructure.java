@@ -39,6 +39,7 @@ public record PoolStructure(int size, ReactorGrid grid, Fault fault, BlockPos lo
     }
 
     public static PoolStructure inspect(ServerLevel level, BlockPos controller, Direction front) {
+        if (GalleryPool.large(level, controller)) return GalleryPool.inspect(level, controller, front);
         var right = front.getClockWise();
         int leftSpan = span(level, controller, right.getOpposite());
         int rightSpan = span(level, controller, right);
@@ -85,7 +86,7 @@ public record PoolStructure(int size, ReactorGrid grid, Fault fault, BlockPos lo
         return length;
     }
 
-    private static PoolStructure fault(int n, Fault fault, BlockPos pos) {
+    static PoolStructure fault(int n, Fault fault, BlockPos pos) {
         return new PoolStructure(n, new ReactorGrid(n, java.util.Collections.nCopies(n * n, EMPTY)), fault, pos);
     }
 

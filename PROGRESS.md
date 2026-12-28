@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.24.0 · MIT · [WP-221](#wp-221)** · 242 JUnit tests · 279 GameTests · 500 items · 312 blocks · 5,836 bilingual keys · 176 optional recipes
+**24.25.0 · MIT · [WP-222](#wp-222)** · 242 JUnit tests · 281 GameTests · 500 items · 312 blocks · 5,837 bilingual keys · 176 optional recipes
+
+<a id="wp-222"></a>
+
+## WP-222 · 24.25.0 · 深水池与动力展台 / Pool and power exhibits
+
+- 新增 `scale pool_reactor`、`scale nuclear_apps` 及各自的 `size` 预览。上层池堆连接真实游戏供电回路，下层可以观察堆芯。应用厅前排机器保留原有实验，后排为转运与散热剖面。
+- 区分电源舱与推力舱、重水双塔与海淡四塔。更新试车架、船用堆舱门、气候站、示范电网和燃料循环工位。旧版课堂展台按原图检修。
+- Added an accessible pool with trip and reset tests and an isotope gallery with a single-output elution test. Separate chamber and tower profiles keep old assemblies serviceable. [Dimensions and scope / 实物依据](docs/RELEASE-24.25.0.md).
 
 <a id="wp-221"></a>
 

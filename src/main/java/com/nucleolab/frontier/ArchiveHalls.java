@@ -174,6 +174,7 @@ final class ArchiveHalls extends FacilityLayout {
         mesh("generator",0,1,10);
         mesh("desk",-5,1,6);
         box(-1,14,14,3,1,1,FOOT);
+        PowerExhibits.chamber(blocks);
     }
     private void muon(){
         clear(-6,6,4,13,1,5);

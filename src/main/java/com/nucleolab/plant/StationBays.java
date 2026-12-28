@@ -177,6 +177,13 @@ final class StationBays {
                 beam(x-3,x+3,9,nose,IRON_BARS);
             }
             case NAVAL -> {
+                mesh("ovaldoor",4,1,3);
+                for(int a=1;a<=5;a++){
+                    beam(3,5,0,a,GRATE);
+                    add(6,1,a,IRON_BARS);
+                }
+                for(int s:SIDES)post(4+s,3,4,4,trim);
+                add(4,4,3,SEA_LANTERN);
                 mesh("drive",x,1,nose);
                 for(int a:new int[]{-4,-1,2,4}){
                     v.bow(0,5,z+a,6.3,4.6,false,true);

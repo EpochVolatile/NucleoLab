@@ -30,9 +30,22 @@ public final class ClassroomLayout {
     }
 
     public static MonumentalLayout.Plan of(MonumentalKind k) {
+        if(k==MonumentalKind.NTR_ROCKET_STAND_1TO1)
+            return PLANS.computeIfAbsent(k,key->PowerExhibits.stand(MonumentalLayout.of(key)));
         if(!revised(k))return MonumentalLayout.of(k);
         return PLANS.computeIfAbsent(k,key->key==MonumentalKind.CONTAINMENT_DOME_1TO1?
-                ContainmentWalk.classroom(MonumentalLayout.of(key)):new ClassroomLayout(key).draw());
+                ContainmentWalk.classroom(MonumentalLayout.of(key)):new ClassroomLayout(key).draw(separate(key)));
+    }
+
+    public static boolean separate(MonumentalKind k){
+        return switch(k){
+            case MMRTG_CHAMBER_1TO1,NEP_THRUSTER_BAY_1TO1,HEAVY_WATER_TOWER_1TO1,NUCLEAR_DESALINATION_1TO1 -> true;
+            default -> false;
+        };
+    }
+
+    static MonumentalLayout.Plan firstEdition(MonumentalKind k) {
+        return new ClassroomLayout(k).draw(false);
     }
 
     private final Map<BlockPos,BlockState> cells=new LinkedHashMap<>();
@@ -76,7 +89,8 @@ public final class ClassroomLayout {
         leg(x,d,h,b);
     }
 
-    private MonumentalLayout.Plan draw(){
+    private MonumentalLayout.Plan draw(boolean separate){
+        if(separate)cells.replaceAll((p,s)->s.is(LIME_GLAZED_TERRACOTTA)?YELLOW_GLAZED_TERRACOTTA.defaultBlockState():s);
         var main=material[0];
         var shell=material[1];
         switch(kind){
@@ -109,7 +123,14 @@ public final class ClassroomLayout {
                 span(2,2,2,shell);
             }
             case MMRTG_CHAMBER_1TO1 -> {
-                mesh("ctvac",0,1,1);
+                if(separate){
+                    mesh("dewarchamber",0,1,1);
+                    for(int s:new int[]{-1,1}){
+                        leg(s*3,1,4,shell);
+                        put(s*2,4,1,main);
+                        for(int i=-2;i<=0;i++)put(2*s,1,i,main);
+                    }
+                }else mesh("ctvac",0,1,1);
                 mesh("exgenerator",0,1,-2);
                 for(int d=0;d<=2;d++)jambs(4,d,3,main);
                 span(3,1,4,shell);
@@ -171,7 +192,7 @@ public final class ClassroomLayout {
                 jambs(1,2,4,shell);
             }
             case NEP_THRUSTER_BAY_1TO1 -> {
-                mesh("ctvac",0,1,1);
+                mesh(separate?"ionchamber":"ctvac",0,1,1);
                 for(int d=0;d<=3;d++)jambs(4,d,2,shell);
                 mesh("balance",0,1,-2);
                 cells.put(new BlockPos(0,2,z-2),BeamSections.cell("xe_nested",Direction.SOUTH));
@@ -225,7 +246,7 @@ public final class ClassroomLayout {
             }
             case HEAVY_WATER_TOWER_1TO1 -> {
                 for(int s:new int[]{-1,1}){
-                    mesh("ccolumn",s*2,1,0);
+                    mesh(separate?(s<0?"hotcolumn":"coldcolumn"):"ccolumn",s*2,1,0);
                     leg(s*2,2,6,shell);
                     for(int y=1;y<=4;y++)put(3*s,y,2,main);
                 }
@@ -240,7 +261,7 @@ public final class ClassroomLayout {
             case NUCLEAR_DESALINATION_1TO1 -> {
                 for(int x:new int[]{-2,2})for(int d:new int[]{-2,2}){
                     int offset=x==d?1:0;
-                    mesh("ccolumn",x,1+offset,d);
+                    mesh(separate?(d<0?"effecttube":"effectvessel"):"ccolumn",x,1+offset,d);
                     for(int a=-1;a<=1;a++)if(offset>0)for(int b=-1;b<=1;b++)put(x+a,1,d+b,main);
                 }
                 for(int d=-2;d<=2;d++)leg(0,d,2,shell);

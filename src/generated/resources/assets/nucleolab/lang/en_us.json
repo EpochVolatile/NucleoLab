@@ -1245,6 +1245,7 @@
   "command.nucleolab.spherical_tokamak": "Cored-Apple High-Beta Spherical Tokamak (NSTX-U/MAST-U) ready at %s, %s, %s.",
   "command.nucleolab.stellarator_w7x": "Twisted Stellarator (W7-X/LHD, Ip=0) ready at %s, %s, %s.",
   "command.nucleolab.tokamak": "Tokamak at %s, %s, %s. Start the D–T pulse and follow the white dot.",
+  "command.nucleolab.transfer": "Mo-99 → Tc-99m · Elute at the generator, collect the tracer from its output, then use the tracer on a mob. The transfer shield is a cutaway exhibit.",
   "command.nucleolab.unlocked": "Unlocked all nuclides, particle cards, experiments and field notes.",
   "command.nucleolab.vhtr_plant": "HTGR/VHTR TRISO pebble-bed station built at %s, %s, %s. Inspect the Process Heat Reformer for clean H₂ cells!",
   "command.nucleolab.z_pinch": "Sandia Z-Pinch Pulsed-Power Deck ready at %s, %s, %s.",

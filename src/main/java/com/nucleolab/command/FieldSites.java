@@ -120,6 +120,25 @@ public final class FieldSites {
         vault.ring(0,1,21,14,14);
         for(int z=4;z<=10;z++)for(int x=-1;x<=1;x++)put(x,1,z,AIR);
         put(0,1,8,DEMO.get());put(1,1,8,com.nucleolab.climate.ClimateContent.Kind.DAC.get());
+        // Feed and return above the pedestrian route. Only the two original
+        // adjacent machines transfer energy, the surrounding plant is a cutaway.
+        for(int s:new int[]{-1,1}){
+            for(int x=3;x<=7;x++)for(int z=6;z<=10;z++)
+                put(x*s,0,z,s>0?CYAN_TERRACOTTA:POLISHED_ANDESITE);
+            vault.column(s*7,8,1,4,s<0?Vault.AMBER:Vault.CLINIC);
+            vault.strut(0,4,8,s*7,4,8,s<0?WAXED_CUT_COPPER:OXIDIZED_COPPER);
+            vault.strut(0,4,9,s*7,4,9,IRON_BARS);
+            vault.bow(5*s,4,8,2,1.64,true,false);
+        }
+        for(int x=-6;x<=-4;x++){
+            put(x,1,8,POLISHED_DEEPSLATE);
+            put(x,2,8,WAXED_CUT_COPPER);
+            put(x,3,8,LIGHT_BLUE_STAINED_GLASS);
+            put(x,1,7,IRON_BLOCK);
+            put(x,2,7,x==-5?SEA_LANTERN:GRAY_CONCRETE);
+        }
+        com.nucleolab.machine.FieldMeshes.draw("contactbed",forward,
+                (p,s)->blocks.put(at(5+p.getX(),1+p.getY(),8+p.getZ()),s));
     }
     private void muonStation(){
         deck(0,8,5,BLUE_TERRACOTTA);

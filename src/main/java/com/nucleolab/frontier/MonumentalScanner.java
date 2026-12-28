@@ -72,9 +72,10 @@ public final class MonumentalScanner {
         return ArchiveHalls.revised(kind) || IndustrialHalls.revised(kind) || BeamlineHalls.revised(kind) || kind==MonumentalKind.LEGEND_GE76_1TO1 || kind==MonumentalKind.DIVERTOR_TESTBED_1TO1 || ClinicalRooms.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1;
     }
 
-    static Shape assembly(MonumentalKind kind, Block plinth, boolean variant) {
+    static Shape assembly(MonumentalKind kind, Block plinth, boolean variant, boolean previous) {
         if (plinth == null) {
             var plans = SHAPES.computeIfAbsent(kind, MonumentalScanner::shapes);
+            if(variant && previous && ClassroomLayout.separate(kind))return plans.get(1);
             return variant ? plans.getLast() : plans.getFirst();
         }
         if (plinth == net.minecraft.world.level.block.Blocks.CYAN_GLAZED_TERRACOTTA)
@@ -91,7 +92,7 @@ public final class MonumentalScanner {
     }
 
     private static Shape physicalShape(Level level, BlockPos center, MonumentalKind kind) {
-        return assembly(kind, level.getBlockState(center.below()).getBlock(), false);
+        return assembly(kind, level.getBlockState(center.below()).getBlock(), false, false);
     }
 
     private static Shape outline(MonumentalKind kind, HumanScaleLayout.Plan plan) {
@@ -119,6 +120,8 @@ public final class MonumentalScanner {
 
     private static List<Shape> shapes(MonumentalKind kind) {
         var demo = MonumentalLayout.of(kind);
+        if(ClassroomLayout.separate(kind))
+            return List.of(shape(kind,demo),shape(kind,ClassroomLayout.firstEdition(kind)),shape(kind,ClassroomLayout.of(kind)));
         if(ClassroomLayout.revised(kind))
             return List.of(shape(kind,demo),shape(kind,ClassroomLayout.of(kind)));
         var campus = MonumentalLayout.campus(kind);
@@ -233,9 +236,12 @@ public final class MonumentalScanner {
     public static Missing nextPart(Level level, BlockPos center, MonumentalKind kind, Direction forward) {
         if (!level.isLoaded(center)) return null;
         var physical = physicalFacing(level,center);
-        boolean compact=ClassroomLayout.revised(kind) && (level.getBlockState(center.below()).is(Blocks.LIME_GLAZED_TERRACOTTA)
-                || level.getBlockEntity(center) instanceof HallConsole console && console.classroomVariant());
-        var shape = physical == null ? assembly(kind,null,compact)
+        var base=level.getBlockState(center.below());
+        var live=level.getBlockEntity(center) instanceof HallConsole c && c.classroomVariant()?c:null;
+        boolean compact=ClassroomLayout.revised(kind) && (base.is(Blocks.LIME_GLAZED_TERRACOTTA)
+                || ClassroomLayout.separate(kind) && base.is(Blocks.YELLOW_GLAZED_TERRACOTTA) || live!=null);
+        boolean earlier=live!=null?live.firstClassroom():base.is(Blocks.LIME_GLAZED_TERRACOTTA);
+        var shape = physical == null ? assembly(kind,null,compact,earlier)
                 : physicalShape(level,center,kind);
         if (physical != null) forward=physical;
         var right = forward.getClockWise();

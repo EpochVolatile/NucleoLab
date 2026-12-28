@@ -1245,6 +1245,7 @@
   "command.nucleolab.spherical_tokamak": "苹果核高 β 球形托卡马克（NSTX-U/MAST-U）已就绪，主控台位于 %s，%s，%s。",
   "command.nucleolab.stellarator_w7x": "三维扭曲仿星器（W7-X/LHD，零电流无破裂）已就绪，主控台位于 %s，%s，%s。",
   "command.nucleolab.tokamak": "托卡马克位于 %s，%s，%s。启动氘氚实验，观察白点。",
+  "command.nucleolab.transfer": "Mo-99 → Tc-99m · 在发生器洗脱，从输出槽取出示踪剂，对生物使用。转运屏蔽柜为剖面展品。",
   "command.nucleolab.unlocked": "已解锁全部核素、粒子卡片、实验与观察笔记。",
   "command.nucleolab.vhtr_plant": "超高温气冷堆 (VHTR) 电站已建于 %s，%s，%s。右击高温重整塔可收取核能高温制氢罐 (H₂)！",
   "command.nucleolab.z_pinch": "Sandia Z-箍缩脉冲功率圆盘已就绪，主控台位于 %s，%s，%s。",

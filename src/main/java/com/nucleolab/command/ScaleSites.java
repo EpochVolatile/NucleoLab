@@ -127,6 +127,10 @@ public final class ScaleSites {
 
     static LiteralArgumentBuilder<CommandSourceStack> commands() {
         var root = literal("scale").requires(s -> s.hasPermission(2));
+        root.then(literal("nuclear_apps").executes(c->DemoStructures.applicationsHall(c.getSource(),false))
+                .then(literal("size").executes(c->DemoStructures.applicationsHall(c.getSource(),true))));
+        root.then(literal("pool_reactor").executes(c->PoolHall.place(c.getSource(),false))
+                .then(literal("size").executes(c->PoolHall.place(c.getSource(),true))));
         root.then(literal("heps_ring").executes(c->FieldSites.place(c.getSource(),"heps_ring",false))
             .then(literal("size").executes(c->FieldSites.place(c.getSource(),"heps_ring",true))));
         // The original scale classroom includes the two annexes. The seven-station

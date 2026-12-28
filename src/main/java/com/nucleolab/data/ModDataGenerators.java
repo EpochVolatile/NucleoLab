@@ -1390,6 +1390,7 @@ public final class ModDataGenerators {
             pair("item.nucleolab.selected_seeds", "Selected Seeds", "选育良种");
             pair("item.nucleolab.pu238_cartridge", "Pu-238 RTG Cartridge", "钚-238 温差发电热源芯");
             pair("item.nucleolab.sr90_cartridge", "Sr-90 RTG Cartridge", "锶-90 温差发电热源芯");
+            pair("command.nucleolab.transfer", "Mo-99 → Tc-99m · Elute at the generator, collect the tracer from its output, then use the tracer on a mob. The transfer shield is a cutaway exhibit.", "Mo-99 → Tc-99m · 在发生器洗脱，从输出槽取出示踪剂，对生物使用。转运屏蔽柜为剖面展品。");
             pair("command.nucleolab.pool", "Operating pool at %s, %s, %s. Take the stairs and use the controller from above.", "池式堆已运行。控制器位于 %s，%s，%s。沿台阶登高，从上方右键操作。");
             pair("command.nucleolab.shielding", "Shielding lab ready. Take the instruments and samples from the barrel at %s, %s, %s.", "屏蔽实验区已搭好。请从 %s，%s，%s 处的木桶里取出仪表、手札和样品。");
             pair("command.nucleolab.blocked", "Demo space blocked at %s, %s, %s. Face an open area and try again.", "%s，%s，%s 处无法搭建。请面向空旷区域再试。");

@@ -247,6 +247,7 @@ final class IndustrialHalls extends FacilityLayout {
         box(-5,6,14,11,1,1,RAIL);
         box(3,1,6,1,5,1,INK);
         put(3,6,6,WAXED_COPPER_BULB);
+        PowerExhibits.standFull(blocks);
     }
 
     private void thrust(){
@@ -256,5 +257,6 @@ final class IndustrialHalls extends FacilityLayout {
         mesh("sample3",5,3,15);
         for(int z=8;z<=12;z++)put(3,1,z,INK);
         put(3,2,10,ICE);
+        PowerExhibits.thrust(blocks);
     }
 }

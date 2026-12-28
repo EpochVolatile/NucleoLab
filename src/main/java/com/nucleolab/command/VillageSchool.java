@@ -145,6 +145,26 @@ public final class VillageSchool {
         set(-4,2,4,WAXED_CUT_COPPER);
         set(-4,1,4,POLISHED_ANDESITE);
         set(-3,1,3,GENERATOR.get());
+
+        // Separate district heating from the generator's live FE face. Keep the
+        // existing two chimney paths clear, including the outlet above each stack.
+        boiler(-10,2);
+        for(int h=1;h<=6;h++)set(-9,h,3,h%3==0?POLISHED_BLACKSTONE:BRICKS);
+        v.bow(-10,1,1,1.92,2.65,false,false);
+        v.strut(-10,3,3,-10,3,5,WAXED_CUT_COPPER);
+        v.strut(-10,3,5,-6,3,5,WAXED_CUT_COPPER);
+        v.strut(-4,3,5,0,3,5,WAXED_CUT_COPPER);
+        v.strut(0,3,5,0,3,10,WAXED_CUT_COPPER);
+        v.strut(0,3,11,0,1,11,IRON_BARS);
+        for(int x:new int[]{-11,-7,0})v.column(x,5,1,2,Vault.AMBER);
+        // Route around the working chimney rather than through its shaft.
+        for(int x=-6;x<=-4;x++)set(x,3,6,WAXED_CUT_COPPER);
+        for(int x=3;x<=8;x++)set(x,3,4,OXIDIZED_COPPER);
+        v.strut(3,1,4,3,3,4,BRICKS);
+        v.strut(9,1,4,9,3,4,IRON_BLOCK);
+        com.nucleolab.machine.FieldMeshes.draw("contactbed",front,(p,b)->cells.put(p.offset(8,2,10),b));
+        for(int h=5;h<=10;h++)set(8,h,10,h%3==0?SEA_LANTERN:WAXED_OXIDIZED_COPPER);
+        v.ring(8,10,10,2.4,2.4);
     }
     public static int build(CommandSourceStack source,boolean campus,boolean preview)throws CommandSyntaxException {
         var p=source.getPlayerOrException();

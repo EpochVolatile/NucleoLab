@@ -29,6 +29,10 @@ public abstract class HallConsole extends LabMachine {
     private Direction facing;
     private Block plinth;
     private boolean variant, latched, powered;
+    // Missing tag means the original bench. Keep the selection even when
+    // its floor is removed for repairs and the chunk is saved mid-repair.
+    private boolean separateBench;
+    final boolean firstClassroom(){return !separateBench;}
     private int state;
     private HallAssembly drawing;
     private HallAssembly.Fault fault;
@@ -138,8 +142,11 @@ public abstract class HallConsole extends LabMachine {
         boolean camera=getBlockState().is(com.nucleolab.medicine.MedicineContent.SPECT.get());
         if (kind==MonumentalKind.PET_CT_SUITE_1TO1 && camera!=(physical &&
                 cameraBase(server.getBlockState(worldPosition.below()).getBlock())))return;
-        if(!physical && ClassroomLayout.revised(kind)
-                && server.getBlockState(worldPosition.below()).is(Blocks.LIME_GLAZED_TERRACOTTA)) variant=true;
+        if(!physical && ClassroomLayout.revised(kind)){
+            var base=server.getBlockState(worldPosition.below());
+            separateBench=ClassroomLayout.separate(kind)&&base.is(Blocks.YELLOW_GLAZED_TERRACOTTA);
+            if(separateBench||base.is(Blocks.LIME_GLAZED_TERRACOTTA))variant=true;
+        }
         facing = direction;
         plinth = physical ? server.getBlockState(worldPosition.below()).getBlock() : null;
         inspect(server);
@@ -188,7 +195,7 @@ public abstract class HallConsole extends LabMachine {
     }
 
     private HallAssembly assembly() {
-        if (drawing == null) drawing = new HallAssembly(kind,worldPosition,getBlockState().getBlock(),facing,plinth,variant);
+        if (drawing == null) drawing = new HallAssembly(kind,worldPosition,getBlockState().getBlock(),facing,plinth,variant,firstClassroom());
         return drawing;
     }
 
@@ -363,6 +370,7 @@ public abstract class HallConsole extends LabMachine {
         if (facing == null) return;
         tag.putString("HallFacing",facing.getName());
         tag.putBoolean("HallVariant",variant);
+        if(separateBench)tag.putBoolean("SeparateBench",true);
         tag.putBoolean("HallStop",latched);
         tag.putBoolean("HallPowered",powered);
         if (plinth != null) tag.putString("HallBase", BuiltInRegistries.BLOCK.getKey(plinth).getPath());
@@ -394,6 +402,7 @@ public abstract class HallConsole extends LabMachine {
             default -> Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA;
         };
         variant = tag.getBoolean("HallVariant");
+        separateBench=tag.getBoolean("SeparateBench");
         latched = tag.getBoolean("HallStop");
         powered = tag.getBoolean("HallPowered");
         state = DESK;

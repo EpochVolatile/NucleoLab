@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.nucleolab.NucleoLab;
 import com.nucleolab.reactor.PoolReactorControllerBlockEntity;
 import com.nucleolab.reactor.PoolStructure;
+import com.nucleolab.reactor.GalleryPool;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -22,7 +23,7 @@ public final class CherenkovPoolRenderer implements BlockEntityRenderer<PoolReac
     public CherenkovPoolRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override public AABB getRenderBoundingBox(PoolReactorControllerBlockEntity reactor) {
-        return new AABB(reactor.getBlockPos()).inflate(5);
+        return new AABB(reactor.getBlockPos()).inflate(11);
     }
 
     @Override public int getViewDistance() { return 96; }
@@ -38,10 +39,12 @@ public final class CherenkovPoolRenderer implements BlockEntityRenderer<PoolReac
         int n = core.structure().size();
         var a = PoolStructure.at(pos, core.front(), n, 1, n - 1, 1).subtract(pos);
         var b = PoolStructure.at(pos, core.front(), n, n - 2, n - 1, n - 2).subtract(pos);
+        boolean deep = GalleryPool.large(core.getLevel(), pos);
+        if (deep) a = b = GalleryPool.at(pos, core.front(), 0, 9, 5).subtract(pos);
         float cx = (a.getX() + b.getX() + 1) / 2f;
         float cz = (a.getZ() + b.getZ() + 1) / 2f;
-        float radius = (n - 2) * 0.49f;
-        float depth = n - 3 + 0.80f;
+        float radius = deep ? 1.45f : (n - 2) * 0.49f;
+        float depth = deep ? 7.8f : n - 3 + 0.80f;
         FacilityEffects.vent(core, FacilityEffects.Kind.POOL, cx, 1 - depth, cz, radius * .7);
         double time = ((core.getLevel().getGameTime() % 24000) + partial) / 20.0;
         ChamberEffects.pulse(poses, buffers, core, cx, cz, radius, depth, time, intensity);

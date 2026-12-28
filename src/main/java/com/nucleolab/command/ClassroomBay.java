@@ -15,7 +15,7 @@ final class ClassroomBay {
     static void install(Map<BlockPos,BlockState> site,BlockPos axis,Direction forward,MonumentalKind kind){
         var plan=ClassroomLayout.of(kind);
         plan.blocks().forEach((p,s)->{
-            if(p.getY()==0 && !s.is(Blocks.LIME_GLAZED_TERRACOTTA))return;
+            if(p.getY()==0 && !s.is(Blocks.LIME_GLAZED_TERRACOTTA) && !s.is(Blocks.YELLOW_GLAZED_TERRACOTTA))return;
             var target=axis.relative(forward.getClockWise(),p.getX()).above(p.getY())
                     .relative(forward,p.getZ()-plan.centerZ());
             var state=s.getBlock() instanceof ArcSection?s.setValue(ArcSection.FACE,forward):s;

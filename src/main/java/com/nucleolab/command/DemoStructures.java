@@ -78,7 +78,15 @@ final class DemoStructures {
     }
 
     static int nuclearApps(CommandSourceStack source) throws CommandSyntaxException {
-        return new DemoStructures(source).buildApplications();
+        return new DemoStructures(source).buildApplications(false);
+    }
+
+    static int applicationsHall(CommandSourceStack source,boolean preview) throws CommandSyntaxException {
+        if(preview){
+            source.sendSuccess(()->Component.translatable("nucleolab.scale.size","nuclear_apps",6,6,7,9,0),false);
+            return 1;
+        }
+        return new DemoStructures(source).buildApplications(true);
     }
 
     static int cloudChamber(CommandSourceStack source) throws CommandSyntaxException {
@@ -115,6 +123,15 @@ final class DemoStructures {
         }
     }
 
+    private com.nucleolab.machine.Vault pen(){
+        return new com.nucleolab.machine.Vault(forward,(x,y,z,s)->trim(local(x,y,z),s));
+    }
+
+    private void mesh(String id,int x,int y,int z){
+        com.nucleolab.machine.FieldMeshes.draw(id,forward,
+                (p,s)->trim(local(x+p.getX(),y+p.getY(),z+p.getZ()),s));
+    }
+
     private int buildPool() {
         var panel = local(0, 2, 4);
         addPool(panel, 4);
@@ -128,6 +145,15 @@ final class DemoStructures {
                     ? Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, forward)
                     : CONCRETE.get().defaultBlockState());
         }
+        var v=pen();
+        for(int s:new int[]{-1,1}){
+            v.set(2*s,0,5,CONCRETE.get());
+            v.set(2*s,0,6,CONCRETE.get());
+            v.column(2*s,6,1,2,com.nucleolab.machine.Vault.AMBER);
+        }
+        v.set(-2,1,5,Blocks.WAXED_CUT_COPPER);
+        v.set(-2,2,5,Blocks.CYAN_TERRACOTTA);
+        for(int x=-1;x<=1;x++)v.set(x,0,2,Blocks.POLISHED_ANDESITE);
         var opening = panel.relative(forward).above();
         if (!level.isLoaded(opening) || !level.getBlockState(opening).isAir()) return blocked(opening);
         // An extra wall on the same rim would change the automatically detected tank width.
@@ -185,13 +211,41 @@ final class DemoStructures {
         return built("shielding", tools);
     }
 
-    private int buildApplications() {
+    private int buildApplications(boolean hall) {
         var barrel = supplies(-4);
         var generator = exhibit(-2, AppsContent.MEDICAL.get(), Blocks.CYAN_TERRACOTTA);
         var irradiator = exhibit(0, AppsContent.IRRADIATOR.get(), Blocks.PURPLE_TERRACOTTA);
         var pu = exhibit(2, AppsContent.RTG.get(), PowerContent.BUFFER.get());
         var sr = exhibit(4, AppsContent.RTG.get(), PowerContent.BUFFER.get());
+        var v=pen();
+        for(int x:new int[]{-3,-1,1}){
+            v.set(x,0,3,x==-3?Blocks.CYAN_TERRACOTTA:Blocks.PURPLE_TERRACOTTA);
+            v.set(x,1,3,x==1?LEAD.get():LEAD_GLASS.get());
+        }
+        v.set(3,0,3,Blocks.POLISHED_ANDESITE);
+        mesh("metrestick",3,1,3);
+        if(hall){
+            for(int x=-6;x<=6;x++)for(int z=1;z<=9;z++)
+                v.set(x,0,z,x<0?Blocks.SMOOTH_QUARTZ:x<2?Blocks.POLISHED_ANDESITE:Blocks.DEEPSLATE_TILES);
+            mesh("transfer",-3,1,7);
+            for(int x:new int[]{-5,-1}){
+                v.column(x,7,1,4,com.nucleolab.machine.Vault.CLINIC);
+                for(int y=1;y<=3;y++)v.set(x,y,6,LEAD_GLASS.get());
+            }
+            v.barrel(-3,4,6,2,1,2,2,false,com.nucleolab.machine.Vault.CLINIC);
+            for(int y=1;y<=3;y++)for(int x=-4;x<=-2;x++)v.set(x,y,8,CONCRETE.get());
+            v.set(-2,1,6,Blocks.CYAN_TERRACOTTA);
+            signAt(local(-2,2,6));
+            for(int y=1;y<=3;y++)for(int x=0;x<=2;x++)for(int z=6;z<=8;z++)
+                if(z==8||x!=1)v.set(x,y,z,y==2?LEAD_GLASS.get():CONCRETE.get());
+            v.set(1,1,7,Blocks.PURPLE_CONCRETE);
+            v.set(1,2,7,Blocks.END_ROD);
+            v.set(1,3,7,Blocks.IRON_BLOCK);
+            mesh("exgenerator",4,1,7);
+        }
         if (!place()) return 0;
+        if(hall)label(local(-2,2,6),Component.literal("Mo-99"),Component.literal("→ Tc-99m"));
+        source.sendSuccess(()->Component.translatable("command.nucleolab.transfer"),false);
         label(generator.above(), Component.literal("Mo-99"), Component.literal("→ Tc-99m"));
         label(irradiator.above(), Component.literal("Co-60"), Component.literal("γ"));
         label(pu.above(), Component.literal("Pu-238"), Component.literal("α  ·  RTG"));
@@ -261,6 +315,25 @@ final class DemoStructures {
         var panel = local(6, 2, 4);
         addPool(panel, 3);
         signAt(panel.above());
+        var v=pen();
+        for(int x=-4;x<=4;x++)for(int z=3;z<=6;z++)
+            v.set(x,0,z,x<0?Blocks.DEEPSLATE_TILES:Blocks.SMOOTH_STONE);
+        for(int s:new int[]{-1,1}){
+            v.column(s*2,6,1,3,com.nucleolab.machine.Vault.STEEL);
+            v.set(2*s,1,5,Blocks.CYAN_STAINED_GLASS);
+            v.set(2*s,2,5,Blocks.IRON_BARS);
+        }
+        v.strut(-2,3,5,-2,3,6,Blocks.CYAN_CONCRETE);
+        v.strut(2,3,5,2,3,6,Blocks.CYAN_CONCRETE);
+        mesh("metrestick",4,1,3);
+        v.bow(-3,1,4,1.26,1.62,false,false);
+        v.set(-3,1,4,Blocks.IRON_BLOCK);
+        for(int h=1;h<=3;h++){
+            v.set(4,h,5,h==3?Blocks.WAXED_CUT_COPPER:Blocks.BRICKS);
+            v.set(3,h,4,h==2?Blocks.ORANGE_STAINED_GLASS:Blocks.POLISHED_BLACKSTONE);
+        }
+        v.set(4,3,4,Blocks.WAXED_CUT_COPPER);
+        v.set(3,1,5,Blocks.ORANGE_TERRACOTTA);
         for (var opening : List.of(panel.relative(forward).above(), rack.above(2))) {
             if (!level.isLoaded(opening) || !level.getBlockState(opening).isAir()) return blocked(opening);
         }
