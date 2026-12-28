@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.15.0 · MIT · [WP-212](#wp-212)** · 242 JUnit tests · 270 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.16.0 · MIT · [WP-213](#wp-213)** · 242 JUnit tests · 271 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-213"></a>
+
+## WP-213 · 24.16.0 · 打开机房 / Inside the turbine hall
+
+- 14 座机组的参观路线延伸到冷端和检修区。12 座发电机组增加分高差的汽机房，实验熔盐堆与历史生产堆保持非发电用途。按堆型拆分换热器、端面、池顶、吊装和船舱展示。详见[实物尺寸与比例取舍](docs/RELEASE-24.16.0.md)。
+- 追加像素剖面，模型、碰撞和选取共用体素。旧版工作部件和检修坐标保持不变。新增四向分段、通行净空、风机和非发电机组回归。
+- Twelve turbine halls and two heat-only exhibits retain the original functional equipment. New cutaways share geometry with their collision and selection shapes. Existing saves need no retrofit.
 
 <a id="wp-212"></a>
 

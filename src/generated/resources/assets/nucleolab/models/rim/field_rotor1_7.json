@@ -1,0 +1,235 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_carbon"
+        },
+        "east": {
+          "texture": "#lab_carbon"
+        },
+        "north": {
+          "texture": "#lab_carbon"
+        },
+        "south": {
+          "texture": "#lab_carbon"
+        },
+        "up": {
+          "texture": "#lab_carbon"
+        },
+        "west": {
+          "texture": "#lab_carbon"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        4,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_amber"
+        },
+        "east": {
+          "texture": "#lab_amber"
+        },
+        "north": {
+          "texture": "#lab_amber"
+        },
+        "south": {
+          "texture": "#lab_amber"
+        },
+        "up": {
+          "texture": "#lab_amber"
+        },
+        "west": {
+          "texture": "#lab_amber"
+        }
+      },
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_vent"
+        },
+        "east": {
+          "texture": "#lab_vent"
+        },
+        "north": {
+          "texture": "#lab_vent"
+        },
+        "south": {
+          "texture": "#lab_vent"
+        },
+        "up": {
+          "texture": "#lab_vent"
+        },
+        "west": {
+          "texture": "#lab_vent"
+        }
+      },
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "to": [
+        2,
+        16,
+        6
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_vent"
+        },
+        "east": {
+          "texture": "#lab_vent"
+        },
+        "north": {
+          "texture": "#lab_vent"
+        },
+        "south": {
+          "texture": "#lab_vent"
+        },
+        "up": {
+          "texture": "#lab_vent"
+        },
+        "west": {
+          "texture": "#lab_vent"
+        }
+      },
+      "from": [
+        2,
+        4,
+        0
+      ],
+      "to": [
+        4,
+        16,
+        4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_carbon"
+        },
+        "east": {
+          "texture": "#lab_carbon"
+        },
+        "north": {
+          "texture": "#lab_carbon"
+        },
+        "south": {
+          "texture": "#lab_carbon"
+        },
+        "up": {
+          "texture": "#lab_carbon"
+        },
+        "west": {
+          "texture": "#lab_carbon"
+        }
+      },
+      "from": [
+        4,
+        4,
+        0
+      ],
+      "to": [
+        8,
+        16,
+        4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_carbon"
+        },
+        "east": {
+          "texture": "#lab_carbon"
+        },
+        "north": {
+          "texture": "#lab_carbon"
+        },
+        "south": {
+          "texture": "#lab_carbon"
+        },
+        "up": {
+          "texture": "#lab_carbon"
+        },
+        "west": {
+          "texture": "#lab_carbon"
+        }
+      },
+      "from": [
+        8,
+        4,
+        0
+      ],
+      "to": [
+        12,
+        10,
+        2
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_alloy"
+        },
+        "east": {
+          "texture": "#lab_alloy"
+        },
+        "north": {
+          "texture": "#lab_alloy"
+        },
+        "south": {
+          "texture": "#lab_alloy"
+        },
+        "up": {
+          "texture": "#lab_alloy"
+        },
+        "west": {
+          "texture": "#lab_alloy"
+        }
+      },
+      "from": [
+        8,
+        10,
+        0
+      ],
+      "to": [
+        12,
+        16,
+        2
+      ]
+    }
+  ],
+  "textures": {
+    "lab_alloy": "nucleolab:block/lab_alloy",
+    "lab_amber": "nucleolab:block/lab_amber",
+    "lab_carbon": "nucleolab:block/lab_carbon",
+    "lab_vent": "nucleolab:block/lab_vent",
+    "particle": "nucleolab:block/lab_ceramic"
+  }
+}

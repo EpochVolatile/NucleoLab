@@ -1046,3 +1046,9 @@ These changes affect display geometry and multiblock inspection. Existing numeri
 按站立玩家 1.8 m 和每格约 1 m 对照实物。实验塔的高差、储存高度和光程均有各自的测量起点。PENTATRAP 电极、微束样品和钍核钟晶体在图中放大，模型上的示意线不代表可见辐射。保留既有物理参数、样品读数和记录格式。[原型、数据与近似范围](RELEASE-24.15.0.md)
 
 The cited dimension belongs to the specified component. Microscale inserts are enlarged for readability. The numerical experiments and saved measurements retain their previous units and behaviour.
+
+## WP-213 · 24.16.0 · 打开机房 / Inside the turbine hall
+
+堆芯等效直径、压力容器内径和安全容器外径分别标注。展厅中的管束、泵头和轮级是局部剖面。操作台仍读取原有机组的热功率、冷却和发电状态。第二座模块外壳、展台转子和风轮均不参与能量计算。[逐台尺寸和原型资料](RELEASE-24.16.0.md)
+
+Equipment cross sections are visual references. Only the installed plant contributes to the simulation. A second module shell adds no power, and a display turbine has no output capability.

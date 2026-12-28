@@ -158,4 +158,58 @@ public final class WorkingVesselGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template="lab",timeoutTicks=300)
+    public static void stationCutawaysFitTheirPlots(GameTestHelper h) {
+        for (var t:VesselGallery.Exhibit.values()) {
+            var unit=WorkingVessel.of(t);
+            var drawing=unit.construction();
+            int front=t.axis()-7;
+            for(int x=unit.turbineX;x<=-t.radius()-1;x++){
+                var tile=new BlockPos(x,0,front);
+                h.assertTrue(drawing.containsKey(tile)&&!drawing.containsKey(tile.above())
+                        &&!drawing.containsKey(tile.above(2)),t+" service lane "+tile);
+            }
+            switch(t){
+                case SCWR,GFR -> {
+                    int y=t==VesselGallery.Exhibit.SCWR?8:6;
+                    for(int a:new int[]{-6,0,6})for(int j=1;j<=y;j++)
+                        h.assertTrue(drawing.containsKey(new BlockPos(unit.turbineX-11+a,j,t.axis())),t+" fan support");
+                }
+                case RBMK -> {
+                    for(int a:new int[]{-9,9})for(int dz:new int[]{-6,6})for(int y=1;y<=19;y++)
+                        h.assertTrue(drawing.containsKey(new BlockPos(a,y,t.axis()+dz)),"Crane hall post");
+                }
+                default -> {}
+            }
+            int fans=0;
+            boolean rotor=false,section=false;
+            for(var key:drawing.keySet()){
+                var state=drawing.get(key);
+                if(!(state.getBlock() instanceof com.nucleolab.machine.ArcSection.Field))continue;
+                section=true;
+                String profile=com.nucleolab.machine.ArcSection.key(state);
+                if(profile.startsWith("field_rotor")||profile.startsWith("field_drive"))rotor=true;
+                if(profile.startsWith("field_axialfan"))fans++;
+                h.assertTrue(key.getX()>=unit.turbineX-19&&key.getX()<=t.radius()
+                        &&key.getZ()>=1&&key.getZ()<=unit.supplyZ+2,t+" reserved plot "+key);
+                for(var dir:Direction.Plane.HORIZONTAL){
+                    var block=unit.oriented(key,dir);
+                    h.assertTrue(block.getValue(com.nucleolab.machine.ArcSection.FACE)==dir
+                            &&profile.equals(com.nucleolab.machine.ArcSection.key(block)),t+" section "+dir);
+                }
+            }
+            int cells=switch(t){
+                case VHTR,GFR,SCWR->3;
+                case LFR->2;
+                case MSR,SMR->1;
+                default->0;
+            };
+            int[] blades={0};
+            com.nucleolab.machine.FieldMeshes.draw("axialfan",Direction.SOUTH,(p,s)->blades[0]++);
+            h.assertTrue(fans==blades[0]*cells,t+" overlapping fans");
+            h.assertTrue(section&&rotor==unit.cycle.generates(),t+" island type");
+        }
+        h.succeed();
+    }
 }

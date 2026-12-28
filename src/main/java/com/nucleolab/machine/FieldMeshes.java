@@ -113,6 +113,19 @@ public final class FieldMeshes {
         raster(out,"exoptics",1,1,0,2,(x,y,z)->ArchiveSections.optics(false,x,y,z));
         raster(out,"exmirror",1,1,0,3,ArchiveSections::mirror);
         raster(out,"exselector",1,1,0,2,ArchiveSections::selector);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        for(int j=0;j<4;j++){
+            int style=j;
+            raster(out,"rotor"+j,2,2,0,5,(x,y,z)->StationSections.stage(style,x,y,z));
+            raster(out,"bundle"+j,2,2,0,9,(x,y,z)->StationSections.exchanger(style,x,y,z));
+        }
+        raster(out,"waterbox",2,2,0,5,StationSections::condenser);
+        raster(out,"endplate",2,2,0,5,StationSections::face);
+        raster(out,"motor",2,1,0,5,StationSections::pump);
+        raster(out,"recovery",2,2,0,5,StationSections::recuperator);
+        raster(out,"drive",2,2,0,3,StationSections::marine);
+        raster(out,"hoistwheel",2,2,0,3,StationSections::drum);
+        raster(out,"axialfan",2,2,0,1,StationSections::fan);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

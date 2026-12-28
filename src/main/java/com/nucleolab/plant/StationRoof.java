@@ -33,6 +33,7 @@ final class StationRoof {
             case SFR,RBMK,LFR -> AMBER;
             default -> STEEL;
         };
+        new StationBays(unit,drawing).draw(v,finish);
         switch(t){
             case PWR -> {
                 v.lantern(0,13,z,5,5,5,2,8,0,finish);
@@ -53,15 +54,19 @@ final class StationRoof {
                 v.ring(0,18,z,2.45,2.45);
                 v.bow(0,11,z-4,4,3,false,false);
             }
-            case PHWR,PRODUCTION,NAVAL -> {
+            case PHWR,PRODUCTION -> {
                 v.barrel(-r,h-2,z,r-1,r-1,2*r,4,true,finish);
                 for(int s:new int[]{-1,1})v.bow(s*r,h/2,z,r*.7,h*.48,true,true);
             }
-            case RBMK -> {
-                v.barrel(0,h,z-r,r,5,2*r,4,false,finish);
-                v.bow(0,h,z-r-1,r,5,false,false);
-                for(int s:new int[]{-1,1})v.column(s*r,z-r,1,h,finish);
+            case SFR, LFR -> {
+                // Open deck above the pool. Leave the exchanger and pump housings visible.
+                v.ring(0,h+2,z,r+.4,r+.4);
+                for(int side:new int[]{-1,1}){
+                    v.column(side*r,z,1,h+2,finish);
+                    if(t==Exhibit.SFR)v.ring(side*12,15,z+3,2.4,2.4);
+                }
             }
+            case NAVAL, VHTR, RBMK -> { /* Open cross sections supplied by StationBays. */ }
             default -> {
                 int rise=min(8,r);
                 int spring=t==Exhibit.MSR?7:h;
@@ -71,7 +76,6 @@ final class StationRoof {
                 for(int s:new int[]{-1,1}){
                     v.column(s*r,z,1,spring,finish);
                     switch(t){
-                        case VHTR,SFR -> v.ring(s*12,t==Exhibit.VHTR?20:15,z+(t==Exhibit.VHTR?4:3),2.4,2.4);
                         case GFR -> v.ring(s*4,13,z+2,2.5,2.5);
                         case MAGNOX -> v.ring(s*8,17,z,2.65,2.65);
                         case MSR -> v.ring(s*4,5,z+3,1.75,1.75);
@@ -81,17 +85,43 @@ final class StationRoof {
             }
         }
         if(unit.cycle.generates()){
-            // Longitudinal vault, shorter high-pressure shroud, split crane beams.
             int length=unit.cycle.shaft;
-            boolean direct=t==Exhibit.SCWR||t==Exhibit.GFR;
-            int spring=direct?7:6;
-            int span=direct?4:3,axis=z+(direct?12:13);
-            v.barrel(x-length,spring,axis,span,direct?4:3,length+1,direct?3:4,true,direct?copper:STEEL);
-            for(int a=1;a<length;a+=4) {
-                for(int side:new int[]{-1,1})v.column(x-a,axis+side*span,1,spring,finish);
-                v.bow(x-a,3,z+14,a<length/3?1.8:2.7,a<length/3?2:2.7,true,false);
+            // Two heights expose the horizontal shaft from the front apron.
+            // Keep the old generator, outlet and maintenance stairs unobstructed.
+            int spring=switch(t){
+                case VHTR -> 13;
+                case MAGNOX,RBMK -> 11;
+                case BWR,SCWR,SFR -> 10;
+                case NAVAL -> 6;
+                default -> 8;
+            };
+            int axis=unit.supplyZ;
+            var steel=switch(t){
+                case MAGNOX -> new Finish(BRICKS,DEEPSLATE_TILES,WHITE_STAINED_GLASS);
+                case GFR,SCWR -> copper;
+                case BWR,PHWR -> CLINIC;
+                case NAVAL -> IRIS;
+                default -> finish;
+            };
+            int split=length/3;
+            v.barrel(x-length,spring,axis-1,4,t==Exhibit.NAVAL?2:4,length-split,4,true,steel);
+            v.barrel(x-split,spring-1,axis,3,2,split+1,3,true,steel);
+            for(int a:new int[]{0,split,length-4,length}){
+                int high=a==0?spring-1:spring;
+                v.column(x-a,axis+2,1,high,steel);
+                v.column(x-a,axis-(a==0?3:5),1,high,steel);
+                v.bow(x-a,3,axis,a==0?1.7:2.6,a==0?2:2.85,true,false);
             }
-            v.bow(x+1,3,z+14,2,2,true,false);
+            for(int a=0;a<=length;a++){
+                drawing.putIfAbsent(new BlockPos(x-a,spring-1,axis+2),steel.band().defaultBlockState());
+                if(a>=split)drawing.putIfAbsent(new BlockPos(x-a,spring,axis-5),steel.band().defaultBlockState());
+            }
+            if(spring>=10){
+                for(int c=axis-5;c<=axis+2;c++)drawing.putIfAbsent(
+                        new BlockPos(x-length/2,spring+1,c),YELLOW_CONCRETE.defaultBlockState());
+                for(int y=7;y<=spring;y++)drawing.putIfAbsent(
+                        new BlockPos(x-length/2,y,axis-1),IRON_BARS.defaultBlockState());
+            }
         }
         switch(unit.cycle.sink){
             case NATURAL -> {
@@ -106,8 +136,7 @@ final class StationRoof {
                 for(int a=-5;a<=5;a+=5)v.bow(sx+a,4,z,6,4,true,false);
                 for(int s:new int[]{-1,1})v.strut(sx-5,4,z+s*6,sx+5,4,z+s*6,WAXED_CUT_COPPER);
             }
-            case FANS -> {
-                for(int a:new int[]{-4,0,4})for(int c:new int[]{-2,2})v.ring(sx+a,6,z+c,1.7,1.7);
+            case FANS -> { // The fan count and centres now follow IslandWorks.cells().
             }
             case RADIATOR -> v.bow(sx,4,z,7,4,false,false);
             default -> {
