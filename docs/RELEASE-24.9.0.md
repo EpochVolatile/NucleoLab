@@ -9,7 +9,7 @@
 | `/nucleolab scale iter_tokamak` | 在正面看中央螺管与 D 形绕组，后方折返梯可登上侧廊 | 29 × 29 × 29 |
 | `/nucleolab scale east_tokamak` | 白色冷屏、蓝色绕组和上、下偏滤器。两侧阶梯可登诊断平台 | 8 × 11 × 7.75 |
 | `/nucleolab scale jtext_tokamak` | 低位铜线圈与左侧电源列，正面小窗口可见环内 | 4.25 × 3.5 × 3.875 |
-| `/nucleolab scale spherical_tokamak` | 穹顶下的圆柱室、细中心柱和上下展开的排热通道 | 5 × 6 × 4.75 |
+| `/nucleolab scale spherical_tokamak` | 穹顶下的圆柱室、细中心柱和上下展开的排热通道 | 5 × 6 × 4.875 |
 | `/nucleolab scale magnetic_mirror` | 从入口左侧的敞开面并排看两端扩张室与长轴 | 2.5 × 3.25 × 13 |
 | `/nucleolab scale z_pinch` | 从两侧楼梯上跨桥，俯看环槽、放射状支路与中心负载 | 33 × 6 × 33 |
 | `/nucleolab scale craft_platform` | 左侧磁体测试容器，后方 1/8 真空室样段，中间偏滤器试验架，右侧遥操作与包层展示 | 测试容器 6.5 × 9.25 × 6.5，样段带支承高 20 |
