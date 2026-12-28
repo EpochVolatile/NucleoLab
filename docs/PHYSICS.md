@@ -1052,3 +1052,9 @@ The cited dimension belongs to the specified component. Microscale inserts are e
 堆芯等效直径、压力容器内径和安全容器外径分别标注。展厅中的管束、泵头和轮级是局部剖面。操作台仍读取原有机组的热功率、冷却和发电状态。第二座模块外壳、展台转子和风轮均不参与能量计算。[逐台尺寸和原型资料](RELEASE-24.16.0.md)
 
 Equipment cross sections are visual references. Only the installed plant contributes to the simulation. A second module shell adds no power, and a display turbine has no output capability.
+
+## WP-214 · Classroom cutaways / 教学厅剖面
+
+The compact displays use one block per metre where space permits. Tiny samples and electrodes are enlarged. Plant shells, towers and long vacuum vessels are condensed. Beam paths and pulses illustrate positions and timing qualitatively. Display geometry does not change the simulation parameters or the saved reactor state. The same section voxels define the model and both interaction shapes.
+
+尺寸以指定实物部件为准。示意色带、动画和剖面尺寸不参与物理量计算。七座机组沿用原有工作部件和回路。[逐项参照与比例说明](RELEASE-24.17.0.md)

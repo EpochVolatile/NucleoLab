@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.frontier.FrontierContent;
 import com.nucleolab.frontier.NuclearTrophyBlockEntity;
@@ -85,50 +87,13 @@ public final class QuantumBioWingBuilder {
             for (int rz : new int[]{3, 15}) put(rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
         }
 
-        var steel = STEEL_LINER_WALL.get().defaultBlockState();
-        var cryo = SOLENOID_CRYOSTAT_RING.get().defaultBlockState();
-
-        // LEFT WING (-10, 10): 1:1 11x9x11 Clinical 3.0 T Superconducting MRI / NMR Scanner Suite
-        int lx = -10, lz = 10;
-        var mri = SUPERCONDUCTING_MRI_BORE.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                double r = Math.hypot(dx, dz);
-                if (r >= 2.2 && r <= 3.3 && !(dz == -3 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(lx + dx, y, lz + dz, (y <= 4) ? mri : cryo);
-                }
-            }
-        }
-        put(lx, 1, lz - 4, MRI_NMR_CONSOLE.get().defaultBlockState());
-
-        // CENTER WING (0, 11): 1:1 11x9x11 Heavy-Ion Radiobiology LET/RBE Microbeam Lab + Mode-29 Trophy + Barrel
-        int cx = 0, cz = 11;
-        var bioWall = MICROBEAM_CELL_CHAMBER.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -2; dz <= 2; dz++) {
-                boolean rim = Math.abs(dx) == 3 || Math.abs(dz) == 2;
-                if (rim && !(dz == -2 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(cx + dx, y, cz + dz, (y == 3 || y == 4) ? bioWall : steel);
-                }
-            }
-        }
-        put(cx, 1, cz - 4, RADIOBIOLOGY_LAB_CONSOLE.get().defaultBlockState());
+        int lx = -10, lz = 10, cx = 0, cz = 11, rx0 = 10, rz0 = 10;
+        ClassroomBay.install(blocks,at(lx,0,lz),forward,MonumentalKind.MRI_3T_SUITE_1TO1);
+        ClassroomBay.install(blocks,at(cx,0,cz),forward,MonumentalKind.RADIOBIOLOGY_LAB_1TO1);
+        ClassroomBay.install(blocks,at(rx0,0,rz0),forward,MonumentalKind.TH229_NUCLEAR_CLOCK_1TO1);
         put(cx - 2, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         put(cx + 2, 1, 5, Blocks.GOLD_BLOCK.defaultBlockState());
         put(cx + 2, 2, 5, FrontierContent.NUCLEAR_TROPHY_PEDESTAL.get().defaultBlockState());
-
-        // RIGHT WING (+10, 10): 1:1 11x9x11 Thorium-229 (8.3557 eV, 148.38 nm) VUV Nuclear Optical Clock
-        int rx0 = 10, rz0 = 10;
-        var clkWall = TH229_VUV_CAVITY_WALL.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                boolean wall = Math.abs(dx) == 3 || Math.abs(dz) == 3;
-                if (wall && !(dz == -3 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(rx0 + dx, y, rz0 + dz, (y <= 4) ? clkWall : cryo);
-                }
-            }
-        }
-        put(rx0, 1, rz0 - 4, NUCLEAR_CLOCK_CONSOLE.get().defaultBlockState());
 
         CampusDesign.decorate(CampusDesign.Site.BIO, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
@@ -153,7 +118,7 @@ public final class QuantumBioWingBuilder {
             barrel.setItem(2, new ItemStack(TH229_CAF2_CRYSTAL.get(), 4));
         }
 
-        var c = at(0, 1, 10);
+        var c = at(0, 1, cz - 4);
         source.sendSuccess(() -> Component.translatable("command.nucleolab.quantum_bio_wing",
                 c.getX(), c.getY(), c.getZ()), false);
         return 1;

@@ -2,6 +2,9 @@ package com.nucleolab.command;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.guide.GuideContent;
+import com.nucleolab.machine.FieldMeshes;
+import com.nucleolab.machine.Vault;
+import com.nucleolab.command.VesselGallery.Exhibit;
 import com.nucleolab.physics.plant.CoolantType;
 import com.nucleolab.plant.WorkingVessel;
 import com.nucleolab.plant.CoolingTowerStructure;
@@ -462,6 +465,116 @@ final class PlantDemoBuilder {
         blocks.putIfAbsent(local(0,roof+2,centre),Blocks.IRON_BARS.defaultBlockState());
     }
 
+    /** Existing 7x11 teaching shield and process network stay intact. Work from
+     * the original machine outwards, reserving its intentional air cells too. */
+    private void teachingIsland(Exhibit type) {
+        var v=new Vault(forward,(x,y,z,state)->{
+            if(z<3 || x< -5)return;
+            var p=local(x,y,z);
+            if(!reservedAir.contains(p))blocks.putIfAbsent(p,state);
+        });
+        int axis=switch(type){case BWR,RBMK,SCWR->12;default->17;};
+        var finish=switch(type){
+            case PHWR,BWR -> Vault.CLINIC;
+            case PWR -> Vault.STEEL;
+            case RBMK -> Vault.AMBER;
+            case LFR -> new Vault.Finish(Blocks.POLISHED_ANDESITE,Blocks.WAXED_OXIDIZED_COPPER,Blocks.CYAN_STAINED_GLASS);
+            case GFR -> Vault.MAGNET;
+            default -> Vault.IVORY;
+        };
+        // The sample is a cutaway on a plinth, not a second working machine.
+        String part=switch(type){
+            case PWR -> "bundle0";
+            case PHWR -> "endplate";
+            case BWR -> "waterbox";
+            case RBMK -> "hoistwheel";
+            case LFR -> "motor";
+            case GFR -> "recovery";
+            case SCWR -> "rotor2";
+            default -> throw new IllegalArgumentException();
+        };
+        int bay=axis-6;
+        for(int x=-4;x<=axis+1;x++)for(int z=11;z<=18;z++){
+            if(x<bay-4 && z>13)continue;
+            v.set(x,0,z,z==11||z==18||x==bay-4?finish.band():z==13&&x%4==0?Blocks.SEA_LANTERN:Blocks.SMOOTH_STONE);
+        }
+        FieldMeshes.draw(part,forward,(p,state)->{
+            var pos=local(bay+p.getX(),1+p.getY(),15+p.getZ());
+            if(blocks.putIfAbsent(pos,state)!=null)throw new IllegalStateException(type+" bench "+p);
+        });
+        for(int x:new int[]{-4,4})v.column(x,10,0,11,finish);
+        switch(type){
+            case PWR -> {
+                v.lantern(0,11,7,4,4,5,1,8,0,finish);
+                v.ring(0,11,7,4.4,4.4);
+                for(int y:new int[]{3,9,11})v.ring(11,y,7,2.25,2.25);
+                v.lantern(11,11,7,2,2,3,1,6,0,Vault.IVORY);
+                for(int x:new int[]{9,13})v.column(x,7,0,11,finish);
+                v.strut(3,9,7,10,9,7,Blocks.BLUE_CONCRETE);
+                v.strut(11,9,8,11,9,15,Blocks.WAXED_CUT_COPPER);
+            }
+            case BWR -> {
+                for(int y:new int[]{5,11,16,19})v.ring(0,y,7,4.1,4.1);
+                for(int x:new int[]{-4,4})v.column(x,7,0,19,finish);
+                for(int z:new int[]{5,9}){
+                    v.strut(2,17,z,7,17,z,Blocks.LIGHT_GRAY_CONCRETE);
+                    v.strut(7,17,z,7,3,z,Blocks.LIGHT_GRAY_CONCRETE);
+                    v.strut(7,3,z,7,3,7,Blocks.CYAN_CONCRETE);
+                }
+            }
+            case PHWR -> {
+                // End shield and loading face of a horizontal calandria.
+                v.barrel(-4,8,7,4,4,9,3,true,finish);
+                for(int x:new int[]{-5,5})v.bow(x,7,7,3.85,3.85,true,true);
+                for(int y=-2;y<=2;y++)for(int z=-2;z<=2;z++)if(y*y+z*z<=5)
+                    v.set(-5,7+y,7+z,(y+z)%2==0?Blocks.WAXED_CUT_COPPER:Blocks.POLISHED_BASALT);
+                for(int x:new int[]{-4,5})for(int z:new int[]{4,11})v.column(x,z,0,8,finish);
+            }
+            case RBMK -> {
+                for(int x=-3;x<=3;x++)for(int d=-3;d<=3;d++)if(Math.abs(x)+Math.abs(d)<6)
+                    v.set(x,11,7+d,(x+d)%2==0?Blocks.IRON_BLOCK:Blocks.POLISHED_BLACKSTONE);
+                for(int x:new int[]{-4,4})for(int z:new int[]{4,11})v.column(x,z,0,15,finish);
+                v.barrel(0,15,4,4,4,7,3,false,finish);
+                for(int x:new int[]{-4,4})v.strut(x,15,4,x,15,11,Blocks.YELLOW_CONCRETE);
+            }
+            case LFR -> {
+                for(int y:new int[]{9,10,11,12})v.ring(0,y,7,4.44,4.44);
+                for(int x:new int[]{-3,3})for(int z:new int[]{5,9}){
+                    v.column(x,z,11,15,finish);
+                    v.ring(x,14,z,1.16,1.16);
+                    v.set(x,16,z,Blocks.WAXED_OXIDIZED_COPPER);
+                }
+                v.ring(0,16,7,2.65,2.65);
+            }
+            case GFR -> {
+                for(int z:new int[]{5,9}){
+                    v.strut(2,12,z,4,12,z,Blocks.WAXED_CUT_COPPER);
+                    v.bow(7,12,z,3,4,false,false);
+                    for(int x:new int[]{4,10})v.column(x,z,0,12,finish);
+                }
+                v.ring(0,13,7,3.63,3.63);
+                v.ring(11,10,7,2.5,2.5);
+            }
+            case SCWR -> {
+                for(int d:new int[]{0,3,6}){
+                    int x=6+d/3;
+                    for(int y=3;y<=16;y++)v.set(x,y,4+d,y%4==0?Blocks.POLISHED_DEEPSLATE:Blocks.WAXED_CUT_COPPER);
+                    v.strut(1,16,4+d,x,16,4+d,Blocks.ORANGE_CONCRETE);
+                    v.strut(x,3,4+d,x,3,7,Blocks.IRON_BLOCK);
+                }
+                for(int y:new int[]{11,16,18})v.ring(0,y,7,3.7,3.7);
+                v.bow(0,13,7,4,6,false,false);
+            }
+            default -> throw new IllegalArgumentException();
+        }
+        // Stepped turbine casing hoops, with room to reach the inlet and buffer.
+        for(int n=1;n<15;n+=3){
+            v.bow(axis+n,3,7,3.2,n<5?3:4,true,false);
+            for(int z:new int[]{4,10})v.column(axis+n,z,0,3,finish);
+        }
+        v.strut(axis+1,7,7,axis+13,7,7,finish.band());
+    }
+
     private int buildPwr() {
         addMonumentalVessel(0, FUEL_LEU.get(), MOD_WATER.get(), null, false);
         addWaterVesselHead(false);
@@ -485,6 +598,7 @@ final class PlantDemoBuilder {
         var sign2 = local(17, 1, 4);
         signAt(sign1);
         signAt(sign2);
+        teachingIsland(Exhibit.PWR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("PWR · 15.5 MPa"), Component.literal("压水堆 · 双回路"));
@@ -511,6 +625,7 @@ final class PlantDemoBuilder {
         var sign2 = local(12, 1, 4);
         signAt(sign1);
         signAt(sign2);
+        teachingIsland(Exhibit.BWR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("BWR · 7.0 MPa"), Component.literal("沸水堆 · 直接循环"));
@@ -608,6 +723,7 @@ final class PlantDemoBuilder {
         signAt(sign2);
         horizontalChannels(7,-4,7,3);
         headRing(7,11,10,8,Blocks.SMOOTH_STONE_SLAB);
+        teachingIsland(Exhibit.PHWR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("PHWR · CANDU D₂O"), Component.literal("重水堆 · 天然铀"));
@@ -668,6 +784,7 @@ final class PlantDemoBuilder {
         signAt(sign1);
         signAt(sign2);
         addServiceBridge(7,11,3);
+        teachingIsland(Exhibit.RBMK);
         if (!place()) return 0;
 
         label(sign1, Component.literal("RBMK · +Void Lab"), Component.literal("石墨水冷 · 正空泡"));
@@ -705,6 +822,7 @@ final class PlantDemoBuilder {
         headRing(7,11,13,4,Blocks.POLISHED_ANDESITE);
         for (int y = 12; y < 15; y++) headRing(7,y,5,4,Blocks.POLISHED_BASALT);
         headRing(7,15,8,0,Blocks.DEEPSLATE_TILES);
+        teachingIsland(Exhibit.LFR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("LFR · Lead-Bi"), Component.literal("铅冷快堆 · 两回路"));
@@ -739,6 +857,7 @@ final class PlantDemoBuilder {
         signAt(sign1);
         signAt(sign2);
         addGasVesselHead(16,Blocks.CYAN_TERRACOTTA);
+        teachingIsland(Exhibit.GFR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("GFR · Fast He"), Component.literal("气冷快堆 · 增殖"));
@@ -770,6 +889,7 @@ final class PlantDemoBuilder {
         signAt(sign1);
         signAt(sign2);
         addGasVesselHead(18,Blocks.IRON_BLOCK);
+        teachingIsland(Exhibit.SCWR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("SCWR · 25 MPa"), Component.literal("超临界水 · 零相变"));

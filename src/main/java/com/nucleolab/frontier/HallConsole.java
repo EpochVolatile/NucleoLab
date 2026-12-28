@@ -130,12 +130,16 @@ public abstract class HallConsole extends LabMachine {
         };
     }
 
+    final boolean classroomVariant() { return variant && plinth==null && ClassroomLayout.revised(kind); }
+
     public final void commission(Direction direction, boolean physical) {
         if (facing != null || !(level instanceof ServerLevel server)) return;
         if (remote!=null) return;
         boolean camera=getBlockState().is(com.nucleolab.medicine.MedicineContent.SPECT.get());
         if (kind==MonumentalKind.PET_CT_SUITE_1TO1 && camera!=(physical &&
                 cameraBase(server.getBlockState(worldPosition.below()).getBlock())))return;
+        if(!physical && ClassroomLayout.revised(kind)
+                && server.getBlockState(worldPosition.below()).is(Blocks.LIME_GLAZED_TERRACOTTA)) variant=true;
         facing = direction;
         plinth = physical ? server.getBlockState(worldPosition.below()).getBlock() : null;
         inspect(server);

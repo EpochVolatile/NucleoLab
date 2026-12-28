@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.16.0 · MIT · [WP-213](#wp-213)** · 242 JUnit tests · 271 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.17.0 · MIT · [WP-214](#wp-214)** · 242 JUnit tests · 272 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-214"></a>
+
+## WP-214 · 24.17.0 · 教学厅剖面 / Classroom cutaways
+
+- 17 个教学演示和三处园区的九间展厅采用分段剖面。七座教学电站分别补上外部回路和检修样品。详见[公开尺寸与模型取舍](docs/RELEASE-24.17.0.md)。
+- 旧图纸、控制台和大型场站保留。新增四向错装、定位和修复回归。
+- Seventeen compact displays and nine campus bays now use physical sections. Seven teaching plants gain distinct silhouettes and maintenance exhibits. Existing builds keep their layouts.
 
 <a id="wp-213"></a>
 

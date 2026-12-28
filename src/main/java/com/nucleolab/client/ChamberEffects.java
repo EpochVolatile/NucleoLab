@@ -41,9 +41,12 @@ final class ChamberEffects {
         // Local -Z points into the room, +X points to the operator's right.
         poses.mulPose(Axis.YP.rotationDegrees(180 - match.forward().toYRot()));
         var fx = new ChamberEffects(poses, PlantMeshHelper.buffer(buffers), (now % 24000 + partial) / 20, be);
-        new ChamberHardware(poses, fx.out).draw(kind, match.variant());
+        boolean compact = match.variant() && com.nucleolab.frontier.ClassroomLayout.revised(kind);
+        if (!compact)
+            new ChamberHardware(poses, fx.out).draw(kind, match.variant());
         active &= LabClientConfig.CHAMBERS.get();
-        if (active) switch (kind) {
+        if (active && compact) fx.cutaway(kind);
+        else if (active) switch (kind) {
             case MRI_3T_SUITE_1TO1 -> fx.mri();
             case TH229_NUCLEAR_CLOCK_1TO1 -> fx.clock();
             case ANEUTRONIC_FRC_1TO1 -> fx.frc();
@@ -235,6 +238,41 @@ final class ChamberEffects {
             double f = (u - .79) / .21;
             ring(.2 + f * 1.6, .66, GOLD, (int)(255 * (1 - f)));
             spark(new Vec3(0, y, 0), .36 * (1 - f), GOLD);
+        }
+    }
+
+    /** Effects follow the open sections, in the local frame of the display. */
+    private void cutaway(MonumentalKind kind) {
+        double u = t * .65 % 1;
+        switch (kind) {
+            case MRI_3T_SUITE_1TO1 -> curve(segments, v -> new Vec3(.28*cos(TURN*v),
+                    1.06+.28*sin(TURN*v),.72*cos(TURN*u)),.022,ICE,190);
+            case TH229_NUCLEAR_CLOCK_1TO1 -> {
+                ray(new Vec3(-2,1.22,0),new Vec3(2,1.22,0),.016,BLUE,178);
+                spark(new Vec3(4*u-2,1.22,0),.067,ICE);
+            }
+            case ANEUTRONIC_FRC_1TO1 -> {
+                for (int side : new int[]{-1,1})
+                    curve(segments, v -> new Vec3(side*1.95*(1-u),1.77+.38*cos(TURN*v),
+                            .38*sin(TURN*v)),.072,side<0?PINK:BLUE,215);
+            }
+            case HEAVY_WATER_TOWER_1TO1 -> {
+                for (int side : new int[]{-1,1})
+                    spark(new Vec3(side*2,2.3+side*3.8*(u-.5),.86),.085,ICE);
+            }
+            case NEP_THRUSTER_BAY_1TO1 -> {
+                for (int i=0;i<segments;i++) {
+                    double a=TURN*i/segments;
+                    ray(new Vec3(0,1.5,2.25),new Vec3(.35*cos(a),1.5+.35*sin(a),3.5+u*.18),.015,BLUE,125);
+                }
+            }
+            case SPI_MITIGATOR_1TO1 -> {
+                curve(segments, v -> polar(1.52,TURN*v,1.72).add(-1,0,0),.095,PINK,201);
+                spark(new Vec3(2-1.48*u,1.72,0),.09,ICE);
+            }
+            case MEDICAL_CYCLOTRON_1TO1 -> curve(segments*3, v -> new Vec3(.46*v*cos(TURN*3*v),
+                    1.06+.46*v*sin(TURN*3*v),.68),.012,BLUE,225);
+            default -> { }
         }
     }
 

@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.civ22.*;
 import com.nucleolab.frontier.FrontierContent;
@@ -85,50 +87,13 @@ public final class CivilizationPavilionBuilder {
             for (int rz : new int[]{3, 15}) put(rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
         }
 
-        var steel = STEEL_LINER_WALL.get().defaultBlockState();
-        var cryo = SOLENOID_CRYOSTAT_RING.get().defaultBlockState();
-
-        // LEFT WING (-10, 10): 1:1 11x9x11 Heavy-Water (D2O) Girdler-Sulfide Isotope Separation Tower
-        int lx = -10, lz = 10;
-        var gsCol = GIRDLER_SULFIDE_COLUMN.get().defaultBlockState();
-        for (int y = 1; y <= 7; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -2; dz <= 2; dz++) {
-                boolean rim = Math.abs(dx) == 3 || Math.abs(dz) == 2;
-                if (rim && !(dz == -2 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(lx + dx, y, lz + dz, (y <= 5) ? gsCol : steel);
-                }
-            }
-        }
-        put(lx, 1, lz - 4, HEAVY_WATER_TOWER_CONSOLE.get().defaultBlockState());
-
-        // CENTER WING (0, 11): 1:1 11x9x11 Aneutronic D-He3 / p-B11 FRC Direct Converter + Mode-32 Trophy + Barrel
-        int cx = 0, cz = 11;
-        var frcRing = FRC_DIRECT_CONVERTER_RING.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                double r = Math.hypot(dx, dz);
-                if (r >= 2.2 && r <= 3.3 && !(dz == -3 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(cx + dx, y, cz + dz, (y <= 4) ? frcRing : cryo);
-                }
-            }
-        }
-        put(cx, 1, cz - 4, ANEUTRONIC_FRC_CONSOLE.get().defaultBlockState());
+        int lx = -10, lz = 10, cx = 0, cz = 11, rx0 = 10, rz0 = 10;
+        ClassroomBay.install(blocks,at(lx,0,lz),forward,MonumentalKind.HEAVY_WATER_TOWER_1TO1);
+        ClassroomBay.install(blocks,at(cx,0,cz),forward,MonumentalKind.ANEUTRONIC_FRC_1TO1);
+        ClassroomBay.install(blocks,at(rx0,0,rz0),forward,MonumentalKind.NUCLEAR_DESALINATION_1TO1);
         put(cx - 2, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         put(cx + 2, 1, 5, Blocks.GOLD_BLOCK.defaultBlockState());
         put(cx + 2, 2, 5, FrontierContent.NUCLEAR_TROPHY_PEDESTAL.get().defaultBlockState());
-
-        // RIGHT WING (+10, 10): 1:1 11x9x11 Nuclear Desalination & District-Heating Cogeneration Plant
-        int rx0 = 10, rz0 = 10;
-        var medEvap = MED_DESALINATION_EVAPORATOR.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                boolean wall = Math.abs(dx) == 3 || Math.abs(dz) == 3;
-                if (wall && !(dz == -3 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(rx0 + dx, y, rz0 + dz, (y <= 4) ? medEvap : steel);
-                }
-            }
-        }
-        put(rx0, 1, rz0 - 4, NUCLEAR_COGENERATION_CONSOLE.get().defaultBlockState());
 
         CampusDesign.decorate(CampusDesign.Site.CIVILIZATION, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
@@ -153,7 +118,7 @@ public final class CivilizationPavilionBuilder {
             barrel.setItem(2, new ItemStack(DEUTERATED_WATER_AMPOULE.get(), 4));
         }
 
-        var c = at(0, 1, 10);
+        var c = at(0, 1, cz - 4);
         source.sendSuccess(() -> Component.translatable("command.nucleolab.civilization_pavilion",
                 c.getX(), c.getY(), c.getZ()), false);
         return 1;

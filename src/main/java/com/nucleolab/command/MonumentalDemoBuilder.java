@@ -100,6 +100,7 @@ import com.nucleolab.sample.SampleContent;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import com.nucleolab.frontier.MonumentalLayout;
+import com.nucleolab.frontier.ClassroomLayout;
 import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -317,7 +318,7 @@ public final class MonumentalDemoBuilder {
     private int buildOnion() {
         var blocked = checkClearance(-6, 6, 0, 12, 2, 15);
         if (blocked != null) return fail(blocked);
-        if (!place(MonumentalLayout.of(MonumentalKind.ONION_COLLIDER_1TO1))) return 0;
+        if (!place(ClassroomLayout.of(MonumentalKind.ONION_COLLIDER_1TO1))) return 0;
         if (level.getBlockEntity(at(0, 1, 3)) instanceof OnionColliderBlockEntity on) {
             on.configure(PhysicsChannel.HIGGS_DIPHOTON, true, true);
             on.inventory().setStackInSlot(0, new ItemStack(AdvancedContent.SDD_XRF_PROBE.get()));
@@ -333,7 +334,7 @@ public final class MonumentalDemoBuilder {
     private int buildContainment() {
         var blocked = checkClearance(-8, 8, 0, 17, 2, 18);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.CONTAINMENT_DOME_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.CONTAINMENT_DOME_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         if (level.getBlockEntity(at(0, 1, cz - 5)) instanceof ContainmentSafetyBlockEntity cs) {
@@ -349,7 +350,7 @@ public final class MonumentalDemoBuilder {
     private int buildGantry() {
         var blocked = checkClearance(-6, 6, 0, 11, 2, 14);
         if (blocked != null) return fail(blocked);
-        if (!place(MonumentalLayout.of(MonumentalKind.PROTON_GANTRY_1TO1))) return 0;
+        if (!place(ClassroomLayout.of(MonumentalKind.PROTON_GANTRY_1TO1))) return 0;
         if (level.getBlockEntity(at(0, 1, 3)) instanceof RadiotherapyBlockEntity rt) {
             rt.configureBragg(BeamModality.PROTON_BRAGG, 15, 147, true);
             rt.inventory().setStackInSlot(0, new ItemStack(RadiationContent.BORAX.asItem(), 4));
@@ -362,7 +363,7 @@ public final class MonumentalDemoBuilder {
     private int buildJuno() {
         var blocked = checkClearance(-6, 6, 0, 12, 2, 14);
         if (blocked != null) return fail(blocked);
-        if (!place(MonumentalLayout.of(MonumentalKind.JUNO_SPHERE_1TO1))) return 0;
+        if (!place(ClassroomLayout.of(MonumentalKind.JUNO_SPHERE_1TO1))) return 0;
         if (level.getBlockEntity(at(0, 1, 3)) instanceof DeepUndergroundBlockEntity dl) {
             dl.configureJuno(2400, 53);
             dl.inventory().setStackInSlot(0, new ItemStack(DetectorContent.LSC_VIAL.get()));
@@ -376,7 +377,7 @@ public final class MonumentalDemoBuilder {
     private int buildNtr() {
         var blocked = checkClearance(-5, 5, 0, 13, 2, 12);
         if (blocked != null) return fail(blocked);
-        if (!place(MonumentalLayout.of(MonumentalKind.NTR_ROCKET_STAND_1TO1))) return 0;
+        if (!place(ClassroomLayout.of(MonumentalKind.NTR_ROCKET_STAND_1TO1))) return 0;
         initNtrAt(0, 7);
         var c = at(0, 1, 3);
         source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ntr_1to1", c.getX(), c.getY(), c.getZ()), false);
@@ -386,7 +387,7 @@ public final class MonumentalDemoBuilder {
     private int buildAds() {
         var blocked = checkClearance(-5, 5, 0, 11, 2, 12);
         if (blocked != null) return fail(blocked);
-        if (!place(MonumentalLayout.of(MonumentalKind.ADS_CORE_1TO1))) return 0;
+        if (!place(ClassroomLayout.of(MonumentalKind.ADS_CORE_1TO1))) return 0;
         initAdsAt(0, 7);
         var c = at(0, 1, 3);
         source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ads_1to1", c.getX(), c.getY(), c.getZ()), false);
@@ -396,7 +397,7 @@ public final class MonumentalDemoBuilder {
     private int buildLinacRing() {
         var blocked = checkClearance(-9, 9, 0, 6, 2, 20);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.LINAC_RING_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.LINAC_RING_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         if (level.getBlockEntity(at(0, 1, cz)) instanceof RingAcceleratorBlockEntity ring) {
@@ -415,7 +416,7 @@ public final class MonumentalDemoBuilder {
     private int buildFuelCanyon() {
         var blocked = checkClearance(-7, 7, 0, 7, 2, 15);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.FUEL_CASCADE_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.FUEL_CASCADE_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof FuelCascadePurexBlockEntity fc) {
@@ -431,7 +432,7 @@ public final class MonumentalDemoBuilder {
     private int buildCsnsHall() {
         var blocked = checkClearance(-7, 7, 0, 8, 2, 17);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.CSNS_SPALLATION_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.CSNS_SPALLATION_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof SpallationSourceBlockEntity sp) {
@@ -447,7 +448,7 @@ public final class MonumentalDemoBuilder {
     private int buildSsrfRing() {
         var blocked = checkClearance(-8, 8, 0, 7, 2, 19);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.SSRF_UNDULATOR_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.SSRF_UNDULATOR_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         if (level.getBlockEntity(at(0, 1, cz)) instanceof SynchrotronLightBlockEntity sl) {
@@ -462,7 +463,7 @@ public final class MonumentalDemoBuilder {
     private int buildMetrologyHall() {
         var blocked = checkClearance(-8, 8, 0, 8, 2, 15);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.METROLOGY_HALL_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.METROLOGY_HALL_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         if (level.getBlockEntity(at(0, 3, cz)) instanceof NeutronCalibrationBlockEntity nc) {
@@ -484,7 +485,7 @@ public final class MonumentalDemoBuilder {
     private int buildPetCtSuite() {
         var blocked = checkClearance(-4, 4, 0, 5, 2, 11);
         if (blocked != null) return fail(blocked);
-        if (!place(MonumentalLayout.of(MonumentalKind.PET_CT_SUITE_1TO1))) return 0;
+        if (!place(ClassroomLayout.of(MonumentalKind.PET_CT_SUITE_1TO1))) return 0;
         initPetCtAt(0, 6);
         var c = at(0, 1, 3);
         source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_pet_ct_1to1", c.getX(), c.getY(), c.getZ()), false);
@@ -502,7 +503,7 @@ public final class MonumentalDemoBuilder {
     private int buildBubbleChamber() {
         var blocked = checkClearance(-4, 4, 0, 7, 2, 10);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.BUBBLE_CHAMBER_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.BUBBLE_CHAMBER_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
@@ -514,7 +515,7 @@ public final class MonumentalDemoBuilder {
     private int buildSuperKTank() {
         var blocked = checkClearance(-7, 7, 0, 14, 2, 17);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.SUPER_K_TANK_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.SUPER_K_TANK_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 5)), false);
@@ -526,7 +527,7 @@ public final class MonumentalDemoBuilder {
     private int buildPoundRebkaTower() {
         var blocked = checkClearance(-3, 3, 0, 19, 2, 10);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.POUND_REBKA_TOWER_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.POUND_REBKA_TOWER_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 2)), false);
@@ -546,7 +547,7 @@ public final class MonumentalDemoBuilder {
     private int buildPenningTrap() {
         var blocked = checkClearance(-4, 4, 0, 7, 2, 10);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.PENNING_TRAP_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.PENNING_TRAP_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
@@ -558,7 +559,7 @@ public final class MonumentalDemoBuilder {
     private int buildWuCryostat() {
         var blocked = checkClearance(-4, 4, 0, 7, 2, 10);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.WU_CRYOSTAT_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.WU_CRYOSTAT_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
@@ -578,7 +579,7 @@ public final class MonumentalDemoBuilder {
     private int buildGammaBunker() {
         var blocked = checkClearance(-6, 6, 0, 9, 2, 14);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.GAMMA_BUNKER_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.GAMMA_BUNKER_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 6)), false);
@@ -590,7 +591,7 @@ public final class MonumentalDemoBuilder {
     private int buildMmrtgChamber() {
         var blocked = checkClearance(-5, 5, 0, 7, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.MMRTG_CHAMBER_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.MMRTG_CHAMBER_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -610,7 +611,7 @@ public final class MonumentalDemoBuilder {
     private int buildMuographyTelescope() {
         var blocked = checkClearance(-5, 5, 0, 9, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.MUOGRAPHY_TELESCOPE_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.MUOGRAPHY_TELESCOPE_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -622,7 +623,7 @@ public final class MonumentalDemoBuilder {
     private int buildTritiumPlant() {
         var blocked = checkClearance(-5, 5, 0, 13, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.TRITIUM_TOWER_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.TRITIUM_TOWER_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
@@ -646,7 +647,7 @@ public final class MonumentalDemoBuilder {
     private int buildOkloReactor() {
         var blocked = checkClearance(-6, 6, 0, 9, 2, 13);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.OKLO_REACTOR_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.OKLO_REACTOR_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -658,7 +659,7 @@ public final class MonumentalDemoBuilder {
     private int buildCp1Pile() {
         var blocked = checkClearance(-6, 6, 0, 9, 2, 14);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.CP1_PILE_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.CP1_PILE_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -670,7 +671,7 @@ public final class MonumentalDemoBuilder {
     private int buildAmsFacility() {
         var blocked = checkClearance(-6, 6, 0, 7, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.AMS_FACILITY_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.AMS_FACILITY_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -694,7 +695,7 @@ public final class MonumentalDemoBuilder {
     private int buildNeutronSans() {
         var blocked = checkClearance(-5, 5, 0, 7, 2, 13);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.NEUTRON_SANS_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.NEUTRON_SANS_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -706,7 +707,7 @@ public final class MonumentalDemoBuilder {
     private int buildUcnBottle() {
         var blocked = checkClearance(-5, 5, 0, 9, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.UCN_BOTTLE_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.UCN_BOTTLE_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -718,7 +719,7 @@ public final class MonumentalDemoBuilder {
     private int buildMuonG2Ring() {
         var blocked = checkClearance(-6, 6, 0, 9, 2, 13);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.MUON_G2_RING_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.MUON_G2_RING_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -742,7 +743,7 @@ public final class MonumentalDemoBuilder {
     private int buildAlphaGTower() {
         var blocked = checkClearance(-5, 5, 0, 9, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.ALPHA_G_TOWER_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.ALPHA_G_TOWER_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -754,7 +755,7 @@ public final class MonumentalDemoBuilder {
     private int buildLigoKilonova() {
         var blocked = checkClearance(-6, 6, 0, 7, 2, 13);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.LIGO_KILONOVA_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.LIGO_KILONOVA_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -766,7 +767,7 @@ public final class MonumentalDemoBuilder {
     private int buildSolarCoreLab() {
         var blocked = checkClearance(-5, 5, 0, 9, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.SOLAR_CORE_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.SOLAR_CORE_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -790,7 +791,7 @@ public final class MonumentalDemoBuilder {
     private int buildMedicalCyclotron() {
         var blocked = checkClearance(-5, 5, 0, 8, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.MEDICAL_CYCLOTRON_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.MEDICAL_CYCLOTRON_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof MedicalCyclotronBlockEntity cyc) {
@@ -805,7 +806,7 @@ public final class MonumentalDemoBuilder {
     private int buildMsrChemistryLoop() {
         var blocked = checkClearance(-5, 5, 0, 8, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.MSR_CHEMISTRY_LOOP_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.MSR_CHEMISTRY_LOOP_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -817,7 +818,7 @@ public final class MonumentalDemoBuilder {
     private int buildDivertorTestbed() {
         var blocked = checkClearance(-5, 5, 0, 8, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.DIVERTOR_TESTBED_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.DIVERTOR_TESTBED_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -841,7 +842,7 @@ public final class MonumentalDemoBuilder {
     private int buildLegendGe76() {
         var blocked = checkClearance(-5, 5, 0, 8, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.LEGEND_GE76_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.LEGEND_GE76_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -853,7 +854,7 @@ public final class MonumentalDemoBuilder {
     private int buildNepThrusterBay() {
         var blocked = checkClearance(-5, 5, 0, 8, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.NEP_THRUSTER_BAY_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.NEP_THRUSTER_BAY_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -865,7 +866,7 @@ public final class MonumentalDemoBuilder {
     private int buildSpiMitigator() {
         var blocked = checkClearance(-5, 5, 0, 8, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.SPI_MITIGATOR_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.SPI_MITIGATOR_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -889,7 +890,7 @@ public final class MonumentalDemoBuilder {
     private int buildMri3TSuite() {
         var blocked = checkClearance(-5, 5, 0, 8, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.MRI_3T_SUITE_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.MRI_3T_SUITE_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof NuclearMriBlockEntity mriBe) {
@@ -904,7 +905,7 @@ public final class MonumentalDemoBuilder {
     private int buildRadiobiologyLab() {
         var blocked = checkClearance(-5, 5, 0, 8, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.RADIOBIOLOGY_LAB_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.RADIOBIOLOGY_LAB_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -916,7 +917,7 @@ public final class MonumentalDemoBuilder {
     private int buildTh229NuclearClock() {
         var blocked = checkClearance(-5, 5, 0, 8, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.TH229_NUCLEAR_CLOCK_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.TH229_NUCLEAR_CLOCK_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -940,7 +941,7 @@ public final class MonumentalDemoBuilder {
     private int buildHeavyWaterTower() {
         var blocked = checkClearance(-5, 5, 0, 9, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.HEAVY_WATER_TOWER_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.HEAVY_WATER_TOWER_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -952,7 +953,7 @@ public final class MonumentalDemoBuilder {
     private int buildAneutronicFrc() {
         var blocked = checkClearance(-5, 5, 0, 9, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.ANEUTRONIC_FRC_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.ANEUTRONIC_FRC_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
@@ -964,7 +965,7 @@ public final class MonumentalDemoBuilder {
     private int buildNuclearDesalination() {
         var blocked = checkClearance(-5, 5, 0, 9, 2, 12);
         if (blocked != null) return fail(blocked);
-        var layout = MonumentalLayout.of(MonumentalKind.NUCLEAR_DESALINATION_1TO1);
+        var layout = ClassroomLayout.of(MonumentalKind.NUCLEAR_DESALINATION_1TO1);
         if (!place(layout)) return 0;
         int cz = layout.centerZ();
         loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);

@@ -1,0 +1,231 @@
+package com.nucleolab.frontier;
+
+import com.nucleolab.machine.FieldMeshes;
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import static net.minecraft.world.level.block.Blocks.*;
+import com.nucleolab.machine.BeamSections;
+
+/** The compact exhibits reuse the old control addresses, including the museum's three bays.
+ * Original drawings remain available for the notebook, old saves and large hall templates. */
+public final class ClassroomLayout {
+    private static final Map<MonumentalKind,MonumentalLayout.Plan> PLANS=new ConcurrentHashMap<>();
+    public static boolean revised(MonumentalKind k) {
+        return switch(k) {
+            case BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
+                    OKLO_REACTOR_1TO1,SOLAR_CORE_1TO1,MEDICAL_CYCLOTRON_1TO1,DIVERTOR_TESTBED_1TO1,
+                    LEGEND_GE76_1TO1,NEP_THRUSTER_BAY_1TO1,SPI_MITIGATOR_1TO1,MRI_3T_SUITE_1TO1,
+                    RADIOBIOLOGY_LAB_1TO1,TH229_NUCLEAR_CLOCK_1TO1,HEAVY_WATER_TOWER_1TO1,
+                    ANEUTRONIC_FRC_1TO1,NUCLEAR_DESALINATION_1TO1 -> true;
+            default -> false;
+        };
+    }
+
+    public static MonumentalLayout.Plan of(MonumentalKind k) {
+        if(!revised(k))return MonumentalLayout.of(k);
+        return PLANS.computeIfAbsent(k,key->new ClassroomLayout(key).draw());
+    }
+
+    private final Map<BlockPos,BlockState> cells=new LinkedHashMap<>();
+    private final MonumentalKind kind;
+    private final int z;
+    private final Block[] material=new Block[2];
+
+    private ClassroomLayout(MonumentalKind k){
+        kind=k;
+        var old=MonumentalLayout.of(k);
+        z=old.centerZ();
+        old.blocks().forEach((p,s)->{
+            if(p.getY()==0 || s.hasBlockEntity())cells.put(p,s);
+            if(s.hasBlockEntity())cells.put(p.below(),LIME_GLAZED_TERRACOTTA.defaultBlockState());
+            int bit=MonumentalScanner.matchBit(k,s.getBlock());
+            if(bit>=0 && material[bit]==null)material[bit]=s.getBlock();
+        });
+    }
+
+    private void put(int x,int y,int d,Block b){
+        var p=new BlockPos(x,y,z+d);
+        if(cells.putIfAbsent(p,b.defaultBlockState())!=null)
+            throw new IllegalStateException(kind+" overlapping frame "+p);
+    }
+
+    private void mesh(String key,int x,int y,int d){
+        FieldMeshes.draw(key,Direction.SOUTH,(p,s)->{
+            var at=p.offset(x,y,z+d);
+            if(cells.putIfAbsent(at,s)!=null)throw new IllegalStateException(kind+" obstructed "+key+" at "+at);
+        });
+    }
+
+    private void leg(int x,int d,int h,Block b){
+        for(int y=1;y<=h;y++)put(x,y,d,b);
+    }
+    private void span(int w,int y,int d,Block b){
+        for(int x=-w;x<=w;x++)put(x,y,d,b);
+    }
+    private void jambs(int x,int d,int h,Block b){
+        leg(-x,d,h,b);
+        leg(x,d,h,b);
+    }
+
+    private MonumentalLayout.Plan draw(){
+        var main=material[0];
+        var shell=material[1];
+        switch(kind){
+            case BUBBLE_CHAMBER_1TO1 -> {
+                mesh("exvessel",0,1,0);
+                mesh("excamera",-2,5,-2);
+                mesh("excamera",2,5,-2);
+                jambs(3,-2,4,main);
+                jambRow(4,2,-2,shell);
+                for(int d=-1;d<=1;d++)jambs(3,d,4,shell);
+                span(2,5,0,shell);
+                jambRow(5,3,0,main);
+            }
+            case PENNING_TRAP_1TO1 -> {
+                mesh("extrap",0,1,0);
+                for(int y=1;y<=4;y++){
+                    jambRow(y,2,2,y%2==0?main:shell);
+                    if(y<=3)jambRow(y,2,1,shell);
+                }
+                span(2,5,2,main);
+                span(2,6,2,IRON_BLOCK);
+            }
+            case WU_CRYOSTAT_1TO1 -> {
+                mesh("exdewar",0,1,0);
+                mesh("cneck",0,4,0);
+                jambs(2,0,5,shell);
+                jambs(2,1,4,main);
+                span(2,6,0,main);
+                span(2,1,2,main);
+                span(2,2,2,shell);
+            }
+            case MMRTG_CHAMBER_1TO1 -> {
+                mesh("ctvac",0,1,1);
+                mesh("exgenerator",0,1,-2);
+                for(int d=0;d<=2;d++)jambs(4,d,3,main);
+                span(3,1,4,shell);
+                span(3,2,4,shell);
+            }
+            case OKLO_REACTOR_1TO1 -> {
+                // Keep the original spring, a closed curb and an inclined stratigraphic section.
+                put(0,1,0,WATER);
+                for(int d=-1;d<=1;d++)for(int x=-1;x<=1;x++)
+                    if(d!=0||x!=0)put(x,1,d,shell);
+                for(int x=-4;x<=4;x++){
+                    int h=2+(x+4)/3;
+                    for(int d=2;d<=4;d++){
+                        leg(x,d,h+d-3,main);
+                        put(x,h+d-2,d,DEEPSLATE_TILES);
+                    }
+                }
+                mesh("exstrata",3,1,-2);
+            }
+            case SOLAR_CORE_1TO1 -> {
+                mesh("csphere",0,1,0);
+                for(int d:new int[]{-1,1})jambs(3,d,5,shell);
+                for(int d:new int[]{-1,0,1})span(3,6,d,main);
+            }
+            case MEDICAL_CYCLOTRON_1TO1 -> {
+                mesh("pettrace",0,1,0);
+                for(int d=0;d<=3;d++)jambs(3,d,d+1,main);
+                for(int y=1;y<=3;y++)span(2,y,3,main);
+                leg(2,0,2,shell);
+                leg(-2,0,2,shell);
+                for(int x=-2;x<=2;x++)put(x,4,3,x==0?SEA_LANTERN:shell);
+            }
+            case DIVERTOR_TESTBED_1TO1 -> {
+                for(int d:new int[]{-2,0,2})mesh("cassette",0,1,d);
+                jambs(3,0,4,shell);
+                span(3,5,0,main);
+                span(3,1,3,main);
+                for(int x:new int[]{-3,3})for(int d:new int[]{-2,2})leg(x,d,2,main);
+            }
+            case LEGEND_GE76_1TO1 -> {
+                mesh("strings",0,2,0);
+                for(int d=-1;d<=1;d++)span(1,1,d,shell);
+                for(int d=0;d<=2;d++)jambs(2,d,5,main);
+                for(int d=0;d<=1;d++)span(2,6,d,shell);
+                span(1,5,2,main);
+                jambs(1,2,4,shell);
+            }
+            case NEP_THRUSTER_BAY_1TO1 -> {
+                mesh("ctvac",0,1,1);
+                for(int d=0;d<=3;d++)jambs(4,d,2,shell);
+                mesh("balance",0,1,-2);
+                cells.put(new BlockPos(0,2,z-2),BeamSections.cell("xe_nested",Direction.SOUTH));
+                span(3,1,4,main);
+                span(3,2,4,main);
+            }
+            case SPI_MITIGATOR_1TO1 -> {
+                mesh("ctorus",-1,1,0);
+                mesh("cgun",2,1,0);
+                leg(3,0,3,main);
+                for(int d=-1;d<=1;d++)leg(4,d,3,main);
+                for(int y=1;y<=3;y++)span(2,y,3,shell);
+                span(2,4,3,main);
+            }
+            case MRI_3T_SUITE_1TO1 -> {
+                mesh("cmri",0,1,0);
+                for(int d=0;d<=3;d++)jambs(3,d,d<2?1:3,shell);
+                for(int y=1;y<=3;y++)for(int x=-2;x<=2;x++)
+                    put(x,y,3,Math.abs(x)<2&&y==2?LIGHT_BLUE_STAINED_GLASS:main);
+                leg(2,1,4,main);
+                span(3,4,3,main);
+                put(2,4,2,IRON_BLOCK);
+            }
+            case RADIOBIOLOGY_LAB_1TO1 -> {
+                mesh("exmicroscope",0,1,0);
+                mesh("exguide",0,4,0);
+                jambs(2,0,4,shell);
+                jambRow(4,1,1,main);
+                jambs(1,2,4,shell);
+                for(int y=1;y<=5;y++)span(2,y,3,y<=2?main:shell);
+                for(int d=0;d<=2;d++)jambs(3,d,2,main);
+                for(int d=0;d<=3;d++)put(0,6,d,shell);
+            }
+            case TH229_NUCLEAR_CLOCK_1TO1 -> {
+                mesh("excomb",-2,1,0);
+                mesh("exoptics",2,1,0);
+                for(int d:new int[]{2,3})for(int y=1;y<=2;y++)span(3,y,d,d==2?shell:main);
+                for(int x=-3;x<=-1;x++)for(int y=3;y<=4;y++)put(x,y,3,main);
+            }
+            case HEAVY_WATER_TOWER_1TO1 -> {
+                for(int s:new int[]{-1,1}){
+                    mesh("ccolumn",s*2,1,0);
+                    leg(s*2,2,6,shell);
+                    for(int y=1;y<=4;y++)put(3*s,y,2,main);
+                }
+                span(2,6,0,main);
+                jambRow(6,2,1,shell);
+            }
+            case ANEUTRONIC_FRC_1TO1 -> {
+                mesh("cfrc",0,1,0);
+                for(int d:new int[]{-1,0,1})jambs(4,d,3,main);
+                for(int y=1;y<=2;y++)span(3,y,2,shell);
+            }
+            case NUCLEAR_DESALINATION_1TO1 -> {
+                for(int x:new int[]{-2,2})for(int d:new int[]{-2,2}){
+                    int offset=x==d?1:0;
+                    mesh("ccolumn",x,1+offset,d);
+                    for(int a=-1;a<=1;a++)if(offset>0)for(int b=-1;b<=1;b++)put(x+a,1,d+b,main);
+                }
+                for(int d=-2;d<=2;d++)leg(0,d,2,shell);
+                span(3,3,0,main);
+            }
+            default -> throw new IllegalArgumentException(kind.toString());
+        }
+        return new MonumentalLayout.Plan(Collections.unmodifiableMap(cells),z);
+    }
+    private void jambRow(int y,int x,int d,Block b){
+        put(x,y,d,b);
+        put(-x,y,d,b);
+    }
+}

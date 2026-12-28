@@ -119,6 +119,8 @@ public final class MonumentalScanner {
 
     private static List<Shape> shapes(MonumentalKind kind) {
         var demo = MonumentalLayout.of(kind);
+        if(ClassroomLayout.revised(kind))
+            return List.of(shape(kind,demo),shape(kind,ClassroomLayout.of(kind)));
         var campus = MonumentalLayout.campus(kind);
         return demo == campus ? List.of(shape(kind, demo)) : List.of(shape(kind, demo), shape(kind, campus));
     }
@@ -128,8 +130,9 @@ public final class MonumentalScanner {
         var consoles = new java.util.ArrayList<Part>();
         plan.blocks().forEach((pos, state) -> {
             int bit = matchBit(kind, state.getBlock());
-            var part = new Part(pos, state.getBlock(), bit);
-            if (bit >= 0) parts.add(part);
+            boolean section = state.getBlock() instanceof ArcSection;
+            var part = new Part(pos,state.getBlock(),bit,section?ArcSection.key(state):null);
+            if (bit >= 0 || section) parts.add(part);
             if (state.hasBlockEntity()) consoles.add(part);
         });
         // Three campuses use offset or smaller structures. Some older plans have a
@@ -227,7 +230,9 @@ public final class MonumentalScanner {
     public static Missing nextPart(Level level, BlockPos center, MonumentalKind kind, Direction forward) {
         if (!level.isLoaded(center)) return null;
         var physical = physicalFacing(level,center);
-        var shape = physical == null ? SHAPES.computeIfAbsent(kind, MonumentalScanner::shapes).getFirst()
+        boolean compact=ClassroomLayout.revised(kind) && (level.getBlockState(center.below()).is(Blocks.LIME_GLAZED_TERRACOTTA)
+                || level.getBlockEntity(center) instanceof HallConsole console && console.classroomVariant());
+        var shape = physical == null ? assembly(kind,null,compact)
                 : physicalShape(level,center,kind);
         if (physical != null) forward=physical;
         var right = forward.getClockWise();

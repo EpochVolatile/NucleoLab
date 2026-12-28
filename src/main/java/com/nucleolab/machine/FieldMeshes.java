@@ -126,6 +126,16 @@ public final class FieldMeshes {
         raster(out,"drive",2,2,0,3,StationSections::marine);
         raster(out,"hoistwheel",2,2,0,3,StationSections::drum);
         raster(out,"axialfan",2,2,0,1,StationSections::fan);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"cmri",1,3,0,3,ClassroomSections::mri);
+        raster(out,"csphere",2,2,0,5,ClassroomSections::sphere);
+        raster(out,"ctorus",2,3,0,3,ClassroomSections::torus);
+        raster(out,"cgun",1,0,0,3,ClassroomSections::gun);
+        raster(out,"ccolumn",2,1,0,5,ClassroomSections::column);
+        raster(out,"ctvac",2,3,0,4,(x,y,z)->ClassroomSections.vessel(x,y,z,true));
+        raster(out,"cfrc",2,3,0,4,(x,y,z)->ClassroomSections.vessel(x,y,z,false));
+        raster(out,"cneck",1,0,0,2,ClassroomSections::neck);
+        raster(out,"criser",2,0,0,4,ClassroomSections::riser);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);
