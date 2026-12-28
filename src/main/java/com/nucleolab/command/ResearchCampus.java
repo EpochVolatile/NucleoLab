@@ -263,7 +263,9 @@ public final class ResearchCampus {
             case "muon_g2_ring" -> "g−2 R7.112 m";
             case "nep_thruster_bay" -> "Xe Ø4.6 m";
             case "bubble_chamber" -> "LH₂";
-            case "linac_ring" -> "Ring C48 m";
+            case "linac_ring" -> "SRC Ø18.4 m";
+            case "ads_transmuter" -> "SRF 13+198 m";
+            case "ams_facility" -> "AMS · 15 m";
             case "ssrf_ring" -> "SSRF C432 m";
             case "csns_hall" -> "RCS C228 m";
             case "juno_sphere" -> "JUNO Ø35.4 m";
@@ -421,21 +423,15 @@ public final class ResearchCampus {
             for(int i=-6;i<=6;i++)for(int z=2;z<=17;z++)put(x+i,0,z,s<0?MOSS_BLOCK:SMOOTH_STONE);
             put(x,1,5,COSMIC_RIB_OBSERVATORY.get());
             label(at(x-2,1,5),f,s<0?"LHAASO/地面阵列/闪烁 · 水池":"HIAF/重离子 RIB/分离器");
+            label(at(x+3,1,5),f,s<0?"KM2A · WCDA/nucleolab/scale lhaaso/size":"180 m/nucleolab/scale hiaf/size");
             if(s<0) {
-                for(int i=-4;i<=4;i+=4)for(int z=8;z<=16;z+=4) {
-                    put(x+i,1,z,IRON_BLOCK); put(x+i,2,z,DAYLIGHT_DETECTOR);
-                    put(x+i+1,1,z,BLUE_STAINED_GLASS);
-                }
-                for(int i=-3;i<0;i++)for(int z=9;z<12;z++)put(x+i,1,z,CYAN_STAINED_GLASS);
+                for(int i=-4;i<=4;i+=4)exhibitMesh("ed",x+i,8);
+                exhibitMesh("md",x-3,13);
+                exhibitMesh("wcda",x+4,13);
             } else {
-                for(int i=-5;i<=5;i++) {
-                    int z=i>0?12+i/2:12;
-                    put(x+i,1,z,POLISHED_ANDESITE);
-                    put(x+i,2,z,WAXED_CUT_COPPER);
-                    if(i%2==0)for(int j:new int[]{-1,1}) {
-                        put(x+i,2,z+j,RED_CONCRETE); put(x+i,3,z+j,BLUE_CONCRETE);
-                    }
-                }
+                for(int z=8;z<=16;z++)exhibitMesh(z==12?"transport6":z==10||z==14?"transport4":"transport1",x+5,z);
+                for(int z=12;z<=16;z++)exhibitMesh(z==15?"transport6":z%2==0?"transport5":"transport4",x,z);
+                label(at(x-4,1,13),f,"DESY · FLASH1/nucleolab/scale flash/size");
             }
             setup.add(()->{
                 var monitor=(CosmicRibBlockEntity)level.getBlockEntity(at(x,1,5));
@@ -783,7 +779,7 @@ public final class ResearchCampus {
                 put(17,1,7,com.nucleolab.field.Field.NANO.get());
                 put(21,1,7,com.nucleolab.field.Field.CDI.get());
                 for (int x : new int[]{17,21}) put(x,2,7,com.nucleolab.NucleoLab.STATION_TOP.get());
-                for(int x:new int[]{17,21})com.nucleolab.machine.FieldMeshes.draw(x==17?"station0":"station1",f,
+                for(int x:new int[]{17,21})com.nucleolab.machine.FieldMeshes.draw(x==17?"heps0":"heps7",f,
                         (p,s)->plan.put(at(x+p.getX(),1+p.getY(),10+p.getZ()),s));
                 label(at(19,1,7),f,"HEPS · 完整环/nucleolab/scale heps_ring/size");
                 walk(-97,106,1,4,BLUE_CONCRETE);

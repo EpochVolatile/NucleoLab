@@ -305,6 +305,8 @@ public final class FieldSites {
             if(abs(x)==6)for(int y=1;y<5;y++)put(x,y,z,y==1?CYAN_TERRACOTTA:z%7==0?SEA_LANTERN:LIGHT_BLUE_STAINED_GLASS);
         }
         station(-3,-93,1);station(3,-93,0);
+        for(int side:new int[]{-1,1})com.nucleolab.machine.FieldMeshes.draw(side<0?"scan3":"scan4",forward,
+                (p,s)->blocks.putIfAbsent(at(5*side,1+p.getY(),-93),s));
         put(-3,1,-96,CDI.get());put(3,1,-96,NANO.get());
         for(int side:new int[]{-1,1})for(int z=-147;z<=-87;z+=10)
             put(side*4,1,z,MAGNET.get());
@@ -337,7 +339,8 @@ public final class FieldSites {
             else if(n==7)diffractionHall(x,z);
             else sampleHutch(x,z,n);
             // Leave the front of both live machines open for interaction.
-            station(x,z+2,n==7?1:n%4);
+            com.nucleolab.machine.FieldMeshes.draw("heps"+n,forward,(p,s)->
+                    blocks.put(at(x+p.getX(),1+p.getY(),z+2+p.getZ()),s));
             put(x,1,z,n%2==0?NANO.get():CDI.get());
             put(x+2,1,z,RELAY.get());
         }
@@ -379,7 +382,7 @@ public final class FieldSites {
         }
         vault.barrel(x,4,z-10,6,4,20,5,false,Vault.AMBER);
         for(int u:new int[]{-4,4})vault.column(x+u,z-9,1,6,Vault.AMBER);
-        for(int v=2;v<=8;v++){
+        for(int v=3;v<=8;v++){
             put(x-1,1,z+v,IRON_BLOCK);put(x+1,1,z+v,IRON_BLOCK);
         }
         for(int u=-2;u<=2;u++)for(int h=1;h<=5;h++)
@@ -392,8 +395,12 @@ public final class FieldSites {
             for(int v:new int[]{-3,3})vault.column(x+side*3,z+v,1,4,finish);
             for(int u=-3;u<=3;u++)put(x+u,4,z+side*3,finish.frame());
         }
-        for(int u=-3;u<=3;u++)for(int v=-3;v<=3;v++)
-            put(x+u,5,z+v,u==0?finish.glass():abs(u)==3?finish.band():SMOOTH_QUARTZ_SLAB);
+        if(n==1||n==5||n==10||n==12) {
+            vault.lantern(x,4,z,4,4,n==5?4:3,1,8,0,finish);
+            vault.ring(x,4,z,4,4);
+        }else{
+            vault.barrel(x,4,z-3,3,n==2||n==4||n==8?3:2,6,n==3||n==13?2:3,false,finish);
+        }
         for(int u=-2;u<=2;u++)put(x+u,1,z+3,u==0?SEA_LANTERN:finish.band());
         if(n==2)vault.bow(x,1,z-4,3,4,false,false);
     }
@@ -442,9 +449,14 @@ public final class FieldSites {
         for(int z=z0-r+9;z<=0;z++)for(int x=-2;x<=2;x++)
             if(z< -1)put(x,0,z,abs(x)==2?CYAN_TERRACOTTA:SMOOTH_STONE);
     }
+    private BeamGallery gallery;
     public void draw(String name){
         switch(name){
             case "heps_ring"->heps();
+            case "flash","hiaf","lhaaso"->{
+                gallery=new BeamGallery(this,forward);
+                gallery.draw(name);
+            }
             case "demo_grid"->fusion();
             case "breeding_dome"->greenhouse();
             case "mine_lab"->mineLab();
@@ -477,7 +489,7 @@ public final class FieldSites {
             return 0;
         }
         for(var entity:l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-                new net.minecraft.world.phys.AABB(site.base).inflate(name.equals("heps_ring")?310:45),e->!e.isSpectator())){
+                new net.minecraft.world.phys.AABB(site.base).inflate(name.equals("heps_ring")?365:site.gallery!=null?165:45),e->!e.isSpectator())){
             var box=entity.getBoundingBox();
             for(var p:BlockPos.betweenClosed(BlockPos.containing(box.minX,box.minY,box.minZ),BlockPos.containing(box.maxX,box.maxY,box.maxZ))){
                 if(!site.blocks.containsKey(p))continue;
@@ -486,6 +498,7 @@ public final class FieldSites {
             }
         }
         if(!PlannedPlacement.place(source,l,site.blocks))return 0;
+        if(site.gallery!=null)site.gallery.stock(l);
         if(name.endsWith("_dome")&&!name.equals("breeding_dome")||name.equals("oklo_ruins"))site.stock(l,name);
         source.sendSuccess(()->msg("built",name),true);return 1;
     }

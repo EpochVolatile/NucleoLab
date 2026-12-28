@@ -72,6 +72,8 @@ final class InterferometerArms {
             for(int i=1;i<=2;i++)plan.put(tip.relative(dir.getOpposite(),i).above(2),Blocks.IRON_BLOCK.defaultBlockState());
             com.nucleolab.machine.FieldMeshes.draw("exmirror",dir,(p,state)->
                     plan.put(tip.relative(right,p.getX()).relative(dir,p.getZ()).above(1+p.getY()),state));
+            com.nucleolab.machine.FieldMeshes.draw("pendulum",dir,(p,state)->
+                    plan.putIfAbsent(tip.relative(right,1).relative(dir,1).above(1+p.getY()),state));
             plan.put(tip.above(4),Blocks.WAXED_CUT_COPPER.defaultBlockState());
             for(int sign:new int[]{-1,1})plan.put(tip.relative(right,sign).above(4),Blocks.SEA_LANTERN.defaultBlockState());
             plan.put(tip.above(5),Blocks.SEA_LANTERN.defaultBlockState());

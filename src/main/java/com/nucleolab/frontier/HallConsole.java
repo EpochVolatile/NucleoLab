@@ -153,8 +153,12 @@ public abstract class HallConsole extends LabMachine {
         setChanged();
     }
 
+    /** A dedicated beam station has its own drawing and must not adopt a nearby SSRF floor. */
+    protected boolean localInstallation(){ return false; }
+    protected void checkInstallation(ServerLevel server) {}
+
     private void connect(ServerLevel server, boolean tryCompact) {
-        if (facing != null) return;
+        if (facing != null || localInstallation()) return;
         var direction = MonumentalScanner.physicalFacing(server,worldPosition);
         if (direction != null) {
             commission(direction,true);
@@ -188,7 +192,8 @@ public abstract class HallConsole extends LabMachine {
     @Override protected final void tick(ServerLevel server) {
         if (remote!=null || (server.getGameTime() + worldPosition.asLong()) % 5 != 0) return;
         if (facing == null) {
-            connect(server,false);
+            if(localInstallation())checkInstallation(server);
+            else connect(server,false);
             return;
         }
         inspect(server);

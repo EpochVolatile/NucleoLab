@@ -69,6 +69,11 @@ final class BeamlineHalls extends FacilityLayout {
         crossing(21);
         clear(-35,-18,6,24,12);
         mesh("src",-26,1,15);
+        // The SRF axis, extraction straight and return elbow are visible from the front walk.
+        display("ruler",-36,15);
+        display("turn",-13,15);
+        display("beamport",-13,12);
+        display("scan11",-16,12);
         put(-17,5,15,WAXED_CUT_COPPER);
         // Two strings separated by the storage-ring tangent.
         for(int x=-18;x<=17;x++)if(abs(x)>5){
@@ -100,6 +105,19 @@ final class BeamlineHalls extends FacilityLayout {
             }
         }
         mesh("shield",107,1,15);
+        display("ruler",103,9);
+        display("beamport",111,9);
+        // Glazed cheeks frame the existing cutaway. Leave its centre open for the sight line.
+        for(int side:SIDES){
+            int x=107+side*3;
+            for(int h=1;h<=8;h++){
+                blocks.putIfAbsent(new BlockPos(x,h,10),(h==1||h==8?WAXED_CUT_COPPER:LIGHT_BLUE_STAINED_GLASS)
+                        .defaultBlockState());
+                blocks.putIfAbsent(new BlockPos(x+side,h,10),POLISHED_DEEPSLATE.defaultBlockState());
+            }
+        }
+        for(int x=104;x<=110;x++)blocks.putIfAbsent(new BlockPos(x,8,10),
+                (x%3==0?SEA_LANTERN:SMOOTH_QUARTZ).defaultBlockState());
         box(105,1,20,2,3,1,FrontierContent.STEEL_LINER_WALL.get());
     }
 
@@ -117,6 +135,14 @@ final class BeamlineHalls extends FacilityLayout {
         box(11,2,6,1,1,2,IRON_BLOCK);
         box(12,2,6,2,1,1,WAXED_CUT_COPPER);
         mesh("station3",15,1,6);
+        display("beamport",-12,7);
+        display("scan7",17,6);
+        display("scan2",16,8);
+        display("scan11",-16,10);
+    }
+
+    private void display(String id,int x,int z) {
+        FieldMeshes.draw(id,Direction.SOUTH,(p,s)->blocks.putIfAbsent(p.offset(x,1,z),s));
     }
 
     private void neutrons() {
@@ -159,7 +185,10 @@ final class BeamlineHalls extends FacilityLayout {
             int x=(int)round(sin(a)*27),z=51+(int)round(cos(a)*27);
             if(i==0){
                 // Preserve the sliding stop above the centre line.
-                for(int s:SIDES)mesh("station2",x+s*4,1,z);
+                for(int s:SIDES){
+                    mesh("station2",x+s*4,1,z);
+                    display("scan10",x+s*4,z-2);
+                }
                 continue;
             }
             clear(x-2,x+2,z-2,z+2,5);
@@ -172,6 +201,7 @@ final class BeamlineHalls extends FacilityLayout {
             int u=(int)round(sin(a)*25),v=51+(int)round(cos(a)*25);
             put(u,2,v,WAXED_CUT_COPPER);
             if(abs(v-z)>1)put(u,2,v-1,TINTED_GLASS);
+            display("scan"+(i+10),x+(i<0?-2:2),z);
         }
     }
 
@@ -212,6 +242,7 @@ final class BeamlineHalls extends FacilityLayout {
             box(x-2,1,z+2,5,1,1,i%2==0?CYAN_TERRACOTTA:ORANGE_CONCRETE);
             for(int s:SIDES)box(x+s*2,2,z+2,1,2,1,GLASS);
             box(x-2,4,z+2,5,1,1,SMOOTH_QUARTZ);
+            display("scan"+i,x+(cos(a)>0?2:-2),z);
             int end=i==3?25:29;
             for(int j=end-2;j<end;j++){
                 int u=(int)round(68*sin(a)+j*cos(a)),v=90+(int)round(68*cos(a)-j*sin(a));

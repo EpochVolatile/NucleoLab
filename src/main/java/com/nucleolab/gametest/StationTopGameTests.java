@@ -15,6 +15,10 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
@@ -57,6 +61,24 @@ public final class StationTopGameTests {
     }
 
     @GameTest(template="lab",batch="station_top")
+    public static void lightingCannotRequestAnOwnerChunk(GameTestHelper h) {
+        var cap=NucleoLab.STATION_TOP.get().defaultBlockState();
+        BlockGetter lighting=new BlockGetter() {
+            public BlockState getBlockState(BlockPos p){throw new AssertionError("Lighting read block "+p);}
+            public BlockEntity getBlockEntity(BlockPos p){throw new AssertionError("Lighting read entity "+p);}
+            public FluidState getFluidState(BlockPos p){throw new AssertionError("Lighting read fluid "+p);}
+            public int getMinBuildHeight(){return -64;}
+            public int getHeight(){return 384;}
+        };
+        for(int y:new int[]{-48,0,16,319}){
+            var pos=new BlockPos(-16,y,15);
+            h.assertTrue(cap.getLightBlock(lighting,pos)==0 && cap.propagatesSkylightDown(lighting,pos),
+                    "Opaque or world-dependent fitting at "+pos);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab",batch="station_top")
     public static void placePickAndDismantle(GameTestHelper h) {
         var level=h.getLevel();
         var base=h.absolutePos(new BlockPos(6,3,6));
@@ -89,6 +111,8 @@ public final class StationTopGameTests {
                             && top.is(NucleoLab.STATION_TOP.get()),"Orientation "+label);
                     var body=state.getShape(level,base);
                     var clipped=Shapes.join(body.move(0,-1,0),Shapes.block(),BooleanOp.AND);
+                    h.assertTrue(!Block.isShapeFullBlock(clipped) && top.getFluidState().isEmpty(),
+                            "Upper fitting now needs a different light profile "+label);
                     h.assertTrue(!clipped.isEmpty() && !Shapes.joinIsNotEmpty(clipped,top.getShape(level,cap),BooleanOp.NOT_SAME)
                             && !Shapes.joinIsNotEmpty(clipped,top.getCollisionShape(level,cap),BooleanOp.NOT_SAME),
                             "Upper shape "+label);

@@ -3,5 +3,5 @@
   "minVersion": "0.8",
   "package": "com.nucleolab.mixins",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["AirFittings", "FittingChanges", "ChunkUnloadRetry", "CoalBurn", "Saplings", "FreshSnow", "VillageHouses"]
+  "mixins": ["FieldTransitions", "AirFittings", "FittingChanges", "ChunkUnloadRetry", "CoalBurn", "Saplings", "FreshSnow", "VillageHouses"]
 }

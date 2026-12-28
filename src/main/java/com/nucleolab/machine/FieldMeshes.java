@@ -231,6 +231,33 @@ public final class FieldMeshes {
         raster(out,"transfer",1,1,0,3,EnergySections::transfer);
         raster(out,"contactbed",2,1,0,3,EnergySections::cell);
         raster(out,"ovaldoor",2,1,0,3,EnergySections::hatch);
+        // Keep the four unused states at the end of 24.25's page mapped to their old model.
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        for(int i=0;i<14;i++){
+            int line=i;
+            raster(out,"heps"+i,1,1,0,3,(x,y,z)->BeamInstruments.bench(line,x,y,z));
+            raster(out,"scan"+i,1,0,0,3,(x,y,z)->BeamInstruments.upright(line,x,y,z));
+        }
+        for(int i=0;i<9;i++){
+            int slice=i;
+            raster(out,"fel"+i,1,1,0,2,(x,y,z)->SpectrometerSections.undulator(slice,x,y,z));
+            if(i<8)raster(out,"transport"+i,2,1,0,3,(x,y,z)->SpectrometerSections.transport(slice,x,y,z));
+        }
+        raster(out,"ed",1,0,0,1,SpectrometerSections::tile);
+        raster(out,"md",2,3,0,2,SpectrometerSections::muon);
+        raster(out,"wcda",2,2,0,5,SpectrometerSections::waterCell);
+        raster(out,"sextant",2,2,0,2,BeamExhibits::sextant);
+        raster(out,"amsmodel",2,3,0,3,BeamExhibits::tandem);
+        raster(out,"spallmodel",2,2,0,5,BeamExhibits::waterTarget);
+        raster(out,"adsmodel",2,2,0,8,BeamExhibits::targetColumn);
+        raster(out,"g2model",2,4,0,3,BeamExhibits::g2);
+        raster(out,"pendulum",1,0,0,4,BeamExhibits::suspension);
+        raster(out,"beamport",1,0,0,3,BeamExhibits::port);
+        raster(out,"kicker",1,1,0,3,BeamExhibits::kicker);
+        raster(out,"halo",2,2,0,4,BeamExhibits::halo);
+        raster(out,"onion",2,2,0,4,BeamExhibits::barrel);
+        raster(out,"ruler",1,0,0,6,BeamExhibits::ruler);
+        raster(out,"kickcross",1,1,0,3,(x,y,z)->BeamExhibits.kicker(z,y,x*1.75));
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

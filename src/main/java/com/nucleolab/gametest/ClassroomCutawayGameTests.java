@@ -30,8 +30,12 @@ public final class ClassroomCutawayGameTests {
                         origin.relative(dir.getClockWise(),p.getX()).above(p.getY()).relative(dir,p.getZ());
                 cells.forEach((p,s) -> level.setBlock(project.apply(p),
                         s.getBlock() instanceof ArcSection ? s.setValue(ArcSection.FACE,dir) : s,18));
-                // The containment airlock retains its original Z=5 console.
-                int z=kind==MonumentalKind.CONTAINMENT_DOME_1TO1?5:3;
+                int z=switch(kind){
+                    case CONTAINMENT_DOME_1TO1,CSNS_SPALLATION_1TO1 -> 5;
+                    case LINAC_RING_1TO1 -> 6;
+                    case SSRF_UNDULATOR_1TO1 -> 10;
+                    default -> 3;
+                };
                 var panel = project.apply(new BlockPos(0,1,z));
                 h.assertTrue(level.getBlockEntity(panel)!=null,"Missing classroom instrument "+kind);
                 var match = MonumentalScanner.locate(level,panel,kind);

@@ -5,6 +5,9 @@ license="MIT"
 [[mixins]]
 config="nucleolab.mixins.json"
 
+[[mixins]]
+config="nucleolab.client.mixins.json"
+
 [[mods]]
 modId="nucleolab"
 version="${version}"

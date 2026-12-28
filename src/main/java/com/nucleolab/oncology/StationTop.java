@@ -52,6 +52,13 @@ public final class StationTop extends Block {
         });
     }
 
+    // All upper fittings are open, dry and non-occluding. The threaded light
+    // engine must not call getShape: resolving the owner through ServerLevel can
+    // synchronously request the very chunk whose lighting it is completing.
+    @Override protected boolean propagatesSkylightDown(BlockState state, BlockGetter world, BlockPos pos) {
+        return true;
+    }
+
     @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext ctx) {
         var owner = world.getBlockState(pos.below());
         return owner.getBlock() instanceof Station station ? station.top(owner) : Shapes.empty();

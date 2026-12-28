@@ -308,7 +308,18 @@ final class CampusDesign {
         for(int s:SIDES)rail(s*3,4,5,15,LIGHT_BLUE_STAINED_GLASS);
     }
 
+    private void exhibit(String name,int x,int z) {
+        com.nucleolab.machine.FieldMeshes.draw(name,forward,(p,s)->
+                plan.putIfAbsent(at(x+p.getX(),1+p.getY(),z+p.getZ()),s));
+    }
+
     private void isotopeCentre() {
+        for(int z=6;z<=11;z++)exhibit(z%4==2?"transport3":"transport2",-11,z);
+        exhibit("sextant",-9,15);
+        exhibit("beamport",-2,10);
+        exhibit("scan6",2,10);
+        exhibit("heps10",0,15);
+        exhibit("pettrace",9,12);
         for(int s:SIDES){
             halo(9*s,11,4,4,s<0?BLUE_CONCRETE:PALE);
             for(int z:new int[]{7,15})post(9*s+3*s,z,4,FRAME);
@@ -320,6 +331,16 @@ final class CampusDesign {
     }
 
     private void science() {
+        exhibit("halo",-10,11);
+        exhibit("scan7",-12,8);
+        exhibit("scan10",-8,8);
+        exhibit("heps9",-10,17);
+        for(int i=0;i<4;i++)exhibit("fel"+i,-12,14+i);
+        exhibit("onion",0,15);
+        exhibit("halo",10,11);
+        exhibit("scan9",12,9);
+        for(int x:new int[]{8,10,12})exhibit("ed",x,17);
+        exhibit("transport4",12,15);
         for(int x:new int[]{-10,10}){
             for(int z:new int[]{6,16})arch(x,z,4,7,FRAME);
             for(int s:SIDES)rail(x+3*s,6,6,16,x<0?accent:CYAN_CONCRETE);

@@ -284,7 +284,15 @@ final class ArchiveHalls extends FacilityLayout {
             for(int s:SIDES)box(x+s*2,1,z-1,1,4,1,FRAME);
             box(x-2,5,z-1,5,1,1,i==0?BRASS:CYAN_CONCRETE);
             if(i==0)mesh("optics",x,1,z);
-            else mesh("mirror",x,1,z);
+            else {
+                mesh("mirror",x,1,z);
+                int side=i==1?1:-1;
+                com.nucleolab.machine.FieldMeshes.draw("pendulum",Direction.SOUTH,
+                        (p,s)->blocks.putIfAbsent(p.offset(x+side,1,z-1),s));
+                for(int u=-2;u<=2;u++)blocks.putIfAbsent(new BlockPos(x+u,5,z+1),
+                        (u==0?SEA_LANTERN:WAXED_CUT_COPPER).defaultBlockState());
+                for(int a:SIDES)blocks.putIfAbsent(new BlockPos(x+a*2,5,z),POLISHED_DEEPSLATE.defaultBlockState());
+            }
             put(x,4,z,SEA_LANTERN);
             if(i!=2)for(int a:SIDES)put(x+a*2,2,z,com.nucleolab.cosmos.CosmosContent.LIGO_VACUUM_BEAM_TUBE.get());
         }

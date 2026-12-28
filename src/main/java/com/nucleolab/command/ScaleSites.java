@@ -131,8 +131,9 @@ public final class ScaleSites {
                 .then(literal("size").executes(c->DemoStructures.applicationsHall(c.getSource(),true))));
         root.then(literal("pool_reactor").executes(c->PoolHall.place(c.getSource(),false))
                 .then(literal("size").executes(c->PoolHall.place(c.getSource(),true))));
-        root.then(literal("heps_ring").executes(c->FieldSites.place(c.getSource(),"heps_ring",false))
-            .then(literal("size").executes(c->FieldSites.place(c.getSource(),"heps_ring",true))));
+        for(String line:new String[]{"heps_ring","lhaaso","hiaf","flash"})
+            root.then(literal(line).executes(c->FieldSites.place(c.getSource(),line,false))
+                    .then(literal("size").executes(c->FieldSites.place(c.getSource(),line,true))));
         // The original scale classroom includes the two annexes. The seven-station
         // classroom has its own preview below "classroom full".
         root.then(literal("metrology_campus").executes(c->place(c.getSource(),"metrology_institute"))

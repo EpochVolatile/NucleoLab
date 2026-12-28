@@ -307,6 +307,11 @@ public final class InstrumentGeometry {
         }
         p.panel(4, 2, 1, 8, 4);
         p.box(STEEL, 11, 8, 1, 5, 1, 3);
+        // Tangential extraction port, target flange and two return lines.
+        p.portal(GOLD,13,8,0,4,2,2);
+        p.box(TEAL,11,6,1,1,3,1);
+        p.box(COPPER,14,8,2,1,5,1);
+        p.ring(STEEL,8,15,8,8,4,1);
     }
 
     private static void rutherfordBench(InstrumentPixels p) {
@@ -319,6 +324,12 @@ public final class InstrumentGeometry {
         p.box(GOLD, 8, 4, 7, 1, 7, 2);
         p.box(GLASS, 12, 5, 4, 2, 5, 4);
         p.box(RED, 13, 4, 4, 1, 1, 3);
+        // Swivelling microscope outside the gold foil. Leave the scattering plane exposed.
+        p.box(GRAPHITE,13,3,7,2,7,2);
+        p.barrel(TEAL,10,9,8,4,2,6);
+        p.barrel(GOLD,14,9,8,4,2,1);
+        p.box(COPPER,5,4,11,1,1,2);
+        p.box(COPPER,8,4,12,1,1,2);
         p.panel(5, 1, 1, 6, 4);
     }
 
@@ -990,6 +1001,10 @@ public final class InstrumentGeometry {
             p.box(RED, x, 4, 4, 2, 6, 4);
         }
         p.panel(1, 1, 2, 7, 4);
+        p.box(GOLD,9,4,11,7,1,1);
+        p.box(ALLOY,14,2,10,2,2,4);
+        p.box(TEAL,14,4,10,2,4,4);
+        p.box(GLASS,14,6,9,2,2,1);
     }
 
     private static void onionColliderHall(InstrumentPixels p) {
@@ -1041,6 +1056,11 @@ public final class InstrumentGeometry {
         p.portal(COPPER, 8, 13, 4, 4, 0, 3);
         p.portal(GLASS, 8, 13, 3, 2, 0, 1);
         p.panel(9, 2, 0, 6, 4);
+        p.box(GOLD,3,5,12,12,1,1);
+        for(int x:new int[]{3,9,13}){
+            p.box(STEEL,x,2,11,2,3,3);
+            p.barrel(x==9?COPPER:TEAL,x,6,12,4,2,2);
+        }
     }
 
     private static void fuelCascadePurexBench(InstrumentPixels p) {

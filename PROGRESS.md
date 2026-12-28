@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.25.0 · MIT · [WP-222](#wp-222)** · 242 JUnit tests · 281 GameTests · 500 items · 312 blocks · 5,837 bilingual keys · 176 optional recipes
+**24.26.0 · MIT · [WP-223](#wp-223)** · 244 JUnit tests · 286 GameTests · 500 items · 312 blocks · 5,883 bilingual keys · 176 optional recipes
+
+<a id="wp-223"></a>
+
+## WP-223 · 24.26.0 · 阵列与束线 / Arrays and beamlines
+
+- `scale flash` 展示历史版 FLASH1 波荡器并计算共振波长。`scale hiaf` 以铀-238 样品进行锡-132 碎片分离教学。`scale lhaaso` 联动电磁探测器、μ 子水箱和水池剖面。专用控制台按近端设备定位错件。
+- 更新 14 处怀柔样品台、7 处上海读出与 7 处散裂源端站。调整 9 个课堂入口、大型束线展厅和园区。保留既有结构识别和库存，客户端按完整状态键缩小大型模型查找范围。
+- Dedicated beam stations check local hardware without loading remote chunks. Old drawings, IDs and inventories remain available. See [routes, dimensions and limitations](docs/RELEASE-24.26.0.md).
 
 <a id="wp-222"></a>
 

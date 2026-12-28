@@ -6,6 +6,8 @@ import com.nucleolab.physics.megascience.CosmicAndRibSimulator;
 import com.nucleolab.physics.megascience.CosmicAndRibSimulator.*;
 import com.nucleolab.sample.SampleContent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -33,6 +35,26 @@ public final class CosmicRibBlockEntity extends LabMachine {
     }
 
     private boolean dedicated;
+    private Direction axis;
+    private BlockPos fault;
+
+    public void installArray(Direction f,boolean separator){
+        installTerminal(separator);
+        axis=f;
+    }
+    @Override public Component getDisplayName(){
+        return axis==null?super.getDisplayName():Component.literal(ribMode?"HIAF · HFRS":"LHAASO · KM2A / WCDA");
+    }
+    @Override protected boolean acceptsInput(int slot,net.minecraft.world.item.ItemStack stack){
+        if(axis==null)return true;
+        return ribMode?slot==1&&acceptsSample(stack,"u238"):slot==0&&stack.is(LHAASO_SCINTILLATOR_TILE.get());
+    }
+    private BlockPos inspect(){
+        return (ribMode?BeamHardware.HFRS:BeamHardware.ARRAY).missing(level,worldPosition,axis);
+    }
+    @Override protected void tick(ServerLevel server){
+        if(fault!=null&&(server.getGameTime()+worldPosition.asLong())%10==0)fault=inspect();
+    }
     public void installTerminal(boolean rib) {
         dedicated=true;
         ribMode=rib;
@@ -41,6 +63,7 @@ public final class CosmicRibBlockEntity extends LabMachine {
     public boolean ribMode() { return ribMode; }
 
     public void configureLhaaso(boolean veto, boolean gamma) {
+        if(axis!=null&&ribMode)return;
         ribMode = false;
         muonVetoOn = veto;
         gammaEvent = gamma;
@@ -49,6 +72,7 @@ public final class CosmicRibBlockEntity extends LabMachine {
     }
 
     public void configureRib(RibTargetMode target, double brhoTm) {
+        if(axis!=null&&(!ribMode||target!=RibTargetMode.DOUBLY_MAGIC_SN132))return;
         ribMode = true;
         ribTargetOrdinal = target.ordinal();
         brho100 = (int) Math.round(Math.clamp(brhoTm, 0.2, 12.0) * 100.0);
@@ -69,7 +93,16 @@ public final class CosmicRibBlockEntity extends LabMachine {
     }
 
     public boolean observeFrontier(ServerPlayer player) {
-        if(dedicated && !stack(0).is(ribMode?CALCIUM48_ION_CAPSULE.get():LHAASO_SCINTILLATOR_TILE.get()))return false;
+        if(axis!=null){
+            fault=inspect();
+            if(fault!=null){
+                BeamHardware.report(player,fault);
+                return false;
+            }
+            if(ribMode){
+                if(ribTargetOrdinal!=0||!acceptsSample(stack(1),"u238")||!stack(2).isEmpty())return false;
+            }else if(!stack(0).is(LHAASO_SCINTILLATOR_TILE.get()))return false;
+        }else if(dedicated && !stack(0).is(ribMode?CALCIUM48_ION_CAPSULE.get():LHAASO_SCINTILLATOR_TILE.get()))return false;
         if (!ribMode) {
             var r = evaluateLhaaso();
             if (!r.pevatronIdentified()) return false;
@@ -79,9 +112,10 @@ public final class CosmicRibBlockEntity extends LabMachine {
             var r = evaluateRib();
             if (!r.isotopeSeparated()) return false;
             var tgt = RibTargetMode.values()[Math.floorMod(ribTargetOrdinal, 3)];
+            if(tgt==RibTargetMode.DOUBLY_MAGIC_SN132&&dedicated&&!stack(2).isEmpty())return false;
             if (tgt == RibTargetMode.DOUBLY_MAGIC_SN132 && stack(2).isEmpty()
-                    && stack(0).is(CALCIUM48_ION_CAPSULE.get())) {
-                items.extractItem(0, 1, false);
+                    && (axis!=null||stack(0).is(CALCIUM48_ION_CAPSULE.get()))) {
+                if(items.extractItem(axis==null?0:1,1,false).isEmpty())return false;
                 items.setStackInSlot(2, SampleContent.sample("sn132"));
             }
             if (player != null) {
@@ -105,6 +139,7 @@ public final class CosmicRibBlockEntity extends LabMachine {
             case 0 -> { if(dedicated)return false; ribMode = !ribMode; }
             case 1 -> {
                 if (!ribMode) muonVetoOn = !muonVetoOn;
+                else if(axis!=null)brho100=499;
                 else {
                     ribTargetOrdinal = Math.floorMod(ribTargetOrdinal + 1, 3);
                     var tgt = RibTargetMode.values()[Math.floorMod(ribTargetOrdinal, 3)];
@@ -132,6 +167,8 @@ public final class CosmicRibBlockEntity extends LabMachine {
             case 1 -> ribTargetOrdinal;
             case 2 -> brho100;
             case 3 -> stack(0).is(LHAASO_SCINTILLATOR_TILE.get()) ? stack(0).getCount() * 4 : 0;
+            case 4 -> axis==null?0:ribMode?2:1;
+            case 5 -> (fault!=null?1:0)|(acceptsSample(stack(1),"u238")?2:0)|(!stack(2).isEmpty()?4:0);
             default -> 0;
         };
     }
@@ -139,6 +176,7 @@ public final class CosmicRibBlockEntity extends LabMachine {
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.saveAdditional(tag, r);
         if(dedicated)tag.putBoolean("Dedicated",true);
+        if(axis!=null)tag.putString("FieldAxis",axis.getName());
         tag.putBoolean("Rib", ribMode);
         tag.putBoolean("Veto", muonVetoOn);
         tag.putBoolean("Gam", gammaEvent);
@@ -148,7 +186,10 @@ public final class CosmicRibBlockEntity extends LabMachine {
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.loadAdditional(tag, r);
-        dedicated=tag.getBoolean("Dedicated");
+        axis=Direction.byName(tag.getString("FieldAxis"));
+        if(axis!=null&&!axis.getAxis().isHorizontal())axis=null;
+        fault=null;
+        dedicated=axis!=null||tag.getBoolean("Dedicated");
         ribMode = tag.getBoolean("Rib");
         muonVetoOn = !tag.contains("Veto") || tag.getBoolean("Veto");
         gammaEvent = !tag.contains("Gam") || tag.getBoolean("Gam");

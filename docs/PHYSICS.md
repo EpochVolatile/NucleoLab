@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 24.26.0 · 波荡器共振与束线 / Undulator resonance and beamlines
+
+历史版 FLASH1 的轴上基频满足 λ = λᵤ (1 + K²/2) / (2γ²)。取 λᵤ = 27.3 mm、K = 1.23、γ = E / (0.51099895 MeV)，E 表示电子总能量。光子能量为 1239.84198433 eV·nm 除以波长。1000 MeV 对应 6.26049 nm、198.04 eV。界面把公式预览与硬件检查后的读数分开。没有计算高增益放大、激光功率或放疗剂量。
+
+The dedicated HFRS exhibit uses the existing magnetic rigidity calculation for Sn-132. One U-238 sample per successful run is a teaching exchange, not a fragmentation yield. No real detector acceptance is inferred from the LHAASO cutaway. See [primary references and model boundaries](RELEASE-24.26.0.md).
+
 ### 24.25.0 · 参观池与应用展台 / Observation pool and power exhibits
 
 水池的 4 × 9 × 8 格源水是展厅尺寸。底层采用同一个 3 × 3 教学网格，沿用已有的反应性、停堆、散热和发电计算。源位置移到池底，发光在水面以下。观察窗、池底、水面、实体堆芯或水源不完整时禁止继续供电。水深不直接换算成屏蔽剂量或真实堆功率。课堂模型、燃料、配方和旧池宽度判定保持原样。

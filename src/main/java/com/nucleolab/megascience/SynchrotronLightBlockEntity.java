@@ -6,6 +6,8 @@ import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
 import com.nucleolab.physics.megascience.SynchrotronLightSimulator;
 import com.nucleolab.physics.megascience.SynchrotronLightSimulator.*;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -22,6 +24,38 @@ public final class SynchrotronLightBlockEntity extends HallConsole {
     private int braggAngleDeg = 12;
     private boolean monoAligned = true;
     private boolean visualShining;
+    private Direction flash;
+    private int energyMeV=1000;
+    private BlockPos fault;
+
+    public void installFlash(Direction f){
+        flash=f;
+        setChanged();
+    }
+    @Override public Component getDisplayName(){
+        return flash!=null?Component.literal("DESY · FLASH1"):super.getDisplayName();
+    }
+    @Override protected boolean acceptsInput(int slot,net.minecraft.world.item.ItemStack stack){
+        return flash==null||slot==0;
+    }
+    @Override protected boolean localInstallation(){return flash!=null;}
+    @Override protected void checkInstallation(ServerLevel server){
+        if(visualShining||fault!=null){
+            fault=BeamHardware.FLASH.missing(server,worldPosition,flash);
+            if(fault!=null)shine(false);
+        }
+    }
+    @Override protected void slotChanged(int slot){
+        if(flash!=null&&slot==0)shine(false);
+    }
+    private void shine(boolean on){
+        if(on==visualShining)return;
+        visualShining=on;
+        if(level instanceof ServerLevel server)
+            server.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
+        setChanged();
+    }
+
 
 
     SynchrotronLightBlockEntity(BlockPos pos, BlockState state) {
@@ -52,6 +86,12 @@ public final class SynchrotronLightBlockEntity extends HallConsole {
     @Override protected void clearOperation() { visualShining = false; }
 
     @Override protected boolean experiment(ServerPlayer player) {
+        if(flash!=null){
+            fault=BeamHardware.FLASH.missing(level,worldPosition,flash);
+            BeamHardware.report(player,fault);
+            shine(fault==null&&monoAligned&&stack(0).is(UNDULATOR_MAGNET_ARRAY.get()));
+            return visualShining;
+        }
         var r = evaluate();
         visualShining = r.crystalStructureResolved();
         if (r.crystalStructureResolved() && player != null) {
@@ -64,6 +104,17 @@ public final class SynchrotronLightBlockEntity extends HallConsole {
     }
 
     @Override protected boolean adjust(ServerPlayer player, int button) {
+        if(flash!=null){
+            switch(button){
+                case 0 -> energyMeV=energyMeV>=1250?350:energyMeV+50;
+                case 1 -> energyMeV=energyMeV<=350?1250:energyMeV-50;
+                case 2 -> monoAligned=!monoAligned;
+                default -> {return false;}
+            }
+            shine(false);
+            setChanged();
+            return true;
+        }
         switch (button) {
             case 0 -> deviceOrdinal = (deviceOrdinal + 1) % 3;
             case 1 -> braggAngleDeg = braggAngleDeg >= 30 ? 8 : braggAngleDeg + 4;
@@ -79,12 +130,18 @@ public final class SynchrotronLightBlockEntity extends HallConsole {
             case 0 -> deviceOrdinal;
             case 1 -> braggAngleDeg;
             case 2 -> (monoAligned ? 1 : 0) | (stack(0).is(UNDULATOR_MAGNET_ARRAY.get()) ? 2 : 0);
+            case 3 -> flash==null?0:energyMeV;
+            case 4 -> fault!=null?-1:visualShining?1:0;
             default -> 0;
         };
     }
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.saveAdditional(tag, r);
+        if(flash!=null){
+            tag.putString("FlashAxis",flash.getName());
+            tag.putInt("FlashEnergy",energyMeV);
+        }
         tag.putInt("Dev", deviceOrdinal);
         tag.putInt("Ang", braggAngleDeg);
         tag.putBoolean("Mono", monoAligned);
@@ -94,6 +151,11 @@ public final class SynchrotronLightBlockEntity extends HallConsole {
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.loadAdditional(tag, r);
+        flash=Direction.byName(tag.getString("FlashAxis"));
+        if(flash!=null&&!flash.getAxis().isHorizontal())flash=null;
+        int e=tag.getInt("FlashEnergy");
+        energyMeV=e>=350&&e<=1250&&e%50==0?e:1000;
+        fault=null;
         deviceOrdinal = tag.getInt("Dev");
         braggAngleDeg = tag.contains("Ang") ? tag.getInt("Ang") : 12;
         monoAligned = !tag.contains("Mono") || tag.getBoolean("Mono");

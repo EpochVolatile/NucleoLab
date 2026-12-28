@@ -35,7 +35,8 @@ final class CosmicRibScreen extends MachineScreen {
             opt2Btn.setMessage(Component.translatable((f & 4) != 0 ? "ui2.nucleolab.shower_gamma" : "ui2.nucleolab.shower_hadron"));
         } else {
             var tgt = RibTargetMode.values()[Math.floorMod(v(1), 3)];
-            opt1Btn.setMessage(Component.translatable("ui2.nucleolab.rib_target", tgt.id.toUpperCase()));
+            opt1Btn.setMessage(v(4)==2?Component.translatable("beam.nucleolab.reset"):
+                    Component.translatable("ui2.nucleolab.rib_target", tgt.id.toUpperCase()));
             opt2Btn.setMessage(fmt("Rigidity Bρ = %.2f T·m ↻", v(2) / 100.0));
         }
     }
@@ -43,7 +44,9 @@ final class CosmicRibScreen extends MachineScreen {
     @Override protected void instrument(GuiGraphics g, float partial) {
         int f = v(0);
         boolean rib = (f & 1) != 0;
-        label(g, Component.translatable("ui2.nucleolab.slot_tile_ca"), 16, 178, 38, CYAN);
+        if(v(4)==2)label(g,Component.literal("U-238"),52,178,40,CYAN);
+        else label(g, Component.translatable("ui2.nucleolab.slot_tile_ca"), 16, 178, 38, CYAN);
+        String issue=(v(5)&1)!=0?"fault":v(4)!=2?null:(v(5)&4)!=0?"take":(v(5)&2)==0?"u_feed":null;
         label(g, Component.translatable("ui2.nucleolab.slot_out"), 104, 178, 30, GREEN);
         int px = 152, py = 36, pw = 154, ph = 84;
         g.fill(px, py, px + pw, py + ph, 0xff06101a);
@@ -53,7 +56,8 @@ final class CosmicRibScreen extends MachineScreen {
             var r = CosmicAndRibSimulator.evaluateLhaaso(new LhaasoInput(v(3), (f & 2) != 0, 350.0, (f & 4) != 0));
             label(g, fmt("AngRes %.2f° · Rej %.0fx", r.angularResolutionDeg(), r.protonRejectionFactor()),
                     12, 112, 124, r.pevatronIdentified() ? GREEN : GOLD);
-            label(g, Component.translatable("mega.nucleolab.status." + r.statusCode()), 12, 128, 124, r.pevatronIdentified() ? GREEN : GOLD);
+            label(g, Component.translatable(issue==null?"mega.nucleolab.status."+r.statusCode():"beam.nucleolab."+issue),
+                    12,128,124,issue==null&&r.pevatronIdentified()?GREEN:GOLD);
             label(g, Component.translatable("ui.nucleolab.lhaaso_array"), px + 4, py + 6, pw - 8, CYAN);
             label(g, fmt("Muon Fraction: %.3f%%", r.muonContentFraction() * 100), px + 4, py + 26, pw - 8, GOLD);
             label(g, fmt("Tiles Deployed: %d", v(3)), px + 4, py + 44, pw - 8, PAPER);
@@ -62,10 +66,12 @@ final class CosmicRibScreen extends MachineScreen {
             var r = CosmicAndRibSimulator.evaluateRib(new RibInput(tgt, v(2) / 100.0, (f & 16) != 0));
             label(g, fmt("Req Bρ=%.2f T·m (Err %.1f%%)", r.requiredBrhoTm(), r.rigidityMismatchPct()),
                     12, 112, 124, r.isotopeSeparated() ? GREEN : GOLD);
-            label(g, Component.translatable("mega.nucleolab.status." + r.statusCode()), 12, 128, 124, r.isotopeSeparated() ? GREEN : GOLD);
+            label(g, Component.translatable(issue==null?"mega.nucleolab.status."+r.statusCode():"beam.nucleolab."+issue),
+                    12,128,124,issue==null&&r.isotopeSeparated()?GREEN:GOLD);
             label(g, Component.literal(tgt.label), px + 4, py + 6, pw - 8, 0xffa855f7);
             label(g, fmt("Z=%d · A=%d · β=%.2f", tgt.z, tgt.a, tgt.beta), px + 4, py + 28, pw - 8, CYAN);
         }
-        caption(g, Component.translatable("mega.nucleolab.rib.hint"));
+        caption(g, Component.translatable(v(4)==2?"beam.nucleolab.hfrs_tip":
+                v(4)==1?"beam.nucleolab.array_tip":"mega.nucleolab.rib.hint"));
     }
 }

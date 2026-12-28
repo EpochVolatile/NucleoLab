@@ -283,7 +283,8 @@ final class DemoStructures {
         var cyclotron = exhibit(-1, ParticleContent.CYCLOTRON.get(), PowerContent.BUFFER.get());
         var bench = exhibit(2, ParticleContent.BENCH.get(), Blocks.POLISHED_DEEPSLATE);
         if (!place()) return 0;
-        label(cyclotron.above(), Component.literal("B  ·  RF"), Component.literal("O-18 → F-18"));
+        label(cyclotron.above(), Component.literal("Desk · 桌面模型"), Component.literal("O-18 → F-18"));
+        source.sendSuccess(()->Component.translatable("beam.nucleolab.particle"),false);
         label(bench.above(), Component.literal("α → Au"), Component.literal("θ > 90°"));
         loadParticleLab(cyclotron, bench);
         fill(barrel, ParticleContent.O18.toStack(), ParticleContent.NE22.toStack(), ParticleContent.MO98.toStack(),

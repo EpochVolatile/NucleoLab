@@ -310,6 +310,12 @@ public class FacilityLayout {
         d.put(5,5,10,WAXED_EXPOSED_COPPER_BULB);
         // This window is also the last transparent section of the pharmacy transfer tube.
         d.put(6,5,10,CYAN_STAINED_GLASS);
+        com.nucleolab.machine.FieldMeshes.draw("beamport",Direction.SOUTH,
+                (p,s)->d.blocks.putIfAbsent(p.offset(3,1,8),s));
+        com.nucleolab.machine.FieldMeshes.draw("scan6",Direction.SOUTH,
+                (p,s)->d.blocks.putIfAbsent(p.offset(3,1,11),s));
+        for(int x=1;x<=3;x++)d.blocks.putIfAbsent(new BlockPos(x,3,9),
+                (x==3?ORANGE_STAINED_GLASS:WAXED_CUT_COPPER).defaultBlockState());
         d.put(-3,1,7,DARK);d.put(-3,2,7,WAXED_COPPER_BULB);
         d.box(-3,1,8,1,2,2,CYAN_TERRACOTTA);
         return d.plan();

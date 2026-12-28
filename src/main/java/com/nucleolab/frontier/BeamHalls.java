@@ -46,6 +46,20 @@ final class BeamHalls extends FacilityLayout {
             hall.put(9,2,z,z%4==0?PrecisionContent.MUON_STORAGE_MAGNET.get():WAXED_CUT_COPPER);
         }
         hall.put(9,3,8,WAXED_COPPER_BULB);
+        com.nucleolab.machine.FieldMeshes.draw("kicker",Direction.SOUTH,
+                (p,s)->hall.blocks.putIfAbsent(p.offset(8,1,8),s));
+        com.nucleolab.machine.FieldMeshes.draw("scan7",Direction.SOUTH,
+                (p,s)->hall.blocks.putIfAbsent(p.offset(10,1,8),s));
+        // Three exposed kicker sections at the next quarter turn. The walk-up
+        // cutaway sits above the yoke to preserve the orbit and the inner counters.
+        for(int x:new int[]{-2,0,2}) {
+            int centre=x;
+            com.nucleolab.machine.FieldMeshes.draw("kickcross",Direction.SOUTH,
+                    (p,s)->hall.blocks.putIfAbsent(p.offset(centre,3,27),s));
+        }
+        // Keep the bridge landing and the centre of the ring clear.
+        for(int x:SIDES)com.nucleolab.machine.FieldMeshes.draw(x<0?"scan2":"scan12",Direction.SOUTH,
+                (p,s)->hall.blocks.putIfAbsent(p.offset(3*x,1,20),s));
         for(int s:SIDES) {
             for(int z=7;z<=31;z++) {
                 int x=12*s;

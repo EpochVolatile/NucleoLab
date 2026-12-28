@@ -20,7 +20,8 @@ public final class ClassroomLayout {
     private static final Map<MonumentalKind,MonumentalLayout.Plan> PLANS=new ConcurrentHashMap<>();
     public static boolean revised(MonumentalKind k) {
         return switch(k) {
-            case CONTAINMENT_DOME_1TO1,ALPHA_G_TOWER_1TO1,LIGO_KILONOVA_1TO1,BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
+            case LINAC_RING_1TO1,SSRF_UNDULATOR_1TO1,ADS_CORE_1TO1,CSNS_SPALLATION_1TO1,
+                    AMS_FACILITY_1TO1,MUON_G2_RING_1TO1,CONTAINMENT_DOME_1TO1,ALPHA_G_TOWER_1TO1,LIGO_KILONOVA_1TO1,BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
                     OKLO_REACTOR_1TO1,SOLAR_CORE_1TO1,MEDICAL_CYCLOTRON_1TO1,DIVERTOR_TESTBED_1TO1,
                     LEGEND_GE76_1TO1,NEP_THRUSTER_BAY_1TO1,SPI_MITIGATOR_1TO1,MRI_3T_SUITE_1TO1,PET_CT_SUITE_1TO1,
                     RADIOBIOLOGY_LAB_1TO1,TH229_NUCLEAR_CLOCK_1TO1,HEAVY_WATER_TOWER_1TO1,
@@ -39,7 +40,8 @@ public final class ClassroomLayout {
 
     public static boolean separate(MonumentalKind k){
         return switch(k){
-            case MMRTG_CHAMBER_1TO1,NEP_THRUSTER_BAY_1TO1,HEAVY_WATER_TOWER_1TO1,NUCLEAR_DESALINATION_1TO1 -> true;
+            case MEDICAL_CYCLOTRON_1TO1,LIGO_KILONOVA_1TO1,
+                    MMRTG_CHAMBER_1TO1,NEP_THRUSTER_BAY_1TO1,HEAVY_WATER_TOWER_1TO1,NUCLEAR_DESALINATION_1TO1 -> true;
             default -> false;
         };
     }
@@ -51,7 +53,7 @@ public final class ClassroomLayout {
     private final Map<BlockPos,BlockState> cells=new LinkedHashMap<>();
     private final MonumentalKind kind;
     private final int z;
-    private final Block[] material=new Block[2];
+    private final Block[] material=new Block[3];
 
     private ClassroomLayout(MonumentalKind k){
         kind=k;
@@ -94,6 +96,83 @@ public final class ClassroomLayout {
         var main=material[0];
         var shell=material[1];
         switch(kind){
+            case ADS_CORE_1TO1 -> {
+                mesh("adsmodel",0,1,7);
+                for(int s:new int[]{-1,1}){
+                    leg(s*3,8,6,shell);
+                    for(int d=4;d<=7;d++)put(3*s,1,d,main);
+                    for(int y=2;y<=4;y++)put(3*s,y,7,shell);
+                    put(3*s,6,7,main);
+                    put(2*s,7,7,main);
+                }
+                for(int d=4;d<=6;d++)mesh("transport"+(d==5?2:3),-3,2,d);
+                for(int s:new int[]{-1,1}){
+                    put(s*3,7,8,main);
+                    put(s*2,7,8,main);
+                }
+                span(3,7,9,main);
+            }
+            case AMS_FACILITY_1TO1 -> {
+                mesh("amsmodel",0,1,1);
+                mesh("scan11",-4,1,1);
+                mesh("beamport",4,1,-1);
+                for(int i=-3;i<=3;i++)for(int y=1;y<=2;y++)put(i,y,3,shell);
+                for(int s:new int[]{-1,1}){
+                    leg(4*s,2,3,main);
+                    leg(4*s,0,2,main);
+                    put(4*s,3,1,main);
+                    put(3*s,3,3,main);
+                }
+            }
+            case CSNS_SPALLATION_1TO1 -> {
+                mesh("spallmodel",0,1,0);
+                for(int s:new int[]{-1,1}){
+                    leg(s*3,0,3,main);
+                    for(int i=0;i<4;i++)put(s*(4+i),1,0,shell);
+                    for(int d=3;d<=5;d++){
+                        put(s*d,1,d,material[2]);
+                        put(s*d,2,d,shell);
+                        if(d<5)put(s*(d+1),2,d,main);
+                    }
+                    mesh(s<0?"scan7":"scan11",6*s,1,5);
+                }
+                for(int d=3;d<=5;d++)mesh("transport1",0,1,d);
+                mesh("scan10",0,1,6);
+                for(int d=-5;d<=-1;d++)mesh(d==-1?"transport5":"transport2",5,1,d);
+            }
+            case LINAC_RING_1TO1, SSRF_UNDULATOR_1TO1 -> {
+                // Retain the bridge, narrow FODO lattice and both existing console locations.
+                MonumentalLayout.of(kind).blocks().forEach(cells::putIfAbsent);
+                if(kind==MonumentalKind.LINAC_RING_1TO1){
+                    mesh("sextant",0,1,3);
+                    for(int x=-4;x<=4;x++){
+                        // The front aisle at z=3 is exactly one block deep. Put the
+                        // wide flanges on the rear straight and keep the SRF feed in front.
+                        for(int d=6;d<=8;d++)for(int y=1;y<=3;y++)
+                            cells.remove(new BlockPos(x,y,z+d));
+                        mesh(x%4==0?"cold2":"cold1",x,1,7);
+                    }
+                }else{
+                    mesh("heps3",3,1,2);
+                    mesh("scan5",4,1,0);
+                    for(int i=-3;i<=3;i++){
+                        for(int d=6;d<=8;d++)for(int y=1;y<4;y++)cells.remove(new BlockPos(i,y,z+d));
+                        mesh("insertion",i,1,7);
+                    }
+                }
+            }
+            case MUON_G2_RING_1TO1 -> {
+                mesh("g2model",0,1,1);
+                for(int d=-3;d<=4;d++){
+                    put(-5,1,d,main);
+                    put(-5,2,d,shell);
+                }
+                for(int d=-3;d<=4;d++){
+                    put(5,1,d,main);
+                    put(5,2,d,shell);
+                }
+                mesh("beamport",-3,1,-3);
+            }
             case BUBBLE_CHAMBER_1TO1 -> {
                 mesh("exvessel",0,1,0);
                 mesh("excamera",-2,5,-2);
@@ -159,6 +238,10 @@ public final class ClassroomLayout {
             }
             case LIGO_KILONOVA_1TO1 -> {
                 mesh("shortarms",0,1,0);
+                if(separate){
+                    mesh("pendulum",4,1,1);
+                    mesh("scan4",-1,1,1);
+                }
                 // Rear service return sits outside the two exposed beam paths.
                 for(int x:new int[]{-1,3})leg(x,3,2,shell);
                 for(int x=-1;x<=3;x++)put(x,3,3,main);
@@ -170,6 +253,10 @@ public final class ClassroomLayout {
             }
             case MEDICAL_CYCLOTRON_1TO1 -> {
                 mesh("pettrace",0,1,0);
+                if(separate){
+                    mesh("beamport",2,1,-1);
+                    mesh("scan6",2,1,1);
+                }
                 for(int d=0;d<=3;d++)jambs(3,d,d+1,main);
                 for(int y=1;y<=3;y++)span(2,y,3,main);
                 leg(2,0,2,shell);

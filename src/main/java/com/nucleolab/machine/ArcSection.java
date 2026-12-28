@@ -189,7 +189,7 @@ public sealed class ArcSection extends Block {
 
     // Vanilla builds a transition table to every other value of each property per state.
     // Keep the legacy sector names intact and index the new drawings in small pages.
-    public static final class Field extends ArcSection {
+    public static final class Field extends ArcSection implements SectionNeighbours.Indexed {
         private static final int WIDTH=16;
         private static final List<String> names=List.copyOf(FieldMeshes.SLOTS);
         public static final IntegerProperty PAGE=IntegerProperty.create("page",0,(names.size()-1)/WIDTH);
@@ -206,6 +206,12 @@ public sealed class ArcSection extends Block {
                 BlockPos pos,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,
                 net.minecraft.world.phys.BlockHitResult hit) {
             String id=profile(state);
+            if(id.startsWith("field_heps")||id.startsWith("field_scan")){
+                if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer p)
+                    p.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                            "beam.nucleolab."+id.substring(6,id.lastIndexOf('_'))),false);
+                return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
             if(id.startsWith("field_panel")){
                 if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer p){
                     int unit=id.charAt("field_panel".length())-'0';
