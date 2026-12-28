@@ -62,9 +62,13 @@ public final class FusionFacilityRenderer implements BlockEntityRenderer<FusionF
         boolean revised=com.nucleolab.fusionlab.FusionInstallation.sectional(be.getLevel(),be.getBlockPos(),be.front());
         var arch=be.visualArchetype();
         if(revised){
-            int depth=arch==FusionArchetype.STELLARATOR?16:12;
-            center=net.minecraft.core.BlockPos.ZERO.relative(be.front().getOpposite(),depth)
-                    .above(arch==FusionArchetype.REVERSED_FIELD_PINCH?0:3);
+            int axis=switch(arch){
+                case TOKAMAK_SUPERCONDUCTING -> w==29?14:5;
+                case SPHERICAL_TOKAMAK -> 2;
+                case MAGNETIC_MIRROR, TOKAMAK_COPPER, REVERSED_FIELD_PINCH -> 1;
+                default -> 4;
+            };
+            center=net.minecraft.core.BlockPos.ZERO.relative(be.front().getOpposite(),8+d/2).above(axis-1);
         }
         var out = buffers.getBuffer(LIGHT);
         poses.pushPose();
@@ -77,8 +81,17 @@ public final class FusionFacilityRenderer implements BlockEntityRenderer<FusionF
 
         if(revised){
             // Rotate the five-lobed ribbon with the installation, including its cutaway.
-            poses.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180-be.front().getOpposite().toYRot()));
-            poses.scale(1,1,-1);
+            if(arch!=FusionArchetype.MAGNETIC_MIRROR){
+                poses.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180-be.front().getOpposite().toYRot()));
+                poses.scale(1,1,-1);
+            }
+            if(arch==FusionArchetype.TOKAMAK_SUPERCONDUCTING){
+                majorR=w==29?6.2:1.7;
+                minorA=w==29?2:.4;
+            }
+            if(arch==FusionArchetype.TOKAMAK_COPPER){majorR=1.05;minorA=.25;poses.translate(0,.25,0);}
+            if(arch==FusionArchetype.SPHERICAL_TOKAMAK){majorR=.85;minorA=.65;poses.translate(0,.5,0);}
+            if(arch==FusionArchetype.MAGNETIC_MIRROR)poses.translate(0,.5,0);
             if(arch==FusionArchetype.STELLARATOR){majorR=5.5;minorA=.53;}
             if(arch==FusionArchetype.REVERSED_FIELD_PINCH){majorR=1.4;minorA=.4;}
             if(arch==FusionArchetype.TOKAMAK_HTS_COMPACT){majorR=1.85;minorA=.57;poses.translate(0,-.5,0);}
@@ -89,18 +102,18 @@ public final class FusionFacilityRenderer implements BlockEntityRenderer<FusionF
                 // Cored-apple plump low-aspect-ratio plasma filling the cavity around the slim center rod
                 double stR = Math.max(1.9, (w - 2.4) * 0.31);
                 double stA = Math.max(1.15, (w - 3.6) * 0.22);
-                renderDShapedTokamak(out, pose, stR, stA, 1.92, 0.48, glow, time * 1.15, colors, be.visualHasNbi());
+                renderDShapedTokamak(out, pose, revised?majorR:stR, revised?minorA:stA, 1.92, 0.48, glow, time * 1.15, colors, be.visualHasNbi());
             }
             case REVERSED_FIELD_PINCH -> {
                 double rfpR = Math.max(2.6, (w - 2.2) * 0.40);
                 double rfpA = Math.max(0.50, (h - 2.2) * 0.30);
                 renderReversedFieldPinch(out, pose, revised?majorR:rfpR, revised?minorA:rfpA, glow, time, colors, be.visualFieldReversal() < 0f);
             }
-            case MAGNETIC_MIRROR -> renderMagneticMirror(out, pose, be.front(), (d - 2.4) * 0.5,
-                    Math.max(0.75, (w - 2.4) * 0.30), be.visualMirrorRatio(), glow, time, colors);
+            case MAGNETIC_MIRROR -> renderMagneticMirror(out, pose, be.front(), revised?3.5:(d - 2.4) * 0.5,
+                    revised?.15:Math.max(0.75, (w - 2.4) * 0.30), be.visualMirrorRatio(), glow, time, colors);
             case TOKAMAK_HTS_COMPACT -> renderDShapedTokamak(out, pose, majorR, minorA, 1.55, 0.34,
                     glow, time * 1.4, colors, be.visualHasNbi());
-            default -> renderDShapedTokamak(out, pose, majorR, minorA, 1.68, 0.36,
+            default -> renderDShapedTokamak(out, pose, majorR, minorA, revised&&arch==FusionArchetype.TOKAMAK_COPPER?1:1.68, revised&&arch==FusionArchetype.TOKAMAK_COPPER?0:0.36,
                     glow, time, colors, be.visualHasNbi());
         }
 

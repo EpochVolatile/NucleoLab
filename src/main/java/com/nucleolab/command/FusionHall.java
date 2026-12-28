@@ -73,21 +73,18 @@ final class FusionHall {
             if(a<=r+7.4||Math.abs(i)<=5)
                 b.put(x+i,-1,z+k,a>r+6.5?POLISHED_DEEPSLATE:Math.abs(i)==4?TRIM:SMOOTH_STONE);
         }
-        int floors=switch(design){
-            case ITER -> 5;
-            case NIF,CRAFT -> 3;
-            case EAST,ST -> 2;
-            default -> 1;
-        };
         switch(design){
             case SPARC -> highFieldHall();
             case RFP -> pinchLab();
             case W7X -> stellaratorHall();
             case NIF -> targetHall();
-            default -> {
-                for(int j=1;j<=floors;j++)gallery(r,j*5);
-                if(design==CRAFT)hallRoof(r,17);
-            }
+            case ITER -> iterPit();
+            case EAST -> eastLab();
+            case JTEXT -> copperLab();
+            case ST -> mastCell();
+            case MIRROR -> mirrorLine();
+            case Z -> pulseFloor();
+            case CRAFT -> craftShop();
         }
         for(var p:site.parts())b.blocks.put(p.pos(),p.state());
         b.blocks.put(site.controller,FusionInstallation.control(design).defaultBlockState().setValue(HORIZONTAL_FACING,site.front));
@@ -95,6 +92,11 @@ final class FusionHall {
         b.plaque(site.at(3,1,-2),site.front,design.label,"原型 / Ref.",switch(design){
             case SPARC -> "R1.85 a0.57 m";
             case RFP -> "R1.4 a0.4 m";
+            case JTEXT -> "R1.05 a0.25 m";
+            case ST -> "VV Ø4×4.4 m";
+            case MIRROR -> "Mirrors 7 m";
+            case CRAFT -> "Ø6.5×9.2 m";
+            case ITER -> "Ø~29×29 m";
             default -> envelope.label();
         });
         b.stations.add(site);
@@ -203,25 +205,160 @@ final class FusionHall {
         for(int y=0;y<11;y++)set(0,y,0,y>6?IRON_BARS:POLISHED_DEEPSLATE);
     }
 
+    private void iterPit(){
+        var v=frame();
+        // Five levels only around the back and sides. Leave the full section visible.
+        for(int level=5;level<=25;level+=5)gallery(14,level);
+        for(int s:SIDES){
+            for(int z:new int[]{-10,0,10}){
+                v.column(17*s,z,0,30,Vault.STEEL);
+                v.strut(17*s,27,z,12*s,30,z,YELLOW_CONCRETE);
+            }
+            for(int z=-10;z<=10;z++)set(17*s,30,z,POLISHED_DEEPSLATE);
+            for(int x=-17;x<=17;x++)set(x,31,s*3,x%5==0?SEA_LANTERN:YELLOW_CONCRETE);
+            for(int z=-3;z<=3;z++)set(s*6,31,z,IRON_BLOCK);
+            for(int x=12;x<=16;x++){
+                set(s*x,14,0,BLUE_CONCRETE);
+                set(s*x,15,0,TRIM);
+            }
+        }
+        v.ring(0,29,0,13.75,13.75);
+        for(int z=-14;z<=-7;z++)for(int x=-3;x<=3;x++)
+            if(Math.hypot(x,z)<14)set(x,1,z,POLISHED_ANDESITE);
+        for(int z=-17;z<=-15;z++)for(int x=-2;x<=2;x++)
+            set(x,z==-15?1:0,z,z==-16?SMOOTH_QUARTZ.defaultBlockState():SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,builder.forward));
+    }
+
+    private void eastLab(){
+        var v=frame();
+        for(int s:SIDES){
+            for(int z=-5;z<=6;z++){
+                v.column(8*s,z,0,11,z==-5||z==0||z==6?Vault.CLINIC:Vault.STEEL);
+                if(z!=-5&&z!=0&&z!=6)for(int y=2;y<=9;y++)
+                    set(8*s,y,z,y==6?CYAN_CONCRETE:LIGHT_BLUE_STAINED_GLASS);
+                set(8*s,12,z,QUARTZ_PILLAR);
+            }
+            for(int z=-2;z<=4;z++){
+                set(6*s,5,z,GRATE);set(7*s,5,z,GRATE);set(6*s,6,z,IRON_BARS);
+            }
+            for(int y=0;y<5;y++)set(7*s,y,-2,IRON_BLOCK);
+            for(int z=-8;z<=-3;z++)for(int x=6;x<=7;x++)
+                set(x*s,z+8,z,POLISHED_ANDESITE_STAIRS.defaultBlockState().setValue(StairBlock.FACING,builder.forward));
+            for(int x=4;x<=7;x++)for(int y:new int[]{3,8})set(s*x,y,1,y==3?TRIM:CYAN_CONCRETE);
+        }
+        for(int z:new int[]{-5,1,6})v.bow(0,12,z,8,2,false,false);
+        for(int x=-8;x<=8;x++)set(x,12,0,x%4==0?SEA_LANTERN:YELLOW_CONCRETE);
+        v.ring(0,11,0,3,3);
+    }
+
+    private void copperLab(){
+        var v=frame();
+        for(int s:SIDES){
+            for(int z=-4;z<=4;z++){
+                set(s*6,0,z,DEEPSLATE_TILES);
+                set(s*6,1,z,s<0?TRIM:LIGHT_GRAY_CONCRETE);
+                if(z%4==0)v.column(s*6,z,0,5,Vault.MAGNET);
+                else if(s<0)set(s*6,2,z,z%2==0?SEA_LANTERN:WAXED_COPPER_BULB);
+                set(s*6,5,z,TRIM);
+                set(s*5,6,z,DEEPSLATE_TILES);
+            }
+            for(int x=2;x<=4;x++)set(s*x,0,0,TRIM);
+        }
+        for(int z:new int[]{-4,0,4})v.bow(0,5,z,6,2,false,false);
+        for(int x=-6;x<=6;x++)for(int y=0;y<6;y++)set(x,y,5,
+                x%3==0?POLISHED_DEEPSLATE:y==0?TRIM:y==4?OXIDIZED_COPPER:CYAN_STAINED_GLASS);
+        for(int z=-4;z<=4;z++)set(0,7,z,z%2==0?SEA_LANTERN:SMOOTH_QUARTZ);
+    }
+
+    private void mastCell(){
+        var v=frame();
+        // Paired tangent beam boxes under a short domed diagnostic gallery.
+        for(int s:SIDES){
+            for(int z:new int[]{-5,5}){
+                v.column(6*s,z,0,7,Vault.IVORY);
+                v.strut(6*s,7,z,4*s,9,z*.75,CYAN_CONCRETE);
+            }
+            for(int x=4;x<=6;x++)for(int z=2;z<=3;z++){
+                set(s*x,4,s*z,SMOOTH_QUARTZ);
+                if(x==6)for(int y=0;y<=3;y++)set(s*x,y,s*z,y==2?ORANGE_CONCRETE:POLISHED_DEEPSLATE);
+            }
+        }
+        v.lantern(0,7,0,8,8,3,3,12,0,Vault.CLINIC);
+        for(int x=-7;x<=7;x++)for(int z=0;z<=8;z++){
+            double r=Math.hypot(x,z);
+            if(r>=7.3&&r<8.25)for(int y=0;y<7;y++)
+                set(x,y,z,y==0||y==4?CYAN_CONCRETE:y==6?QUARTZ_PILLAR:LIGHT_BLUE_STAINED_GLASS);
+        }
+    }
+
+    private void mirrorLine(){
+        var v=frame();
+        for(int z=-9;z<=9;z++){
+            for(int s:SIDES){
+                set(2*s,0,z,POLISHED_DEEPSLATE);
+                set(6*s,6,z,BLUE_CONCRETE);
+                if(z%9==0)v.column(6*s,z,0,6,Vault.STEEL);
+                if(z%3==0)set(2*s,0,z,TRIM);
+            }
+            for(int y=0;y<=5;y++)set(6,y,z,y==0?DEEPSLATE_TILES:y==4?BLUE_CONCRETE:
+                    z%3==0?QUARTZ_PILLAR:LIGHT_BLUE_STAINED_GLASS);
+            set(0,8,z,z%3==0?SEA_LANTERN:YELLOW_CONCRETE);
+        }
+        for(int z=-9;z<=9;z+=9)v.bow(0,6,z,6,2,false,false);
+        for(int z:new int[]{-7,7})v.bow(0,0,z,2,4,false,false);
+        for(int s:SIDES)for(int x=2;x<=4;x++)set(x,0,2*s,TRIM);
+    }
+
+    private void pulseFloor(){
+        var v=frame();
+        for(int s:SIDES){
+            for(int z:new int[]{-13,13})v.column(17*s,z,0,9,Vault.AMBER);
+            for(int z=-13;z<=13;z++)set(17*s,9,z,IRON_BLOCK);
+            for(int x=-17;x<=17;x++)set(x,10,8+s,x%5==0?SEA_LANTERN:YELLOW_CONCRETE);
+        }
+        // Straight instrument bridge with access stairs at both ends.
+        for(int x=-21;x<=21;x++)for(int z=-2;z<=0;z++){
+            set(x,6,z,GRATE);
+            if(z!= -1 && Math.abs(x)>3&&Math.abs(x)<=18)set(x,7,z,IRON_BARS);
+            if(Math.abs(x)>=19)for(int y=0;y<6;y++)set(x,y,z,POLISHED_ANDESITE);
+        }
+        for(int s:SIDES)for(int i=0;i<7;i++)for(int x=19;x<=21;x++)
+            set(s*x,i,-9+i,SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,builder.forward));
+        v.ring(0,6,0,3,3);
+        for(int z=-2;z<=0;z++)for(int x=-2;x<=2;x++)
+            set(x,6,z,x==0&&z==0?SEA_LANTERN:LIGHT_BLUE_STAINED_GLASS);
+    }
+
+    private void craftShop(){
+        var v=frame();
+        // Tall assembly mast behind the three independent qualification stations.
+        for(int s:SIDES){
+            for(int z:new int[]{-6,4,10})v.column(13*s,z,0,20,Vault.STEEL);
+            for(int z=-6;z<=10;z++)set(13*s,20,z,IRON_BLOCK);
+            for(int x=-13;x<=13;x++)set(x,21,4+s,x%6==0?SEA_LANTERN:YELLOW_CONCRETE);
+            for(int y=0;y<=19;y++)set(5*s,y,8,y%5==4?TRIM:POLISHED_ANDESITE);
+            for(int y:new int[]{4,10,16})v.strut(5*s,y,8,2*s,y,6,IRON_BLOCK);
+            v.column(2*s,-2,3,5,Vault.AMBER);
+            for(int x=-2;x<=2;x++)set(x,5,-2,TRIM);
+        }
+        for(int y=3;y<=4;y++)set(0,y,-2,END_ROD);
+        for(int z=-3;z<=3;z++){
+            set(8,0,z,DEEPSLATE_TILES);
+            set(8,6,z,TRIM);
+            if(Math.abs(z)==3)v.column(8,z,1,5,Vault.MAGNET);
+        }
+        v.strut(8,6,0,5,7,-1,ORANGE_CONCRETE);
+        v.strut(5,7,-1,5,4,1,IRON_BLOCK);
+        v.strut(5,4,1,6,3,1,POLISHED_DEEPSLATE);
+        for(int z:new int[]{-4,4})v.bow(-7,0,z,4,11,false,false);
+    }
+
     private void gallery(int r,int floor) {
         int outer=r+6;
         // Keep the first observation ring continuous in tall halls. Upper
         // galleries terminate at guarded bays so the cutaway stays visible.
-        int bay=switch(site.design){
-            case ITER -> floor==10||floor==20?12:0;
-            case NIF -> floor>5?9:6;
-            case EAST,ST -> floor==10?6:4;
-            case W7X,MIRROR,CRAFT -> r;
-            case Z -> 0;
-            default -> 5;
-        };
-        SlabBlock rim=(SlabBlock)switch(site.design){
-            case EAST,NIF -> SMOOTH_QUARTZ_SLAB;
-            case ST,SPARC -> WAXED_WEATHERED_CUT_COPPER_SLAB;
-            case JTEXT,CRAFT -> WAXED_CUT_COPPER_SLAB;
-            case Z,W7X -> POLISHED_DEEPSLATE_SLAB;
-            default -> POLISHED_ANDESITE_SLAB;
-        };
+        int bay=site.design==ITER?15:floor>5?9:6;
+        SlabBlock rim=(SlabBlock)(site.design==ITER?POLISHED_ANDESITE_SLAB:SMOOTH_QUARTZ_SLAB);
         for(int x=-outer;x<=outer;x++)for(int z=-outer;z<=outer;z++){
             double a=Math.hypot(x,z);
             if(a<r+1.5||a>outer+.5||z<0&&Math.abs(x)<bay)continue;
@@ -245,19 +382,4 @@ final class FusionHall {
         }
     }
 
-    private void hallRoof(int r,int top){
-        for(int s:SIDES){
-            for(int z=-r-2;z<=r+2;z++){
-                if((z+r+2)%4==0)for(int y=0;y<top;y++)
-                    set(s*(r+6),y,z,y%5==3?SEA_LANTERN:POLISHED_ANDESITE);
-                set(s*(r+6),top,z,TRIM);
-            }
-        }
-        for(int x=-r-6;x<=r+6;x++)for(int z=-r-2;z<=r+2;z++){
-            if(Math.abs(z)==4||Math.abs(z)==r+2)set(x,top,z,POLISHED_DEEPSLATE);
-            else if(Math.abs(z)>4)set(x,top,z,LIGHT_BLUE_STAINED_GLASS);
-            if(Math.abs(z)==1)set(x,top-1,z,TRIM);
-        }
-        if(site.design==CRAFT)for(int y=top-7;y<top;y++)set(0,y,0,y==top-7?SEA_LANTERN:CHAIN);
-    }
 }

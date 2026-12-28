@@ -32,6 +32,13 @@ public final class FieldMeshes {
         raster(out,"w7x",4,8,2,7,FieldMeshes::w7);
         raster(out,"nif",4,5,6,17,FieldMeshes::sphere);
         raster(out,"pettrace",1,1,0,2,FieldMeshes::cyclotron);
+        raster(out,"iter",8,14,0,29,FieldMeshes::iter);
+        raster(out,"east",4,4,0,11,FieldMeshes::east);
+        raster(out,"jtext",2,2,0,4,FieldMeshes::jtext);
+        raster(out,"mast",2,3,0,6,FieldMeshes::mast);
+        raster(out,"gdt",2,7,0,4,FieldMeshes::gdt);
+        raster(out,"pulse",8,16,0,6,FieldMeshes::pulse);
+        raster(out,"craft",4,11,0,20,FieldMeshes::craft);
     }
     // Greedily merge adjacent voxels of like material. The resulting boxes feed both
     // model baking and collision, with the depth axis reflected into the north model.
@@ -71,6 +78,124 @@ public final class FieldMeshes {
             }
         }
         CELLS.put(id,Collections.unmodifiableMap(cells));
+    }
+    // Append only. Earlier profiles are addressed by page and slot in saved chunks.
+    private static double rib(double x,double z,int n){
+        return abs(IEEEremainder(atan2(z,x),2*PI/n))*hypot(x,z);
+    }
+    private static String iter(double x,double y,double z){
+        double r=hypot(x,z),h=y-14.5,u=abs(h),gap=rib(x,z,18);
+        boolean front=z<0 && abs(x)<-z*1.38;
+        // Open the cryostat and the central pair of coil legs on the viewing side.
+        if(r>14.4)return null;
+        if(y<1.5 || y>28)return r>13?SHELL:r<2?RIM:NAVY;
+        if(r>=13.6 && !front)return abs(u-8)<.6||u<.6?RIM:gap<.6?INK:SHELL;
+        if(r<2)return u>10.5?SHELL:r<1?INK:u%3.5<.5?RIM:AZURE;
+        if(u>8.5 && r<3.25)return u>11?INK:COIL;
+        if(!front&&abs(u-6)<.56&&r>8.4&&gap<.62)return SHELL;
+        if(!front && u>8 && r<11 && gap<.71)return u>10?SHELL:INK;
+        if(front && abs(x)<4.6 && u<7.6)return null;
+        // Six PF rings surrounding a set of upright D-shaped winding packs.
+        if((abs(u-6)<.6&&abs(r-11.95)<.8)||(abs(u-9)<.6&&abs(r-8.3)<1)
+                ||(abs(u-10.5)<.6&&abs(r-5)<1))return COIL;
+        double d=hypot(max(0,r-5.25)/6.1,h/8.5);
+        if(r>2&&d<1.03 && gap<.72 && (d>.85||r<3.25||u>7.4))
+            return gap<.34?COLD:AZURE;
+        double shell=hypot((r-6.2+.8*pow(h/5,2))/3.65,h/5.8);
+        if(shell>.76 && shell<1.1)return u>4.2?INK:shell<.92?RIM:SHELL;
+        if(!front&&abs(h)<.7 && r>=9&&gap<.82)return TILE;
+        return null;
+    }
+    private static String east(double x,double y,double z){
+        double r=hypot(x,z),h=y-5.5,u=abs(h),gap=rib(x,z,16);
+        if(r>4)return null;
+        if(u>4.85)return r<2?NAVY:r<3.5?TILE:null;
+        if(r<.59)return u%1<.24?SHELL:COIL;
+        if(r>=3.55&&z>-.4)return u>4.4||u<.33||abs(u-3.2)<.25?COLD:TILE;
+        if(abs(x)<1.25&&z<-.9&&u<1.65)return null;
+        if(u>3.75 && r<2.65)return r<2.1?SHELL:COLD;
+        if((abs(u-2.7)<.34||abs(u-3.6)<.32)&&r>1.35&&r<3.34)return u<3.1?COLD:COIL;
+        double d=hypot(max(0,r-1.28)/2.06,h/3.8);
+        if(gap<.29&&d<1.06&&(r<1.1||d>.76))return u<.25?RIM:gap<.16?AZURE:SHELL;
+        double chamber=hypot((r-1.7+.35*pow(h/2,2))/1.06,h/2.1);
+        if(chamber>.73&&chamber<1.12)return u>1.44?INK:TILE;
+        if(u<.32&&r>2.4&&gap<.34)return COLD;
+        return null;
+    }
+    private static String jtext(double x,double y,double z){
+        double r=hypot(x,z),u=abs(y-1.75);
+        if(y>3.5)return null;
+        if(r<.26)return u>1.5?RIM:INK;
+        if(y<.5&&r<1.58&&r>.6)return y<.25?INK:SHELL;
+        if(u>1.26&&u<1.56&&r<1.48)return SHELL;
+        double d=hypot(r-1.05,u);
+        if(z<-.92&&abs(x)<.46&&u<.33)return null;
+        if(rib(x,z,16)<.136&&d<.86&&d>.56)return u>.64?RIM:COIL;
+        if(abs(u-.83)<.14&&r<1.47&&r>.61)return INK;
+        if(abs(u-1.09)<.22&&r<1.12)return COIL;
+        if(d>.31&&d<.52)return u<.09?COLD:SHELL;
+        if(u<.15&&rib(x,z,8)<.16&&r>1.45&&r<2.07)return r>1.83?LAMP:NAVY;
+        return null;
+    }
+    private static String mast(double x,double y,double z){
+        double r=hypot(x,z),u=abs(y-3),groove=rib(x,z,12);
+        if(r<.2)return u>2.2?COIL:INK;
+        if(u>2.19&&r<1.95)return u>2.7?INK:r<1?COIL:SHELL;
+        if(z<0&&abs(x)<1.18 && u<1.7)return null;
+        if(u<2.2&&r<2&&r>1.76)return u>1.9?COLD:abs(u-.94)<.12||u<.09?RIM:TILE;
+        if(r>1.93&&r<2.35&&groove<.14&&u<2.3)return NAVY;
+        // Upper and lower Super-X legs flare away from the centre column.
+        if(u>1.2&&u<2.25&&r>.5&&r<1.86){
+            if(abs(u-1.42-.48*(r-.55))<.16)return COLD;
+            if(u>1.94||r>1.48)return u>1.8?COIL:INK;
+        }
+        if(u<.19&&groove<.19&&r>1.95&&r<2.56)return LAMP;
+        return null;
+    }
+    private static String gdt(double x,double y,double z){
+        double r=hypot(x,y-2),a=abs(z);
+        if(a>6.52)return null;
+        if(y<1.14&&abs(x)<.72&&abs(a-5.5)<.38)return y<.25?INK:SHELL;
+        if(a>4.08){
+            if(r>1.30)return null;
+            if(a<4.32||a>6.2||abs(a-5.5)<.11)return r<.4&&a<6?null:INK;
+            if(r>1.04)return a<4.7?COLD:TILE;
+        }else{
+            if(a>=3.06 && r<1.19&&r>.22)return abs(a-3.5)<.27?COIL:NAVY;
+            if(abs(y-2)<.19&&x<0&&a<2.8)return null;
+            if(r<.55&&r>.3)return SHELL;
+            if(r>.46&&r<.83&&abs(IEEEremainder(z,.75))<.17)return COIL;
+        }
+        return null;
+    }
+    private static String pulse(double x,double y,double z){
+        double r=hypot(x,z),gap=rib(x,z,36);
+        if(r>16.48)return null;
+        if(y<.52)return INK;
+        if(r>15.76)return y>5.5||y<1?SHELL:gap<.43?NAVY:AZURE;
+        if(r<2.6)return r<1?INK:y>5?RIM:SHELL;
+        if(r<3.35)return y>4.8?TILE:INK;
+        if(y<1.15)return NAVY;
+        if(r>12.1)return gap<.82?(y>5.6?RIM:y>4.6?COIL:SHELL):y<5.18?NAVY:null;
+        if(r>11.53||abs(r-6.2)<.35)return y<5.25?SHELL:null;
+        if(gap<.36 && y<5.02 && y>3.65)return y>4.46?RIM:INK;
+        return y<4.04?(r>6?COLD:AZURE):null;
+    }
+    private static String craft(double x,double y,double z){
+        // Separate magnet test dewar and a 45-degree vessel mock-up on its support tower.
+        double r=hypot(x+7,z);
+        if(r<3.26&&y<9.23){
+            if(y<.5||y>8.75)return r>2.72?COLD:SHELL;
+            if(r<1.43)return y%1<.25?INK:COIL;
+            if(r>2.7&&!(z<0&&abs(x+7)<1.93&&y<7.3&&y>1.02))
+                return abs(y-7.5)<.26||y<1?COLD:TILE;
+        }
+        double a=hypot(x,z+1),h=y-10.5;
+        if(z<=0||abs(x)>(z+1)*.414214||a>9.75||a<2.85)return null;
+        double d=hypot(max(0,a-5)/4.75,h/5.5);
+        if(d<=1 && (d>.86||a<3.64))return d>.95||a<3.15?SHELL:NAVY;
+        if(abs(x)<1.32&&a>4&&a<6.5&&(y<5.5||y>=15.62))return y%4<.5?RIM:INK;
+        return null;
     }
     private static String sparc(double x,double y,double z){
         double r=hypot(x,z),a=atan2(z,x),h=y-4;

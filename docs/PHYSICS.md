@@ -1,4 +1,10 @@
 # Physics and interpretation / 物理模型与适用范围
+### 24.9.0 · 聚变剖面与比例 / Fusion cutaways
+
+[七处装置的尺寸与来源](RELEASE-24.9.0.md)列出可复核的原型尺寸和实测模型外廓。ITER、EAST、J-TEXT、MAST-U 的画面按等离子体大、小半径定位。真空室、磁体与支架各有独立尺度。GDT 的两镜间距不含两端扩张室。Z 机台面示意 36 条支路，中心放电柱为视觉放大。CRAFT 是多个试验系统，样段外接圆直径不能当作平台占地宽度。
+
+The display uses reference radii and cutaway dimensions. Existing teaching equations and presets remain independent of rendering resolution. Access platforms, open sections and exaggerated port thicknesses illustrate the equipment and are unsuitable for engineering calculations.
+
 ### 24.8.0 · 聚变装置的尺度 / Plasma and hardware dimensions
 
 SPARC 和 KTX 的 R、a 分别指等离子体主半径与小半径。W7-X 的平均主半径、线圈高度及低温容器直径属于不同的几何量。NIF 标称直径取靶室的参考球面，外侧还要加上壳体及光束口。医用回旋机的厂家数据只用于主机。壳体分段按体素生成，测量主机时不计外接配管。体素分辨率是显示精度，不能用来推断实际线圈厚度、材料用量或屏蔽能力。详见[24.8.0 尺寸与简化](RELEASE-24.8.0.md)。

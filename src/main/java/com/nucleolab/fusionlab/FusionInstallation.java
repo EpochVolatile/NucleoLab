@@ -36,17 +36,14 @@ public final class FusionInstallation {
 
     public final FusionEnvelope scale;
     public final boolean sectional;
-    private static boolean upgraded(FusionDesign d){
-        return switch(d){case SPARC, RFP, W7X, NIF -> true; default -> false;};
-    }
     public FusionInstallation(FusionDesign design,BlockPos pos,Direction front) {
         this(design,pos,front,false);
     }
     public FusionInstallation(FusionDesign design,BlockPos pos,Direction front,boolean full) {
-        this(design,pos,front,full,full && upgraded(design));
+        this(design,pos,front,full,full);
     }
     FusionInstallation(FusionDesign design,BlockPos pos,Direction front,boolean full,boolean revised) {
-        sectional=full && revised && upgraded(design);
+        sectional=full && revised;
         scale=full?FusionEnvelope.of(design):null;
         this.front=front;
         this.controller=pos;
@@ -67,7 +64,9 @@ public final class FusionInstallation {
         class Rig {
             // Keep the existing teaching heat-exhaust area by assigning the bottom
             // liner sectors first, independently of pixel resolution.
-            int liners=design==FusionDesign.NIF?0:java.util.Collections.frequency(scale.draw(design).values(),Part.W);
+            final java.util.Collection<Part> oldParts=scale.draw(design).values();
+            int liners=design==FusionDesign.NIF?0:java.util.Collections.frequency(oldParts,Part.W);
+            int blanket=design==FusionDesign.ITER?java.util.Collections.frequency(oldParts,Part.BLANKET):0;
             void put(int x,int y,int z,Part part){
                 var p=at(x,y,scale.center()+z);
                 var state=material(part,design).defaultBlockState();
@@ -82,23 +81,87 @@ public final class FusionInstallation {
         var rig=new Rig();
         String id=switch(design){
             case SPARC -> "sparc"; case RFP -> "ktx"; case W7X -> "w7x"; case NIF -> "nif";
-            default -> throw new IllegalStateException(design.id);
+            case ITER -> "iter"; case EAST -> "east"; case JTEXT -> "jtext"; case ST -> "mast";
+            case MIRROR -> "gdt"; case Z -> "pulse"; case CRAFT -> "craft";
         };
         FieldMeshes.draw(id,axis,(offset,state)->{
             var p=at(offset.getX(),offset.getY(),offset.getZ()+scale.center());
             Part role=switch(design){
                 case SPARC -> offset.getX()==0&&offset.getZ()==0?Part.CS:Part.HTS;
+                case ITER,EAST -> offset.getX()==0&&offset.getZ()==0?Part.CS:Part.LTS;
+                case JTEXT,ST -> offset.getX()==0&&offset.getZ()==0?Part.CS:Part.CU;
+                case MIRROR -> Part.LTS;
                 case W7X -> Part.TWIST;
                 case RFP -> Part.CU;
                 default -> Part.HULL;
             };
-            if(role!=Part.CS && rig.liners>0){
+            if(design==FusionDesign.ITER&&role!=Part.CS&&rig.blanket>0&&offset.getY()>=8
+                    &&offset.getY()<=21&&Math.hypot(offset.getX(),offset.getZ())<10){
+                rig.blanket--;
+                role=Part.BLANKET;
+            }else if(role!=Part.CS && rig.liners>0){
                 rig.liners--;
                 role=Part.W;
             }
             cells.put(p,new Component(p,state,role));
         });
-        if(design==FusionDesign.NIF){
+        if(design==FusionDesign.ITER){
+            for(int s:new int[]{-1,1}){
+                rig.stand(15*s,-4,s<0?Part.HELIUM:Part.BEAM);
+                rig.stand(14*s,-9,s<0?Part.TBM:Part.RF);
+                rig.stand(9*s,-13,s<0?Part.NEUTRON:Part.OPTICS);
+            }
+        }else if(design==FusionDesign.EAST){
+            for(int s:new int[]{-1,1}){
+                rig.stand(s*6,0,s<0?Part.LH:Part.EC);
+                rig.stand(s*5,-4,s<0?Part.HELIUM:Part.OPTICS);
+                rig.put(s*5,1,0,Part.AQUA);
+                rig.put(s*5,0,0,Part.STRUT);
+            }
+        }else if(design==FusionDesign.JTEXT){
+            for(int z=-2;z<=2;z++)rig.put(-4,0,z,Part.BANK);
+            rig.stand(-4,3,Part.RF);rig.stand(4,-2,Part.OPTICS);rig.stand(4,2,Part.PROBE);
+        }else if(design==FusionDesign.ST){
+            for(int s:new int[]{-1,1}){
+                rig.stand(s*5,s*2,Part.BEAM);
+                rig.stand(s*4,-4,s<0?Part.PROBE:Part.OPTICS);
+                for(int j=3;j<=5;j++){
+                    rig.put(s*j,2,s*2,Part.BLUE);
+                    rig.put(s*j,3,s*2,Part.BRASS);
+                }
+                rig.put(3*s,3,s,Part.BLUE);
+            }
+        }else if(design==FusionDesign.MIRROR){
+            rig.stand(4,-2,Part.BEAM);rig.stand(4,2,Part.BEAM);
+            for(int s:new int[]{-1,1}){
+                rig.stand(-3,s*5,s<0?Part.HELIUM:Part.PROBE);
+                rig.put(4,2,2*s,Part.WHITE);rig.put(3,2,2*s,Part.BLUE);
+                rig.put(3,2,s,Part.BLUE);rig.put(2,2,s,Part.BRASS);
+                rig.put(2,0,s,Part.DARK);rig.put(2,1,s,Part.STRUT);
+            }
+        }else if(design==FusionDesign.Z){
+            for(int j=0;j<36;j++){
+                double angle=j*Math.PI/18;
+                rig.put((int)Math.round(14*Math.cos(angle)),5,(int)Math.round(14*Math.sin(angle)),Part.BANK);
+                rig.put((int)Math.round(10*Math.cos(angle)),4,(int)Math.round(10*Math.sin(angle)),Part.LINE);
+            }
+            for(int i=1;i<=5;i++)rig.put(0,i,0,Part.WIRE);
+            rig.stand(-5,-17,Part.PROBE);rig.stand(5,-17,Part.OPTICS);
+        }else if(design==FusionDesign.CRAFT){
+            // Keep all three real test heads inside the original inspection window.
+            for(int x:new int[]{-7,0,7}){
+                rig.put(x,0,-4,Part.DARK);
+                rig.put(x,1,-4,x<0?Part.MAG:x>0?Part.RIG:Part.DIV);
+                rig.put(x,2,-4,x<0?Part.COLD:x>0?Part.REMOTE:Part.EB);
+                rig.stand(x,-6,x<0?Part.HELIUM:x>0?Part.PROBE:Part.OPTICS);
+            }
+            for(int x=-2;x<=2;x++){
+                rig.put(x,0,-2,Part.STRUT);
+                rig.put(x,1,-2,Part.W);
+                rig.put(x,2,-2,Part.W);
+            }
+            for(int y=0;y<5;y++)for(int z=-2;z<=2;z++)rig.put(7,y,z,Part.BLANKET);
+        }else if(design==FusionDesign.NIF){
             // One visible beam-line fitting represents a group of four beams.
             for(int dy:new int[]{-4,-3,3,4}){
                 int count=Math.abs(dy)==4?8:16;

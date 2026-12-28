@@ -36,23 +36,25 @@ public final class ZPinchRenderer implements BlockEntityRenderer<ZPinchControlle
         if(com.nucleolab.fusionlab.FusionInstallation.scaled(be.getLevel(),be.getBlockPos(),be.front()))
             off=BlockPos.ZERO.relative(be.front().getOpposite(),24).above(0);
         float cx = off.getX() + 0.5f;
-        float cy = off.getY() + 1.2f;
+        boolean deck=com.nucleolab.fusionlab.FusionInstallation.sectional(be.getLevel(),be.getBlockPos(),be.front());
+        float cy = off.getY() + (deck?5.4f:1.2f);
         float cz = off.getZ() + 0.5f;
 
         var out = buffers.getBuffer(LIGHT);
         poses.pushPose();
         var pose = poses.last();
 
-        // 1. 12 radial high-voltage Marx surface flashover arcs racing inward across the 6 m wheel!
+        int paths=deck?36:12;
+        double radius=deck?14:5.4;
         int arcAlpha = (int) (235 * Math.min(1.0f, flash * 1.4f));
-        for (int i = 0; i < 12; i++) {
-            double ang = i * (Math.PI * 2.0 / 12.0) + 0.08 * Math.sin(time * 32.0 + i * 2.1);
-            float prevX = cx + (float) (5.4 * Math.cos(ang));
+        for (int i = 0; i < paths; i++) {
+            double ang = i * (Math.PI * 2.0 / paths) + 0.08 * Math.sin(time * 32.0 + i * 2.1);
+            float prevX = cx + (float) (radius * Math.cos(ang));
             float prevY = cy + 0.15f;
-            float prevZ = cz + (float) (5.4 * Math.sin(ang));
+            float prevZ = cz + (float) (radius * Math.sin(ang));
             for (int seg = 1; seg <= 4; seg++) {
                 float frac = seg / 4.0f;
-                double r = 5.4 * (1.0 - frac);
+                double r = radius * (1.0 - frac);
                 double jitter = (seg == 4) ? 0.0 : 0.28 * Math.sin(time * 45.0 + i * 3.7 + seg * 5.3);
                 float nx = cx + (float) (r * Math.cos(ang + jitter * 0.15));
                 float ny = cy + 0.25f + (float) Math.abs(jitter) * 1.2f;

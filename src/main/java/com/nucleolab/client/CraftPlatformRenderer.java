@@ -22,7 +22,7 @@ public final class CraftPlatformRenderer implements BlockEntityRenderer<CraftPla
     public CraftPlatformRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override public AABB getRenderBoundingBox(CraftPlatformControllerBlockEntity be) {
-        return new AABB(be.getBlockPos()).inflate(18, 12, 18);
+        return new AABB(be.getBlockPos()).inflate(28, 22, 28);
     }
 
     @Override public void render(CraftPlatformControllerBlockEntity be, float partial, PoseStack poses,

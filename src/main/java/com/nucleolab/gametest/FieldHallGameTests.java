@@ -30,11 +30,11 @@ public final class FieldHallGameTests {
         try(var user=new LabTestPlayer(l)){
             for(var f:Direction.Plane.HORIZONTAL){
                 var right=f.getClockWise();
-                var lo=base.relative(right,-16).relative(f,2).below();
-                var hi=base.relative(right,16).relative(f,40).above(24);
+                var lo=base.relative(right,-24).relative(f,2).below();
+                var hi=base.relative(right,24).relative(f,55).above(34);
                 for(int x=Math.min(lo.getX(),hi.getX())>>4;x<=(Math.max(lo.getX(),hi.getX())>>4);x++)
                     for(int z=Math.min(lo.getZ(),hi.getZ())>>4;z<=(Math.max(lo.getZ(),hi.getZ())>>4);z++)l.getChunk(x,z);
-                for(var d:List.of(SPARC,RFP,W7X,NIF)){
+                for(var d:com.nucleolab.fusionlab.FusionDesign.values()){
                     user.setPos(base.getBottomCenter());
                     user.setYRot(f.toYRot());
                     var ctrl=base.relative(f,5).above();
@@ -50,6 +50,9 @@ public final class FieldHallGameTests {
                     var c=(FusionConsole)l.getBlockEntity(ctrl);
                     var rig=c.installation();
                     h.assertTrue(rig!=null && rig.sectional && rig.ready(),"Binding "+d+f);
+                    if(d==Z)h.assertTrue(rig.count(Part.LINE)==36&&rig.count(Part.BANK)==36,"36 branches");
+                    if(d==ITER)h.assertTrue(rig.count(Part.BLANKET)>0&&rig.count(Part.CS)>0,"ITER inner wall");
+                    if(d==CRAFT)h.assertTrue(rig.read(13)==3,"Three test stands");
                     if(d==NIF)h.assertTrue(((LaserIcfControllerBlockEntity)c).inspect().beamlineCount()==48,"48 groups");
                     if(d==SPARC||d==W7X)h.assertTrue(rig.count(Part.W)>=4,"Heat exhaust area "+d);
                     var piece=rig.parts().stream().filter(u->u.state().getBlock() instanceof ArcSection)
@@ -64,6 +67,9 @@ public final class FieldHallGameTests {
                     l.setBlock(p,original.setValue(ArcSection.FACE,f.getOpposite()),18);
                     rig.inspect(l);
                     h.assertTrue(p.equals(rig.fault)&&rig.reason==5,"Facing "+d);
+                    l.setBlock(p,original.cycle(ArcSection.Field.PAGE),18);
+                    rig.inspect(l);
+                    h.assertTrue(p.equals(rig.fault)&&rig.reason==1,"Wrong page "+d);
                     l.setBlock(p,original.cycle(ArcSection.Field.SLOT),18);
                     rig.inspect(l);
                     h.assertTrue(p.equals(rig.fault)&&rig.reason==1,"Wrong sector "+d);

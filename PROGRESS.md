@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.8.0 · MIT · [WP-205](#wp-205)** · 242 JUnit tests · 259 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.9.0 · MIT · [WP-206](#wp-206)** · 242 JUnit tests · 259 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-206"></a>
+
+## WP-206 · 24.9.0 · 聚变装置与试验台 / Fusion installations and test bays
+
+[设施尺寸、建造命令和剖面取舍 / References and commands](docs/RELEASE-24.9.0.md) · ITER、EAST、J-TEXT、MAST-U、GDT、Z 机和 CRAFT 采用独立的厅体与分段图纸。原控制台按保存的图纸识别旧设备，紧凑教学场地保留。
+
+The full fusion park and standalone halls use the same seven drawings. Profiles are appended after the 24.8.0 set to retain the page and slot addresses of older parts. The four-direction operating test now checks all eleven fusion halls, including recovery of a dropped sector, a page mismatch, supply loss and restart.
 
 <a id="wp-205"></a>
 
