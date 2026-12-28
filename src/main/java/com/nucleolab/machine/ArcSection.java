@@ -206,6 +206,30 @@ public sealed class ArcSection extends Block {
                 BlockPos pos,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,
                 net.minecraft.world.phys.BlockHitResult hit) {
             String id=profile(state);
+            if(id.startsWith("field_mass_")){
+                if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer p){
+                    var desk=FieldMeshes.massDesk(level,pos,state.getValue(FACE));
+                    if(desk!=null&&level.isLoaded(desk)&&level.mayInteract(p,desk)
+                            &&level.getBlockEntity(desk) instanceof com.nucleolab.quantum.BindingEnergyBlockEntity bench){
+                        var r=bench.evaluate();
+                        p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("campus.nucleolab.mass",
+                                String.format(java.util.Locale.ROOT,"%+.2f",r.qValueMeV()),
+                                String.format(java.util.Locale.ROOT,"%+.3f",r.massDefectMilliU())));
+                    }else p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("campus.nucleolab.no_mass"));
+                }
+                return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
+            if(id.startsWith("field_cart_")){
+                if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer p){
+                    var f=state.getValue(FACE);
+                    var cart=id.endsWith("_1")?pos.below():pos;
+                    var dest=cart.relative(f.getClockWise(),3);
+                    boolean moved=level.isLoaded(dest)&&level.getBlockEntity(dest) instanceof com.nucleolab.accelerator.HotCellBlockEntity cell
+                            &&cell.unloadCart(cart,f,p);
+                    p.sendSystemMessage(net.minecraft.network.chat.Component.translatable(moved?"campus.nucleolab.moved":"campus.nucleolab.blocked"));
+                }
+                return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
             if(!id.startsWith("field_pulsemeter_"))return super.useItemOn(stack,state,level,pos,player,hand,hit);
             if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer p)
                 com.nucleolab.oncology.ClinicalBay.measure(p,id.endsWith("_1")?pos.below():pos,state.getValue(FACE));

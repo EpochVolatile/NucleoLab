@@ -123,6 +123,8 @@ public final class FrontierSpaceportBuilder {
         put(10, 1, 4, signState());
 
         CampusDesign.decorate(CampusDesign.Site.SPACEPORT, blocks, origin, forward);
+        CampusStations.lunar(blocks,at(0,1,6),forward);
+        for(int z=3;z<=17;z++)put(5,0,z,(z%2==0?Blocks.YELLOW_CONCRETE:Blocks.BLACK_CONCRETE).defaultBlockState());
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
 
         if (level.getBlockEntity(at(-10, 1, 8)) instanceof NuclearRocketBlockEntity ntr) {
@@ -141,7 +143,7 @@ public final class FrontierSpaceportBuilder {
             ads.inventory().setStackInSlot(0, new ItemStack(MINOR_ACTINIDE_TARGET.get(), 4));
         }
         if (level.getBlockEntity(at(0, 1, 6)) instanceof KilopowerBlockEntity kp) {
-            kp.configure(true, true, 820);
+            kp.install(forward);
         }
         for (int i = 0; i < 6; i++) {
             if (level.getBlockEntity(at(7 + (i % 3) * 3, 1, 13 + (i / 3) * 3)) instanceof NuclearTrophyBlockEntity tr) {

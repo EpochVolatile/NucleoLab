@@ -28,6 +28,19 @@ public final class RadonMitigationBlockEntity extends LabMachine {
         super(RADON_ENTITY.get(), pos, state, RADON_MENU);
     }
 
+    private net.minecraft.core.Direction sampleAxis;
+    public void install(net.minecraft.core.Direction forward){
+        sampleAxis=forward;
+        configure(BedrockType.URANIFEROUS_GRANITE,false,false,false);
+        inventory().setStackInSlot(0,com.nucleolab.sample.SampleContent.sample("rn222"));
+    }
+    public com.nucleolab.oncology.RoomAir.Reading sampleRoom(){
+        if(sampleAxis==null||!(level instanceof ServerLevel server))return null;
+        var point=worldPosition.relative(sampleAxis,2);
+        if(!server.isLoaded(point)||!server.getBlockState(point).isAir())return null;
+        return com.nucleolab.oncology.RoomAir.read(server,point);
+    }
+
     public boolean safeLocked() { return safeLocked; }
     public boolean subSlabFan() { return subSlabFan; }
 
@@ -48,6 +61,13 @@ public final class RadonMitigationBlockEntity extends LabMachine {
         var r = evaluate();
         safeLocked = r.homeSafeMitigated();
         if (player != null) {
+            if(sampleAxis!=null){
+                var air=sampleRoom();
+                player.sendSystemMessage(air==null
+                        ?net.minecraft.network.chat.Component.translatable("campus.nucleolab.sample")
+                        :net.minecraft.network.chat.Component.translatable(air.exhaust()?"campus.nucleolab.fan":"campus.nucleolab.still",
+                                Math.round(air.concentration())));
+            }
             if (r.exceedsEpa148()) {
                 GuideProgress.observeAppliedPark(player, 2);
                 GuideProgress.awardAchievement(player, NuclearAchievement.RADON_BASEMENT_DETECTIVE);
@@ -94,6 +114,7 @@ public final class RadonMitigationBlockEntity extends LabMachine {
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.saveAdditional(tag, r);
+        if(sampleAxis!=null)tag.putString("RoomAxis",sampleAxis.getName());
         tag.putInt("Rk", bedrock.ordinal());
         tag.putBoolean("Sl", slabSealed);
         tag.putBoolean("Fn", subSlabFan);
@@ -103,6 +124,7 @@ public final class RadonMitigationBlockEntity extends LabMachine {
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.loadAdditional(tag, r);
+        sampleAxis=net.minecraft.core.Direction.byName(tag.getString("RoomAxis"));
         bedrock = BedrockType.values()[Math.floorMod(tag.getInt("Rk"), BedrockType.values().length)];
         slabSealed = tag.getBoolean("Sl");
         subSlabFan = tag.getBoolean("Fn");

@@ -684,7 +684,42 @@ public final class ResearchCampus {
     }
 
     private void prepare(String name) throws CommandSyntaxException {
-        if(GROUPS.containsKey(name)){gallery(name);return;}
+        if(GROUPS.containsKey(name)){
+            gallery(name);
+            switch(name){
+                case "frontier_spaceport" -> {
+                    var desk=at(-4,1,10);
+                    CampusStations.lunar(plan,desk,f);
+                    setup.add(()->((KilopowerBlockEntity)level.getBlockEntity(desk)).install(f));
+                    label(at(-6,1,9),f,"Kilopower/月面电源/Stirling/4 m");
+                    label(at(3,1,9),f,"ADS 嬗变/→ gif_park/full");
+                    label(at(5,1,9),f,"Quiz 竞答/→ frontier_/spaceport/紧凑版 compact");
+                }
+                case "applied_nuclear_park" -> {
+                    var desk=at(-4,1,8);
+                    CampusStations.basement(plan,desk,f);
+                    setup.add(()->((com.nucleolab.applied.RadonMitigationBlockEntity)level.getBlockEntity(desk)).install(f));
+                    label(at(-6,1,7),f,"Rn-222/蓝色测点/Air sample/风机在右侧 →");
+                    label(at(-1,1,8),f,"Fan →/右墙拉杆/Side switch");
+                }
+                case "quantum_nuclear_lab" -> {
+                    put(-4,1,8,com.nucleolab.quantum.QuantumContent.BINDING_ENERGY_BENCH.get());
+                    CampusStations.mesh(plan,at(-4,1,10),f,"mass");
+                    label(at(-6,1,9),f,"Trap /放大剖面/Enlarged");
+                    label(at(-2,1,9),f,"中央金点/1 px ≈ 6 cm/Reference/Fe-56");
+                    setup.add(()->{
+                        var bench=(com.nucleolab.quantum.BindingEnergyBlockEntity)level.getBlockEntity(at(-4,1,8));
+                        bench.configure(com.nucleolab.physics.quantum.BindingEnergySimulator.ReactionChannel.IRON_WALL_FUSION);
+                        bench.inventory().setStackInSlot(0,SampleContent.sample("fe56"));
+                    });
+                }
+                case "cosmos_antimatter_dome" -> label(at(-3,1,8),f,
+                        "ALPHA-g 反氢/→ quantum_/nuclear_lab/full");
+                case "grand_20_sanctuary" -> label(at(-3,1,8),f,
+                        "Xe 氙推力舱/→ frontier_/spaceport/full");
+            }
+            return;
+        }
         switch(name) {
             case "nuclear_medicine_center" -> {
                 court(name);
@@ -696,6 +731,8 @@ public final class ResearchCampus {
                 walk(-21,21,5,9,CYAN_CONCRETE);
                 walk(-13,14,18,20,CYAN_CONCRETE);
                 admissions(false);
+                label(at(3,1,6),f,"紧凑版 compact/nuclear_/medicine_/center");
+                label(at(4,1,6),f,"← 竞答·截面/Quiz · σ/应急演练/Drill");
                 walk(-2,2,21,40,CYAN_CONCRETE);
                 label(at(-1,1,19),f,"↑ FLASH/↑ BNCT/研究治疗区");
                 plot(-16,16,39,55,9);
@@ -722,6 +759,17 @@ public final class ResearchCampus {
                 wing("linac_ring",0,20,1,10,7,"01 · SRF/前级注入");
                 wing("proton_gantry",22,0,1,5,5,"IGRT/治疗机架");
                 pharmacy(true);
+                put(-8,1,10,ISOTOPE_TARGET_STATION.get());
+                CampusStations.mesh(plan,at(-8,1,12),f,"target");
+                CampusStations.mesh(plan,at(-6,1,10),f,"cart");
+                for(int x=-8;x<=-3;x++)put(x,0,10,x%2==0?YELLOW_CONCRETE:GRAY_CONCRETE);
+                label(at(-6,1,8),f,"靶站 → 热室/Use cart/右键转运");
+                setup.add(()->{
+                    var station=(IsotopeTargetBlockEntity)level.getBlockEntity(at(-8,1,10));
+                    station.configure(com.nucleolab.physics.accelerator.IsotopeProductionSimulator.TargetRecipe.F18_O18,18,50,true);
+                    station.inventory().setStackInSlot(0,IRRADIATED_TARGET_CAPSULE.toStack(8));
+                    station.inventory().setStackInSlot(1,new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+                });
                 walk(11,21,4,8,ORANGE_CONCRETE);
                 walk(-6,10,18,20,ORANGE_CONCRETE);
             }

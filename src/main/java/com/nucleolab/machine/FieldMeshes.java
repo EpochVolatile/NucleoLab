@@ -27,6 +27,22 @@ public final class FieldMeshes {
     public static void draw(String id,Direction forward,java.util.function.BiConsumer<BlockPos,BlockState> out) {
         CELLS.get(id).forEach((pos,name)->out.accept(pos,ArcSection.Field.cell(name,forward)));
     }
+    /** Return the first missing or rotated cell without fetching unloaded chunks. */
+    public static BlockPos missing(net.minecraft.world.level.Level level,BlockPos root,Direction f,String id) {
+        for(var entry:CELLS.get(id).entrySet()){
+            var p=entry.getKey();
+            var at=root.relative(f.getClockWise(),p.getX()).above(p.getY()).relative(f,p.getZ());
+            if(!level.isLoaded(at)||level.getBlockState(at)!=ArcSection.Field.cell(entry.getValue(),f))return at;
+        }
+        return null;
+    }
+    public static BlockPos massDesk(net.minecraft.world.level.Level level,BlockPos clicked,Direction f){
+        for(var offset:CELLS.get("mass").keySet()){
+            var origin=clicked.relative(f.getClockWise(),-offset.getX()).below(offset.getY());
+            if(missing(level,origin,f,"mass")==null)return origin.relative(f,-2);
+        }
+        return null;
+    }
     private interface Paint {String at(double x,double y,double z);}
     private static void register(Map<String,List<Strip>> out) {
         raster(out,"sparc",4,4,0,8,FieldMeshes::sparc);
@@ -159,6 +175,13 @@ public final class FieldMeshes {
         raster(out,"rfbench",1,0,0,2,(x,y,z)->ClinicalSections.rack(x,y,z,true));
         raster(out,"petbench",1,0,0,2,(x,y,z)->ClinicalSections.rack(x,y,z,false));
         raster(out,"compactpet",1,2,0,3,ClinicalSections::pet);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"lunar",2,2,0,4,CampusSections::lunar);
+        raster(out,"cart",1,0,0,2,CampusSections::cart);
+        raster(out,"target",1,1,0,3,CampusSections::target);
+        raster(out,"mass",1,1,0,2,CampusSections::mass);
+        raster(out,"antitrap",2,1,0,5,CampusSections::trap);
+        raster(out,"shortarms",2,4,0,3,CampusSections::arms);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

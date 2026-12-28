@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.21.0 · MIT · [WP-218](#wp-218)** · 242 JUnit tests · 276 GameTests · 500 items · 312 blocks · 5,828 bilingual keys · 176 optional recipes
+**24.22.0 · MIT · [WP-219](#wp-219)** · 242 JUnit tests · 277 GameTests · 500 items · 312 blocks · 5,836 bilingual keys · 176 optional recipes
+
+<a id="wp-219"></a>
+
+## WP-219 · 24.22.0 · 园区展位与跨馆导览 / Linked campus exhibits
+
+- 月面电源可定位缺段，靶站推车向热室交接原靶盒，测氡台区分实际房间模拟与独立情景，结合能台可从电极展位读取所选反应。紧凑园区更新卧式热真空舱、反氢捕获区、短干涉臂及分层球体。[路线与尺寸依据](docs/RELEASE-24.22.0.md)
+- Seven pairs of compact and research sites now share operating stations or directions to the corresponding exhibits. New classroom plans keep the original console anchors and the scanner accepts the earlier drawings.
 
 <a id="wp-218"></a>
 

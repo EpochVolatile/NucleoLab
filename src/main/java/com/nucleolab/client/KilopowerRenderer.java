@@ -17,7 +17,7 @@ final class KilopowerRenderer implements BlockEntityRenderer<KilopowerBlockEntit
 
     @Override public void render(KilopowerBlockEntity be, float partial, PoseStack pose,
                                  MultiBufferSource buffers, int light, int overlay) {
-        if (!FacilityEffects.near(be)) return;
+        if (be.hasArray() || !FacilityEffects.near(be)) return;
         var out = PlantMeshHelper.buffer(buffers);
         pose.pushPose();
         pose.translate(0.5, 1.0, 0.5);

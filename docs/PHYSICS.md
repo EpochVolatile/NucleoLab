@@ -1,4 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
+
+### 24.22.0 · 园区读数与比例 / Campus readings and scale
+
+[实物参考和比例说明](RELEASE-24.22.0.md)列出月面电源、阱电极和宇宙馆的取舍。结合能展台读取原教学模型的 Q 与质量差，符号按反应前减反应后。房间测点读取连通空气，打开的门允许空气取样穿过。20 游戏秒对应换气模型一小时。测点和面板假设情景各自计算，风机仅改变房间换气。靶盒交接保留物品数据和原质控流程。
+
+The mass display uses the selected classroom reaction and reports Q and the initial minus final mass difference. A room sample follows connected air through open doors. The local fan changes the simulated exchange term. The carrier transfers one existing capsule with its original components. No new activity, dose or decay law is introduced.
+
 ### 24.21.0 · 移动治疗头与固定束口 / Mobile head and fixed port
 
 [设备尺寸与来源](RELEASE-24.21.0.md)区分治疗端的外形和游戏疗程。移动电子束推车读取体模或已有病历，BNCT 定位椅与束口采用固定水平轴。空手测量只显示模拟脉冲。游戏脉冲反馈不表示真实剂量、临床有效性或治疗建议。

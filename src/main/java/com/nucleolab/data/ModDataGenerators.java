@@ -2205,6 +2205,14 @@ public final class ModDataGenerators {
             pair("met.nucleolab.station.ready", "At position", "滑台已到位");
             pair("met.nucleolab.station.rail", "Tube %s · %s cm", "管位 %s · %s cm");
             pair("met.nucleolab.station.hall", "%s · console at %s, %s, %s", "%s · 控制台 %s, %s, %s");
+            pair("campus.nucleolab.mass", "Selected reaction model · Q = %s MeV · Δm = %s × 10⁻³ u", "当前反应模型 · Q = %s MeV · Δm = %s × 10⁻³ u");
+            pair("campus.nucleolab.no_mass", "Check the reference, electrodes and binding energy console.", "请检查参照件、放大电极及结合能台。");
+            pair("campus.nucleolab.moved", "One target transferred. Run QC at the hot cell.", "已转运一枚靶盒，请在热室完成质控。");
+            pair("campus.nucleolab.blocked", "Check the target output, cart, hot cell input and containment.", "请检查靶站产物、推车、热室输入槽和防护状态。");
+            pair("campus.nucleolab.lunar", "Check the lunar power assembly at %s, %s, %s.", "请检查月面电源组件，位置 %s，%s，%s。");
+            pair("campus.nucleolab.sample", "Keep the air above the cyan tile clear and loaded.", "请加载青色地砖所在区块并清空砖上测点。");
+            pair("campus.nucleolab.fan", "Room model · %s Bq/m³ · exhaust on. The panel shows a separate scenario.", "房间模拟 · %s Bq/m³ · 排风开启。面板另算假设情景。");
+            pair("campus.nucleolab.still", "Room model · %s Bq/m³ · exhaust off. Use the switch on the right wall.", "房间模拟 · %s Bq/m³ · 排风关闭。右墙拉杆控制风机。");
             pair("met.nucleolab.station.clear", "Clear the moving table before operation", "请先离开定位台行程范围");
             pair("met.nucleolab.iso.hint", "Personal Hp(10) MUST be calibrated on the 30×30×15 cm Water Slab Phantom — free-in-air misses human backscatter!", "个人剂量当量 Hp(10) 必须贴在 30×30×15 cm 水板体模上校准——悬空校准缺少人体背散射会严重偏低！");
             pair("met.nucleolab.act.hint", "4πβ–γ cancels detector efficiency (N0 = Nβ·Nγ/Nc)! 3-PMT TDCR uses T/D ratio to measure H-3 Bq with zero standards!", "4πβ–γ 利用 N0 = Nβ·Nγ/Nc 完美消去效率！三管 TDCR 利用三重/二重比无源绝对测出氚 H-3 活度！");

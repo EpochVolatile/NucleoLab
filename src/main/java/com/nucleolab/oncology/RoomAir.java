@@ -40,7 +40,8 @@ public final class RoomAir extends SavedData {
                 var q=at.relative(d);
                 if(!seen.add(q) || !level.isLoaded(q))continue;
                 var s=level.getBlockState(q);
-                if(s.isAir())air.add(q);
+                if(s.isAir() || s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock
+                        &&s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN))air.add(q);
                 else if(s.is(RadiationContent.URANINITE.get()))ore++;
                 else if(s.is(Blocks.GRANITE)||s.is(Blocks.DEEPSLATE))rock++;
                 else if(s.is(Clinic.FAN.get()) && level.getBlockEntity(q) instanceof Station.Unit unit)

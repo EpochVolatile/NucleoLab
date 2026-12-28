@@ -62,6 +62,25 @@ public final class HotCellBlockEntity extends LabMachine {
         return true;
     }
 
+    /** Move the existing capsule atomically on the server. No alternate QC path. */
+    public boolean unloadCart(BlockPos cart,net.minecraft.core.Direction forward,ServerPlayer user){
+        if(!pneumatic||axis!=forward||user.isSpectator()||!leadShieldClosed||!hepaNegativeOn||!stack(0).isEmpty()
+                ||!stack(1).is(HEPA_FILTER_CARTRIDGE.get())||!shielded())return false;
+        var left=axis.getCounterClockWise();
+        var source=worldPosition.relative(left,5);
+        if(!cart.equals(worldPosition.relative(left,3))||!level.isLoaded(source)
+                ||!level.mayInteract(user,source)||!level.mayInteract(user,cart)||!level.mayInteract(user,worldPosition)
+                ||!(level.getBlockEntity(source) instanceof IsotopeTargetBlockEntity target)
+                ||com.nucleolab.machine.FieldMeshes.missing(level,cart,axis,"cart")!=null
+                ||com.nucleolab.machine.FieldMeshes.missing(level,source.relative(axis,2),axis,"target")!=null)return false;
+        var cargo=target.inventory().getStackInSlot(2);
+        if(!cargo.is(IRRADIATED_TARGET_CAPSULE.get())||!IrradiatedCapsuleItem.get(cargo).isIrradiated())return false;
+        var moved=target.inventory().extractItem(2,1,false);
+        if(moved.isEmpty())return false;
+        items.setStackInSlot(0,moved);
+        return true;
+    }
+
     public boolean acceptTube(BlockPos source,ClinicalBatch batch,ServerPlayer user) {
         if(!pneumatic || axis==null || !shielded() || !stack(0).isEmpty() || !leadShieldClosed || !hepaNegativeOn
                 || user!=null && !level.mayInteract(user,worldPosition)

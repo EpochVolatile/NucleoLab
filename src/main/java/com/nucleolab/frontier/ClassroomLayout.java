@@ -20,7 +20,7 @@ public final class ClassroomLayout {
     private static final Map<MonumentalKind,MonumentalLayout.Plan> PLANS=new ConcurrentHashMap<>();
     public static boolean revised(MonumentalKind k) {
         return switch(k) {
-            case BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
+            case ALPHA_G_TOWER_1TO1,LIGO_KILONOVA_1TO1,BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
                     OKLO_REACTOR_1TO1,SOLAR_CORE_1TO1,MEDICAL_CYCLOTRON_1TO1,DIVERTOR_TESTBED_1TO1,
                     LEGEND_GE76_1TO1,NEP_THRUSTER_BAY_1TO1,SPI_MITIGATOR_1TO1,MRI_3T_SUITE_1TO1,PET_CT_SUITE_1TO1,
                     RADIOBIOLOGY_LAB_1TO1,TH229_NUCLEAR_CLOCK_1TO1,HEAVY_WATER_TOWER_1TO1,
@@ -127,6 +127,19 @@ public final class ClassroomLayout {
                     }
                 }
                 mesh("exstrata",3,1,-2);
+            }
+            case ALPHA_G_TOWER_1TO1 -> {
+                mesh("antitrap",0,1,0);
+                jambs(2,1,6,shell);
+                span(1,6,1,main);
+                jambs(2,2,3,main);
+                for(int x=-1;x<=1;x++)put(x,2,2,main);
+            }
+            case LIGO_KILONOVA_1TO1 -> {
+                mesh("shortarms",0,1,0);
+                // Rear service return sits outside the two exposed beam paths.
+                for(int x:new int[]{-1,3})leg(x,3,2,shell);
+                for(int x=-1;x<=3;x++)put(x,3,3,main);
             }
             case SOLAR_CORE_1TO1 -> {
                 mesh("csphere",0,1,0);

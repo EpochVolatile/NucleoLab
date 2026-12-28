@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.cosmos.*;
 import com.nucleolab.frontier.FrontierContent;
@@ -84,57 +86,13 @@ public final class CosmosAntimatterDomeBuilder {
             for (int rz : new int[]{3, 15}) put(rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
         }
 
-        var steel = STEEL_LINER_WALL.get().defaultBlockState();
-        var cryo = SOLENOID_CRYOSTAT_RING.get().defaultBlockState();
-
-        // LEFT WING (-10, 10): 1:1 11x9x11 CERN ALPHA-g Antihydrogen Vertical Drop Tower
-        int lx = -10, lz = 10;
-        var adRing = ANTIPROTON_DECELERATOR_RING.get().defaultBlockState();
-        for (int y = 1; y <= 8; y++) {
-            for (int sx : new int[]{-2, 2}) for (int sz : new int[]{-2, 2}) {
-                put(lx + sx, y, lz + sz, (y % 2 == 0) ? adRing : cryo);
-            }
-            if (y == 4 || y == 8) {
-                for (int d = -1; d <= 1; d++) {
-                    put(lx + d, y, lz + 2, adRing);
-                    put(lx + d, y, lz - 2, adRing);
-                }
-            }
-        }
-        put(lx, 1, lz - 4, ANTIMATTER_TRAP_CONSOLE.get().defaultBlockState());
-
-        // CENTER WING (0, 11): 1:1 13x7x13 LIGO L-Shaped Vacuum Interferometer Arms + Trophy + Barrel
-        int cx = 0, cz = 11;
-        var tube = LIGO_VACUUM_BEAM_TUBE.get().defaultBlockState();
-        for (int dx = -4; dx <= 4; dx++) {
-            put(cx + dx, 1, cz + 3, tube);
-            put(cx + dx, 2, cz + 3, tube);
-            if (Math.abs(dx) == 4) { put(cx + dx, 3, cz + 3, steel); put(cx + dx, 4, cz + 3, steel); }
-        }
-        for (int dz = -2; dz <= 3; dz++) {
-            put(cx - 4, 1, cz + dz, tube);
-            put(cx - 4, 2, cz + dz, tube);
-            put(cx + 4, 1, cz + dz, steel);
-            put(cx + 4, 2, cz + dz, tube);
-        }
-        put(cx, 1, cz - 4, GW_KILONOVA_CONSOLE.get().defaultBlockState());
-        put(cx - 2, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
-        put(cx + 2, 1, 5, Blocks.GOLD_BLOCK.defaultBlockState());
-        put(cx + 2, 2, 5, FrontierContent.NUCLEAR_TROPHY_PEDESTAL.get().defaultBlockState());
-
-        // RIGHT WING (+10, 10): 1:1 11x9x11 Borexino Solar Core Scintillator Sphere & PMT Dome
-        int rx0 = 10, rz0 = 10;
-        var dome = BOREXINO_SCINTILLATOR_DOME.get().defaultBlockState();
-        var pmt = PMT_ARRAY_WALL.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                double r = Math.hypot(dx, dz);
-                if (r >= 2.2 && r <= 3.3 && !(dz == -3 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(rx0 + dx, y, rz0 + dz, (y == 3 || y == 4) ? dome : pmt);
-                }
-            }
-        }
-        put(rx0, 1, rz0 - 4, SOLAR_CORE_CONSOLE.get().defaultBlockState());
+        int lx=-10,lz=10,cx=0,cz=11,rx0=10,rz0=10;
+        ClassroomBay.install(blocks,at(lx,0,lz),forward,MonumentalKind.ALPHA_G_TOWER_1TO1);
+        ClassroomBay.install(blocks,at(cx,0,cz),forward,MonumentalKind.LIGO_KILONOVA_1TO1);
+        ClassroomBay.install(blocks,at(rx0,0,rz0),forward,MonumentalKind.SOLAR_CORE_1TO1);
+        put(-2,1,5,Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING,Direction.UP));
+        put(2,1,5,Blocks.GOLD_BLOCK.defaultBlockState());
+        put(2,2,5,FrontierContent.NUCLEAR_TROPHY_PEDESTAL.get().defaultBlockState());
 
         CampusDesign.decorate(CampusDesign.Site.COSMOS, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;

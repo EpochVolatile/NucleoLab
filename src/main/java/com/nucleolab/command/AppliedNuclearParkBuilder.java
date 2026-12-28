@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.applied.*;
 import com.nucleolab.nobel.NobelContent;
@@ -82,7 +84,10 @@ public final class AppliedNuclearParkBuilder {
             }
         }
         for (int rx : new int[]{-12, -3, 3, 12}) {
-            for (int rz : new int[]{3, 14}) put(rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
+            for (int rz : new int[]{3, 14}) {
+                // The aft radiator now occupies the old east lamp position.
+                put(rx == 12 && rz == 14 ? 13 : rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
+            }
         }
 
         // LEFT WING (-9, 10): 1:1 Industrial Co-60 Panoramic Gamma Sterilization Maze Bunker
@@ -91,29 +96,9 @@ public final class AppliedNuclearParkBuilder {
                 com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind.GAMMA_BUNKER_1TO1)
                 .blocks().forEach((p, state) -> put(p.getX(), p.getY(), p.getZ(), state));
 
-        // CENTER BAY (0, 9): Indoor Radon-222 Granite Basement Mitigation Bench + Test Inspection Wall
-        for (int dx = -1; dx <= 1; dx++) put(dx, 1, 10, Blocks.GRANITE.defaultBlockState());
-        put(0, 1, 8, RADON_MITIGATION_BENCH.get().defaultBlockState());
-        // Hollow pipe wall behind Radon bench so players can test the Ir-192 Gamma Radiography Camera!
-        for (int dx = -1; dx <= 1; dx++) {
-            put(dx, 1, 12, Blocks.IRON_BLOCK.defaultBlockState());
-            put(dx, 2, 12, Blocks.IRON_BLOCK.defaultBlockState());
-        }
-
-        // RIGHT WING (+9, 10): 1:1 9x7x9 Interplanetary MMRTG Thermal-Vacuum Test Chamber
-        int rx0 = 9, rz0 = 10;
-        for (int dx = -3; dx <= 3; dx++) {
-            for (int dz = -3; dz <= 3; dz++) {
-                if (Math.abs(dx) != 3 && Math.abs(dz) != 3) continue;
-                for (int y = 1; y <= 6; y++) {
-                    if (dz == -3 && Math.abs(dx) <= 1 && y <= 3) continue;
-                    put(rx0 + dx, y, rz0 + dz, (y == 3 || y == 4) && Math.abs(dx) == 3
-                            ? SPACE_RADIATOR_PANEL.get().defaultBlockState()
-                            : THERMAL_VAC_CHAMBER_WALL.get().defaultBlockState());
-                }
-            }
-        }
-        put(rx0, 1, rz0 - 4, SPACE_RTG_BAY_CONSOLE.get().defaultBlockState());
+        CampusStations.basement(blocks,at(0,1,8),forward);
+        int rx0=9,rz0=10;
+        ClassroomBay.install(blocks,at(rx0,0,rz0),forward,MonumentalKind.MMRTG_CHAMBER_1TO1);
 
         // Supply Barrel (Ir-192 Radiography Camera, GPHS Pu-238, Scale Inspector & Samples)
         put(4, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
@@ -126,8 +111,7 @@ public final class AppliedNuclearParkBuilder {
             ir.inventory().setStackInSlot(0, SampleContent.sample("co60"));
         }
         if (level.getBlockEntity(at(0, 1, 8)) instanceof RadonMitigationBlockEntity rn) {
-            rn.configure(BedrockType.URANIFEROUS_GRANITE, false, false, false);
-            rn.inventory().setStackInSlot(0, SampleContent.sample("rn222"));
+            rn.install(forward);
         }
         if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof SpaceRtgBayBlockEntity bay) {
             bay.configure(RtgIsotope.PU238_SPACE, ConverterType.THERMOELECTRIC_SEEBECK, true, 45);

@@ -21,6 +21,12 @@ public final class KilopowerBlockEntity extends LabMachine {
     private boolean stirlingOnline = true;
     private int radiatorTempK = 820;
     private boolean visualDeployed;
+    private net.minecraft.core.Direction array;
+    public boolean hasArray(){return array!=null;}
+    public void install(net.minecraft.core.Direction forward){
+        array=forward;
+        configure(true,true,820);
+    }
 
     KilopowerBlockEntity(BlockPos pos, BlockState state) {
         super(KILOPOWER_ENTITY.get(), pos, state, KILOPOWER_MENU);
@@ -37,6 +43,17 @@ public final class KilopowerBlockEntity extends LabMachine {
     }
 
     public boolean deployAndStart(ServerPlayer player) {
+        if(array!=null){
+            var missing=com.nucleolab.machine.FieldMeshes.missing(level,worldPosition.relative(array,2),array,"lunar");
+            if(missing!=null){
+                if(player!=null)player.sendSystemMessage(net.minecraft.network.chat.Component.translatable(
+                        "campus.nucleolab.lunar",missing.getX(),missing.getY(),missing.getZ()));
+                visualDeployed=false;
+                syncVisuals();
+                setChanged();
+                return false;
+            }
+        }
         var r = SpaceNuclearSimulator.evaluateKilopower(new KilopowerInput(
                 80.0, 18.0, radiatorTempK, umbrellaDeployed, stirlingOnline));
         visualDeployed = r.lunarNightSustained();
@@ -72,6 +89,7 @@ public final class KilopowerBlockEntity extends LabMachine {
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.saveAdditional(tag, r);
+        if(array!=null)tag.putString("LunarArray",array.getName());
         tag.putBoolean("Umb", umbrellaDeployed);
         tag.putBoolean("Str", stirlingOnline);
         tag.putInt("Temp", radiatorTempK);
@@ -83,11 +101,13 @@ public final class KilopowerBlockEntity extends LabMachine {
         umbrellaDeployed = !tag.contains("Umb") || tag.getBoolean("Umb");
         stirlingOnline = !tag.contains("Str") || tag.getBoolean("Str");
         radiatorTempK = tag.contains("Temp") ? tag.getInt("Temp") : 820;
+        array=net.minecraft.core.Direction.byName(tag.getString("LunarArray"));
         visualDeployed = tag.getBoolean("Vis");
     }
 
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider r) {
         var tag = new CompoundTag();
+        if(array!=null)tag.putString("LunarArray",array.getName());
         tag.putBoolean("Vis", visualDeployed);
         return tag;
     }
