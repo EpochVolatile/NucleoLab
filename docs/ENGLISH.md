@@ -2,12 +2,17 @@
 
 ![NucleoLab — First Light](images/first-light.svg)
 
+<p align="center">
+  Project lead and game design · <a href="https://github.com/EpochVolatile"><strong>EpochVolatile</strong></a>
+ 　×　AI development partner · <a href="#contributors"><strong>Codex</strong></a>
+</p>
+
 # NucleoLab
 
 <a href="images/nucleolab.png"><img align="left" width="80" height="80" src="images/nucleolab.png" alt="NucleoLab · First Light pixel icon"></a>
 
 **Trace a particle. Power a village. Walk the beamline.**<br>
-A nuclear science and engineering mod by [EpochVolatile](https://github.com/EpochVolatile).
+A nuclear science and engineering mod for Minecraft.
 
 <br clear="left">
 
@@ -52,8 +57,17 @@ There are 42 monumental blueprints and [23 campuses](RELEASE-23.15.0.md). Check 
 
 The notebook covers 128 experiments across 24 stages. The [physics guide](PHYSICS.md) explains the models and their limits. Measurements, engineering and patient care are simplified for gameplay.
 
-[EpochVolatile](https://github.com/EpochVolatile) leads the project and its gameplay direction. Generative AI contributed to code, artwork, translations and writing. The icon and banner are illustrations. The gallery uses unedited game screenshots, some captured with shaders.
+The icon and banner are illustrations. The gallery uses unedited game screenshots, some captured with shaders.
 
 [Build locally](DEVELOPMENT.md) · [Java physics](../src/main/java/com/nucleolab/physics) · [Historical guide](ARCHIVE.md) · [MIT](../LICENSE)
+
+## Contributors
+
+| Credit | Contribution |
+|:---|:---|
+| [**EpochVolatile**](https://github.com/EpochVolatile) | Project lead, game design and art direction. Set the player as the reference for scale and pushed for facilities that players could enter, inspect and repair. |
+| **Codex** · AI assistant by OpenAI | Helped implement multiblock controls, collision and interaction, wrote regression tests, checked existing worlds and contributed pixel art, bilingual documentation and release support. |
+
+[View GitHub contribution history](https://github.com/EpochVolatile/NucleoLab/graphs/contributors)
 
 An independent Minecraft mod. Unaffiliated with Mojang or Microsoft.

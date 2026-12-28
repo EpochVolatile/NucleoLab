@@ -2,6 +2,11 @@
   <img src="docs/images/first-light.svg" width="100%" alt="NucleoLab 核理视界 · First Light — 像素托卡马克剖面">
 </p>
 
+<p align="center">
+  项目主理与玩法设计　<a href="https://github.com/EpochVolatile"><strong>EpochVolatile</strong></a>
+ 　×　AI 开发协作　<a href="#contributors"><strong>Codex</strong></a>
+</p>
+
 <h3 align="center">从云室里的一道白线，到直径 433 格的光源储存环。</h3>
 <p align="center">Trace a particle. Power a village. Walk the beamline.</p>
 
@@ -20,7 +25,7 @@
 
 <a href="docs/images/nucleolab.png"><img align="left" width="80" height="80" src="docs/images/nucleolab.png" alt="核理视界 · 第一束光像素图标"></a>
 
-**NucleoLab｜核理视界**　·　由 [EpochVolatile](https://github.com/EpochVolatile) 主理
+**NucleoLab｜核理视界**
 
 村里的锅炉还在冒黑烟。你能用一座池堆、一台换热器和一台汽轮机，让整个村庄换上电网供暖吗？
 
@@ -71,4 +76,13 @@
 
 Create、AE2 和 Tinkers’ Construct 提供可选配方联动。游戏中的测量、医疗与工程参数经过教学简化，仅用于游戏。
 
-<sub>项目主理与玩法方向由 <a href="https://github.com/EpochVolatile">EpochVolatile</a> 负责。代码、美术、翻译与文案有生成式 AI 参与。<a href="docs/images/nucleolab.png">像素图标</a>与封面为插画，图册使用游戏原始截图，部分画面启用了光影。NucleoLab 以 <a href="LICENSE">MIT</a> 许可发布，与 Mojang 或 Microsoft 无隶属关系。</sub>
+## Contributors
+
+| 署名 | 在核理视界做了什么 |
+|:---|:---|
+| [**EpochVolatile**](https://github.com/EpochVolatile) | 项目主理、玩法设计与美术方向。提出用玩家身高校准装置比例，让玩家能沿着楼梯走进巨构，找到故障并亲手修复。 |
+| **Codex** · OpenAI 的生成式 AI 助手 | 协助实现多方块联动、碰撞与交互，编写回归测试，复验旧存档，并参与像素美术、双语文案和发布。 |
+
+[查看 GitHub 贡献记录](https://github.com/EpochVolatile/NucleoLab/graphs/contributors)
+
+<sub><a href="docs/images/nucleolab.png">像素图标</a>与封面为插画，图册使用游戏原始截图，部分画面启用了光影。NucleoLab 以 <a href="LICENSE">MIT</a> 许可发布，与 Mojang 或 Microsoft 无隶属关系。</sub>
