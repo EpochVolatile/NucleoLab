@@ -32,6 +32,15 @@ public final class FieldHallGameTests {
                     var c=(HallConsole)site.level.getBlockEntity(ctrl);
                     var hall=ScaleSites.halls(name).getFirst();
                     var kind=hall.kind();
+                    if(name.equals("divertor_testbed")){
+                        for(int sign:new int[]{-1,1}){
+                            var mid=site.at(2*sign,1,9).getBottomCenter().lerp(site.at(3*sign,1,9).getBottomCenter(),.5);
+                            var aisle=user.getDimensions(net.minecraft.world.entity.Pose.STANDING)
+                                    .makeBoundingBox(mid).expandTowards(
+                                            net.minecraft.world.phys.Vec3.atLowerCornerOf(dir.getNormal()).scale(3));
+                            h.assertTrue(site.level.noCollision(user,aisle),"Cassette access "+dir+sign);
+                        }
+                    }
                     var prefix=switch(name){
                         case "spi_mitigator" -> "field_spi_";
                         case "divertor_testbed" -> "field_cassette_";

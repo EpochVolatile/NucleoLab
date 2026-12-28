@@ -104,7 +104,7 @@ final class ChamberEffects {
             case DIVERTOR_TESTBED_1TO1 -> {
                 var result=((com.nucleolab.engfrontier.DivertorPlasmaBlockEntity)be).evaluate();
                 int color=result.detachedSafe()&&result.elmSuppressed()?BLUE:0xff6433;
-                for(int x:new int[]{-4,0,4})for(int side:new int[]{-1,1})
+                for(int x:new int[]{-5,0,5})for(int side:new int[]{-1,1})
                     fx.curve(14,u->new Vec3(x+side*(.64+.45*u),1.85+u+.045*sin(7*time+u),-6),.07,color,205);
             }
             default -> throw new IllegalArgumentException(kind.id);

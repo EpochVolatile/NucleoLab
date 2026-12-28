@@ -346,7 +346,10 @@ final class ExperimentStation {
                 lamp(-5,1,6,present&&b==0);lamp(2,1,11,present&&b>0&&step>=12);
                 for(int i=0;i<13;i++)lamp(i<=7?i-5:2,5,i<=7?6:i-1,present&&b>0&&i==step);
             }
-            case TILE -> {for(int i=0;i<3;i++)lamp(4*i-4,2,8,!unsafe&&b>33*i);}
+            case TILE -> {
+                int pitch=level.getBlockState(owner.getBlockPos().below()).is(WHITE_GLAZED_TERRACOTTA)?5:4;
+                for(int i=0;i<3;i++)lamp(pitch*(i-1),2,8,!unsafe&&b>33*i);
+            }
             case SALT -> {lamp(-5,3,5,!unsafe&&alarm==0&&(mode()&3)==1);lamp(5,3,5,!unsafe&&alarm==0&&(mode()&8)!=0);}
             case GE -> {for(int i=0;i<4;i++)lamp(STRINGS[i],8,9,live&&(mask&(1<<i))!=0);}
         }

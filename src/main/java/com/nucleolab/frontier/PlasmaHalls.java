@@ -95,8 +95,8 @@ final class PlasmaHalls extends FacilityLayout {
     private void targets() {
         apron(-8,8,16,ORANGE_TERRACOTTA);
         desk(EngFrontierContent.DIVERTOR_PLASMA_CONSOLE.get());
-        // Three comparison coupons at the original indicator addresses.
-        for(int x:new int[]{-4,0,4}) {
+        // Leave 1.5 m between the 3.5 m cassettes for a player and tools.
+        for(int x:new int[]{-5,0,5}) {
             for(int j=-1;j<=1;j++){
                 put(x+j,1,9,STEEL_LINER_WALL.get());
                 put(x+j,1,10,EngFrontierContent.TUNGSTEN_MONOBLOCK_TILE.get());
