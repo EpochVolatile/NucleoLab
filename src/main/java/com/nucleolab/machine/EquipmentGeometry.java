@@ -69,25 +69,11 @@ final class EquipmentGeometry {
         b(4,2,2,12,4,8,BLUE);
         b(5,2.5,1.75,8,3.5,2,LED);
     }
-    private void winding(String shell,String band,boolean twist) {
-        if(twist) {
-            for(int k=0;k<4;k++){
-                b(k,4*k,2,13+k,4*k+4,14,shell);
-                b(k+2,4*k,1,11+k,4*k+4,2,band);
-                b(k+2,4*k,14,11+k,4*k+4,15,Cu);
-            }
-            return;
-        }
-        b(2,0,2,14,16,14,shell);
-        for(int x:new int[]{1,13}){
-            b(x,0,3,x+2,16,13,band);
-            for(int z:new int[]{1,13})b(x,0,z,x+2,16,z+2,RIM);
-        }
-        for(int z:new int[]{1,14})b(4,0,z,12,16,z+1,band);
-        for(int y:new int[]{2,12}){
-            b(0,y,2,16,y+2,14,STEEL);
-            b(2,y,0,14,y+2,2,PALE);
-            b(2,y,14,14,y+2,16,PALE);
+    private void twistedWinding() {
+        for(int k=0;k<4;k++){
+            b(k,4*k,2,13+k,4*k+4,14,ICE);
+            b(k+2,4*k,1,11+k,4*k+4,2,BLUE);
+            b(k+2,4*k,14,11+k,4*k+4,15,Cu);
         }
     }
     private void gantry(String trim,int gap){
@@ -99,6 +85,190 @@ final class EquipmentGeometry {
     }
     private void fins(String m,int n){
         for(int x=0;x<n;x++)b(2+2*x,3,2,3+2*x,13,14,m);
+    }
+
+    // A sector instrument: two opposed quadrant poles and a right-angle beam channel.
+    private void sectorAnalyser() {
+        for (int i=0;i<7;i++) {
+            double left=15-roundHalf(sqrt(196-pow(1+2*i,2)));
+            for (int y:new int[]{1,10}) {
+                b(left,y,2*i+1,15,y+2,2*i+3, y==1?BLUE:Cu);
+                b(left,y+2,2*i+1,15,y+4,2*i+3,y==1?Cu:BLUE);
+            }
+        }
+        for(int x:new int[]{3,11}) b(x,0,2,x+4,1,5,BLACK);
+        b(11,0,10,15,1,14,BLACK);
+        b(12,5,2,15,10,5,STEEL);
+        // The vacuum elbow runs from the front port to the right-hand exit.
+        b(4,5,1,6,6,2,BLACK); b(3,6,0,7,9,2,RIM); b(3.5,6.5,2,6.5,8.5,6,STEEL);
+        for(int i=0;i<4;i++) b(4+i,6.5,6+i,7+i,8.5,7+i,STEEL);
+        b(8,6.5,10,14,8.5,12,STEEL); b(14,6,9,16,9,13,RIM);
+        b(11,14,2,14,15,5,Cu); b(12,15,3,13,16,4,GOLD);
+    }
+
+    // Continuous C-shaped return yoke. The inner radius stays open along the beam.
+    private void storageArc() {
+        for (int z=0;z<16;z+=4) {
+            int d=z==0||z==12?1:0;
+            b(d,0,z,d+3,16,z+4,BLUE);
+            for(int y:new int[]{0,13}) b(d+3,y,z,d+14,y+3,z+4,PALE);
+            for(int y:new int[]{3,11}) b(d+4,y,z,d+13,y+2,z+4,STEEL);
+            for(int y:new int[]{5,10}) b(d+4,y,z,d+15,y+1,z+4,GOLD);
+            b(d+3,7,z,d+6,9,z+4,RIM);
+            b(d+6,7,z,d+13,9,z+4,ICE);
+        }
+    }
+
+    private void gantryBend() {
+        // Staggered cryostat sections and a top valve box on the trunnion.
+        for(int i=0;i<4;i++) {
+            int h=i==0||i==3?7:9;
+            round(false,8,h,5,2,i*4,i*4+1,STEEL);
+            round(false,8,h,4,2,i*4+1,i*4+4,ICE);
+        }
+        b(0,0,5,16,2,11,BLUE);
+        for(int x:new int[]{1,13}) {
+            b(x,2,6,x+2,11,10,RIM);b(x,7,5,x+2,10,6,Cu);
+        }
+        b(6,13,5,10,14,8,BLACK); b(5,14,5,11,16,8,PALE);
+        b(7,14,4,9,15,5,LED);
+    }
+
+    private void copperPack() {
+        // Exposed flat copper turns, with the collector bars along the sides.
+        for(int y:new int[]{0,14})round(true,8,8,7,3,y,y+2,BLUE);
+        for(int y=2;y<14;y+=3){
+            round(true,8,8,6,3,y,y+2,Cu);
+            round(true,8,8,5,3,y+2,y+3,BLACK);
+        }
+        for(int x:new int[]{0,14}){
+            b(x,2,6,x+2,14,10,STEEL); b(x,5,2,x+2,7,6,Cu);
+            b(x,9,2,x+2,11,6,Cu);
+        }
+    }
+
+    private void toroidalD() {
+        // The straight inboard leg and the bowed outboard leg form an open D.
+        b(0,0,5,3,16,11,BLUE); b(1,0,4,3,16,5,"cobalt");
+        for(int i=0;i<8;i++){
+            int k=min(i,7-i);
+            int x=switch(k){case 0->10;case 1->13;case 2->15;default->16;};
+            int inner=switch(k){case 0->3;case 1->8;case 2->11;default->12;};
+            b(inner,i*2,5,x,i*2+2,11,STEEL);
+            b(inner,i*2,4,x,i*2+2,5,BLUE);
+            b(inner+.5,i*2,3.5,x-.5,i*2+2,4,"cobalt");
+            b(inner,i*2,11,x,i*2+2,12,RIM);
+        }
+        for(int y:new int[]{2,12}) b(0,y,3,3,y+2,4,PALE);
+    }
+
+    private void tapeStack() {
+        // Split double pancakes clamped around a vertical bore.
+        for(int y:new int[]{0,14}) {
+            b(0,y,0,16,y+2,4,STEEL); b(0,y,12,16,y+2,16,STEEL);
+            for(int x:new int[]{0,12}) b(x,y,4,x+4,y+2,12,STEEL);
+        }
+        for(int x:new int[]{1,13})for(int z:new int[]{1,13})b(x,2,z,x+2,14,z+2,RIM);
+        for(int y:new int[]{2,5,9,12})round(true,8,8,7,4,y,y+2,GOLD);
+        for(int y:new int[]{4,11})round(true,8,8,6,4,y,y+1,BLACK);
+        round(true,8,8,5,4,7,9,ICE);
+        for(int x:new int[]{4,10}) b(x,7,0,x+2,9,3,Cu);
+    }
+
+    private void solenoid() {
+        for(int z:new int[]{0,13})tube(7,3,z,z+3,RIM);
+        for(int z=3;z<13;z+=2) {
+            tube(6,3,z,z+1,ICE);tube(5,3,z+1,z+2,BLUE);
+        }
+        for(int x:new int[]{1,11})b(x,0,3,x+4,2,13,STEEL);
+        for(int x:new int[]{6,9})b(x,14,7,x+1,16,8,Cu);
+    }
+
+    private void trackingChamber() {
+        // Thin tracking planes, with a clear central beam pipe and separate readouts.
+        for(int x:new int[]{0,14})b(x,1,1,x+2,15,15,STEEL);
+        for(int z=1;z<15;z+=3){
+            for(int y:new int[]{1,10})b(2,y,z,14,y+5,z+1,ICE);
+            for(int x:new int[]{2,10})b(x,6,z,x+4,10,z+1,BLUE);
+            b(4,15,z,12,16,z+1,Cu);
+        }
+        for(int y:new int[]{0,15})for(int x:new int[]{1,12})b(x,y,1,x+3,y+1,15,RIM);
+        tube(2,1,0,16,BLACK);
+    }
+
+    private void quenchBench() {
+        foot();
+        round(true,6,9,5,0,2,4,BLACK);
+        round(true,6,9,4,0,4,12,BLUE);
+        round(true,6,9,5,0,12,13,RIM);
+        for(int x:new int[]{3,7})b(x,13,8,x+2,16,10,Cu);
+        b(12,2,5,15,16,12,FIN); b(11,8,3,16,15,5,STEEL);
+        b(12,10,2,15,14,3,"dial");b(13,8,2,14,9,3,LED);
+        b(3,3,2,5,5,4,ICE);b(3,5,2,5,11,4,ICE);
+        b(3,11,2,5,12,5,ICE);
+    }
+
+    private void petRing() {
+        // A thin segmented crystal crown. Leave the bed axis unobstructed.
+        tube(7,5,6,9,ICE);
+        tube(7,5,9,10,BLUE);
+        for(int side:new int[]{0,1}) {
+            for(int i=0;i<5;i++){
+                int d=(i==0||i==4)?2:0;
+                int edge=side==0?d:14-d;
+                b(3+2*i,edge,4,4.75+2*i,edge+2,6,PALE);
+                if (i>0 && i<4) b(edge,3+2*i,4,edge+2,4.75+2*i,6,RIM);
+                else b(side==0?1:13,3+2*i,4,side==0?3:15,4.75+2*i,6,RIM);
+            }
+            int x=side==0?0:13;
+            b(x,0,3,x+3,2,13,BLUE);
+            b(x,2,6,x+3,3,10,STEEL);
+        }
+        b(1,6,10,3,11,13,GOLD);b(13,6,10,15,11,13,GOLD);
+    }
+
+    private void mriBore() {
+        // Long shielded barrel with flared entrance and rear cryogen service turret.
+        for(int y=0;y<16;y++) {
+            double dy=y-7.5, half=roundHalf(sqrt(64-dy*dy));
+            double gap=abs(dy)<5.5?roundHalf(sqrt(30.25-dy*dy)):0;
+            for(int s:new int[]{-1,1}){
+                double x=s<0?8-half:8+gap, u=s<0?8-gap:8+half;
+                b(x,y,2,u,y+1,13,PALE);
+                b(x,y,13,u,y+1,15,STEEL);
+                b(x,y,1,u,y+1,2,BLUE);
+                if(half-gap>1)b(x+.5,y,0,u-.5,y+1,1,ICE);
+            }
+        }
+        for(int x:new int[]{0,13})b(x,0,3,x+3,2,13,BLUE);
+        b(14,13,9,16,15,14,STEEL); b(14,15,10,15,16,13,Cu);
+    }
+
+    private void divertorCassette() {
+        b(0,0,1,16,3,15,STEEL);
+        for(int x:new int[]{1,12})b(x,1,0,x+3,3,1,Cu);
+        for(int i=0;i<3;i++){
+            int h=12-2*i;
+            for(int x:new int[]{2*i,14-2*i}){
+                b(x,3,2,x+2,h,14,BLUE);
+                for(int z=0;z<16;z+=4)b(x,h,z,x+2,h+2,z+3.5,BLACK);
+            }
+        }
+        b(6,3,2,10,6,14,Cu);b(7,6,2,9,7,14,RIM);
+    }
+
+    private void blanketModule() {
+        // Convex first wall with ribs and two manifolds behind it.
+        for(int i=0;i<8;i++){
+            int z=abs(2*i-7)/2;
+            b(i*2,1,z,i*2+2,15,z+2,ICE);
+            for(int y=2;y<15;y+=3)b(i*2,y,z+2,i*2+2,y+2,9,GOLD);
+        }
+        b(1,0,9,15,16,11,STEEL);
+        for(int x:new int[]{2,10}) {
+            b(x,2,11,x+4,14,14,BLUE);
+            for(int y:new int[]{3,11})b(x,y,14,x+4,y+2,16,Cu);
+        }
     }
 
     void draw(String id) {
@@ -128,10 +298,10 @@ final class EquipmentGeometry {
                     b(x,3,2,x+2,12,4,ICE); b(x,12,2,x+2,14,16,RIM);
                 }
             }
-            case "ams_magnet_yoke" -> magnet(BLUE,Cu,true);
+            case "ams_magnet_yoke" -> sectorAnalyser();
             case "fodo_dipole_magnet" -> magnet("oxide",Cu,false);
-            case "muon_storage_magnet" -> magnet(PALE,GOLD,true);
-            case "superconducting_bending_magnet" -> magnet(STEEL,ICE,true);
+            case "muon_storage_magnet" -> storageArc();
+            case "superconducting_bending_magnet" -> gantryBend();
             case "antiproton_decelerator_ring" -> {
                 magnet(BLACK,Cu,false);
                 b(0,4,0,3,12,1,ICE);b(13,4,0,16,12,1,LED);
@@ -151,11 +321,11 @@ final class EquipmentGeometry {
                 b(11,7,6,16,11,10,GOLD);
             }
             case "gantry_steel_drum" -> gantry(STEEL,4);
-            case "fusion_toroidal_coil" -> winding(BLUE,"cobalt",false);
-            case "hts_rebco_coil" -> winding(BLACK,GOLD,false);
-            case "copper_tf_coil" -> winding(STEEL,Cu,false);
-            case "twisted_stellarator_coil" -> winding(ICE,BLUE,true);
-            case "superconducting_coil" -> winding(RIM,ICE,false);
+            case "fusion_toroidal_coil" -> toroidalD();
+            case "hts_rebco_coil" -> tapeStack();
+            case "copper_tf_coil" -> copperPack();
+            case "twisted_stellarator_coil" -> twistedWinding();
+            case "superconducting_coil" -> solenoid();
             case "central_solenoid_block" -> {
                 drum(5,0,16,Cu);
                 for(int i=0;i<16;i+=4)drum(6,i,i+1,STEEL);
@@ -198,15 +368,11 @@ final class EquipmentGeometry {
                 for(int y:new int[]{6,11})b(2,y,0,14,y+2,16,Cu);
                 b(3,13,0,13,14,16,RIM);
             }
-            case "magnet_quench_bay" -> {rack(BLUE,Cu);tube(4,2,0,4,RIM);}
+            case "magnet_quench_bay" -> quenchBench();
             case "blanket_breeding_rig" -> {rack(ICE,GOLD);b(6,6,2,10,10,4,"window");}
             case "divertor_heat_testbed" -> {rack(STEEL,BLACK);b(6,10,1,10,13,6,Cu);}
-            case "tungsten_divertor_block","tritium_blanket" -> {
-                boolean tile=id.startsWith("tungsten");
-                b(0,0,1,16,9,15,tile?STEEL:ICE);
-                for(int x=0;x<16;x+=4)b(x+.25,9,0,x+3.75,15,16,tile?BLACK:RIM);
-                for(int x:new int[]{3,10})b(x,2,0,x+3,6,16,Cu);
-            }
+            case "tungsten_divertor_block" -> divertorCassette();
+            case "tritium_blanket" -> blanketModule();
             case "coolant_pipe","coolant_port" -> {
                 boolean glass=id.equals("coolant_pipe");
                 tube(6,3,0,2,STEEL);tube(6,3,14,16,STEEL);
@@ -294,7 +460,7 @@ final class EquipmentGeometry {
                 for(int x:new int[]{5,9})for(int y:new int[]{3,6,9})b(x,y,.5,x+2,y+2,1,Cu);
                 b(4,2,0,12,13,.5,"glass");
             }
-            case "detector_chamber" -> {rack(STEEL,BLUE);tube(4,2,0,4,ICE);}
+            case "detector_chamber" -> trackingChamber();
             case "mca_lead_castle" -> {
                 foot();drum(3,2,8,Cu);
                 for(int x:new int[]{1,11})b(x,2,1,x+4,13,14,BLACK);
@@ -331,9 +497,9 @@ final class EquipmentGeometry {
                 b(2,9,0,14,10,16,PALE);b(4,10,11,12,12,15,RIM);
                 for(int x:new int[]{0,14})b(x,9,2,x+2,11,6,BLUE);
             }
-            case "pet_lyso_detector_ring" -> gantry(ICE,5);
+            case "pet_lyso_detector_ring" -> petRing();
             case "ct_helical_gantry_arch" -> gantry(GOLD,6);
-            case "superconducting_mri_bore" -> gantry(BLUE,5);
+            case "superconducting_mri_bore" -> mriBore();
             default -> throw new IllegalArgumentException(id);
         }
     }

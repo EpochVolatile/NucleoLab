@@ -14,6 +14,11 @@ final class ClinicModels {
             element.allFaces((f,face)->{
                 face.texture("#finish"+b[6]);
                 if(b[6]==6 || b[6]==5)face.uvs(0,0,16,16);
+                // The default side UVs use 16 - y and can sample the next atlas tile.
+                else if (b[4]>16 && f.getAxis().isHorizontal()) {
+                    int width=f.getAxis()==net.minecraft.core.Direction.Axis.X?b[5]-b[2]:b[3]-b[0];
+                    face.uvs(0,0,width,Math.min(16,b[4]-b[1]));
+                }
             }).end();
         }
         return model;

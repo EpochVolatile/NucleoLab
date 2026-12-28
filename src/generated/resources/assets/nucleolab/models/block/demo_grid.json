@@ -1350,19 +1350,43 @@
           "texture": "#finish3"
         },
         "east": {
-          "texture": "#finish3"
+          "texture": "#finish3",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
         },
         "north": {
-          "texture": "#finish3"
+          "texture": "#finish3",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
         },
         "south": {
-          "texture": "#finish3"
+          "texture": "#finish3",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
         },
         "up": {
           "texture": "#finish3"
         },
         "west": {
-          "texture": "#finish3"
+          "texture": "#finish3",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
         }
       },
       "from": [

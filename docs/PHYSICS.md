@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 24.5.0 · 装配部件与尺度 / Component scale
+
+以 1 格约 1 m、站立玩家高 1.8 格为视觉参照。MRI 模块中央横向净宽 11/16 格，约 69 cm，取形参考 [MAGNETOM Vida 的 70 cm 孔径](https://www.siemens-healthineers.com/en-us/magnetic-resonance-imaging/3t-mri-scanner/magnetom-vida)。像素阶梯孔的竖向净高为 10/16 格。人物不能直立穿过该孔。其余取舍见[设备表](RELEASE-24.5.0.md)。
+
+Shells, windings, sample holders and wellheads define visible surfaces and player interaction. Field strength, detection efficiency, shielding and processing rates continue to use the existing simulation models.
+
 ### 24.4.1 · 设备上部的几何范围 / Upper equipment geometry
 
 对高度超过 1 格的 13 种设备，以上层方格与原模型盒体的交集作为上部选取和碰撞范围。上部只转发操作。库存、能量、辐射源与物理计算仍归下部主机。The upper cell uses the original body clipped to its own block. It introduces no second inventory, energy store, radiation source or simulation tick.

@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.4.1 · MIT · [WP-201](#wp-201)** · 241 JUnit tests · 251 GameTests · 499 items · 311 blocks · 5,824 bilingual keys · 176 optional recipes
+**24.5.0 · MIT · [WP-202](#wp-202)** · 242 JUnit tests · 251 GameTests · 499 items · 311 blocks · 5,824 bilingual keys · 176 optional recipes
+
+<a id="wp-202"></a>
+
+## WP-202 · 24.5.0 · 独立设备造型 / Equipment silhouettes
+
+[18 件设备与外形参考 / Model notes](docs/RELEASE-24.5.0.md) · 7 组共用造型拆为 18 种几何，沿用原拼装接口。修复高设备侧面越界采样。两台客户端在 24.4.1 测试存档副本逐台同框拍摄，47 种状态的碰撞和选取体积与绘制模型一致。
+
+Thirteen components and five tall stations now have distinct silhouettes. Tests check for duplicate volumes, intersecting parts, disconnected details and out-of-range vertical UVs.
 
 ### 21.0.0 历史快照 / Historical snapshot
 
