@@ -12,17 +12,37 @@ final class CoilJackets {
     private CoilJackets() {}
     static void draw(FusionDesign d,Vault v) {
         switch(d) {
-            case ITER -> tokamak(v,7,8.25,5.8,6.2,12);
-            case EAST -> tokamak(v,6,7.0,4.4,4.9,10);
-            case SPARC -> tokamak(v,4,4.75,3.7,3.45,8);
-            case JTEXT -> tokamak(v,5,5.8,3.3,3.5,10);
-            case ST -> tokamak(v,5,5.55,5.1,5.3,6);
+            case ITER -> {
+                cut(v,"dcase",0,0,7);
+                v.rim(CRYO,0,11,7);
+            }
+            case EAST -> {
+                cut(v,"shields",0,0,6);
+                for(int s:new int[]{-1,1})cut(v,"terminal",s*5,8,6);
+                v.rim(CRYO,0,8,6);
+            }
+            case SPARC -> cut(v,"clamp",0,0,4);
+            case JTEXT -> {
+                cut(v,"return",0,0,5);
+                v.ring(0,6,5,3.8,3.8);
+            }
+            case ST -> cut(v,"exhaust",0,0,5);
             case RFP -> {
-                for(int h:new int[]{1,3,5})v.ring(0,h,6,6,6);
-                v.rim(WINDING,0,4,6);
-                for(int x:new int[]{-5,5})v.bow(x,2,6,4,3,true,false);
+                for(int s:new int[]{-1,1}){
+                    cut(v,"terminal",s*4,4,6+3*s);
+                    for(int i=-2;i<=2;i++)v.set(6*s,2,6+i,WAXED_CUT_COPPER);
+                }
+                for(int h:new int[]{1,3})v.ring(0,h,6,5.8,5.8);
+                v.ring(0,4,6,4.35,4.35);
             }
             case W7X -> {
+                for(int k=0;k<5;k++){
+                    double a=2*PI*k/5;
+                    int x=px(5.9*cos(a)),z=7+px(5.9*sin(a));
+                    v.column(x,z,1,2,Vault.MAGNET);
+                    v.strut(x,2,z,3.5*cos(a),2,7+3.5*sin(a),WAXED_WEATHERED_COPPER);
+                    v.set(x,7,z,SEA_LANTERN);
+                }
                 // Opposed helical bands on the five-period non-planar winding.
                 for(int j=0;j<480;j++){
                     double a=PI*j/240;
@@ -51,6 +71,11 @@ final class CoilJackets {
                 v.rim(CRYO,0,3,7);
             }
             case NIF -> {
+                cut(v,"arm",-8,3,5);
+                for(int z:new int[]{3,7}){
+                    v.column(-8,z,1,2,Vault.STEEL);
+                    v.set(-7,4,z,BLUE_STAINED_GLASS);
+                }
                 for(int h:new int[]{2,5,8,10}){
                     double r=sqrt(38-(h-5)*(h-5));
                     v.ring(0,h,5,r,r);
@@ -63,6 +88,7 @@ final class CoilJackets {
                 v.bow(0,5,5,6.2,6.2,false,true);
             }
             case Z -> {
+                cut(v,"wirearray",0,2,6);
                 v.ring(0,3,6,6.55,6.55);
                 v.rim(FLANGE,0,5,6);
                 v.rim(CRYO,0,4,6);
@@ -73,6 +99,14 @@ final class CoilJackets {
                 }
             }
             case MIRROR -> {
+                for(int z:new int[]{2,12}){
+                    v.bow(0,3,z,1.28,1.28,false,true);
+                    v.bow(0,3,z,2.34,2.34,false,true);
+                }
+                for(int x=-2;x<=2;x++){
+                    v.set(x,5,-1,x==0?SEA_LANTERN:BLUE_CONCRETE);
+                    v.set(x,3,15,x==0?TINTED_GLASS:WAXED_CUT_COPPER);
+                }
                 for(int z:new int[]{0,2,5,9,12,14}){
                     double r=z<3||z>11?3.65:2.85;
                     v.bow(0,3,z,r,r,false,true);
@@ -81,6 +115,11 @@ final class CoilJackets {
                 v.rim(PORT,0,3,15);
             }
             case CRAFT -> {
+                for(int y:new int[]{2,4,6})v.ring(-4,y,5,2.25,2.25);
+                for(int i:new int[]{1,2}){
+                    v.ring(2,i,3,2.4,1.58);
+                    v.set(2,i,3,i==1?WAXED_CUT_COPPER:IRON_BLOCK);
+                }
                 v.bow(0,2,8,6,7,false,false);
                 v.bow(0,2,9,5.5,6,false,false);
                 v.rim(FLANGE,-4,6,5);
@@ -89,20 +128,8 @@ final class CoilJackets {
         }
     }
     private static int px(double n){return (int)round(n);}
-    private static void tokamak(Vault v,int center,double radius,double height,double h,int n){
-        v.ring(0,px(height),center,radius,radius);
-        v.ring(0,px(height+h),center,radius*.72,radius*.72);
-        v.ring(0,px(height+h)-1,center,radius*.84,radius*.84);
-        for(int coil=0;coil<n;coil++){
-            double a=(coil+.5)*PI*2/n;
-            for(int j=0;j<128;j++){
-                double angle=j*PI/64;
-                double r=radius*(.61+.43*max(-.88,cos(angle)));
-                int y=px(height+h*sin(angle));
-                v.set(px(r*cos(a)),y,center+px(r*sin(a)),j%32<3?SEA_LANTERN:
-                        n==6?WAXED_WEATHERED_COPPER:n==8?BLUE_TERRACOTTA:WAXED_CUT_COPPER);
-            }
-        }
-        v.rim(radius>6?CRYO:FLANGE,0,px(height+h),center);
+    private static void cut(Vault v,String name,int x,int y,int z){
+        com.nucleolab.machine.FieldMeshes.draw(name,v.forward(),(p,s)->
+                v.pen().put(x+p.getX(),y+p.getY(),z+p.getZ(),s));
     }
 }

@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.26.0 · MIT · [WP-223](#wp-223)** · 244 JUnit tests · 286 GameTests · 500 items · 312 blocks · 5,883 bilingual keys · 176 optional recipes
+**24.27.0 · MIT · [WP-224](#wp-224)** · 246 JUnit tests · 289 GameTests · 500 items · 312 blocks · 5,891 bilingual keys · 176 optional recipes
+
+<a id="wp-224"></a>
+
+## WP-224 · 24.27.0 · 聚变辅助系统 / Fusion support systems
+
+- `/nucleolab scale neutral_beam` 与完整聚变园末排提供 MITICA 和 ICRH 剖面。空手右键读数，潜行比较第二组工况，后置加热头支持隔离、定位与复位。
+- 区分五类课堂托卡马克外部结构，补充 KTX 接线、Z 负载、SPARC 抱架、W7-X 五段承座、GDT 端板、NIF 单束、CRAFT 绕制件及 SPI、偏滤器、FRC 支架。六站小园与十一座主机的完整园保留各自边界。
+- Added shared local isolators and independent readings for each visitor. Existing installations retain their original drawings. The classroom, core and extended halls are described in the [field guide](docs/RELEASE-24.27.0.md).
 
 <a id="wp-223"></a>
 

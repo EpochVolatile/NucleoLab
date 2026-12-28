@@ -185,7 +185,7 @@ final class Grand20Translations {
                 "31×11×17 《核理视界 20.0》终极核科学圣殿已建成！左翼 1:1 LEGEND-1000 ⁷⁶Ge 无中微子双 β 杜瓦、中区 1:1 1 MWe 深空核电推进氙离子舱与 27 态奖杯/巡检平板桶、右翼 1:1 ITER 20 K 碎裂弹丸破裂缓解炮，中心位于 %s，%s，%s！");
         pair("command.nucleolab.demo_legend_ge76_1to1", "Walkable 1:1 11×9×11 LEGEND-1000 / CDEX-1T ⁷⁶Ge 0νββ LAr Cryostat built at %s, %s, %s!", "1:1（11×9×11）LEGEND-1000 / CDEX-1T ⁷⁶Ge 无中微子双 β 液氩杜瓦已建于 %s，%s，%s！");
         pair("command.nucleolab.demo_nep_thruster_1to1", "Walkable 1:1 13×9×13 Deep-Space 1 MWe NEP Xenon Hall/Ion Thruster Bay built at %s, %s, %s!", "1:1（13×9×13）1 MWe 深空核电推进氙离子推力器舱已建于 %s，%s，%s！");
-        pair("command.nucleolab.demo_spi_mitigator_1to1", "Walkable 1:1 11×9×11 ITER 20 K Shattered-Pellet Disruption Mitigator (SPI) built at %s, %s, %s!", "1:1（11×9×11）ITER 20 K 碎裂弹丸破裂缓解炮 (SPI) 已建于 %s，%s，%s！");
+        pair("command.nucleolab.demo_spi_mitigator_1to1", "Classroom SPI at %s, %s, %s. Torus compressed, tubes and pellets enlarged. See /nucleolab scale spi_mitigator for the elevated rack.", "课堂碎丸注入器位于 %s，%s，%s。主环压缩，管道与弹丸放大。高架注入台见 /nucleolab scale spi_mitigator。");
     }
 
     private void ach(String id, String enTitle, String enDesc, String zhTitle, String zhDesc) {

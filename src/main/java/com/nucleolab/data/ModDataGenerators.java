@@ -2418,6 +2418,14 @@ public final class ModDataGenerators {
             pair("beam.nucleolab.scan13", "BL15 · High pressure · compact press", "BL15 · 高压中子衍射 · 多砧压力机");
             pair("beam.nucleolab.missing", "Check the missing or rotated section at %s, %s, %s.", "请检查坐标 %s、%s、%s 的缺件或朝向。");
             pair("beam.nucleolab.unloaded", "Section at %s, %s, %s is outside loaded chunks.", "坐标 %s、%s、%s 所在区块尚未加载。");
+            pair("command.nucleolab.neutral_beam", "Heating benches at %s, %s, %s. Use the injectors above the glazed tiles with an empty hand. The heads behind them are isolators.", "辅助加热展位已建于 %s，%s，%s。空手右键彩釉台上的注入器。后面的加热头可以隔离检修。");
+            pair("nucleolab.heat.unloaded", "Load the section at %s before testing.", "请先加载 %s 处的展台区块。");
+            pair("nucleolab.heat.isolated", "Heating head isolated at %s. Reset at the head.", "加热头已隔离，请到 %s 复位。");
+            pair("nucleolab.heat.missing", "Missing or misaligned component at %s.", "%s 处缺件或朝向有误。");
+            pair("nucleolab.heat.beam", "NBI • %s MV × 40 A = %s MW. At 50%% neutralization in this example, %s MW remains neutral and %s MW goes to the ion dump. ITER targets 16.5 MW per beam into plasma after losses. Crouch for 0.5 MV.", "中性束 • %s MV × 40 A = %s MW。教学示例取 50%% 中性化，得到中性束 %s MW，剩余离子收集器接收 %s MW。ITER 设计目标为计入损耗后每束入等离子体 16.5 MW。潜行试用 0.5 MV。");
+            pair("nucleolab.heat.visit.laser_icf_nif", "NIF • The campus shows the target area. Preview the separate twin laser bays with %s", "NIF · 园内保留靶室。点击预览另址建造的双激光厅占地 %s");
+            pair("nucleolab.heat.visit.craft_platform", "CRAFT • The campus shows test stations. Preview the separate winding and transfer shop with %s", "CRAFT · 园内保留试验台。点击预览另址建造的绕制与转运车间占地 %s");
+            pair("nucleolab.heat.rf", "ICRH • Fully stripped helium-3 at %s T resonates at %s MHz. The antenna has four columns of six straps. ITER band 40–55 MHz. Crouch for 4.2 T.", "离子回旋 • 在 %s T 下，氦-3 裸核的回旋基频为 %s MHz。天线有 4 列，每列 6 条辐射带。ITER 工作频带为 40–55 MHz。潜行试用 4.2 T。");
             pair("beam.nucleolab.flash", "Measure resonance", "测量共振波长");
             pair("beam.nucleolab.aligned", "Orbit OK", "轨道对准");
             pair("beam.nucleolab.steer", "Realign", "重新对准");

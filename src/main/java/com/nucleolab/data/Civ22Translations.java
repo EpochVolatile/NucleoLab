@@ -274,7 +274,7 @@ final class Civ22Translations {
                 "Walkable 31×11×17 Nuclear Civilization & Extreme Frontier Pavilion built! Explore 1:1 Heavy-Water (D₂O) Girdler-Sulfide Tower (left), 1:1 Aneutronic D–³He/p–¹¹B FRC Direct Converter + 33-Mode Trophy & WHO Water Tester Barrel (center), and 1:1 Nuclear Desalination & City CHP Plant (right) at %s, %s, %s.",
                 "31×11×17 核文明与极境前沿馆已建成！左翼 1:1 重水 (D₂O) 格德勒-硫化物分离塔、中区 1:1 无中子 FRC 直接发电装置与 33 态奖杯/饮水氚检仪桶、右翼 1:1 核能海水淡化与零碳城市供热联产中心，中心位于 %s，%s，%s！");
         pair("command.nucleolab.demo_heavy_water_1to1", "Walkable 7×7×5 Heavy-Water (D₂O) Girdler-Sulfide Isotope Separation Tower built at %s, %s, %s!", "塔身 7×7×5 的重水 (D₂O) 格德勒-硫化物双温分离塔已建于 %s，%s，%s！");
-        pair("command.nucleolab.demo_aneutronic_frc_1to1", "Walkable 1:1 11×9×11 Aneutronic D–³He / p–¹¹B FRC Direct Converter built at %s, %s, %s!", "1:1（11×9×11）无中子 D–³He / p–¹¹B 场反位形 (FRC) 直接发电装置已建于 %s，%s，%s！");
+        pair("command.nucleolab.demo_aneutronic_frc_1to1", "Classroom FRC at %s, %s, %s. Formation sections shortened. Energy conversion is illustrative. See /nucleolab scale aneutronic_frc.", "课堂场反位形装置位于 %s，%s，%s。两侧形成段缩短，直接发电为教学假设。长轴剖面见 /nucleolab scale aneutronic_frc。");
         pair("command.nucleolab.demo_nuclear_desal_1to1", "Walkable 1:1 11×9×11 Nuclear Desalination & Zero-Carbon City CHP Plant built at %s, %s, %s!", "1:1（11×9×11）核能海水淡化与零碳城市供热联产中心已建于 %s，%s，%s！");
     }
 

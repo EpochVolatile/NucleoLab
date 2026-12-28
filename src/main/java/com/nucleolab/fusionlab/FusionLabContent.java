@@ -37,7 +37,7 @@ public final class FusionLabContent {
     public static final DeferredBlock<Block> TUNGSTEN_DIVERTOR = block("tungsten_divertor_block",
             () -> com.nucleolab.machine.EquipmentBlock.part("tungsten_divertor_block", Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(4.5f, 12.0f)));
     public static final DeferredBlock<Block> NBI_INJECTOR = block("nbi_heating_injector",
-            () -> com.nucleolab.machine.EquipmentBlock.part("nbi_heating_injector", Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(4.5f, 12.0f)));
+            () -> new HeatingBench(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(4.5f, 12.0f)));
     public static final DeferredBlock<Block> CRYO_PLANT = block("cryo_plant_unit",
             () -> com.nucleolab.machine.EquipmentBlock.part("cryo_plant_unit", Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(4.5f, 12.0f)));
 

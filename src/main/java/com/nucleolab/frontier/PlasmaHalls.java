@@ -51,6 +51,11 @@ final class PlasmaHalls extends FacilityLayout {
         blocks.putIfAbsent(new BlockPos(x,y,z),b.defaultBlockState());
     }
 
+    // Secondary structure stays outside the pre-existing inspection list.
+    private void support(String id,int x,int y,int z) {
+        FieldMeshes.draw(id,Direction.SOUTH,(p,s)->blocks.putIfAbsent(p.offset(x,y,z),s));
+    }
+
     private void mitigation() {
         apron(-19,19,40,BLUE_TERRACOTTA);
         desk(Grand20Content.DISRUPTION_SPI_CONSOLE.get());
@@ -69,6 +74,17 @@ final class PlasmaHalls extends FacilityLayout {
             }
         }
         put(1,13,6,WAXED_COPPER_BULB);
+        for(int z:new int[]{6,9}){
+            for(int x:new int[]{0,2})support("saddle",x,10,z+1);
+            for(int y=1;y<13;y++){
+                int offset=(int)Math.round(2*(1-Math.abs(y%6-3)/3.0));
+                trim(2+offset,y,z,offset==2?YELLOW_CONCRETE:BLUE_CONCRETE);
+                trim(5,y,z,y%4==0?WAXED_CUT_COPPER:IRON_BLOCK);
+            }
+            for(int x=2;x<=5;x++)trim(x,13,z,WAXED_CUT_COPPER);
+            for(int x=3;x<=5;x++)trim(x,1,z,POLISHED_DEEPSLATE);
+        }
+        for(int z=6;z<=10;z++)trim(5,12,z,SEA_LANTERN);
         // The staircase rises away from the console, leaving the middle aisle clear.
         for(int i=0;i<14;i++)for(int z=3;z<=4;z++) {
             int x=-17+i;
@@ -102,6 +118,12 @@ final class PlasmaHalls extends FacilityLayout {
                 put(x+j,1,10,EngFrontierContent.TUNGSTEN_MONOBLOCK_TILE.get());
             }
             mesh("cassette",x,2,9);
+            support("returnplate",x,2,10);
+            for(int side:SIDES){
+                trim(x+side,1,11,IRON_BLOCK);
+                trim(x+side,2,11,WAXED_OXIDIZED_COPPER);
+                trim(x+side,2,12,WAXED_CUT_COPPER);
+            }
             put(x,1,8,POLISHED_DEEPSLATE);
             put(x,2,8,WAXED_EXPOSED_COPPER_BULB);
             box(x,1,11,1,1,2,WAXED_OXIDIZED_COPPER);
@@ -140,6 +162,15 @@ final class PlasmaHalls extends FacilityLayout {
             }
         }
         put(-13,3,10,WAXED_COPPER_BULB);
+        for(int s:SIDES){
+            support("mirrorcap",14*s,3,10);
+            for(int z:new int[]{9,11})for(int y=1;y<=2;y++)trim(14*s,y,z,IRON_BLOCK);
+            for(int x:new int[]{5,8}){
+                support("saddle",x*s,1,10);
+                for(int z=8;z<=12;z++)trim(x*s,1,z,POLISHED_DEEPSLATE);
+                for(int z:new int[]{9,11})trim(x*s,2,z,WAXED_CUT_COPPER);
+            }
+        }
         // Separate cable trays from the walk-in cut on the near side.
         for(int x=-14;x<=14;x++) {
             for(int y=1;y<=4;y++)

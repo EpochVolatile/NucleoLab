@@ -58,6 +58,8 @@ class ArchitectureGuardTest {
         Path root = GENERATED.resolve("models");
         var models = files(root, ".json");
         assertFalse(models.isEmpty(), "runData must generate models");
+        // Thousands of models reuse the same PNG. Decode each path once per test.
+        var decoded = new java.util.HashMap<Path, java.awt.image.BufferedImage>();
         int references = 0;
         for (Path path : models) {
             var model = read(path);
@@ -75,7 +77,11 @@ class ArchitectureGuardTest {
                 Path png = TEXTURES.resolve(texture.substring("nucleolab:".length()) + ".png");
                 assertTrue(Files.isRegularFile(png), () -> path + " references missing " + png);
                 assertTrue(Files.size(png) > 32, png.toString());
-                var image = ImageIO.read(png.toFile());
+                var image = decoded.get(png);
+                if (image == null) {
+                    image = ImageIO.read(png.toFile());
+                    decoded.put(png, image);
+                }
                 assertNotNull(image, png.toString());
                 assertEquals(16, image.getWidth(), png.toString());
                 assertEquals(16, image.getHeight(), png.toString());

@@ -40,7 +40,8 @@ public final class ClassroomLayout {
 
     public static boolean separate(MonumentalKind k){
         return switch(k){
-            case MEDICAL_CYCLOTRON_1TO1,LIGO_KILONOVA_1TO1,
+            case SPI_MITIGATOR_1TO1,ANEUTRONIC_FRC_1TO1,DIVERTOR_TESTBED_1TO1,
+                    MEDICAL_CYCLOTRON_1TO1,LIGO_KILONOVA_1TO1,
                     MMRTG_CHAMBER_1TO1,NEP_THRUSTER_BAY_1TO1,HEAVY_WATER_TOWER_1TO1,NUCLEAR_DESALINATION_1TO1 -> true;
             default -> false;
         };
@@ -265,6 +266,11 @@ public final class ClassroomLayout {
             }
             case DIVERTOR_TESTBED_1TO1 -> {
                 for(int d:new int[]{-2,0,2})mesh("cassette",0,1,d);
+                if(separate){
+                    mesh("returnplate",0,1,-1);
+                    mesh("returnplate",0,1,1);
+                    mesh("returnplate",0,2,3);
+                }
                 jambs(3,0,4,shell);
                 span(3,5,0,main);
                 span(3,1,3,main);
@@ -290,7 +296,10 @@ public final class ClassroomLayout {
                 mesh("ctorus",-1,1,0);
                 mesh("cgun",2,1,0);
                 leg(3,0,3,main);
-                for(int d=-1;d<=1;d++)leg(4,d,3,main);
+                for(int d=-1;d<=1;d++){
+                    if(separate&&d!=0)mesh("saddle",4,1,d);
+                    else leg(4,d,3,main);
+                }
                 for(int y=1;y<=3;y++)span(2,y,3,shell);
                 span(2,4,3,main);
             }
@@ -342,7 +351,10 @@ public final class ClassroomLayout {
             }
             case ANEUTRONIC_FRC_1TO1 -> {
                 mesh("cfrc",0,1,0);
-                for(int d:new int[]{-1,0,1})jambs(4,d,3,main);
+                if(separate){
+                    for(int side:new int[]{-4,4})mesh("mirrorcap",side,1,0);
+                    jambs(4,2,3,main);
+                }else for(int d:new int[]{-1,0,1})jambs(4,d,3,main);
                 for(int y=1;y<=2;y++)span(3,y,2,shell);
             }
             case NUCLEAR_DESALINATION_1TO1 -> {

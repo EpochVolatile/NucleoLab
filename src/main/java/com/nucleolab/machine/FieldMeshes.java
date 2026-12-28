@@ -258,6 +258,20 @@ public final class FieldMeshes {
         raster(out,"onion",2,2,0,4,BeamExhibits::barrel);
         raster(out,"ruler",1,0,0,6,BeamExhibits::ruler);
         raster(out,"kickcross",1,1,0,3,(x,y,z)->BeamExhibits.kicker(z,y,x*1.75));
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"mitica",2,7,0,5,HeatingSections::vessel);
+        raster(out,"icarray",1,2,0,5,HeatingSections::antenna);
+        raster(out,"dcase",4,9,1,13,CoilSections::iter);
+        raster(out,"shields",4,7,1,10,CoilSections::east);
+        raster(out,"clamp",4,5,1,8,CoilSections::sparc);
+        raster(out,"return",4,6,1,8,CoilSections::yoke);
+        raster(out,"exhaust",4,6,1,11,CoilSections::sphere);
+        raster(out,"wirearray",1,1,0,4,CoilSections::load);
+        raster(out,"terminal",1,1,0,2,CoilSections::terminal);
+        raster(out,"arm",2,2,0,2,CoilSections::bundle);
+        raster(out,"returnplate",1,2,0,3,CoilSections::returnPlate);
+        raster(out,"saddle",1,0,0,3,CoilSections::jack);
+        raster(out,"mirrorcap",1,1,0,3,CoilSections::endCap);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

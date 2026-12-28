@@ -129,6 +129,8 @@ public final class ScaleSites {
         var root = literal("scale").requires(s -> s.hasPermission(2));
         root.then(literal("nuclear_apps").executes(c->DemoStructures.applicationsHall(c.getSource(),false))
                 .then(literal("size").executes(c->DemoStructures.applicationsHall(c.getSource(),true))));
+        root.then(literal("neutral_beam").executes(c->HeatingGallery.place(c.getSource(),false))
+                .then(literal("size").executes(c->HeatingGallery.place(c.getSource(),true))));
         root.then(literal("pool_reactor").executes(c->PoolHall.place(c.getSource(),false))
                 .then(literal("size").executes(c->PoolHall.place(c.getSource(),true))));
         for(String line:new String[]{"heps_ring","lhaaso","hiaf","flash"})

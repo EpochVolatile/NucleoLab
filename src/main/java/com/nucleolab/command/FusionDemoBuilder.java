@@ -143,30 +143,36 @@ final class FusionDemoBuilder {
     }
 
     void station(FusionInstallation site, Direction side) {
-        station(site,side,true,false);
+        station(site,side,true);
     }
 
     void station(FusionInstallation site,Direction side,boolean park){
-        station(site,side,park,true);
-    }
-
-    private void station(FusionInstallation site,Direction side,boolean park,boolean dressed) {
         for (var part : site.parts()) blocks.put(part.pos(), part.state());
-        if(dressed)CoilJackets.draw(site.design,new com.nucleolab.machine.Vault(site.front.getOpposite(),(x,y,z,state)->{
+        // Labels include the actual jacket in this bay. Larger teaching models
+        // can extend further in standalone mode than in the two compact rows.
+        var b=bounds(site.design,false);
+        CoilJackets.draw(site.design,new com.nucleolab.machine.Vault(site.front.getOpposite(),(x,y,z,state)->{
             if(y<1||z< -1||z<1&&y<4)return;
             var pos=site.at(x,y,z);
             if(park){
                 var delta=pos.subtract(origin);
                 int a=delta.get(forward.getAxis())*forward.getAxisDirection().getStep();
                 int u=Math.abs(delta.get(right.getAxis()));
-                if(a<2||a>43||u<5||u>17)return;
+                if(a<2||a>43||u<5||u>17||y>10)return;
+                // Keep the decorative jackets within their own gallery bay.
+                int bay=site.controller.subtract(origin).get(forward.getAxis())*forward.getAxisDirection().getStep();
+                if((a<15?0:a<29?1:2)!=(bay<15?0:bay<29?1:2))return;
             }
-            blocks.putIfAbsent(pos,state);
+            if(blocks.putIfAbsent(pos,state)==null){
+                b[0]=Math.min(b[0],x);
+                b[1]=Math.max(b[1],x);
+                b[2]=Math.max(b[2],z);
+                b[3]=Math.max(b[3],y);
+            }
         }));
         blocks.put(site.controller, FusionInstallation.control(site.design).defaultBlockState()
                 .setValue(HORIZONTAL_FACING, site.front));
         blocks.put(site.at(0,0,-1), PowerContent.BUFFER.get().defaultBlockState());
-        var b = bounds(site.design,dressed);
         plaque(site.controller.relative(site.front,2).relative(side,2),site.front,
                 site.design.label,site.design.zh,(b[1]-b[0]+1)+"×"+(b[2]+3)+"×"+(b[3]+1));
         stations.add(site);
@@ -222,6 +228,18 @@ final class FusionDemoBuilder {
         for (var station : stations) start(station);
         source.sendSuccess(() -> Component.translatable("command.nucleolab." + id,
                 marker.getX(), marker.getY(), marker.getZ()), false);
+        if(id.equals("fusion_park")||id.equals("laser_icf_nif")||id.equals("craft_platform")){
+            for(var d:new FusionDesign[]{FusionDesign.NIF,FusionDesign.CRAFT}){
+                if(!id.equals("fusion_park")&&!id.equals(d.id))continue;
+                var command="/nucleolab scale "+d.id+" size";
+                var link=Component.literal(command).withStyle(style->style
+                        .withColor(net.minecraft.ChatFormatting.AQUA)
+                        .withUnderlined(true)
+                        .withClickEvent(new net.minecraft.network.chat.ClickEvent(
+                                net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND,command)));
+                source.sendSuccess(()->Component.translatable("nucleolab.heat.visit."+d.id,link),false);
+            }
+        }
         return 1;
     }
 

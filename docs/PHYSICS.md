@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 24.27.0 · 加热与隔离 / Auxiliary heating
+
+单电荷负离子束的理想功率 P = |UI|。电压用 MV、电流用 A 时，结果为 MW。教学对照固定 40 A、50% 中性化，1.0 与 0.5 MV 对应中性束 20 和 10 MW。其余离子功率记入收集器。此模型忽略束流散射、再电离和传输损耗。[RFX 试验线](https://www.igi.cnr.it/en/research/negative-ion-neutral-beam-injection/mitica/)和 [ITER 加热系统](https://www.iter.org/machine/supporting-systems/external-heating-systems)给出的每束 16.5 MW 是等离子体入口的设计目标。
+
+The cold bare helium-3 gyrofrequency is f = 2eB/(2πm). The [NIST helion mass](https://physics.nist.gov/cgi-bin/cuu/Value?mh) is 5.0064127862 × 10⁻²⁷ kg. The 5.3 T and 4.2 T examples lie in the 40–55 MHz band. They illustrate resonance only. No coupled power, heating efficiency or real control limits are inferred. [Exhibit references and scale notes](RELEASE-24.27.0.md).
+
 ### 24.26.0 · 波荡器共振与束线 / Undulator resonance and beamlines
 
 历史版 FLASH1 的轴上基频满足 λ = λᵤ (1 + K²/2) / (2γ²)。取 λᵤ = 27.3 mm、K = 1.23、γ = E / (0.51099895 MeV)，E 表示电子总能量。光子能量为 1239.84198433 eV·nm 除以波长。1000 MeV 对应 6.26049 nm、198.04 eV。界面把公式预览与硬件检查后的读数分开。没有计算高增益放大、激光功率或放疗剂量。

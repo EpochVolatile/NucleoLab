@@ -64,6 +64,7 @@ final class FusionHall {
         new FusionHall(b,SPARC,-48,row+94);
         new FusionHall(b,JTEXT,-14,row+94);
         new FusionHall(b,RFP,20,row+94);
+        HeatingGallery.draw(b,50,row+94);
         for(int z=2;z<=row+94;z++)for(int x=-2;x<=2;x++)
             b.put(x,-1,z,Math.abs(x)==2?TRIM:POLISHED_ANDESITE);
         for(int z:new int[]{row,row+56,row+94})for(int x=-62;x<=62;x++)for(int i=2;i<=5;i++)
@@ -116,6 +117,11 @@ final class FusionHall {
         return new Vault(builder.forward,(x,y,z,s)->set(x,y,z,s));
     }
 
+    private void detail(String key,int x,int y,int z){
+        com.nucleolab.machine.FieldMeshes.draw(key,builder.forward,
+                (p,s)->set(x+p.getX(),y+p.getY(),z+p.getZ(),s));
+    }
+
     private void highFieldHall(){
         var v=frame();
         // Blue structural ribs and a rear maintenance mezzanine leave the low front open.
@@ -141,7 +147,19 @@ final class FusionHall {
             else if(x==-4)continue;
             else set(x,x+3,z,SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,builder.right));
         }
-        v.ring(0,-1,0,4.15,4.15);
+        // Split support cradle. The front pair straddles the open cut.
+        for(int s:SIDES){
+            for(int z:new int[]{-2,2}){
+                v.column(s*4,z,0,6,Vault.STEEL);
+                v.strut(s*4,6,z,s*3,8,z,BLUE_CONCRETE);
+                v.strut(s*4,2,z,s*3,0,z,IRON_BLOCK);
+                set(s*4,4,z,WAXED_CUT_COPPER);
+                set(s*4,5,z,LIGHT_GRAY_CONCRETE);
+            }
+            for(int z=-2;z<=2;z++)set(s*3,8,z,BLUE_CONCRETE);
+        }
+        v.ring(0,8,0,3.54,3.54);
+        v.ring(0,0,0,4.15,4.15);
     }
 
     private void pinchLab(){
@@ -164,6 +182,16 @@ final class FusionHall {
         v.bow(0,5,5,7,2,false,false);
         v.bow(0,5,-4,7,2,false,false);
         for(int s:SIDES)for(int z=-4;z<=5;z++)set(5*s,6,z,TRIM);
+        // Insulated bus terminals and clamping straps on the return side.
+        for(int s:SIDES){
+            for(int x=2;x<=6;x++)set(s*x,0,2,POLISHED_DEEPSLATE);
+            detail("terminal",4*s,1,2);
+            set(s*6,2,2,WAXED_CUT_COPPER);
+            for(int z:new int[]{-1,1}){
+                v.column(s*3,z,0,3,Vault.MAGNET);
+                set(s*2,3,z,TRIM);
+            }
+        }
     }
 
     private void stellaratorHall(){
@@ -211,6 +239,13 @@ final class FusionHall {
         for(int z:new int[]{-6,6})v.bow(0,19,z,10,3,false,false);
         v.ring(0,18,0,6,6);
         for(int y=0;y<11;y++)set(0,y,0,y>6?IRON_BARS:POLISHED_DEEPSLATE);
+        // Opposed colour-separated paths approach the target from above and below.
+        for(int s:SIDES){
+            detail("arm",s*8,12,-1);
+            for(int z:new int[]{-3,1})v.column(s*8,z,10,11,Vault.STEEL);
+            v.strut(s*8,13,-3,s*4,15,-2,LIGHT_BLUE_STAINED_GLASS);
+            v.strut(s*8,12,1,s*4,7,2,PURPLE_STAINED_GLASS);
+        }
     }
 
     private void iterPit(){
@@ -229,6 +264,24 @@ final class FusionHall {
                 set(s*x,14,0,BLUE_CONCRETE);
                 set(s*x,15,0,TRIM);
             }
+        }
+        // Stepped buttresses and three penetration frames flank the open sector.
+        for(int s:SIDES){
+            for(int z:new int[]{-6,6}){
+                v.strut(s*16,0,z,s*13,4,z,POLISHED_DEEPSLATE);
+                v.strut(s*16,1,z,s*13,5,z,TRIM);
+            }
+            for(int h:new int[]{8,14,20}){
+                for(int x=8;x<=12;x++){
+                    set(s*x,h,-11,TRIM);
+                    set(s*x,h+3,-11,IRON_BLOCK);
+                }
+                for(int i=1;i<3;i++){
+                    set(s*8,h+i,-11,IRON_BLOCK);
+                    set(s*12,h+i,-11,BLUE_CONCRETE);
+                }
+            }
+            for(int y=1;y<=25;y++)set(s*11,y,-12,y%6==2?SEA_LANTERN:POLISHED_DEEPSLATE);
         }
         v.ring(0,29,0,13.75,13.75);
         for(int z=-14;z<=-7;z++)for(int x=-3;x<=3;x++)
@@ -334,7 +387,15 @@ final class FusionHall {
         for(int s:SIDES)for(int i=0;i<7;i++)for(int x=19;x<=21;x++)
             set(s*x,i,-9+i,SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,builder.forward));
         v.ring(0,6,0,3,3);
-        for(int z=-2;z<=0;z++)for(int x=-2;x<=2;x++)
+        // A greatly enlarged wire array above the far lip leaves the bridge clear.
+        for(int x=-2;x<=2;x++)for(int z=1;z<=3;z++)set(x,6,z,TRIM);
+        detail("wirearray",0,7,2);
+        for(int s:SIDES){
+            for(int i=1;i<4;i++)set(s*i,7,-2,IRON_BARS);
+            v.strut(3*s,6,1,s,7,2,IRON_BLOCK);
+        }
+        // The ring crosses the walking lane at x = ±3.
+        for(int z=-2;z<=0;z++)for(int x=-3;x<=3;x++)
             set(x,6,z,x==0&&z==0?SEA_LANTERN:LIGHT_BLUE_STAINED_GLASS);
     }
 
@@ -360,6 +421,11 @@ final class FusionHall {
         v.strut(5,7,-1,5,4,1,IRON_BLOCK);
         v.strut(5,4,1,6,3,1,POLISHED_DEEPSLATE);
         for(int z:new int[]{-4,4})v.bow(-7,0,z,4,11,false,false);
+        for(int z:new int[]{-3,3}){
+            v.strut(3,0,z,6,6,z,IRON_BLOCK);
+            v.strut(10,0,z,8,6,z,TRIM);
+        }
+        for(int i=1;i<4;i++)v.ring(-7,9+i,0,3.8-.62*i,3.8-.62*i);
     }
 
     private void gallery(int r,int floor) {
