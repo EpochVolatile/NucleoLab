@@ -139,9 +139,14 @@ public final class ScaleSites {
             if (name.equals("ligo_kilonova")) entry.then(InterferometerArms.command());
             root.then(entry);
         }
-        for (var d:com.nucleolab.fusionlab.FusionDesign.values()) root.then(literal(d.id)
-                .executes(ctx -> FusionHall.single(ctx.getSource(),d,false))
-                .then(literal("size").executes(ctx -> FusionHall.single(ctx.getSource(),d,true))));
+        for (var d:com.nucleolab.fusionlab.FusionDesign.values()) {
+            var site=literal(d.id).executes(ctx -> FusionHall.single(ctx.getSource(),d,false))
+                    .then(literal("size").executes(ctx -> FusionHall.single(ctx.getSource(),d,true)));
+            if(FusionWorkshops.plot(d)!=null)site.then(literal("core")
+                    .executes(ctx -> FusionHall.single(ctx.getSource(),d,false,null))
+                    .then(literal("size").executes(ctx -> FusionHall.single(ctx.getSource(),d,true,null))));
+            root.then(site);
+        }
         for (var type:VesselGallery.Exhibit.values()) root.then(literal(type.id)
                 .executes(ctx -> PlantDemoBuilder.gallery(ctx.getSource(), type, false))
                 .then(literal("upgrade").executes(ctx -> PlantDemoBuilder.upgrade(ctx.getSource(),type)))

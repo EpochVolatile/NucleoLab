@@ -1058,3 +1058,9 @@ Equipment cross sections are visual references. Only the installed plant contrib
 The compact displays use one block per metre where space permits. Tiny samples and electrodes are enlarged. Plant shells, towers and long vacuum vessels are condensed. Beam paths and pulses illustrate positions and timing qualitatively. Display geometry does not change the simulation parameters or the saved reactor state. The same section voxels define the model and both interaction shapes.
 
 尺寸以指定实物部件为准。示意色带、动画和剖面尺寸不参与物理量计算。七座机组沿用原有工作部件和回路。[逐项参照与比例说明](RELEASE-24.17.0.md)
+
+## WP-215 · NIF and CRAFT / 激光大厅与磁体转运场
+
+Each NIF bay has two clusters of six bundles. Each bundle contains eight optical channels, two across and four high. The 48 original chamber ports represent four beams each. Beam paths and the CRAFT winding line and carrier are static teaching sections. No new energy or load calculation is inferred from their geometry.
+
+NIF 两厅共 192 个光路截面，原靶室联锁仍检查 48 组入口。CRAFT 的测试容器、真空室样段和卧式线圈盒是不同部件。新转运工装不参与原有三工位的资格判定。见[原型尺寸与取舍](RELEASE-24.18.0.md)。

@@ -26,16 +26,24 @@ final class FusionHall {
     private static final int[] SIDES={-1,1};
 
     static int single(CommandSourceStack source, FusionDesign design,boolean preview) throws CommandSyntaxException {
+        return single(source,design,preview,FusionWorkshops.plot(design));
+    }
+
+    static int single(CommandSourceStack source, FusionDesign design,boolean preview,
+                      FusionWorkshops.Plot expansion) throws CommandSyntaxException {
         var b=new FusionDemoBuilder(source);
         var e=FusionEnvelope.of(design);
-        int top=design==NIF?23:e.top();
+        var bounds=expansion!=null?expansion:new FusionWorkshops.Plot(
+                e.half(),e.half(),design==NIF?23:e.top(),e.end()+5);
         if(preview){
-            source.sendSuccess(()->Component.translatable("nucleolab.scale.size",design.id,e.half(),
-                    e.half(),top+1,e.end()+5,0),false);
+            source.sendSuccess(()->Component.translatable("nucleolab.scale.size",design.id,bounds.left(),
+                    bounds.right(),bounds.top()+1,bounds.end(),0),false);
             return 1;
         }
         new FusionHall(b,design,0,5);
-        return b.finish(design.id,b.at(0,1,5),b.at(-3,1,3),e.half(),e.end()+5,top);
+        if(expansion!=null)new FusionWorkshops(b,design);
+        return b.finish(design.id,b.at(0,1,5),b.at(-3,1,3),
+                bounds.left(),bounds.right(),bounds.end(),bounds.top());
     }
 
     static int rear(){

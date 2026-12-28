@@ -136,6 +136,14 @@ public final class FieldMeshes {
         raster(out,"cfrc",2,3,0,4,(x,y,z)->ClassroomSections.vessel(x,y,z,false));
         raster(out,"cneck",1,0,0,2,ClassroomSections::neck);
         raster(out,"criser",2,0,0,4,ClassroomSections::riser);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"duct",1,0,0,2,(x,y,z)->WorkshopSections.bundle(x,y,z,0));
+        raster(out,"lensbank",1,0,0,2,(x,y,z)->WorkshopSections.bundle(x,y,z,1));
+        raster(out,"slabs",1,0,0,2,(x,y,z)->WorkshopSections.bundle(x,y,z,2));
+        raster(out,"tfcase",2,10,0,4,WorkshopSections::winding);
+        raster(out,"supplyreel",2,2,0,5,WorkshopSections::reel);
+        raster(out,"straightener",1,1,0,3,WorkshopSections::rollers);
+        raster(out,"bogie",1,1,0,1,WorkshopSections::bogie);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.17.0 · MIT · [WP-214](#wp-214)** · 242 JUnit tests · 272 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.18.0 · MIT · [WP-215](#wp-215)** · 242 JUnit tests · 273 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-215"></a>
+
+## WP-215 · 24.18.0 · 激光大厅与环向场磁体装配 / Laser bays and magnet handling
+
+- 独立 NIF 加两座 122 格激光大厅和转向区。CRAFT 增设拱顶试验厅、56 格绕线车间、水平转运台和打开直边的 D 形磁体。详见[尺寸来源及参观路线](docs/RELEASE-24.18.0.md)。
+- 保留原主机、控制台坐标和园区布局。两处独立场地均增加 core 与 core size，回归覆盖四向预留、束组、线圈、检修通道及旧场地。
+- Two laser bays and a magnet assembly floor extend the standalone exhibits. Add core to build the previous machine-only view. The original interlocks and saved sections stay in place.
 
 <a id="wp-214"></a>
 

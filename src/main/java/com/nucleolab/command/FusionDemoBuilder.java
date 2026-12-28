@@ -180,9 +180,13 @@ final class FusionDemoBuilder {
     }
 
     int finish(String id, BlockPos marker, BlockPos barrel, int half, int end, int top) {
+        return finish(id,marker,barrel,half,half,end,top);
+    }
+
+    int finish(String id, BlockPos marker, BlockPos barrel, int left, int right, int end, int top) {
         if (barrel.getY()>origin.getY()) blocks.put(barrel.below(), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
         blocks.put(barrel, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
-        var hit = ScaleSites.obstruction(player, at(-half,0,2), at(half,top,end));
+        var hit = ScaleSites.obstruction(player, at(-left,0,2), at(right,top,end));
         if (hit != null) return blocked(hit);
         // Include foundations and overhangs in the preflight. Keep continuous solid ground.
         for (var it = blocks.keySet().iterator(); it.hasNext();) {
