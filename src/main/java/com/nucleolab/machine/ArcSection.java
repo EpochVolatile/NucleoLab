@@ -206,6 +206,16 @@ public sealed class ArcSection extends Block {
                 BlockPos pos,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,
                 net.minecraft.world.phys.BlockHitResult hit) {
             String id=profile(state);
+            if(id.startsWith("field_panel")){
+                if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer p){
+                    int unit=id.charAt("field_panel".length())-'0';
+                    var desk=FieldMeshes.panelDesk(level,pos,state.getValue(FACE),unit);
+                    if(desk!=null&&!p.isSpectator()&&level.mayInteract(p,desk)
+                            &&p.distanceToSqr(desk.getCenter())<=64&&level.getBlockEntity(desk) instanceof LabMachine machine)
+                        p.openMenu(machine,desk);
+                }
+                return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
             if(id.startsWith("field_mass_")){
                 if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer p){
                     var desk=FieldMeshes.massDesk(level,pos,state.getValue(FACE));

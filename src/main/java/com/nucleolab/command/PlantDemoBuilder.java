@@ -494,10 +494,6 @@ final class PlantDemoBuilder {
             default -> throw new IllegalArgumentException();
         };
         int bay=axis-6;
-        for(int x=-4;x<=axis+1;x++)for(int z=11;z<=18;z++){
-            if(x<bay-4 && z>13)continue;
-            v.set(x,0,z,z==11||z==18||x==bay-4?finish.band():z==13&&x%4==0?Blocks.SEA_LANTERN:Blocks.SMOOTH_STONE);
-        }
         FieldMeshes.draw(part,forward,(p,state)->{
             var pos=local(bay+p.getX(),1+p.getY(),15+p.getZ());
             if(blocks.putIfAbsent(pos,state)!=null)throw new IllegalStateException(type+" bench "+p);
@@ -567,12 +563,13 @@ final class PlantDemoBuilder {
             }
             default -> throw new IllegalArgumentException();
         }
-        // Stepped turbine casing hoops, with room to reach the inlet and buffer.
-        for(int n=1;n<15;n+=3){
-            v.bow(axis+n,3,7,3.2,n<5?3:4,true,false);
-            for(int z:new int[]{4,10})v.column(axis+n,z,0,3,finish);
-        }
-        v.strut(axis+1,7,7,axis+13,7,7,finish.band());
+    }
+
+    private void architecture(Exhibit type){
+        PlantArchitecture.demo(type,forward,(x,y,z,state)->{
+            var p=local(x,y,z);
+            if(!reservedAir.contains(p))blocks.putIfAbsent(p,state);
+        });
     }
 
     private int buildPwr() {
@@ -599,6 +596,7 @@ final class PlantDemoBuilder {
         signAt(sign1);
         signAt(sign2);
         teachingIsland(Exhibit.PWR);
+        architecture(Exhibit.PWR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("PWR · 15.5 MPa"), Component.literal("压水堆 · 双回路"));
@@ -626,6 +624,7 @@ final class PlantDemoBuilder {
         signAt(sign1);
         signAt(sign2);
         teachingIsland(Exhibit.BWR);
+        architecture(Exhibit.BWR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("BWR · 7.0 MPa"), Component.literal("沸水堆 · 直接循环"));
@@ -658,6 +657,7 @@ final class PlantDemoBuilder {
         signAt(sign2);
         headRing(7,16,10,5,Blocks.WAXED_CUT_COPPER);
         headRing(7,17,5,2,Blocks.POLISHED_ANDESITE);
+        architecture(Exhibit.MSR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("7x4x7 Drain Hall"), Component.literal("地下应急排盐池"));
@@ -692,6 +692,7 @@ final class PlantDemoBuilder {
         headRing(7,11,13,8,Blocks.POLISHED_DEEPSLATE);
         headRing(7,12,10,5,Blocks.IRON_BLOCK);
         headRing(7,13,5,0,Blocks.POLISHED_ANDESITE);
+        architecture(Exhibit.SFR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("SFR · Fast BR>1"), Component.literal("钠冷快堆 · 增殖钚"));
@@ -724,6 +725,7 @@ final class PlantDemoBuilder {
         horizontalChannels(7,-4,7,3);
         headRing(7,11,10,8,Blocks.SMOOTH_STONE_SLAB);
         teachingIsland(Exhibit.PHWR);
+        architecture(Exhibit.PHWR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("PHWR · CANDU D₂O"), Component.literal("重水堆 · 天然铀"));
@@ -758,6 +760,7 @@ final class PlantDemoBuilder {
         signAt(sign1);
         signAt(sign2);
         addGasVesselHead(24,Blocks.LIGHT_GRAY_CONCRETE);
+        architecture(Exhibit.VHTR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("VHTR · TRISO He"), Component.literal("超高温气冷堆"));
@@ -785,6 +788,7 @@ final class PlantDemoBuilder {
         signAt(sign2);
         addServiceBridge(7,11,3);
         teachingIsland(Exhibit.RBMK);
+        architecture(Exhibit.RBMK);
         if (!place()) return 0;
 
         label(sign1, Component.literal("RBMK · +Void Lab"), Component.literal("石墨水冷 · 正空泡"));
@@ -823,6 +827,7 @@ final class PlantDemoBuilder {
         for (int y = 12; y < 15; y++) headRing(7,y,5,4,Blocks.POLISHED_BASALT);
         headRing(7,15,8,0,Blocks.DEEPSLATE_TILES);
         teachingIsland(Exhibit.LFR);
+        architecture(Exhibit.LFR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("LFR · Lead-Bi"), Component.literal("铅冷快堆 · 两回路"));
@@ -858,6 +863,7 @@ final class PlantDemoBuilder {
         signAt(sign2);
         addGasVesselHead(16,Blocks.CYAN_TERRACOTTA);
         teachingIsland(Exhibit.GFR);
+        architecture(Exhibit.GFR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("GFR · Fast He"), Component.literal("气冷快堆 · 增殖"));
@@ -890,6 +896,7 @@ final class PlantDemoBuilder {
         signAt(sign2);
         addGasVesselHead(18,Blocks.IRON_BLOCK);
         teachingIsland(Exhibit.SCWR);
+        architecture(Exhibit.SCWR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("SCWR · 25 MPa"), Component.literal("超临界水 · 零相变"));
@@ -978,6 +985,7 @@ final class PlantDemoBuilder {
         signAt(sign1);
         headRing(6,7,5,1,Blocks.POLISHED_DEEPSLATE);
         headRing(6,8,1,0,Blocks.SMOOTH_STONE_SLAB);
+        architecture(Exhibit.NAVAL);
         if (!place()) return 0;
 
         label(sign1, Component.literal("5x7x5 Naval PWR"), Component.literal("紧凑型舰船核动力"));
@@ -1044,6 +1052,7 @@ final class PlantDemoBuilder {
         signAt(sign2);
         headRing(8,13,17,10,Blocks.SMOOTH_STONE_SLAB);
         addServiceBridge(8,13,4);
+        architecture(Exhibit.MAGNOX);
         if (!place()) return 0;
 
         label(sign1, Component.literal("9x13x9 Magnox"), Component.literal("CO₂ 气冷石墨堆"));
@@ -1107,6 +1116,7 @@ final class PlantDemoBuilder {
         headRing(6,13,5,1,Blocks.IRON_BLOCK);
         headRing(6,14,2,0,Blocks.LIGHT_GRAY_CONCRETE);
         headRing(6,15,1,0,Blocks.POLISHED_ANDESITE);
+        architecture(Exhibit.SMR);
         if (!place()) return 0;
 
         label(sign1, Component.literal("5x13x5 SMR"), Component.literal("一体化小堆 · 玲龙"));
@@ -1182,6 +1192,7 @@ final class PlantDemoBuilder {
         signAt(sign2);
         horizontalChannels(8,-5,6,3);
         addServiceBridge(8,11,3);
+        architecture(Exhibit.PRODUCTION);
         if (!place()) return 0;
 
         label(sign1, Component.literal("9x11x9 Breeder"), Component.literal("专用 Pu-239 生产堆"));

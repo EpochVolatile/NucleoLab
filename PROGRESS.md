@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.22.0 · MIT · [WP-219](#wp-219)** · 242 JUnit tests · 277 GameTests · 500 items · 312 blocks · 5,836 bilingual keys · 176 optional recipes
+**24.23.0 · MIT · [WP-220](#wp-220)** · 242 JUnit tests · 278 GameTests · 500 items · 312 blocks · 5,836 bilingual keys · 176 optional recipes
+
+<a id="wp-220"></a>
+
+## WP-220 · 24.23.0 · 教学动力岛与仪控柜 / Reactor halls and instruments
+
+- 14 座教学机组按堆型重绘机房、基座及检修剖面。第四代园区保留六个原台架，仪控园新增可操作的投票、驱动与监视柜面。[参观路线和比例依据](docs/RELEASE-24.23.0.md)
+- Fourteen classroom halls and six compact pavilions now show distinct heat paths. Three instrument panels open the corresponding original menus. Existing worlds retain their equipment, inventory and bindings.
 
 <a id="wp-219"></a>
 

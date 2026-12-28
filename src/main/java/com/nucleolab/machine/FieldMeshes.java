@@ -43,6 +43,23 @@ public final class FieldMeshes {
         }
         return null;
     }
+    public static BlockPos panelDesk(net.minecraft.world.level.Level level,BlockPos click,Direction f,int unit){
+        String id="panel"+unit;
+        for(var offset:CELLS.get(id).keySet()){
+            var foot=click.below(offset.getY());
+            if(missing(level,foot,f,id)!=null)continue;
+            var desk=foot.relative(f,-1);
+            if(!level.isLoaded(desk))return null;
+            var state=level.getBlockState(desk);
+            var expected=switch(unit){
+                case 0 -> com.nucleolab.ic.IcContent.RPS_VOTING_CABINET.get();
+                case 1 -> com.nucleolab.ic.IcContent.AUTO_CRDM_CONTROLLER.get();
+                default -> com.nucleolab.ic.IcContent.CONTROL_ROOM_CONSOLE.get();
+            };
+            if(state.is(expected))return desk;
+        }
+        return null;
+    }
     private interface Paint {String at(double x,double y,double z);}
     private static void register(Map<String,List<Strip>> out) {
         raster(out,"sparc",4,4,0,8,FieldMeshes::sparc);
@@ -182,6 +199,17 @@ public final class FieldMeshes {
         raster(out,"mass",1,1,0,2,CampusSections::mass);
         raster(out,"antitrap",2,1,0,5,CampusSections::trap);
         raster(out,"shortarms",2,4,0,3,CampusSections::arms);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"modularskin",2,2,0,1,PlantDetails::skin);
+        raster(out,"helix",2,2,0,1,PlantDetails::helix);
+        raster(out,"pebbles",2,1,0,1,PlantDetails::pebbles);
+        raster(out,"kettle",2,1,0,12,PlantDetails::kettle);
+        raster(out,"pooldrive",2,1,0,3,PlantDetails::fins);
+        raster(out,"airbank",2,2,0,4,PlantDetails::dry);
+        for(int i=0;i<3;i++){
+            int mode=i;
+            raster(out,"panel"+mode,1,0,0,3,(x,y,z)->PlantDetails.cabinet(mode,x,y,z));
+        }
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

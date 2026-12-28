@@ -135,6 +135,7 @@ public final class Part1PlantEndToEndGameTests {
     public static void msrPlantDemoFreezePlugDrainEarnsExperiment20(GameTestHelper h) {
         try (var player = northPlayer(h)) {
             h.assertTrue(run(player, "demo msr_plant") == 1, "MSR plant demo placement failed");
+            PlantPanelGameTests.assertEntrance(h,player,local(0,5,3),local(0,6,4));
             PlantReactorControllerBlockEntity core = h.getBlockEntity(local(0, 6, 4));
             GiantTurbineControllerBlockEntity turbine = h.getBlockEntity(local(17, 2, 7));
             CondenserBasinBlockEntity basin = h.getBlockEntity(local(28, 0, 21));

@@ -184,6 +184,24 @@ final class CampusDesign {
     }
 
     private void generationPark() {
+        for(int s:SIDES)for(int z:new int[]{10,24,38}){
+            var direction=s==1?right:right.getOpposite();
+            var origin=at(8*s,0,z);
+            var frame=new com.nucleolab.machine.Vault(direction,(u,y,d,state)->{
+                // Local d increases away from the promenade. Keep the MSR
+                // approach, the live 5 x 7 vessel and rear coolant route open.
+                if(d< -2||d>7||Math.abs(u)>5||y<0||y>12
+                        ||Math.abs(u)<=2&&Math.abs(d)<=2&&y<=(s<0&&z==24?10:6)
+                        ||d>2&&y>=1&&y<=3&&Math.abs(u)<=1)return;
+                var p=origin.relative(direction,d).relative(direction.getClockWise(),u).above(y);
+                plan.putIfAbsent(p,state);
+            });
+            PlantArchitecture.pavilion(frame,s,z);
+            for(int i=-5;i<=5;i++){
+                var p=at(5*s,0,z+i);
+                plan.putIfAbsent(p,(i==0?SEA_LANTERN:SMOOTH_STONE).defaultBlockState());
+            }
+        }
         for(int s:SIDES){
             for(int z=4;z<=43;z+=13)post(3*s,z,6,FRAME);
             rail(3*s,6,4,43,accent);
@@ -221,6 +239,29 @@ final class CampusDesign {
     }
 
     private void dispatch() {
+        // Physical panels behind the three desks share the original menu and
+        // monitor state. Keep both aisles clear up to the observation window.
+        var shell=new com.nucleolab.machine.Vault(forward,(x,y,z,s)->{
+            if(Math.abs(x)>11||z<1||z>22||y>12||y<0)return;
+            if(z>=14&&z<=20&&Math.abs(x)<=3&&y<12)return;
+            plan.putIfAbsent(at(x,y,z),s);
+        });
+        for(int i=0;i<3;i++){
+            int x=2*i-2;
+            CampusStations.mesh(plan,at(x,1,8),forward,"panel"+i);
+            Block b=i==0?CYAN_CONCRETE:i==1?ORANGE_TERRACOTTA:LIGHT_BLUE_CONCRETE;
+            shell.strut(x,4,8,x,4,11,b);
+            shell.strut(x,4,11,x,6,14,b);
+            shell.set(x,4,7,SEA_LANTERN);
+        }
+        shell.barrel(0,5,5,4,3,6,3,false,com.nucleolab.machine.Vault.STEEL);
+        for(int x:new int[]{-4,4}){
+            for(int z:new int[]{5,11})shell.column(x,z,0,5,com.nucleolab.machine.Vault.STEEL);
+            shell.strut(x,5,5,x,5,11,POLISHED_ANDESITE);
+        }
+        for(int y:new int[]{4,9,12})shell.ring(0,y,17,4.37,4.37);
+        for(int x:new int[]{-4,4})for(int z:new int[]{15,19})
+            shell.column(x,z,1,12,com.nucleolab.machine.Vault.STEEL);
         // Control room with a suspended mimic panel and three separate status lamps.
         for(int x:new int[]{-10,-4,4,10})post(x,3,5,FRAME);
         span(-10,10,5,3,PALE);

@@ -26,6 +26,9 @@ import com.nucleolab.collider.ColliderContent;
 import com.nucleolab.particle.ElectromagnetCoilBlock;
 import com.nucleolab.particle.ParticleContent;
 import com.nucleolab.plant.PlantContent;
+import com.google.gson.JsonObject;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import com.nucleolab.guide.Experiment;
 import com.nucleolab.guide.GuideContent;
@@ -75,6 +78,34 @@ public final class ModDataGenerators {
         generator.addProvider(event.includeClient(), new Translations(output, true));
         generator.addProvider(event.includeClient(),
                 new BlockStateProvider(output, NucleoLab.MODID, event.getExistingFileHelper()) {
+                    private static <T extends Comparable<T>> String term(BlockState state,Property<T> property) {
+                        return property.getName()+"="+property.getName(state.getValue(property));
+                    }
+
+                    // Arc sections have a model for every complete property tuple. NeoForge's
+                    // general builder checks every partial assignment against all states, which
+                    // is quadratic for this large table. Full tuples overlap only if equal.
+                    private void segmentModels(ArcSection block,
+                            java.util.function.Function<BlockState,ConfiguredModel[]> models) {
+                        if(registeredBlocks.containsKey(block))throw new IllegalStateException("Duplicate block "+block);
+                        registeredBlocks.put(block,()->{
+                            var states=block.getStateDefinition();
+                            var variants=new JsonObject();
+                            for(var state:states.getPossibleStates()){
+                                var key=new java.util.StringJoiner(",");
+                                for(var prop:states.getProperties())key.add(term(state,prop));
+                                String name=key.toString();
+                                if(variants.has(name))throw new IllegalStateException("Duplicate variant "+name);
+                                variants.add(name,new ConfiguredModelList(models.apply(state)).toJSON());
+                            }
+                            if(variants.size()!=states.getPossibleStates().size())
+                                throw new IllegalStateException("Incomplete variants for "+block);
+                            var root=new JsonObject();
+                            root.add("variants",variants);
+                            return root;
+                        });
+                    }
+
                     private net.neoforged.neoforge.client.model.generators.ModelFile scienceModel(
                             com.nucleolab.climate.ScienceBlock science,boolean clean){
                         var m=models().getBuilder(clean?"district_boiler":science.kind.id)
@@ -180,7 +211,7 @@ public final class ModDataGenerators {
                                     }
                                     cells.put(name,model);
                                 });
-                                getVariantBuilder(block).forAllStates(s->ConfiguredModel.builder()
+                                segmentModels(section,s->ConfiguredModel.builder()
                                         .modelFile(cells.get(ArcSection.key(s)))
                                         .rotationY(((int)s.getValue(ArcSection.FACE).toYRot()+180)%360).build());
                                 simpleBlockItem(block,cells.get(ArcSection.key(block.defaultBlockState())));

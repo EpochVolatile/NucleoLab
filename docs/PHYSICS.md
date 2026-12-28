@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 24.23.0 · 教学动力岛 / Classroom power islands
+
+[实物尺寸与参观路线](RELEASE-24.23.0.md)分开标注芯区内径、容器外径及外部尺寸。双筒、风冷器、第二转子和外置锅炉展示不同的热力路线。它们不增加装料、发电或冷却能力。仪控柜按完整性、朝向和台位连接原菜单，数据仍由原方块实体提供。
+
+The classroom geometry illustrates heat paths. Display parts add no generation, cooling or fuel capacity. The upper instrument faces use the existing controllers and their readings. No thermodynamic parameters or save records changed.
+
 ### 24.22.0 · 园区读数与比例 / Campus readings and scale
 
 [实物参考和比例说明](RELEASE-24.22.0.md)列出月面电源、阱电极和宇宙馆的取舍。结合能展台读取原教学模型的 Q 与质量差，符号按反应前减反应后。房间测点读取连通空气，打开的门允许空气取样穿过。20 游戏秒对应换气模型一小时。测点和面板假设情景各自计算，风机仅改变房间换气。靶盒交接保留物品数据和原质控流程。

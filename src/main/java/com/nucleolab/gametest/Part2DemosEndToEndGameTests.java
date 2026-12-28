@@ -62,6 +62,7 @@ public final class Part2DemosEndToEndGameTests {
             h.assertBlockPresent(Blocks.AIR,local(0,1,4));
             h.setBlock(local(0,24,7),Blocks.AIR);
             h.assertTrue(run(player, "demo vhtr_plant") == 1, "VHTR demo failed");
+            PlantPanelGameTests.assertEntrance(h,player,local(0,0,3),local(0,1,4));
             h.assertBlockPresent(Blocks.LIGHT_GRAY_CONCRETE,local(0,24,7));
             PlantReactorControllerBlockEntity core = h.getBlockEntity(local(0, 1, 4));
             ProcessHeatReformerBlockEntity reformer = h.getBlockEntity(local(6, 2, 4));
@@ -142,6 +143,8 @@ public final class Part2DemosEndToEndGameTests {
     public static void compactNavalReactorDemoValidatesNavalPropulsionPurpose(GameTestHelper h) {
         try (var player = northPlayer(h)) {
             h.assertTrue(run(player, "demo naval_reactor") == 1, "Naval reactor demo failed");
+            h.assertBlockPresent(Blocks.AIR,local(0,0,3));
+            PlantPanelGameTests.assertEntrance(h,player,local(0,0,3),local(0,1,4));
             PlantReactorControllerBlockEntity naval = h.getBlockEntity(local(0, 1, 4));
             h.assertTrue(naval != null && naval.classified().purpose() == ReactorPurpose.POWER_NAVAL_COMPACT
                     && naval.reactorState().pressureMPa() > 12.0 && naval.reactorState().voidFraction() == 0.0,
