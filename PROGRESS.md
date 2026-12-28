@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.5.0 · MIT · [WP-202](#wp-202)** · 242 JUnit tests · 251 GameTests · 499 items · 311 blocks · 5,824 bilingual keys · 176 optional recipes
+**24.6.0 · MIT · [WP-203](#wp-203)** · 242 JUnit tests · 253 GameTests · 499 items · 311 blocks · 5,824 bilingual keys · 176 optional recipes
+
+<a id="wp-203"></a>
+
+## WP-203 · 24.6.0 · 影像与治疗室 / Clinical rooms
+
+[尺寸与建造命令 / Dimensions and commands](docs/RELEASE-24.6.0.md) · MRI、PET/CT、SPECT 与质子治疗机架采用人体尺度床面。PET 床板和 SPECT 探头换位时同步更新模型、碰撞与选区。井架、成像圆厅、处置剖面、μ 子探测架和气象亭各有独立图纸。
+
+New room drawings retain the original console addresses. Magenta and pink plinths keep the previous layouts and motion coordinates. Coverage includes four headings, saved detents, incorrect orientation, manual recovery and ray selection through open bores.
 
 <a id="wp-202"></a>
 

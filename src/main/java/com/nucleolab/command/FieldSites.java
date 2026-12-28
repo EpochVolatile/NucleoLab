@@ -3,6 +3,7 @@ package com.nucleolab.command;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.field.Field;
 import com.nucleolab.machine.Vault;
+import com.nucleolab.machine.ArcSection;
 import com.nucleolab.oncology.Station;
 import com.nucleolab.physics.field.FieldPhysics;
 import java.util.*;
@@ -76,14 +77,9 @@ public final class FieldSites {
             put(0,1,4,AIR);put(0,1,5,AIR);
         }else{
             boolean muon=name.equals("muon_dome");
-            dome(0,8,5,muon?Vault.STEEL:Vault.IVORY);
+            if(muon)muonStation();else weatherStation();
             put(2,1,9,muon?com.nucleolab.centennial.CentennialContent.MUOGRAPHY_SCANNER_CONSOLE.get():
                 com.nucleolab.climate.ClimateContent.Kind.OBSERVER.get());
-            put(0,1,10,muon?MAGNET.get():RELAY.get());
-            if(muon){
-                for(int i=-1;i<=1;i+=2)for(int y=1;y<=3;y++)put(i,y,10,y==2?SEA_LANTERN:BLUE_TERRACOTTA);
-                put(0,3,10,DAYLIGHT_DETECTOR);
-            }
         }
         put(-2,1,9,BARREL);
     }
@@ -125,39 +121,131 @@ public final class FieldSites {
         for(int z=4;z<=10;z++)for(int x=-1;x<=1;x++)put(x,1,z,AIR);
         put(0,1,8,DEMO.get());put(1,1,8,com.nucleolab.climate.ClimateContent.Kind.DAC.get());
     }
-    private void lab(String name){
-        boolean mine=name.equals("mine_lab"),vaultRoom=name.equals("repository");
-        deck(0,11,9,vaultRoom?GRANITE:CYAN_TERRACOTTA);
-        var finish=mine?Vault.AMBER:vaultRoom?Vault.IVORY:Vault.CLINIC;
-        vault.barrel(0,3,6,7,4,10,4,false,finish);
-        for(int s:new int[]{-1,1})for(int z=6;z<=16;z++){
-            if(z%5==1)vault.column(7*s,z,1,3,finish);
-            else for(int h=1;h<=3;h++)put(7*s,h,z,h==1?finish.frame():finish.glass());
+    private void muonStation(){
+        deck(0,8,5,BLUE_TERRACOTTA);
+        // Three separate horizontal tracker planes with staggered readout edges.
+        for(int y:new int[]{2,4,6}){
+            for(int x=-2;x<=2;x++)for(int z=10;z<=12;z++)
+                put(x,y,z,abs(x)==2?WAXED_CUT_COPPER:z==10?CYAN_CONCRETE:TINTED_GLASS);
+            put(y==4?-2:2,y,10,SEA_LANTERN);
         }
-        for(int x=-6;x<=6;x++)for(int y=1;y<=3;y++)put(x,y,16,y==2?SEA_LANTERN:vaultRoom?GRANITE:QUARTZ_BRICKS);
-        for(int x=-6;x<=6;x++)for(int y=4;y<=6;y++){
-            if(hypot((double)x/7,(double)(y-3)/4)>.94)continue;
-            put(x,y,16,vaultRoom?POLISHED_GRANITE:LIGHT_BLUE_STAINED_GLASS);
+        for(int side:new int[]{-1,1}){
+            for(int z:new int[]{8,11})vault.column(3*side,z,1,6,Vault.STEEL);
+            for(int z=8;z<=11;z++)put(side*3,6,z,BLUE_CONCRETE);
+            vault.strut(side*4,1,7,side*3,5,8,POLISHED_ANDESITE);
         }
-        if(mine){
-            put(-4,1,10,RIG.get());put(-1,1,10,INJECT.get());put(0,1,10,ISL.get());
-            put(3,1,10,PGNA.get());put(5,1,10,TOWER.get());
-            for(int i=0;i<4;i++){
-                put(1+i,1,13,new Block[]{MONAZITE.get(),ZIRCON.get(),FLUOR.get(),BRINE.get()}[i]);
-                put(1+i,2,13,TOWER.get());
-            }
-        }else if(vaultRoom){
-            for(int x=-3;x<=3;x++)for(int z=9;z<=13;z++){put(x,0,z,GRANITE);put(x,1,z,Field.CLAY.get());}
-            for(int x=-2;x<=2;x+=2){put(x,2,11,REPO.get());put(x,2,12,WELL.get());}
-            for(int s:new int[]{-1,1}){
-                for(int z=7;z<=15;z++)for(int h=1;h<=3;h++)put(s*7,h,z,h==2&&z%3==0?SEA_LANTERN:GRANITE);
-                put(s*4,1,11,RELAY.get());
-            }
-        }else{
-            for(int x:new int[]{-4,-2})put(x,1,12,HYDRO.get());
-            for(int x=1;x<=5;x++)for(int y=1;y<=3;y++)put(x,y,13,y==2?com.nucleolab.radiation.RadiationContent.LEAD_GLASS.get():SMOOTH_QUARTZ);
-            put(3,1,11,RADIO.get());put(1,1,11,RELAY.get());put(5,1,11,NANO.get());
+        for(int z:new int[]{8,11})vault.bow(0,6,z,3,2,false,false);
+        for(int z=8;z<=11;z++)put(0,8,z,SEA_LANTERN);
+        vault.ring(0,1,7,3.4,2.8);
+        for(int x=-1;x<=1;x++)for(int z=3;z<=5;z++)blocks.remove(at(x,1,z));
+        put(0,1,10,POLISHED_DEEPSLATE);
+    }
+    private void mast(BlockPos pos,String kind,Direction face){
+        blocks.put(pos,com.nucleolab.NucleoLab.ARC_SECTION.get().defaultBlockState()
+                .setValue(ArcSection.FACE,face).setValue(ArcSection.PART,"mast_"+kind));
+    }
+    private void weatherStation(){
+        deck(0,8,5,WAXED_OXIDIZED_CUT_COPPER);
+        // Low windbreak, photovoltaic shade on one side, exposed sampler and mast on the other.
+        for(int x=-4;x<=4;x++)for(int z=7;z<=13;z++){
+            double d=hypot(x,z-8);
+            if(d<4.5||d>5.4)continue;
+            put(x,1,z,SMOOTH_QUARTZ);
+            put(x,2,z,LIGHT_BLUE_STAINED_GLASS);
+            put(x,3,z,WAXED_OXIDIZED_CUT_COPPER_SLAB);
         }
+        for(int x:new int[]{-4,0})for(int z:new int[]{7,11})
+            vault.column(x,z,1,3,Vault.IVORY);
+        for(int x=-4;x<=0;x++)for(int z=6;z<=12;z++){
+            put(x,4,z,x%4==0||z%3==0?WAXED_CUT_COPPER:BLUE_STAINED_GLASS);
+            if(x%4!=0&&z%3!=0)put(x,5,z,DAYLIGHT_DETECTOR);
+        }
+        for(int h=1;h<=7;h++)mast(at(3,h,7),switch(h){
+            case 1 -> "foot";
+            case 6 -> "vane";
+            case 7 -> "head";
+            default -> h%2==0?"band":"post";
+        },forward);
+        for(var f:Direction.Plane.HORIZONTAL)mast(at(3,7,7).relative(f),"cup",f);
+        put(-1,3,7,SEA_LANTERN);put(0,1,10,RELAY.get());
+        put(2,1,11,CAULDRON);
+    }
+    private void mineLab(){
+        deck(0,11,9,YELLOW_TERRACOTTA);
+        // Open headframe with a hoist wheel and separate assay shed.
+        for(int s:new int[]{-1,1})for(int z:new int[]{8,13}){
+            vault.strut(-4+s*2,1,z,-4+s,9,11+(z==8?-1:1),YELLOW_CONCRETE);
+            vault.strut(-4+s*2,4,z,-4-s,7,z==8?10:12,IRON_BARS);
+        }
+        for(int x=-6;x<=-2;x++)for(int z=9;z<=13;z++)
+            put(x,9,z,x==-4?IRON_BARS:ORANGE_CONCRETE);
+        vault.bow(-4,10,10,1.7,1.7,false,true);
+        put(-4,10,10,IRON_BLOCK);
+        for(int s:new int[]{-1,1}){
+            put(-4+s,10,10,IRON_BARS);
+            put(-4,10+s,10,IRON_BARS);
+        }
+        for(int h=3;h<10;h++)put(-4,h,10,CHAIN);
+        for(int x:new int[]{0,6})for(int z:new int[]{7,15})vault.column(x,z,1,4,Vault.AMBER);
+        for(int z=7;z<=15;z++)for(int x=0;x<=6;x++)
+            put(x,5+(6-x)/3,z,z%4==3?YELLOW_CONCRETE:x%3==1?ORANGE_STAINED_GLASS:POLISHED_DEEPSLATE);
+        for(int z=7;z<=15;z++)put(0,5,z,IRON_BLOCK);
+        for(int x=0;x<=6;x++)for(int h=1;h<=4;h++)
+            put(x,h,15,h==3?ORANGE_STAINED_GLASS:POLISHED_DEEPSLATE);
+        for(int x=0;x<=6;x+=3)put(x,4,11,SEA_LANTERN);
+        for(int x=-5;x<=5;x++)put(x,0,6,x%2==0?BLACK_CONCRETE:YELLOW_CONCRETE);
+        put(-4,1,10,RIG.get());put(-1,1,10,INJECT.get());put(0,1,10,ISL.get());
+        put(3,1,10,PGNA.get());put(5,1,10,TOWER.get());
+        for(int i=0;i<4;i++){
+            put(1+i,1,13,new Block[]{MONAZITE.get(),ZIRCON.get(),FLUOR.get(),BRINE.get()}[i]);
+            put(1+i,2,13,TOWER.get());
+        }
+    }
+    private void disposalGallery(){
+        deck(0,11,9,GRANITE);
+        // Cutaway berm. Leave the front open so the clay bed and inspection wells are visible.
+        for(int x=-8;x<=8;x++)for(int z=7;z<=16;z++){
+            int rise=(int)round(6*sqrt(max(0,1.-x*x/72.)));
+            int top=1+rise-(z==7||z==16?1:0);
+            int lower=abs(x)>=6||z==16?1:max(4,top-1);
+            for(int h=lower;h<=top;h++)
+                put(x,h,z,h==top?MOSS_BLOCK:h>=5?TERRACOTTA:h==3?TUFF:h==2?RED_SANDSTONE:GRANITE);
+        }
+        for(int z:new int[]{7,10,14}){
+            vault.bow(0,1,z,6,5,false,false);
+            for(int s:new int[]{-1,1})put(5*s,3,z,SEA_LANTERN);
+        }
+        for(int x=-2;x<=2;x++)put(x,1,8,POLISHED_GRANITE_SLAB);
+
+        for(int x=-3;x<=3;x++)for(int z=9;z<=13;z++){put(x,0,z,GRANITE);put(x,1,z,Field.CLAY.get());}
+        for(int x=-2;x<=2;x+=2){put(x,2,11,REPO.get());put(x,2,12,WELL.get());}
+        for(int s:new int[]{-1,1}){
+            for(int z=7;z<=15;z++)for(int h=1;h<=3;h++)put(s*7,h,z,h==2&&z%3==0?SEA_LANTERN:GRANITE);
+            put(s*4,1,11,RELAY.get());
+        }
+    }
+    private void imagingLab(){
+        deck(0,11,9,CYAN_CONCRETE);
+        // Split the circular sample rotunda from the rectilinear shielded readout wing.
+        for(int x=-8;x<=0;x++)for(int z=7;z<=15;z++){
+            if(abs(hypot(x+4,z-11)-4)>.55||abs(x+4)<2&&z<10||x>=-1&&z<13)continue;
+            for(int y=1;y<=4;y++)put(x,y,z,y==1?CYAN_CONCRETE:y==4?SMOOTH_QUARTZ:
+                    x==-8||z==15?QUARTZ_PILLAR:LIGHT_BLUE_STAINED_GLASS);
+        }
+        vault.lantern(-4,4,11,4,4,3,1,8,0,Vault.CLINIC);
+        vault.ring(-4,4,11,4.3,4.3);
+        vault.bow(-4,1,7,2.35,3.4,false,false);
+        for(int z=8;z<=15;z++)for(int x=0;x<=6;x++){
+            put(x,4,z,z==8||x==6?CYAN_CONCRETE:x%3==0?SEA_LANTERN:SMOOTH_QUARTZ);
+            if(z==15||x==6)for(int y=1;y<=3;y++)
+                put(x,y,z,y==2?CYAN_STAINED_GLASS:SMOOTH_QUARTZ);
+        }
+        for(int x=0;x<=6;x++)put(x,5,9,SMOOTH_QUARTZ_SLAB);
+        vault.column(0,8,1,3,Vault.CLINIC);
+        vault.bow(3,1,8,3,3,false,false);
+        for(int x:new int[]{-4,-2})put(x,1,12,HYDRO.get());
+        for(int x=1;x<=5;x++)for(int y=1;y<=3;y++)put(x,y,13,y==2?com.nucleolab.radiation.RadiationContent.LEAD_GLASS.get():SMOOTH_QUARTZ);
+        put(3,1,11,RADIO.get());put(1,1,11,RELAY.get());put(5,1,11,NANO.get());
     }
     // Racetrack interpretation of the 454.5 m booster. The 177 m straights flank
     // the injector, with a flyover at the storage-ring crossing to keep its dipoles clear.
@@ -250,8 +338,15 @@ public final class FieldSites {
             case "heps_ring"->heps();
             case "demo_grid"->fusion();
             case "breeding_dome"->greenhouse();
-            case "mine_lab","repository","imaging_lab"->lab(name);
+            case "mine_lab"->mineLab();
+            case "repository"->disposalGallery();
+            case "imaging_lab"->imagingLab();
             default->encounter(name);
+        }
+        if(Set.of("mine_lab","imaging_lab","repository","field_dome","muon_dome").contains(name)) {
+            int front=name.endsWith("_dome")?3:2;
+            for(int x=-1;x<=1;x++)blocks.put(at(x,0,front),POLISHED_ANDESITE_STAIRS.defaultBlockState()
+                    .setValue(StairBlock.FACING,forward));
         }
     }
     public static int place(CommandSourceStack source,String name,boolean size)throws CommandSyntaxException{

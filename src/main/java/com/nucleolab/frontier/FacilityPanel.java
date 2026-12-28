@@ -6,6 +6,9 @@ import com.nucleolab.physics.megascience.SpallationSourceSimulator;
 import com.nucleolab.plant.PlantReactorControllerBlockEntity;
 import com.nucleolab.quantumbio.NuclearMriBlockEntity;
 import com.nucleolab.radiation.RadiationContent;
+import com.nucleolab.machine.ArcSection;
+import com.nucleolab.machine.ClinicMeshes.Unit;
+import net.minecraft.world.level.block.state.BlockState;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -31,12 +34,25 @@ final class FacilityPanel {
     private int setting,alarm,a,b,c;
     private long fill;
     private BlockPos reactor;
+    private Map<BlockPos,BlockState> home, engaged;
 
     FacilityPanel(HallConsole owner,ServerLevel level,Direction f,int type,CompoundTag old) {
         this.owner=owner; this.f=f; this.level=level; this.type=type;
+        if(owner.clinicalFloor()) {
+            Unit unit=switch(type) {
+                case PET -> Unit.PET;
+                case MRI -> Unit.MRI;
+                case CAMERA -> Unit.SPECT;
+                default -> Unit.PROTON;
+            };
+            home=project(unit,0);
+            engaged=type==PET||type==CAMERA?project(unit,1):home;
+        }
         if(old==null || old.isEmpty()) {
             if(type==PET||type==CAMERA||type==CASK) {
-                if(head(1).entrySet().stream().allMatch(e->level.isLoaded(e.getKey())&&level.getBlockState(e.getKey()).is(e.getValue())))
+                if(home!=null) {
+                    if(check(engaged)==null)setting=1;
+                } else if(head(1).entrySet().stream().allMatch(e->level.isLoaded(e.getKey())&&level.getBlockState(e.getKey()).is(e.getValue())))
                     setting=1;
             }
         } else {
@@ -74,10 +90,10 @@ final class FacilityPanel {
     void signal(boolean on) {
         switch(type) {
             case PET -> {
-                for(int z=4;z<=12;z+=2) light(0,0,z,on);
+                for(int z=4;z<=12;z+=2) light(home==null?0:-1,home==null?0:-1,z,on);
             }
             case GANTRY -> {
-                light(0,0,3,setting>=1);
+                light(0,home==null?0:4,3,setting>=1);
                 int quadrant=on?(int)(level.getGameTime()/20%4):-1;
                 for(int i=0;i<4;i++)light(i==1?5:i==3?-5:0,i==0?11:i==2?1:6,5,i==quadrant);
             }
@@ -119,9 +135,45 @@ final class FacilityPanel {
         return cells;
     }
 
+    private Map<BlockPos,BlockState> project(Unit unit,int pose) {
+        var result=new LinkedHashMap<BlockPos,BlockState>();
+        ClinicalRooms.equipment(unit,pose).forEach((p,s)->result.put(at(p.getX(),p.getY()-1,p.getZ()-3),
+                s.setValue(ArcSection.FACE,f)));
+        return result;
+    }
+
+    private HallAssembly.Fault check(Map<BlockPos,BlockState> pose) {
+        for(var e:pose.entrySet())
+            if(!level.isLoaded(e.getKey())||level.getBlockState(e.getKey())!=e.getValue())
+                return missing(e.getKey(),e.getValue().getBlock());
+        return null;
+    }
+
+    private boolean move(ServerPlayer player) {
+        var from=setting==0?home:engaged;
+        var to=setting==0?engaged:home;
+        if(check(from)!=null)return false;
+        var edits=new LinkedHashMap<BlockPos,BlockState>();
+        for(var p:from.keySet())if(!to.containsKey(p))edits.put(p,AIR.defaultBlockState());
+        for(var e:to.entrySet()) {
+            var p=e.getKey();
+            if(e.getValue()==from.get(p))continue;
+            if(!level.isLoaded(p)||(!from.containsKey(p)&&!level.isEmptyBlock(p)))return false;
+            for(var box:e.getValue().getCollisionShape(level,p).toAabbs())
+                if(!level.isUnobstructed(null,net.minecraft.world.phys.shapes.Shapes.create(box.move(p))))return false;
+            edits.put(p,e.getValue());
+        }
+        for(var p:edits.keySet())if(!level.mayInteract(player,p))return false;
+        edits.forEach((p,s)->level.setBlock(p,s,18));
+        setting=1-setting;
+        owner.setChanged();
+        return true;
+    }
+
     boolean change(ServerPlayer player) {
         switch(type) {
             case CAMERA,CASK,PET -> {
+                if(home!=null)return move(player);
                 var next=head(1-setting);
                 for(var p:next.keySet()) {
                     if(!level.isLoaded(p) || !level.getBlockState(p).isAir() || !level.mayInteract(player,p)
@@ -195,7 +247,10 @@ final class FacilityPanel {
 
     HallAssembly.Fault inspect() {
         alarm=0;
-        if(type==PET||type==CAMERA||type==CASK)for(var e:head(setting).entrySet())
+        if(home!=null) {
+            var fault=check(setting==0?home:engaged);
+            if(fault!=null)return fault;
+        } else if(type==PET||type==CAMERA||type==CASK)for(var e:head(setting).entrySet())
             if(!level.isLoaded(e.getKey())||!level.getBlockState(e.getKey()).is(e.getValue()))
                 return missing(e.getKey(),e.getValue());
         switch(type) {
@@ -211,7 +266,7 @@ final class FacilityPanel {
                         a=(int)Math.round(100*lot.activity(level.getGameTime()));
                         b=(int)((level.getGameTime()-lot.epoch())/20);
                         alarm=0;record(lot);
-                        if(type==PET && setting==0 && !level.isEmptyBlock(at(1,2,8)))alarm=11;
+                        if(home==null && type==PET && setting==0 && !level.isEmptyBlock(at(1,2,8)))alarm=11;
                         break;
                     }
                 }

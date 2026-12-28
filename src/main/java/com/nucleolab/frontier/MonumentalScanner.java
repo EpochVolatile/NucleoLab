@@ -43,7 +43,9 @@ public final class MonumentalScanner {
     private static final Map<MonumentalKind,Shape> ORIGINAL = new ConcurrentHashMap<>();
 
     private static final Map<MonumentalKind,Shape> PRIOR = new ConcurrentHashMap<>();
+    private static final Map<MonumentalKind,Shape> LEGACY_CLINICS = new ConcurrentHashMap<>();
     private static final class Camera {
+        static final Shape CURRENT=outline(MonumentalKind.PET_CT_SUITE_1TO1,ClinicalRooms.spect());
         static final Shape SHAPE=outline(MonumentalKind.PET_CT_SUITE_1TO1,FacilityLayout.spect());
     }
 
@@ -53,6 +55,8 @@ public final class MonumentalScanner {
         if (base.is(net.minecraft.world.level.block.Blocks.BLUE_GLAZED_TERRACOTTA)) return HumanScaleLayout.reference(kind);
         if (base.is(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)) return HumanScaleLayout.prior(kind);
         if (base.is(Blocks.PINK_GLAZED_TERRACOTTA) && kind==MonumentalKind.PET_CT_SUITE_1TO1) return FacilityLayout.spect();
+        if(base.is(Blocks.PURPLE_GLAZED_TERRACOTTA) && kind==MonumentalKind.PET_CT_SUITE_1TO1)return ClinicalRooms.spect();
+        if(base.is(Blocks.MAGENTA_GLAZED_TERRACOTTA) && ClinicalRooms.revised(kind))return ClinicalRooms.previous(kind);
         return HumanScaleLayout.of(kind);
     }
 
@@ -68,6 +72,9 @@ public final class MonumentalScanner {
         if (plinth==Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)
             return PRIOR.computeIfAbsent(kind,k -> outline(k,HumanScaleLayout.prior(k)));
         if (plinth==Blocks.PINK_GLAZED_TERRACOTTA && kind==MonumentalKind.PET_CT_SUITE_1TO1) return Camera.SHAPE;
+        if(plinth==Blocks.PURPLE_GLAZED_TERRACOTTA && kind==MonumentalKind.PET_CT_SUITE_1TO1)return Camera.CURRENT;
+        if(plinth==Blocks.MAGENTA_GLAZED_TERRACOTTA && ClinicalRooms.revised(kind))
+            return LEGACY_CLINICS.computeIfAbsent(kind,k->outline(k,ClinicalRooms.previous(k)));
         return PHYSICAL.computeIfAbsent(kind, k -> outline(k, HumanScaleLayout.of(k)));
     }
 
@@ -88,7 +95,7 @@ public final class MonumentalScanner {
 
     public static Direction physicalFacing(Level level, BlockPos console) {
         var floor = level.getBlockState(console.below());
-        if (!floor.is(Blocks.PINK_GLAZED_TERRACOTTA) && !floor.is(Blocks.MAGENTA_GLAZED_TERRACOTTA)
+        if (!ClinicalRooms.current(floor.getBlock()) && !floor.is(Blocks.PINK_GLAZED_TERRACOTTA) && !floor.is(Blocks.MAGENTA_GLAZED_TERRACOTTA)
                 && !floor.is(net.minecraft.world.level.block.Blocks.CYAN_GLAZED_TERRACOTTA)
                 && !floor.is(net.minecraft.world.level.block.Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)
                 && !floor.is(net.minecraft.world.level.block.Blocks.BLUE_GLAZED_TERRACOTTA)) return null;

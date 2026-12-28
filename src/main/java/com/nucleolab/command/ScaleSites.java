@@ -110,7 +110,7 @@ public final class ScaleSites {
 
     public static List<Hall> halls(String name) {
         if(name.equals("spect_suite"))return List.of(new Hall(0,PET_CT_SUITE_1TO1,
-                com.nucleolab.frontier.FacilityLayout.spect()));
+                com.nucleolab.frontier.ClinicalRooms.spect()));
         var kinds = SITES.get(name).halls;
         var first = kinds.size()==1 ? HumanScaleLayout.of(kinds.getFirst()) : HumanScaleLayout.prior(kinds.getFirst());
         if (kinds.size()==1) return List.of(new Hall(0,kinds.getFirst(),first));

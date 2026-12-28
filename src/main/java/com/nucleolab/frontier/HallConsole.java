@@ -64,10 +64,14 @@ public abstract class HallConsole extends LabMachine {
         return panel!=null && panel.bind(p);
     }
 
+    final boolean clinicalFloor() { return ClinicalRooms.current(plinth) && ClinicalRooms.revised(kind); }
+    private static boolean cameraBase(Block block) {
+        return block==Blocks.PINK_GLAZED_TERRACOTTA || block==Blocks.PURPLE_GLAZED_TERRACOTTA;
+    }
     private void attach(ServerLevel server) {
-        if(panel!=null || station!=null || (plinth!=Blocks.MAGENTA_GLAZED_TERRACOTTA && plinth!=Blocks.PINK_GLAZED_TERRACOTTA))return;
+        if(panel!=null || station!=null || (!clinicalFloor() && plinth!=Blocks.MAGENTA_GLAZED_TERRACOTTA && plinth!=Blocks.PINK_GLAZED_TERRACOTTA))return;
         int id=switch(kind) {
-            case PET_CT_SUITE_1TO1 -> plinth==Blocks.PINK_GLAZED_TERRACOTTA?FacilityPanel.CAMERA:FacilityPanel.PET;
+            case PET_CT_SUITE_1TO1 -> cameraBase(plinth)?FacilityPanel.CAMERA:FacilityPanel.PET;
             case MRI_3T_SUITE_1TO1 -> FacilityPanel.MRI;
             case PROTON_GANTRY_1TO1 -> FacilityPanel.GANTRY;
             case MEDICAL_CYCLOTRON_1TO1 -> FacilityPanel.VAULT;
@@ -129,7 +133,7 @@ public abstract class HallConsole extends LabMachine {
         if (remote!=null) return;
         boolean camera=getBlockState().is(com.nucleolab.medicine.MedicineContent.SPECT.get());
         if (kind==MonumentalKind.PET_CT_SUITE_1TO1 && camera!=(physical &&
-                server.getBlockState(worldPosition.below()).is(Blocks.PINK_GLAZED_TERRACOTTA)))return;
+                cameraBase(server.getBlockState(worldPosition.below()).getBlock())))return;
         facing = direction;
         plinth = physical ? server.getBlockState(worldPosition.below()).getBlock() : null;
         inspect(server);
@@ -375,6 +379,8 @@ public abstract class HallConsole extends LabMachine {
         if (facing == null || !facing.getAxis().isHorizontal()) facing = Direction.NORTH;
         plinth = switch (tag.getString("HallBase")) {
             case "magenta_glazed_terracotta" -> Blocks.MAGENTA_GLAZED_TERRACOTTA;
+            case "white_glazed_terracotta" -> Blocks.WHITE_GLAZED_TERRACOTTA;
+            case "purple_glazed_terracotta" -> Blocks.PURPLE_GLAZED_TERRACOTTA;
             case "pink_glazed_terracotta" -> Blocks.PINK_GLAZED_TERRACOTTA;
             case "cyan_glazed_terracotta" -> Blocks.CYAN_GLAZED_TERRACOTTA;
             case "blue_glazed_terracotta" -> Blocks.BLUE_GLAZED_TERRACOTTA;

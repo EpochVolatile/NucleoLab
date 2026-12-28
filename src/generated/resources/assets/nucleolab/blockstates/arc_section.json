@@ -1252,6 +1252,418 @@
       "model": "nucleolab:rim/canopy_9_3_9",
       "y": 90
     },
+    "facing=east,sector=clinic_mri_0_0": {
+      "model": "nucleolab:rim/clinic_mri_0_0",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_1": {
+      "model": "nucleolab:rim/clinic_mri_0_1",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_10": {
+      "model": "nucleolab:rim/clinic_mri_0_10",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_11": {
+      "model": "nucleolab:rim/clinic_mri_0_11",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_12": {
+      "model": "nucleolab:rim/clinic_mri_0_12",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_13": {
+      "model": "nucleolab:rim/clinic_mri_0_13",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_14": {
+      "model": "nucleolab:rim/clinic_mri_0_14",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_15": {
+      "model": "nucleolab:rim/clinic_mri_0_15",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_16": {
+      "model": "nucleolab:rim/clinic_mri_0_16",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_17": {
+      "model": "nucleolab:rim/clinic_mri_0_17",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_18": {
+      "model": "nucleolab:rim/clinic_mri_0_18",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_19": {
+      "model": "nucleolab:rim/clinic_mri_0_19",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_2": {
+      "model": "nucleolab:rim/clinic_mri_0_2",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_20": {
+      "model": "nucleolab:rim/clinic_mri_0_20",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_21": {
+      "model": "nucleolab:rim/clinic_mri_0_21",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_22": {
+      "model": "nucleolab:rim/clinic_mri_0_22",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_23": {
+      "model": "nucleolab:rim/clinic_mri_0_23",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_3": {
+      "model": "nucleolab:rim/clinic_mri_0_3",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_4": {
+      "model": "nucleolab:rim/clinic_mri_0_4",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_5": {
+      "model": "nucleolab:rim/clinic_mri_0_5",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_6": {
+      "model": "nucleolab:rim/clinic_mri_0_6",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_7": {
+      "model": "nucleolab:rim/clinic_mri_0_7",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_8": {
+      "model": "nucleolab:rim/clinic_mri_0_8",
+      "y": 90
+    },
+    "facing=east,sector=clinic_mri_0_9": {
+      "model": "nucleolab:rim/clinic_mri_0_9",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_0": {
+      "model": "nucleolab:rim/clinic_pet_0_0",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_1": {
+      "model": "nucleolab:rim/clinic_pet_0_1",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_10": {
+      "model": "nucleolab:rim/clinic_pet_0_10",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_11": {
+      "model": "nucleolab:rim/clinic_pet_0_11",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_12": {
+      "model": "nucleolab:rim/clinic_pet_0_12",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_13": {
+      "model": "nucleolab:rim/clinic_pet_0_13",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_14": {
+      "model": "nucleolab:rim/clinic_pet_0_14",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_15": {
+      "model": "nucleolab:rim/clinic_pet_0_15",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_16": {
+      "model": "nucleolab:rim/clinic_pet_0_16",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_17": {
+      "model": "nucleolab:rim/clinic_pet_0_17",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_18": {
+      "model": "nucleolab:rim/clinic_pet_0_18",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_19": {
+      "model": "nucleolab:rim/clinic_pet_0_19",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_2": {
+      "model": "nucleolab:rim/clinic_pet_0_2",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_20": {
+      "model": "nucleolab:rim/clinic_pet_0_20",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_21": {
+      "model": "nucleolab:rim/clinic_pet_0_21",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_22": {
+      "model": "nucleolab:rim/clinic_pet_0_22",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_23": {
+      "model": "nucleolab:rim/clinic_pet_0_23",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_24": {
+      "model": "nucleolab:rim/clinic_pet_0_24",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_25": {
+      "model": "nucleolab:rim/clinic_pet_0_25",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_3": {
+      "model": "nucleolab:rim/clinic_pet_0_3",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_4": {
+      "model": "nucleolab:rim/clinic_pet_0_4",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_5": {
+      "model": "nucleolab:rim/clinic_pet_0_5",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_6": {
+      "model": "nucleolab:rim/clinic_pet_0_6",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_7": {
+      "model": "nucleolab:rim/clinic_pet_0_7",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_8": {
+      "model": "nucleolab:rim/clinic_pet_0_8",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_0_9": {
+      "model": "nucleolab:rim/clinic_pet_0_9",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_1_24": {
+      "model": "nucleolab:rim/clinic_pet_1_24",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_1_6": {
+      "model": "nucleolab:rim/clinic_pet_1_6",
+      "y": 90
+    },
+    "facing=east,sector=clinic_pet_1_7": {
+      "model": "nucleolab:rim/clinic_pet_1_7",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_0": {
+      "model": "nucleolab:rim/clinic_proton_0_0",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_1": {
+      "model": "nucleolab:rim/clinic_proton_0_1",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_10": {
+      "model": "nucleolab:rim/clinic_proton_0_10",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_11": {
+      "model": "nucleolab:rim/clinic_proton_0_11",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_12": {
+      "model": "nucleolab:rim/clinic_proton_0_12",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_13": {
+      "model": "nucleolab:rim/clinic_proton_0_13",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_14": {
+      "model": "nucleolab:rim/clinic_proton_0_14",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_15": {
+      "model": "nucleolab:rim/clinic_proton_0_15",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_16": {
+      "model": "nucleolab:rim/clinic_proton_0_16",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_17": {
+      "model": "nucleolab:rim/clinic_proton_0_17",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_18": {
+      "model": "nucleolab:rim/clinic_proton_0_18",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_19": {
+      "model": "nucleolab:rim/clinic_proton_0_19",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_2": {
+      "model": "nucleolab:rim/clinic_proton_0_2",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_20": {
+      "model": "nucleolab:rim/clinic_proton_0_20",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_21": {
+      "model": "nucleolab:rim/clinic_proton_0_21",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_22": {
+      "model": "nucleolab:rim/clinic_proton_0_22",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_23": {
+      "model": "nucleolab:rim/clinic_proton_0_23",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_24": {
+      "model": "nucleolab:rim/clinic_proton_0_24",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_25": {
+      "model": "nucleolab:rim/clinic_proton_0_25",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_3": {
+      "model": "nucleolab:rim/clinic_proton_0_3",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_4": {
+      "model": "nucleolab:rim/clinic_proton_0_4",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_5": {
+      "model": "nucleolab:rim/clinic_proton_0_5",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_6": {
+      "model": "nucleolab:rim/clinic_proton_0_6",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_7": {
+      "model": "nucleolab:rim/clinic_proton_0_7",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_8": {
+      "model": "nucleolab:rim/clinic_proton_0_8",
+      "y": 90
+    },
+    "facing=east,sector=clinic_proton_0_9": {
+      "model": "nucleolab:rim/clinic_proton_0_9",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_0": {
+      "model": "nucleolab:rim/clinic_spect_0_0",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_1": {
+      "model": "nucleolab:rim/clinic_spect_0_1",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_10": {
+      "model": "nucleolab:rim/clinic_spect_0_10",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_11": {
+      "model": "nucleolab:rim/clinic_spect_0_11",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_12": {
+      "model": "nucleolab:rim/clinic_spect_0_12",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_13": {
+      "model": "nucleolab:rim/clinic_spect_0_13",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_14": {
+      "model": "nucleolab:rim/clinic_spect_0_14",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_15": {
+      "model": "nucleolab:rim/clinic_spect_0_15",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_16": {
+      "model": "nucleolab:rim/clinic_spect_0_16",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_17": {
+      "model": "nucleolab:rim/clinic_spect_0_17",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_2": {
+      "model": "nucleolab:rim/clinic_spect_0_2",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_3": {
+      "model": "nucleolab:rim/clinic_spect_0_3",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_4": {
+      "model": "nucleolab:rim/clinic_spect_0_4",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_5": {
+      "model": "nucleolab:rim/clinic_spect_0_5",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_6": {
+      "model": "nucleolab:rim/clinic_spect_0_6",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_7": {
+      "model": "nucleolab:rim/clinic_spect_0_7",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_8": {
+      "model": "nucleolab:rim/clinic_spect_0_8",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_0_9": {
+      "model": "nucleolab:rim/clinic_spect_0_9",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_1_12": {
+      "model": "nucleolab:rim/clinic_spect_1_12",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_1_13": {
+      "model": "nucleolab:rim/clinic_spect_1_13",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_1_14": {
+      "model": "nucleolab:rim/clinic_spect_1_14",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_1_5": {
+      "model": "nucleolab:rim/clinic_spect_1_5",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_1_7": {
+      "model": "nucleolab:rim/clinic_spect_1_7",
+      "y": 90
+    },
+    "facing=east,sector=clinic_spect_1_8": {
+      "model": "nucleolab:rim/clinic_spect_1_8",
+      "y": 90
+    },
     "facing=east,sector=crown_0_2": {
       "model": "nucleolab:rim/crown_0_2",
       "y": 90
@@ -2226,6 +2638,30 @@
     },
     "facing=east,sector=jacket_6_5": {
       "model": "nucleolab:rim/jacket_6_5",
+      "y": 90
+    },
+    "facing=east,sector=mast_band": {
+      "model": "nucleolab:rim/mast_band",
+      "y": 90
+    },
+    "facing=east,sector=mast_cup": {
+      "model": "nucleolab:rim/mast_cup",
+      "y": 90
+    },
+    "facing=east,sector=mast_foot": {
+      "model": "nucleolab:rim/mast_foot",
+      "y": 90
+    },
+    "facing=east,sector=mast_head": {
+      "model": "nucleolab:rim/mast_head",
+      "y": 90
+    },
+    "facing=east,sector=mast_post": {
+      "model": "nucleolab:rim/mast_post",
+      "y": 90
+    },
+    "facing=east,sector=mast_vane": {
+      "model": "nucleolab:rim/mast_vane",
       "y": 90
     },
     "facing=east,sector=port_0_0": {
@@ -4591,6 +5027,315 @@
     "facing=north,sector=canopy_9_3_9": {
       "model": "nucleolab:rim/canopy_9_3_9"
     },
+    "facing=north,sector=clinic_mri_0_0": {
+      "model": "nucleolab:rim/clinic_mri_0_0"
+    },
+    "facing=north,sector=clinic_mri_0_1": {
+      "model": "nucleolab:rim/clinic_mri_0_1"
+    },
+    "facing=north,sector=clinic_mri_0_10": {
+      "model": "nucleolab:rim/clinic_mri_0_10"
+    },
+    "facing=north,sector=clinic_mri_0_11": {
+      "model": "nucleolab:rim/clinic_mri_0_11"
+    },
+    "facing=north,sector=clinic_mri_0_12": {
+      "model": "nucleolab:rim/clinic_mri_0_12"
+    },
+    "facing=north,sector=clinic_mri_0_13": {
+      "model": "nucleolab:rim/clinic_mri_0_13"
+    },
+    "facing=north,sector=clinic_mri_0_14": {
+      "model": "nucleolab:rim/clinic_mri_0_14"
+    },
+    "facing=north,sector=clinic_mri_0_15": {
+      "model": "nucleolab:rim/clinic_mri_0_15"
+    },
+    "facing=north,sector=clinic_mri_0_16": {
+      "model": "nucleolab:rim/clinic_mri_0_16"
+    },
+    "facing=north,sector=clinic_mri_0_17": {
+      "model": "nucleolab:rim/clinic_mri_0_17"
+    },
+    "facing=north,sector=clinic_mri_0_18": {
+      "model": "nucleolab:rim/clinic_mri_0_18"
+    },
+    "facing=north,sector=clinic_mri_0_19": {
+      "model": "nucleolab:rim/clinic_mri_0_19"
+    },
+    "facing=north,sector=clinic_mri_0_2": {
+      "model": "nucleolab:rim/clinic_mri_0_2"
+    },
+    "facing=north,sector=clinic_mri_0_20": {
+      "model": "nucleolab:rim/clinic_mri_0_20"
+    },
+    "facing=north,sector=clinic_mri_0_21": {
+      "model": "nucleolab:rim/clinic_mri_0_21"
+    },
+    "facing=north,sector=clinic_mri_0_22": {
+      "model": "nucleolab:rim/clinic_mri_0_22"
+    },
+    "facing=north,sector=clinic_mri_0_23": {
+      "model": "nucleolab:rim/clinic_mri_0_23"
+    },
+    "facing=north,sector=clinic_mri_0_3": {
+      "model": "nucleolab:rim/clinic_mri_0_3"
+    },
+    "facing=north,sector=clinic_mri_0_4": {
+      "model": "nucleolab:rim/clinic_mri_0_4"
+    },
+    "facing=north,sector=clinic_mri_0_5": {
+      "model": "nucleolab:rim/clinic_mri_0_5"
+    },
+    "facing=north,sector=clinic_mri_0_6": {
+      "model": "nucleolab:rim/clinic_mri_0_6"
+    },
+    "facing=north,sector=clinic_mri_0_7": {
+      "model": "nucleolab:rim/clinic_mri_0_7"
+    },
+    "facing=north,sector=clinic_mri_0_8": {
+      "model": "nucleolab:rim/clinic_mri_0_8"
+    },
+    "facing=north,sector=clinic_mri_0_9": {
+      "model": "nucleolab:rim/clinic_mri_0_9"
+    },
+    "facing=north,sector=clinic_pet_0_0": {
+      "model": "nucleolab:rim/clinic_pet_0_0"
+    },
+    "facing=north,sector=clinic_pet_0_1": {
+      "model": "nucleolab:rim/clinic_pet_0_1"
+    },
+    "facing=north,sector=clinic_pet_0_10": {
+      "model": "nucleolab:rim/clinic_pet_0_10"
+    },
+    "facing=north,sector=clinic_pet_0_11": {
+      "model": "nucleolab:rim/clinic_pet_0_11"
+    },
+    "facing=north,sector=clinic_pet_0_12": {
+      "model": "nucleolab:rim/clinic_pet_0_12"
+    },
+    "facing=north,sector=clinic_pet_0_13": {
+      "model": "nucleolab:rim/clinic_pet_0_13"
+    },
+    "facing=north,sector=clinic_pet_0_14": {
+      "model": "nucleolab:rim/clinic_pet_0_14"
+    },
+    "facing=north,sector=clinic_pet_0_15": {
+      "model": "nucleolab:rim/clinic_pet_0_15"
+    },
+    "facing=north,sector=clinic_pet_0_16": {
+      "model": "nucleolab:rim/clinic_pet_0_16"
+    },
+    "facing=north,sector=clinic_pet_0_17": {
+      "model": "nucleolab:rim/clinic_pet_0_17"
+    },
+    "facing=north,sector=clinic_pet_0_18": {
+      "model": "nucleolab:rim/clinic_pet_0_18"
+    },
+    "facing=north,sector=clinic_pet_0_19": {
+      "model": "nucleolab:rim/clinic_pet_0_19"
+    },
+    "facing=north,sector=clinic_pet_0_2": {
+      "model": "nucleolab:rim/clinic_pet_0_2"
+    },
+    "facing=north,sector=clinic_pet_0_20": {
+      "model": "nucleolab:rim/clinic_pet_0_20"
+    },
+    "facing=north,sector=clinic_pet_0_21": {
+      "model": "nucleolab:rim/clinic_pet_0_21"
+    },
+    "facing=north,sector=clinic_pet_0_22": {
+      "model": "nucleolab:rim/clinic_pet_0_22"
+    },
+    "facing=north,sector=clinic_pet_0_23": {
+      "model": "nucleolab:rim/clinic_pet_0_23"
+    },
+    "facing=north,sector=clinic_pet_0_24": {
+      "model": "nucleolab:rim/clinic_pet_0_24"
+    },
+    "facing=north,sector=clinic_pet_0_25": {
+      "model": "nucleolab:rim/clinic_pet_0_25"
+    },
+    "facing=north,sector=clinic_pet_0_3": {
+      "model": "nucleolab:rim/clinic_pet_0_3"
+    },
+    "facing=north,sector=clinic_pet_0_4": {
+      "model": "nucleolab:rim/clinic_pet_0_4"
+    },
+    "facing=north,sector=clinic_pet_0_5": {
+      "model": "nucleolab:rim/clinic_pet_0_5"
+    },
+    "facing=north,sector=clinic_pet_0_6": {
+      "model": "nucleolab:rim/clinic_pet_0_6"
+    },
+    "facing=north,sector=clinic_pet_0_7": {
+      "model": "nucleolab:rim/clinic_pet_0_7"
+    },
+    "facing=north,sector=clinic_pet_0_8": {
+      "model": "nucleolab:rim/clinic_pet_0_8"
+    },
+    "facing=north,sector=clinic_pet_0_9": {
+      "model": "nucleolab:rim/clinic_pet_0_9"
+    },
+    "facing=north,sector=clinic_pet_1_24": {
+      "model": "nucleolab:rim/clinic_pet_1_24"
+    },
+    "facing=north,sector=clinic_pet_1_6": {
+      "model": "nucleolab:rim/clinic_pet_1_6"
+    },
+    "facing=north,sector=clinic_pet_1_7": {
+      "model": "nucleolab:rim/clinic_pet_1_7"
+    },
+    "facing=north,sector=clinic_proton_0_0": {
+      "model": "nucleolab:rim/clinic_proton_0_0"
+    },
+    "facing=north,sector=clinic_proton_0_1": {
+      "model": "nucleolab:rim/clinic_proton_0_1"
+    },
+    "facing=north,sector=clinic_proton_0_10": {
+      "model": "nucleolab:rim/clinic_proton_0_10"
+    },
+    "facing=north,sector=clinic_proton_0_11": {
+      "model": "nucleolab:rim/clinic_proton_0_11"
+    },
+    "facing=north,sector=clinic_proton_0_12": {
+      "model": "nucleolab:rim/clinic_proton_0_12"
+    },
+    "facing=north,sector=clinic_proton_0_13": {
+      "model": "nucleolab:rim/clinic_proton_0_13"
+    },
+    "facing=north,sector=clinic_proton_0_14": {
+      "model": "nucleolab:rim/clinic_proton_0_14"
+    },
+    "facing=north,sector=clinic_proton_0_15": {
+      "model": "nucleolab:rim/clinic_proton_0_15"
+    },
+    "facing=north,sector=clinic_proton_0_16": {
+      "model": "nucleolab:rim/clinic_proton_0_16"
+    },
+    "facing=north,sector=clinic_proton_0_17": {
+      "model": "nucleolab:rim/clinic_proton_0_17"
+    },
+    "facing=north,sector=clinic_proton_0_18": {
+      "model": "nucleolab:rim/clinic_proton_0_18"
+    },
+    "facing=north,sector=clinic_proton_0_19": {
+      "model": "nucleolab:rim/clinic_proton_0_19"
+    },
+    "facing=north,sector=clinic_proton_0_2": {
+      "model": "nucleolab:rim/clinic_proton_0_2"
+    },
+    "facing=north,sector=clinic_proton_0_20": {
+      "model": "nucleolab:rim/clinic_proton_0_20"
+    },
+    "facing=north,sector=clinic_proton_0_21": {
+      "model": "nucleolab:rim/clinic_proton_0_21"
+    },
+    "facing=north,sector=clinic_proton_0_22": {
+      "model": "nucleolab:rim/clinic_proton_0_22"
+    },
+    "facing=north,sector=clinic_proton_0_23": {
+      "model": "nucleolab:rim/clinic_proton_0_23"
+    },
+    "facing=north,sector=clinic_proton_0_24": {
+      "model": "nucleolab:rim/clinic_proton_0_24"
+    },
+    "facing=north,sector=clinic_proton_0_25": {
+      "model": "nucleolab:rim/clinic_proton_0_25"
+    },
+    "facing=north,sector=clinic_proton_0_3": {
+      "model": "nucleolab:rim/clinic_proton_0_3"
+    },
+    "facing=north,sector=clinic_proton_0_4": {
+      "model": "nucleolab:rim/clinic_proton_0_4"
+    },
+    "facing=north,sector=clinic_proton_0_5": {
+      "model": "nucleolab:rim/clinic_proton_0_5"
+    },
+    "facing=north,sector=clinic_proton_0_6": {
+      "model": "nucleolab:rim/clinic_proton_0_6"
+    },
+    "facing=north,sector=clinic_proton_0_7": {
+      "model": "nucleolab:rim/clinic_proton_0_7"
+    },
+    "facing=north,sector=clinic_proton_0_8": {
+      "model": "nucleolab:rim/clinic_proton_0_8"
+    },
+    "facing=north,sector=clinic_proton_0_9": {
+      "model": "nucleolab:rim/clinic_proton_0_9"
+    },
+    "facing=north,sector=clinic_spect_0_0": {
+      "model": "nucleolab:rim/clinic_spect_0_0"
+    },
+    "facing=north,sector=clinic_spect_0_1": {
+      "model": "nucleolab:rim/clinic_spect_0_1"
+    },
+    "facing=north,sector=clinic_spect_0_10": {
+      "model": "nucleolab:rim/clinic_spect_0_10"
+    },
+    "facing=north,sector=clinic_spect_0_11": {
+      "model": "nucleolab:rim/clinic_spect_0_11"
+    },
+    "facing=north,sector=clinic_spect_0_12": {
+      "model": "nucleolab:rim/clinic_spect_0_12"
+    },
+    "facing=north,sector=clinic_spect_0_13": {
+      "model": "nucleolab:rim/clinic_spect_0_13"
+    },
+    "facing=north,sector=clinic_spect_0_14": {
+      "model": "nucleolab:rim/clinic_spect_0_14"
+    },
+    "facing=north,sector=clinic_spect_0_15": {
+      "model": "nucleolab:rim/clinic_spect_0_15"
+    },
+    "facing=north,sector=clinic_spect_0_16": {
+      "model": "nucleolab:rim/clinic_spect_0_16"
+    },
+    "facing=north,sector=clinic_spect_0_17": {
+      "model": "nucleolab:rim/clinic_spect_0_17"
+    },
+    "facing=north,sector=clinic_spect_0_2": {
+      "model": "nucleolab:rim/clinic_spect_0_2"
+    },
+    "facing=north,sector=clinic_spect_0_3": {
+      "model": "nucleolab:rim/clinic_spect_0_3"
+    },
+    "facing=north,sector=clinic_spect_0_4": {
+      "model": "nucleolab:rim/clinic_spect_0_4"
+    },
+    "facing=north,sector=clinic_spect_0_5": {
+      "model": "nucleolab:rim/clinic_spect_0_5"
+    },
+    "facing=north,sector=clinic_spect_0_6": {
+      "model": "nucleolab:rim/clinic_spect_0_6"
+    },
+    "facing=north,sector=clinic_spect_0_7": {
+      "model": "nucleolab:rim/clinic_spect_0_7"
+    },
+    "facing=north,sector=clinic_spect_0_8": {
+      "model": "nucleolab:rim/clinic_spect_0_8"
+    },
+    "facing=north,sector=clinic_spect_0_9": {
+      "model": "nucleolab:rim/clinic_spect_0_9"
+    },
+    "facing=north,sector=clinic_spect_1_12": {
+      "model": "nucleolab:rim/clinic_spect_1_12"
+    },
+    "facing=north,sector=clinic_spect_1_13": {
+      "model": "nucleolab:rim/clinic_spect_1_13"
+    },
+    "facing=north,sector=clinic_spect_1_14": {
+      "model": "nucleolab:rim/clinic_spect_1_14"
+    },
+    "facing=north,sector=clinic_spect_1_5": {
+      "model": "nucleolab:rim/clinic_spect_1_5"
+    },
+    "facing=north,sector=clinic_spect_1_7": {
+      "model": "nucleolab:rim/clinic_spect_1_7"
+    },
+    "facing=north,sector=clinic_spect_1_8": {
+      "model": "nucleolab:rim/clinic_spect_1_8"
+    },
     "facing=north,sector=crown_0_2": {
       "model": "nucleolab:rim/crown_0_2"
     },
@@ -5322,6 +6067,24 @@
     },
     "facing=north,sector=jacket_6_5": {
       "model": "nucleolab:rim/jacket_6_5"
+    },
+    "facing=north,sector=mast_band": {
+      "model": "nucleolab:rim/mast_band"
+    },
+    "facing=north,sector=mast_cup": {
+      "model": "nucleolab:rim/mast_cup"
+    },
+    "facing=north,sector=mast_foot": {
+      "model": "nucleolab:rim/mast_foot"
+    },
+    "facing=north,sector=mast_head": {
+      "model": "nucleolab:rim/mast_head"
+    },
+    "facing=north,sector=mast_post": {
+      "model": "nucleolab:rim/mast_post"
+    },
+    "facing=north,sector=mast_vane": {
+      "model": "nucleolab:rim/mast_vane"
     },
     "facing=north,sector=port_0_0": {
       "model": "nucleolab:rim/port_0_0"
@@ -7643,6 +8406,418 @@
       "model": "nucleolab:rim/canopy_9_3_9",
       "y": 180
     },
+    "facing=south,sector=clinic_mri_0_0": {
+      "model": "nucleolab:rim/clinic_mri_0_0",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_1": {
+      "model": "nucleolab:rim/clinic_mri_0_1",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_10": {
+      "model": "nucleolab:rim/clinic_mri_0_10",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_11": {
+      "model": "nucleolab:rim/clinic_mri_0_11",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_12": {
+      "model": "nucleolab:rim/clinic_mri_0_12",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_13": {
+      "model": "nucleolab:rim/clinic_mri_0_13",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_14": {
+      "model": "nucleolab:rim/clinic_mri_0_14",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_15": {
+      "model": "nucleolab:rim/clinic_mri_0_15",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_16": {
+      "model": "nucleolab:rim/clinic_mri_0_16",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_17": {
+      "model": "nucleolab:rim/clinic_mri_0_17",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_18": {
+      "model": "nucleolab:rim/clinic_mri_0_18",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_19": {
+      "model": "nucleolab:rim/clinic_mri_0_19",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_2": {
+      "model": "nucleolab:rim/clinic_mri_0_2",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_20": {
+      "model": "nucleolab:rim/clinic_mri_0_20",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_21": {
+      "model": "nucleolab:rim/clinic_mri_0_21",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_22": {
+      "model": "nucleolab:rim/clinic_mri_0_22",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_23": {
+      "model": "nucleolab:rim/clinic_mri_0_23",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_3": {
+      "model": "nucleolab:rim/clinic_mri_0_3",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_4": {
+      "model": "nucleolab:rim/clinic_mri_0_4",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_5": {
+      "model": "nucleolab:rim/clinic_mri_0_5",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_6": {
+      "model": "nucleolab:rim/clinic_mri_0_6",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_7": {
+      "model": "nucleolab:rim/clinic_mri_0_7",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_8": {
+      "model": "nucleolab:rim/clinic_mri_0_8",
+      "y": 180
+    },
+    "facing=south,sector=clinic_mri_0_9": {
+      "model": "nucleolab:rim/clinic_mri_0_9",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_0": {
+      "model": "nucleolab:rim/clinic_pet_0_0",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_1": {
+      "model": "nucleolab:rim/clinic_pet_0_1",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_10": {
+      "model": "nucleolab:rim/clinic_pet_0_10",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_11": {
+      "model": "nucleolab:rim/clinic_pet_0_11",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_12": {
+      "model": "nucleolab:rim/clinic_pet_0_12",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_13": {
+      "model": "nucleolab:rim/clinic_pet_0_13",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_14": {
+      "model": "nucleolab:rim/clinic_pet_0_14",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_15": {
+      "model": "nucleolab:rim/clinic_pet_0_15",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_16": {
+      "model": "nucleolab:rim/clinic_pet_0_16",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_17": {
+      "model": "nucleolab:rim/clinic_pet_0_17",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_18": {
+      "model": "nucleolab:rim/clinic_pet_0_18",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_19": {
+      "model": "nucleolab:rim/clinic_pet_0_19",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_2": {
+      "model": "nucleolab:rim/clinic_pet_0_2",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_20": {
+      "model": "nucleolab:rim/clinic_pet_0_20",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_21": {
+      "model": "nucleolab:rim/clinic_pet_0_21",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_22": {
+      "model": "nucleolab:rim/clinic_pet_0_22",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_23": {
+      "model": "nucleolab:rim/clinic_pet_0_23",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_24": {
+      "model": "nucleolab:rim/clinic_pet_0_24",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_25": {
+      "model": "nucleolab:rim/clinic_pet_0_25",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_3": {
+      "model": "nucleolab:rim/clinic_pet_0_3",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_4": {
+      "model": "nucleolab:rim/clinic_pet_0_4",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_5": {
+      "model": "nucleolab:rim/clinic_pet_0_5",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_6": {
+      "model": "nucleolab:rim/clinic_pet_0_6",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_7": {
+      "model": "nucleolab:rim/clinic_pet_0_7",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_8": {
+      "model": "nucleolab:rim/clinic_pet_0_8",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_0_9": {
+      "model": "nucleolab:rim/clinic_pet_0_9",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_1_24": {
+      "model": "nucleolab:rim/clinic_pet_1_24",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_1_6": {
+      "model": "nucleolab:rim/clinic_pet_1_6",
+      "y": 180
+    },
+    "facing=south,sector=clinic_pet_1_7": {
+      "model": "nucleolab:rim/clinic_pet_1_7",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_0": {
+      "model": "nucleolab:rim/clinic_proton_0_0",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_1": {
+      "model": "nucleolab:rim/clinic_proton_0_1",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_10": {
+      "model": "nucleolab:rim/clinic_proton_0_10",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_11": {
+      "model": "nucleolab:rim/clinic_proton_0_11",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_12": {
+      "model": "nucleolab:rim/clinic_proton_0_12",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_13": {
+      "model": "nucleolab:rim/clinic_proton_0_13",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_14": {
+      "model": "nucleolab:rim/clinic_proton_0_14",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_15": {
+      "model": "nucleolab:rim/clinic_proton_0_15",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_16": {
+      "model": "nucleolab:rim/clinic_proton_0_16",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_17": {
+      "model": "nucleolab:rim/clinic_proton_0_17",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_18": {
+      "model": "nucleolab:rim/clinic_proton_0_18",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_19": {
+      "model": "nucleolab:rim/clinic_proton_0_19",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_2": {
+      "model": "nucleolab:rim/clinic_proton_0_2",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_20": {
+      "model": "nucleolab:rim/clinic_proton_0_20",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_21": {
+      "model": "nucleolab:rim/clinic_proton_0_21",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_22": {
+      "model": "nucleolab:rim/clinic_proton_0_22",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_23": {
+      "model": "nucleolab:rim/clinic_proton_0_23",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_24": {
+      "model": "nucleolab:rim/clinic_proton_0_24",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_25": {
+      "model": "nucleolab:rim/clinic_proton_0_25",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_3": {
+      "model": "nucleolab:rim/clinic_proton_0_3",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_4": {
+      "model": "nucleolab:rim/clinic_proton_0_4",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_5": {
+      "model": "nucleolab:rim/clinic_proton_0_5",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_6": {
+      "model": "nucleolab:rim/clinic_proton_0_6",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_7": {
+      "model": "nucleolab:rim/clinic_proton_0_7",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_8": {
+      "model": "nucleolab:rim/clinic_proton_0_8",
+      "y": 180
+    },
+    "facing=south,sector=clinic_proton_0_9": {
+      "model": "nucleolab:rim/clinic_proton_0_9",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_0": {
+      "model": "nucleolab:rim/clinic_spect_0_0",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_1": {
+      "model": "nucleolab:rim/clinic_spect_0_1",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_10": {
+      "model": "nucleolab:rim/clinic_spect_0_10",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_11": {
+      "model": "nucleolab:rim/clinic_spect_0_11",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_12": {
+      "model": "nucleolab:rim/clinic_spect_0_12",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_13": {
+      "model": "nucleolab:rim/clinic_spect_0_13",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_14": {
+      "model": "nucleolab:rim/clinic_spect_0_14",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_15": {
+      "model": "nucleolab:rim/clinic_spect_0_15",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_16": {
+      "model": "nucleolab:rim/clinic_spect_0_16",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_17": {
+      "model": "nucleolab:rim/clinic_spect_0_17",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_2": {
+      "model": "nucleolab:rim/clinic_spect_0_2",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_3": {
+      "model": "nucleolab:rim/clinic_spect_0_3",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_4": {
+      "model": "nucleolab:rim/clinic_spect_0_4",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_5": {
+      "model": "nucleolab:rim/clinic_spect_0_5",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_6": {
+      "model": "nucleolab:rim/clinic_spect_0_6",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_7": {
+      "model": "nucleolab:rim/clinic_spect_0_7",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_8": {
+      "model": "nucleolab:rim/clinic_spect_0_8",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_0_9": {
+      "model": "nucleolab:rim/clinic_spect_0_9",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_1_12": {
+      "model": "nucleolab:rim/clinic_spect_1_12",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_1_13": {
+      "model": "nucleolab:rim/clinic_spect_1_13",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_1_14": {
+      "model": "nucleolab:rim/clinic_spect_1_14",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_1_5": {
+      "model": "nucleolab:rim/clinic_spect_1_5",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_1_7": {
+      "model": "nucleolab:rim/clinic_spect_1_7",
+      "y": 180
+    },
+    "facing=south,sector=clinic_spect_1_8": {
+      "model": "nucleolab:rim/clinic_spect_1_8",
+      "y": 180
+    },
     "facing=south,sector=crown_0_2": {
       "model": "nucleolab:rim/crown_0_2",
       "y": 180
@@ -8617,6 +9792,30 @@
     },
     "facing=south,sector=jacket_6_5": {
       "model": "nucleolab:rim/jacket_6_5",
+      "y": 180
+    },
+    "facing=south,sector=mast_band": {
+      "model": "nucleolab:rim/mast_band",
+      "y": 180
+    },
+    "facing=south,sector=mast_cup": {
+      "model": "nucleolab:rim/mast_cup",
+      "y": 180
+    },
+    "facing=south,sector=mast_foot": {
+      "model": "nucleolab:rim/mast_foot",
+      "y": 180
+    },
+    "facing=south,sector=mast_head": {
+      "model": "nucleolab:rim/mast_head",
+      "y": 180
+    },
+    "facing=south,sector=mast_post": {
+      "model": "nucleolab:rim/mast_post",
+      "y": 180
+    },
+    "facing=south,sector=mast_vane": {
+      "model": "nucleolab:rim/mast_vane",
       "y": 180
     },
     "facing=south,sector=port_0_0": {
@@ -11295,6 +12494,418 @@
       "model": "nucleolab:rim/canopy_9_3_9",
       "y": 270
     },
+    "facing=west,sector=clinic_mri_0_0": {
+      "model": "nucleolab:rim/clinic_mri_0_0",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_1": {
+      "model": "nucleolab:rim/clinic_mri_0_1",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_10": {
+      "model": "nucleolab:rim/clinic_mri_0_10",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_11": {
+      "model": "nucleolab:rim/clinic_mri_0_11",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_12": {
+      "model": "nucleolab:rim/clinic_mri_0_12",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_13": {
+      "model": "nucleolab:rim/clinic_mri_0_13",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_14": {
+      "model": "nucleolab:rim/clinic_mri_0_14",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_15": {
+      "model": "nucleolab:rim/clinic_mri_0_15",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_16": {
+      "model": "nucleolab:rim/clinic_mri_0_16",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_17": {
+      "model": "nucleolab:rim/clinic_mri_0_17",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_18": {
+      "model": "nucleolab:rim/clinic_mri_0_18",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_19": {
+      "model": "nucleolab:rim/clinic_mri_0_19",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_2": {
+      "model": "nucleolab:rim/clinic_mri_0_2",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_20": {
+      "model": "nucleolab:rim/clinic_mri_0_20",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_21": {
+      "model": "nucleolab:rim/clinic_mri_0_21",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_22": {
+      "model": "nucleolab:rim/clinic_mri_0_22",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_23": {
+      "model": "nucleolab:rim/clinic_mri_0_23",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_3": {
+      "model": "nucleolab:rim/clinic_mri_0_3",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_4": {
+      "model": "nucleolab:rim/clinic_mri_0_4",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_5": {
+      "model": "nucleolab:rim/clinic_mri_0_5",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_6": {
+      "model": "nucleolab:rim/clinic_mri_0_6",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_7": {
+      "model": "nucleolab:rim/clinic_mri_0_7",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_8": {
+      "model": "nucleolab:rim/clinic_mri_0_8",
+      "y": 270
+    },
+    "facing=west,sector=clinic_mri_0_9": {
+      "model": "nucleolab:rim/clinic_mri_0_9",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_0": {
+      "model": "nucleolab:rim/clinic_pet_0_0",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_1": {
+      "model": "nucleolab:rim/clinic_pet_0_1",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_10": {
+      "model": "nucleolab:rim/clinic_pet_0_10",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_11": {
+      "model": "nucleolab:rim/clinic_pet_0_11",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_12": {
+      "model": "nucleolab:rim/clinic_pet_0_12",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_13": {
+      "model": "nucleolab:rim/clinic_pet_0_13",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_14": {
+      "model": "nucleolab:rim/clinic_pet_0_14",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_15": {
+      "model": "nucleolab:rim/clinic_pet_0_15",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_16": {
+      "model": "nucleolab:rim/clinic_pet_0_16",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_17": {
+      "model": "nucleolab:rim/clinic_pet_0_17",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_18": {
+      "model": "nucleolab:rim/clinic_pet_0_18",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_19": {
+      "model": "nucleolab:rim/clinic_pet_0_19",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_2": {
+      "model": "nucleolab:rim/clinic_pet_0_2",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_20": {
+      "model": "nucleolab:rim/clinic_pet_0_20",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_21": {
+      "model": "nucleolab:rim/clinic_pet_0_21",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_22": {
+      "model": "nucleolab:rim/clinic_pet_0_22",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_23": {
+      "model": "nucleolab:rim/clinic_pet_0_23",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_24": {
+      "model": "nucleolab:rim/clinic_pet_0_24",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_25": {
+      "model": "nucleolab:rim/clinic_pet_0_25",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_3": {
+      "model": "nucleolab:rim/clinic_pet_0_3",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_4": {
+      "model": "nucleolab:rim/clinic_pet_0_4",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_5": {
+      "model": "nucleolab:rim/clinic_pet_0_5",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_6": {
+      "model": "nucleolab:rim/clinic_pet_0_6",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_7": {
+      "model": "nucleolab:rim/clinic_pet_0_7",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_8": {
+      "model": "nucleolab:rim/clinic_pet_0_8",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_0_9": {
+      "model": "nucleolab:rim/clinic_pet_0_9",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_1_24": {
+      "model": "nucleolab:rim/clinic_pet_1_24",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_1_6": {
+      "model": "nucleolab:rim/clinic_pet_1_6",
+      "y": 270
+    },
+    "facing=west,sector=clinic_pet_1_7": {
+      "model": "nucleolab:rim/clinic_pet_1_7",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_0": {
+      "model": "nucleolab:rim/clinic_proton_0_0",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_1": {
+      "model": "nucleolab:rim/clinic_proton_0_1",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_10": {
+      "model": "nucleolab:rim/clinic_proton_0_10",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_11": {
+      "model": "nucleolab:rim/clinic_proton_0_11",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_12": {
+      "model": "nucleolab:rim/clinic_proton_0_12",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_13": {
+      "model": "nucleolab:rim/clinic_proton_0_13",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_14": {
+      "model": "nucleolab:rim/clinic_proton_0_14",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_15": {
+      "model": "nucleolab:rim/clinic_proton_0_15",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_16": {
+      "model": "nucleolab:rim/clinic_proton_0_16",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_17": {
+      "model": "nucleolab:rim/clinic_proton_0_17",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_18": {
+      "model": "nucleolab:rim/clinic_proton_0_18",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_19": {
+      "model": "nucleolab:rim/clinic_proton_0_19",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_2": {
+      "model": "nucleolab:rim/clinic_proton_0_2",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_20": {
+      "model": "nucleolab:rim/clinic_proton_0_20",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_21": {
+      "model": "nucleolab:rim/clinic_proton_0_21",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_22": {
+      "model": "nucleolab:rim/clinic_proton_0_22",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_23": {
+      "model": "nucleolab:rim/clinic_proton_0_23",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_24": {
+      "model": "nucleolab:rim/clinic_proton_0_24",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_25": {
+      "model": "nucleolab:rim/clinic_proton_0_25",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_3": {
+      "model": "nucleolab:rim/clinic_proton_0_3",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_4": {
+      "model": "nucleolab:rim/clinic_proton_0_4",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_5": {
+      "model": "nucleolab:rim/clinic_proton_0_5",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_6": {
+      "model": "nucleolab:rim/clinic_proton_0_6",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_7": {
+      "model": "nucleolab:rim/clinic_proton_0_7",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_8": {
+      "model": "nucleolab:rim/clinic_proton_0_8",
+      "y": 270
+    },
+    "facing=west,sector=clinic_proton_0_9": {
+      "model": "nucleolab:rim/clinic_proton_0_9",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_0": {
+      "model": "nucleolab:rim/clinic_spect_0_0",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_1": {
+      "model": "nucleolab:rim/clinic_spect_0_1",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_10": {
+      "model": "nucleolab:rim/clinic_spect_0_10",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_11": {
+      "model": "nucleolab:rim/clinic_spect_0_11",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_12": {
+      "model": "nucleolab:rim/clinic_spect_0_12",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_13": {
+      "model": "nucleolab:rim/clinic_spect_0_13",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_14": {
+      "model": "nucleolab:rim/clinic_spect_0_14",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_15": {
+      "model": "nucleolab:rim/clinic_spect_0_15",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_16": {
+      "model": "nucleolab:rim/clinic_spect_0_16",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_17": {
+      "model": "nucleolab:rim/clinic_spect_0_17",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_2": {
+      "model": "nucleolab:rim/clinic_spect_0_2",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_3": {
+      "model": "nucleolab:rim/clinic_spect_0_3",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_4": {
+      "model": "nucleolab:rim/clinic_spect_0_4",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_5": {
+      "model": "nucleolab:rim/clinic_spect_0_5",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_6": {
+      "model": "nucleolab:rim/clinic_spect_0_6",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_7": {
+      "model": "nucleolab:rim/clinic_spect_0_7",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_8": {
+      "model": "nucleolab:rim/clinic_spect_0_8",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_0_9": {
+      "model": "nucleolab:rim/clinic_spect_0_9",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_1_12": {
+      "model": "nucleolab:rim/clinic_spect_1_12",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_1_13": {
+      "model": "nucleolab:rim/clinic_spect_1_13",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_1_14": {
+      "model": "nucleolab:rim/clinic_spect_1_14",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_1_5": {
+      "model": "nucleolab:rim/clinic_spect_1_5",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_1_7": {
+      "model": "nucleolab:rim/clinic_spect_1_7",
+      "y": 270
+    },
+    "facing=west,sector=clinic_spect_1_8": {
+      "model": "nucleolab:rim/clinic_spect_1_8",
+      "y": 270
+    },
     "facing=west,sector=crown_0_2": {
       "model": "nucleolab:rim/crown_0_2",
       "y": 270
@@ -12269,6 +13880,30 @@
     },
     "facing=west,sector=jacket_6_5": {
       "model": "nucleolab:rim/jacket_6_5",
+      "y": 270
+    },
+    "facing=west,sector=mast_band": {
+      "model": "nucleolab:rim/mast_band",
+      "y": 270
+    },
+    "facing=west,sector=mast_cup": {
+      "model": "nucleolab:rim/mast_cup",
+      "y": 270
+    },
+    "facing=west,sector=mast_foot": {
+      "model": "nucleolab:rim/mast_foot",
+      "y": 270
+    },
+    "facing=west,sector=mast_head": {
+      "model": "nucleolab:rim/mast_head",
+      "y": 270
+    },
+    "facing=west,sector=mast_post": {
+      "model": "nucleolab:rim/mast_post",
+      "y": 270
+    },
+    "facing=west,sector=mast_vane": {
+      "model": "nucleolab:rim/mast_vane",
       "y": 270
     },
     "facing=west,sector=port_0_0": {

@@ -1,4 +1,9 @@
 # Physics and interpretation / 物理模型与适用范围
+### 24.6.0 · 检查床与等中心 / Patient positioning
+
+以 1 格为 1 m，普通站立玩家高 1.8 m。MRI 名义孔径取 11/16 m，PET/CT 取 12/16 m，扫描床垫上表面距完成地面 13/16 m。孔径指中心截面，像素台阶、内衬、头枕和床板会缩小可用截面。SPECT 以 8 × 6 像素表达有效视野，探头壳体更大。质子机架的治疗层抬高 5 格，床面和机架轴线按同一个局部地面定位。详见[尺寸依据与近似](RELEASE-24.6.0.md)。
+
+The table height and travel stops are gameplay choices. The two SPECT views and the PET table positions are discrete states. Neither the clearances nor the indicated motion constitute a clinical installation or safety specification.
 
 ### 24.5.0 · 装配部件与尺度 / Component scale
 

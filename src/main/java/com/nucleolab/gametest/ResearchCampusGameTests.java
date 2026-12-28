@@ -252,17 +252,81 @@ public final class ResearchCampusGameTests {
             controls.clickMenuButton(p,118);
             h.assertTrue(therapy.deliverPlan(p),"BNCT");
             var spect=(PetCtScannerBlockEntity)l.getBlockEntity(s.at(-11,1,23));
-            var lamp=s.at(-11,6,28);
+            var lamp=s.at(-11,3,29);
             l.setBlock(lamp,Blocks.STONE.defaultBlockState(),18);
             h.assertFalse(p.inspect(spect).clickMenuButton(p,118),"Protect occupied rotation sweep");
             l.setBlock(lamp,Blocks.AIR.defaultBlockState(),18);
-            h.assertTrue(p.inspect(spect).clickMenuButton(p,118)&&l.getBlockState(lamp).is(Blocks.WAXED_COPPER_GRATE),"Rotate");
+            h.assertTrue(p.inspect(spect).clickMenuButton(p,118)&&l.getBlockState(lamp).is(com.nucleolab.NucleoLab.ARC_SECTION.get()),"Rotate");
             var well=(ClinicalCalibratorBlockEntity)l.getBlockEntity(s.at(5,1,10));
             well.configureWell(com.nucleolab.physics.metrology.ActivityStandardsSimulator.ClinicalNuclide.TC99M,true,true);
             well.inventory().setStackInSlot(0,SampleContent.sample("tc99m"));
             h.assertTrue(well.runAndCertify(p),"Tc in well");
             spect.inventory().setStackInSlot(0,well.inventory().extractItem(0,1,false));
             h.assertTrue(spect.runScan(p),"Tc SPECT");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab",timeoutTicks=600)
+    public static void clinicalDetentsAndRepair(GameTestHelper h) {
+        var level=h.getLevel();
+        try(var player=new LabTestPlayer(level)) {
+            for(var f:Direction.Plane.HORIZONTAL)for(var name:List.of("pet_ct_suite","spect_suite","mri_3t_suite","proton_gantry")) {
+                try(var site=new Plot(h,player,f,name)) {
+                    var desk=(HallConsole)level.getBlockEntity(site.at(0,1,3));
+                    var menu=player.inspect(desk);
+                    for(int x=-2;x<=2;x++)for(int z=7;z<=13;z++)
+                        h.assertFalse(level.isEmptyBlock(site.at(x,0,z)),name+" floor "+x+"/"+z);
+                    h.assertTrue(desk.hallReading(0)==HallConsole.READY,name+" initial state "+f);
+                    boolean pet=name.equals("pet_ct_suite"),spect=name.equals("spect_suite");
+                    if(pet||spect) {
+                        var point=pet?site.at(1,1,9):site.at(0,3,9);
+                        var start=level.getBlockState(point);
+                        h.assertTrue(menu.clickMenuButton(player,HallConsole.SELECT)
+                                &&desk.hallReading(8)==1&&start!=level.getBlockState(point),name+" travel "+f);
+                        var tag=desk.saveWithFullMetadata(level.registryAccess());
+                        desk.loadWithComponents(tag,level.registryAccess());
+                        menu=player.inspect(desk);
+                        h.assertTrue(desk.hallReading(8)==1&&menu.clickMenuButton(player,HallConsole.SELECT)
+                                &&start==level.getBlockState(point),name+" return after reload "+f);
+                    }
+                    var cell=site.writes.entrySet().stream().filter(e->e.getValue().is(NucleoLab.ARC_SECTION.get())
+                            &&e.getValue().getValue(com.nucleolab.machine.ArcSection.PART).startsWith("clinic_"))
+                            .findFirst().orElseThrow();
+                    var p=cell.getKey();
+                    var state=level.getBlockState(p);
+                    level.setBlock(p,state.setValue(com.nucleolab.machine.ArcSection.FACE,f.getOpposite()),18);
+                    player.inspect(desk);
+                    h.assertTrue(desk.hallReading(0)==HallConsole.MISSING&&desk.hallReading(1)==p.getX()
+                            &&desk.hallReading(2)==p.getY()&&desk.hallReading(3)==p.getZ(),name+" reversed cell "+f);
+                    level.setBlock(p,state,18);
+                    h.assertTrue(player.inspect(desk).clickMenuButton(player,HallConsole.RESTART)
+                            &&desk.hallReading(0)==HallConsole.READY,name+" reset "+f);
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab")
+    public static void clinicalBoresAndSelections(GameTestHelper h) {
+        var p=h.absolutePos(BlockPos.ZERO);
+        for(var state:NucleoLab.ARC_SECTION.get().getStateDefinition().getPossibleStates()) {
+            var key=state.getValue(com.nucleolab.machine.ArcSection.PART);
+            if(!key.startsWith("clinic_")&&!key.startsWith("mast_"))continue;
+            var shape=state.getShape(h.getLevel(),p);
+            h.assertTrue(!shape.isEmpty()&&!net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(shape,
+                    state.getCollisionShape(h.getLevel(),p),net.minecraft.world.phys.shapes.BooleanOp.NOT_SAME),key);
+        }
+        for(var name:List.of("pet_ct_suite","mri_3t_suite")) {
+            boolean pet=name.startsWith("pet");
+            var plan=ScaleSites.halls(name).getFirst().plan().blocks();
+            for(int layer=0;layer<=1;layer++) {
+                var s=plan.get(new BlockPos(pet?1:-2,2,(pet?11:13)+layer));
+                var shape=s.getShape(h.getLevel(),p);
+                h.assertTrue(shape.clip(new Vec3(.5,.16,-1),new Vec3(.5,.16,2),BlockPos.ZERO)==null,name+" tunnel");
+                h.assertTrue(shape.clip(new Vec3(.5,.8,-1),new Vec3(.5,.8,2),BlockPos.ZERO)!=null,name+" casing");
+            }
         }
         h.succeed();
     }

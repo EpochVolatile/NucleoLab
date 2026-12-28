@@ -157,6 +157,20 @@ public final class ArcSection extends Block {
         }
         profiles(profiles);
         glass(profiles);
+        ClinicMeshes.register(profiles);
+        // Survey mast, grounded centre post and wind cups. Sectors face local north.
+        profiles.put("mast_foot",List.of(new Strip(2,0,2,14,4,14,"lab_navy"),
+                new Strip(4,4,4,12,8,12,"lab_alloy"),new Strip(6,8,6,10,16,10,"lab_amber")));
+        profiles.put("mast_post",List.of(new Strip(6,0,6,10,16,10,"lab_alloy")));
+        profiles.put("mast_band",List.of(new Strip(6,0,6,10,16,10,"lab_amber"),
+                new Strip(5,6,5,11,9,11,"lab_ceramic")));
+        profiles.put("mast_head",List.of(new Strip(7,0,7,9,16,9,"lab_alloy"),
+                new Strip(0,5,7,16,7,9,"lab_carbon"),new Strip(7,5,0,9,7,16,"lab_carbon"),
+                new Strip(5,4,5,11,9,11,"lab_amber"),new Strip(6,14,6,10,16,10,"lab_signal")));
+        profiles.put("mast_cup",List.of(new Strip(7,5,8,9,7,16,"lab_carbon"),
+                new Strip(4,3,3,12,10,8,"lab_amber"),new Strip(5,4,2,11,9,3,"lab_ceramic")));
+        profiles.put("mast_vane",List.of(new Strip(6,0,6,10,16,10,"lab_alloy"),
+                new Strip(0,7,7,16,9,9,"lab_navy"),new Strip(0,3,6,5,13,10,"lab_amber")));
         CELLS=Collections.unmodifiableMap(profiles);
     }
     public static final Property<String> PART=new Property<>("sector",String.class){
