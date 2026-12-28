@@ -4,9 +4,16 @@
 
 # NucleoLab
 
-**Trace a particle. Power a village. Walk the beamline.**
+<a href="images/nucleolab.png"><img align="left" width="80" height="80" src="images/nucleolab.png" alt="NucleoLab · First Light pixel icon"></a>
 
-Start with a cloud chamber in a village school. Follow a rising gamma signal into the hills, log the layers beneath your feet and bring power back to the village. Or assemble a team and trace a fault from the control room to the service deck of a tokamak.
+**Trace a particle. Power a village. Walk the beamline.**<br>
+A nuclear science and engineering mod by [EpochVolatile](https://github.com/EpochVolatile).
+
+<br clear="left">
+
+Smoke still curls out of the village boiler. Can you replace its coal supply with a pool reactor, a heat exchanger and a turbine?
+
+Start in the Overworld with a cloud chamber in a village school. Follow a rising gamma signal into the hills, log the layers beneath your feet and turn your first haul into electricity. Playing with friends? Keep one player at the controls while another walks the service decks to find a missing component. Repair it and restart the machine together.
 
 **[Download 24.4.1 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v24.4.1/nucleolab-24.4.1.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
@@ -26,6 +33,8 @@ Back up existing worlds before replacing the old JAR. [24.4.1](RELEASE-24.4.1.md
 | ![The FLASH treatment gantry](images/flash-suite.png) | ![Copper arches along the gallery](images/fusion-gallery.png) |
 | Escort a villager to the clinic. Read the scan report and check the treatment room before starting the next step. | Walk through the copper arches and climb the stairs behind ITER to reach its five service levels. |
 
+[**See all 12 in-game captures →**](GALLERY.md) Compare the boiler room before and after electrification, then stand under ITER’s plasma ring.
+
 No school nearby? Craft a portable gamma spectrometer with one copper ingot, an amethyst shard, a compass and redstone dust. Hold it in your main hand and follow the stronger signal. A logging rig will show you how far down to dig.
 
 ## Visit a large build
@@ -41,7 +50,9 @@ There are 42 monumental blueprints and [23 campuses](RELEASE-23.15.0.md). Check 
 
 ## Under the hood
 
-The notebook covers 128 experiments across 24 stages. The [physics guide](PHYSICS.md) explains the models and their limits. Measurements, engineering and patient care are simplified for gameplay. The gallery shows 23.15 and 24.4 gameplay, including some shader views.
+The notebook covers 128 experiments across 24 stages. The [physics guide](PHYSICS.md) explains the models and their limits. Measurements, engineering and patient care are simplified for gameplay.
+
+[EpochVolatile](https://github.com/EpochVolatile) leads the project and its gameplay direction. Generative AI contributed to code, artwork, translations and writing. The icon and banner are illustrations. The gallery uses unedited game screenshots, some captured with shaders.
 
 [Build locally](DEVELOPMENT.md) · [Java physics](../src/main/java/com/nucleolab/physics) · [Historical guide](ARCHIVE.md) · [MIT](../LICENSE)
 

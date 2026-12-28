@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://github.com/EpochVolatile/NucleoLab/releases/download/v24.4.1/nucleolab-24.4.1.jar"><strong>↓ 下载 24.4.1 JAR</strong></a>　·　
   <a href="docs/ENGLISH.md">English</a>　·　
+  <a href="docs/GALLERY.md">实机图册</a>　·　
   <a href="docs/RELEASE-24.4.0.md">生存指南</a>　·　
   <a href="docs/RELEASE-23.15.0.md">园区地图</a>　·　
   <a href="https://github.com/EpochVolatile/NucleoLab/releases">更新记录</a>
@@ -17,7 +18,15 @@
 
 ---
 
-**NucleoLab｜核理视界** 是一个可以在主世界从零开局的核科学与工程模组。你可以拿着仪表沿矿脉追踪信号，给村里的锅炉换一套供热系统，也可以和朋友分头守在主控室与检修层，找出让整台设备停机的那块缺件。
+<a href="docs/images/nucleolab.png"><img align="left" width="80" height="80" src="docs/images/nucleolab.png" alt="核理视界 · 第一束光像素图标"></a>
+
+**NucleoLab｜核理视界**　·　由 [EpochVolatile](https://github.com/EpochVolatile) 主理
+
+村里的锅炉还在冒黑烟。你能用一座池堆、一台换热器和一台汽轮机，让整个村庄换上电网供暖吗？
+
+<br clear="left">
+
+这是一个能从主世界起步的核科学与工程模组。带着寻矿仪下矿，用测井钻机确定矿层，再把第一批材料做成发电设备。喜欢多人协作的话，可以让一名玩家守着主控台，另一名玩家沿检修廊排查故障，修好缺件后一起重启。
 
 <table>
 <tr>
@@ -29,6 +38,8 @@
 <td><img src="docs/images/fusion-gallery.png" alt="聚变园区里贯穿铜色弧形磁体的步廊"><br><b>04 / 聚变科学园</b><br>沿铜色拱廊走进圆厅。绕到 ITER 背面，登上五层检修廊，俯看整圈磁体。</td>
 </tr>
 </table>
+
+[**看全部 12 张实机图 →**](docs/GALLERY.md)　从同一扇拱门看锅炉改造前后，再站到 ITER 的检修层下，看看玩家和等离子体环相差多大。
 
 ## 第一次进世界
 
@@ -60,4 +71,4 @@
 
 Create、AE2 和 Tinkers’ Construct 提供可选配方联动。游戏中的测量、医疗与工程参数经过教学简化，仅用于游戏。
 
-<sub>实机截图选自 23.15 与 24.4 系列，部分画面启用了光影。封面为像素插画。NucleoLab 以 <a href="LICENSE">MIT</a> 许可发布，与 Mojang 或 Microsoft 无隶属关系。</sub>
+<sub>项目主理与玩法方向由 <a href="https://github.com/EpochVolatile">EpochVolatile</a> 负责。代码、美术、翻译与文案有生成式 AI 参与。<a href="docs/images/nucleolab.png">像素图标</a>与封面为插画，图册使用游戏原始截图，部分画面启用了光影。NucleoLab 以 <a href="LICENSE">MIT</a> 许可发布，与 Mojang 或 Microsoft 无隶属关系。</sub>
