@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.23.0 · MIT · [WP-220](#wp-220)** · 242 JUnit tests · 278 GameTests · 500 items · 312 blocks · 5,836 bilingual keys · 176 optional recipes
+**24.24.0 · MIT · [WP-221](#wp-221)** · 242 JUnit tests · 279 GameTests · 500 items · 312 blocks · 5,836 bilingual keys · 176 optional recipes
+
+<a id="wp-221"></a>
+
+## WP-221 · 24.24.0 · 双列机房与安全壳 / Turbine halls and containment
+
+- 11 座动力岛延长工作轴系，钠冷快堆两列共用一个出口。安全壳增设两层设备门和登高步道，仪控园增加三面可用立柜。[尺寸与操作](docs/RELEASE-24.24.0.md)
+- Eleven power islands gain longer working shafts. Two sodium plant trains share one bus. Earlier worlds retain their installed equipment. The containment walk and full control campus now have upper-level access and instrument panels.
 
 <a id="wp-220"></a>
 

@@ -18,7 +18,11 @@ public final class GiantTurbineRenderer implements BlockEntityRenderer<GiantTurb
     public GiantTurbineRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override public AABB getRenderBoundingBox(GiantTurbineControllerBlockEntity be) {
-        return new AABB(be.getBlockPos()).inflate(22, 8, 22);
+        var front=be.front();
+        if(be.visualLength()<=21)return new AABB(be.getBlockPos()).inflate(22,8,22);
+        var rear=be.getBlockPos().relative(front.getOpposite(),Math.max(1,be.visualLength()));
+        if(be.paired())rear=rear.relative(front.getCounterClockWise(),com.nucleolab.plant.WorkingVessel.SECOND_LINE);
+        return AABB.encapsulatingFullBlocks(be.getBlockPos(),rear).inflate(4,8,4);
     }
 
     @Override public int getViewDistance() { return 96; }
@@ -26,6 +30,18 @@ public final class GiantTurbineRenderer implements BlockEntityRenderer<GiantTurb
     @Override public void render(GiantTurbineControllerBlockEntity be, float partial, PoseStack poses,
                                  MultiBufferSource buffers, int light, int overlay) {
         if (!FacilityEffects.near(be)) return;
+        line(be,partial,poses,buffers);
+        if(be.paired()){
+            var side=be.front().getCounterClockWise();
+            int pitch=com.nucleolab.plant.WorkingVessel.SECOND_LINE;
+            poses.pushPose();
+            poses.translate(side.getStepX()*pitch,0,side.getStepZ()*pitch);
+            line(be,partial,poses,buffers);
+            poses.popPose();
+        }
+    }
+
+    private void line(GiantTurbineControllerBlockEntity be,float partial,PoseStack poses,MultiBufferSource buffers){
         int w = be.visualWidth(), len = be.visualLength();
         if (be.getLevel() == null || w < 5 || len < 11) return;
         float rpm = be.visualRpm();
@@ -64,6 +80,12 @@ public final class GiantTurbineRenderer implements BlockEntityRenderer<GiantTurb
             float frac = stages == 1 ? 1f : (float) s / (stages - 1);
             float zPos = 2.0f + frac * (steamSpan - 1.2f);
             float radius = maxRadius * (0.58f + 0.42f * frac);
+            if(len>21){
+                int low=len/3, span=len-4-low;
+                // Follow the expanded low-pressure casings, avoiding the bearing necks.
+                zPos=s==0?low*.55f:low+span*(s-.5f)/(stages-1);
+                radius=s==0?.82f:Math.min(1.48f,radius);
+            }
             int blades = 6 + s * 2; // More and taller sweeping blades down the low-pressure expansion stages!
             // Hub collar
             PlantMeshHelper.box(out, shaftPose, -0.44f, -0.44f, zPos - 0.22f,

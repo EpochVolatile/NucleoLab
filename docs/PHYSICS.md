@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 24.24.0 · 汽机与安全壳 / Turbines and containment
+
+[轴系格数与参考尺寸](RELEASE-24.24.0.md)分别记录。新增汽机级参与结构检查和转动显示。两列汽机使用同一套热功率与发电计算，第二列没有独立电力接口。气冷快堆的发电部分沿用游戏模型。冷端外罩、空心门框和检修平台不改变热力参数。
+
+The rotor count and the visible casings describe the model layout. The sodium plant checks both rows and computes power once. Its additional train has no electrical capability. The gas fast reactor retains an illustrative power cycle. The cutaway hatches and decks do not change accident calculations.
+
 ### 24.23.0 · 教学动力岛 / Classroom power islands
 
 [实物尺寸与参观路线](RELEASE-24.23.0.md)分开标注芯区内径、容器外径及外部尺寸。双筒、风冷器、第二转子和外置锅炉展示不同的热力路线。它们不增加装料、发电或冷却能力。仪控柜按完整性、朝向和台位连接原菜单，数据仍由原方块实体提供。

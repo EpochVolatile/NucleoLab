@@ -39,6 +39,8 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
     // defaults, so verify it once the surrounding chunks have loaded.
     private int visualWidth;
     private int visualLength;
+    private boolean paired;
+    public boolean paired(){return paired;}
     private int visualStages;
     private long lastInspection = -1;
     private boolean visualRunning;
@@ -106,8 +108,10 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
         int stages = visible ? layout.stages() : 0;
         float speed = visible ? rpm : 0;
         boolean active = visible && running;
+        boolean pair=visible&&IslandWorks.paired(server,worldPosition);
         if (Math.abs(speed - visualRpm) > 18f || (speed == 0f && visualRpm != 0f)
-                || width != visualWidth || length != visualLength || stages != visualStages || active != visualRunning) {
+                || width != visualWidth || length != visualLength || stages != visualStages || active != visualRunning || paired!=pair) {
+            paired=pair;
             visualRpm = speed;
             visualWidth = width;
             visualLength = length;
@@ -182,6 +186,7 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
         tag.putInt("l", visualLength);
         tag.putInt("st", visualStages);
         tag.putBoolean("run", visualRunning);
+        if(paired)tag.putBoolean("pair",true);
         return tag;
     }
 
@@ -197,6 +202,7 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
         tag.putInt("l", visualLength);
         tag.putInt("st", visualStages);
         tag.putBoolean("run", visualRunning);
+        if(paired)tag.putBoolean("pair",true);
         tag.putBoolean("bwr", directCycleBwr);
         tag.putBoolean("tower", hasCoolingTower);
         tag.putDouble("n16", island.bwrTurbineN16Gamma());
@@ -209,6 +215,7 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
         if (tag.contains("l")) visualLength = tag.getInt("l");
         if (tag.contains("st")) visualStages = tag.getInt("st");
         visualRunning = tag.getBoolean("run");
+        paired=tag.getBoolean("pair");
         if (tag.contains("energy")) bus.deserializeNBT(lookup, tag.get("energy"));
         directCycleBwr = tag.getBoolean("bwr");
         hasCoolingTower = tag.getBoolean("tower");

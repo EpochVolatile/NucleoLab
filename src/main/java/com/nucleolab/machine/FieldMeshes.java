@@ -210,6 +210,11 @@ public final class FieldMeshes {
             int mode=i;
             raster(out,"panel"+mode,1,0,0,3,(x,y,z)->PlantDetails.cabinet(mode,x,y,z));
         }
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"separator",2,2,0,3,StationFittings::drum);
+        raster(out,"neck",2,2,0,3,StationFittings::condenser);
+        raster(out,"equipmentdoor",2,3,0,6,StationFittings::hatch);
+        raster(out,"penetration",2,1,0,3,StationFittings::sleeve);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

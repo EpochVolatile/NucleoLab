@@ -20,7 +20,7 @@ public final class ClassroomLayout {
     private static final Map<MonumentalKind,MonumentalLayout.Plan> PLANS=new ConcurrentHashMap<>();
     public static boolean revised(MonumentalKind k) {
         return switch(k) {
-            case ALPHA_G_TOWER_1TO1,LIGO_KILONOVA_1TO1,BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
+            case CONTAINMENT_DOME_1TO1,ALPHA_G_TOWER_1TO1,LIGO_KILONOVA_1TO1,BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
                     OKLO_REACTOR_1TO1,SOLAR_CORE_1TO1,MEDICAL_CYCLOTRON_1TO1,DIVERTOR_TESTBED_1TO1,
                     LEGEND_GE76_1TO1,NEP_THRUSTER_BAY_1TO1,SPI_MITIGATOR_1TO1,MRI_3T_SUITE_1TO1,PET_CT_SUITE_1TO1,
                     RADIOBIOLOGY_LAB_1TO1,TH229_NUCLEAR_CLOCK_1TO1,HEAVY_WATER_TOWER_1TO1,
@@ -31,7 +31,8 @@ public final class ClassroomLayout {
 
     public static MonumentalLayout.Plan of(MonumentalKind k) {
         if(!revised(k))return MonumentalLayout.of(k);
-        return PLANS.computeIfAbsent(k,key->new ClassroomLayout(key).draw());
+        return PLANS.computeIfAbsent(k,key->key==MonumentalKind.CONTAINMENT_DOME_1TO1?
+                ContainmentWalk.classroom(MonumentalLayout.of(key)):new ClassroomLayout(key).draw());
     }
 
     private final Map<BlockPos,BlockState> cells=new LinkedHashMap<>();

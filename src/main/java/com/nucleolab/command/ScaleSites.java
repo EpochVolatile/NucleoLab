@@ -168,7 +168,7 @@ public final class ScaleSites {
         }
         if(name.equals("gif_park")) {
             height=Math.max(height,PlantCampus.galleryHeight());
-            depth=PlantCampus.farRow(wings)+43;
+            depth=PlantCampus.farRow(wings)+com.nucleolab.plant.WorkingVessel.of(VesselGallery.Exhibit.SFR).depth();
             left=Math.min(left,-96);
             right=Math.max(right,96);
         }

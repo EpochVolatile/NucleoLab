@@ -299,9 +299,10 @@ public final class IcCampusBuilder {
                 DetectorProbeItem.of(DetectorProbeComponent.ideal(
                         DetectorArchetype.CSI_TL, PhotodetectorType.SIPM_ARRAY, true)));
 
-        writeSign(at(-2, 1, 5), "MAIN CONTROL ROOM", "RPS 2-of-3 · PID", "主控室安全仪控", "三取二与闭环棒控");
-        writeSign(at(2, 1, 5), "SCADA & ARM BEACON", plants==null?"CVD vs Si Harsh":"Live area field", "集成大屏与报警站", "金刚石抗辐照对比");
-        writeSign(at(-8, 1, 4), "NEUTRON + HPGe", "Bonner · CLYC · Au", "中子探测与金活化", "Au-198 送 77K HPGe");
+        writeSign(at(-2, 1, 5), plants==null?"Control room":"PWR control", "RPS 2/3 + PID", "主控室安全仪控",
+                plants==null?"三取二与闭环棒控":"后方汽轮机厅");
+        writeSign(at(2, 1, 5), "SCADA + ARM", plants==null?"CVD vs Si":"Live field", "集成大屏与报警站", plants==null?"金刚石抗辐照对比":"现场实时剂量率");
+        writeSign(at(-8, 1, 4), "Neutron + HPGe", plants==null?"Bonner · Au":"Hall feed", "中子探测与金活化", plants==null?"送至低温高纯锗":"先在中子厅测量");
         writeSign(at(7, 1, 4), "NIM ELECTRONICS", "Shaping·PET·Veto", "NIM 核电子学实验", "成形·511符合·反符合");
 
         source.sendSuccess(() -> Component.translatable("command.nucleolab.ic_campus",

@@ -25,7 +25,7 @@ final class StationRoof {
             drawing.putIfAbsent(new BlockPos(a,b,c),state);
         });
         int r=min(t.radius()-1,max(4,(t.diameter+1)/2+1));
-        int h=max(6,t.height);
+        int h=max(6,unit.vesselHeight);
         var copper=new Finish(WAXED_CUT_COPPER,GRAY_CONCRETE,ORANGE_STAINED_GLASS);
         var finish=switch(t){
             case PWR,SMR,BWR -> new Finish(WHITE_CONCRETE,BLUE_CONCRETE,LIGHT_BLUE_STAINED_GLASS);
@@ -84,7 +84,9 @@ final class StationRoof {
                 }
             }
         }
-        if(unit.cycle.generates()){
+        if(unit.extended){
+            MachineHall.draw(unit,drawing);
+        }else if(unit.cycle.generates()){
             int length=unit.cycle.shaft;
             // Two heights expose the horizontal shaft from the front apron.
             // Keep the old generator, outlet and maintenance stairs unobstructed.
@@ -181,7 +183,7 @@ final class StationRoof {
         for(int a=2;a<=end+5;a++)for(int lane=4;lane<=5;lane++)
             drawing.putIfAbsent(new BlockPos(start+lane-3,0,a),
                     (a%7==0?SEA_LANTERN:SMOOTH_STONE).defaultBlockState());
-        if(unit.cycle.generates()) {
+        if(unit.cycle.generates()&&!unit.extended) {
             for(int i=0;i<unit.cycle.shaft;i++){
                 int radius=i<4?2:i<8?3:i<unit.cycle.shaft-3?4:3;
                 if(i==1||i==4||i==8||i==unit.cycle.shaft-3)

@@ -414,6 +414,7 @@ public class FacilityLayout {
         box(-3,1,13,7,1,3,MAGMA_BLOCK);
         box(-2,1,13,5,1,3,GRAY_STAINED_GLASS);
         put(6,3,7,WAXED_COPPER_BULB);
+        ContainmentWalk.hall(blocks);
     }
     private void cask() {
         arch(0,8,5,YELLOW_CONCRETE);

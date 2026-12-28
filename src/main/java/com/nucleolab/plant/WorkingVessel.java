@@ -33,7 +33,21 @@ public final class WorkingVessel {
     private static final List<BlockPos> TOWER = CoolingTowerStructure.flagshipOffsets();
     private static final Map<Exhibit,WorkingVessel> PLANS = new EnumMap<>(Exhibit.class);
     private static final Map<Exhibit,WorkingVessel> ORIGINAL = new EnumMap<>(Exhibit.class);
+    private static final Map<Exhibit,WorkingVessel> SHORT = new EnumMap<>(Exhibit.class);
     public final PlantCycle cycle;
+    public final boolean extended;
+    public final int shaftLength, inletX, vesselHeight;
+    public static final int SECOND_LINE=12;
+
+    // The discharge, electrical bus and cold end retain their original coordinates.
+    // Only the inlet moves. Lengths below describe the available classroom plots.
+    public int depth() {
+        return Math.max(Math.max(z*2-2,supplyZ+2)+6,
+                extended&&type==Exhibit.SFR?supplyZ+SECOND_LINE+4:0);
+    }
+    static synchronized WorkingVessel shortTrain(Exhibit type) {
+        return SHORT.computeIfAbsent(type,t->new WorkingVessel(t,true,false));
+    }
     final IslandWorks island;
     public final Exhibit type;
     public final CoolantType coolant;
@@ -48,11 +62,11 @@ public final class WorkingVessel {
     private final ModeratorType moderator;
 
     public static synchronized WorkingVessel of(Exhibit type) {
-        return PLANS.computeIfAbsent(type, t->new WorkingVessel(t,true));
+        return PLANS.computeIfAbsent(type, t->new WorkingVessel(t,true,t!=Exhibit.MSR&&t!=Exhibit.PRODUCTION&&t!=Exhibit.NAVAL));
     }
 
     static synchronized WorkingVessel original(Exhibit type) {
-        return ORIGINAL.computeIfAbsent(type,t->new WorkingVessel(t,false));
+        return ORIGINAL.computeIfAbsent(type,t->new WorkingVessel(t,false,false));
     }
 
     private final Map<BlockPos,BlockState> construction;
@@ -106,16 +120,37 @@ public final class WorkingVessel {
 
     static boolean modernAt(ServerLevel level,BlockPos panel,Direction front) {
         var p=panel.below().relative(front.getOpposite());
-        return level.isLoaded(p) && level.getBlockState(p).is(CHISELED_TUFF_BRICKS);
+        return level.isLoaded(p) && (level.getBlockState(p).is(CHISELED_TUFF_BRICKS)
+                ||level.getBlockState(p).is(CHISELED_TUFF));
     }
 
-    private WorkingVessel(Exhibit t,boolean modern) {
+    static boolean longAt(ServerLevel level,BlockPos panel,Direction front) {
+        var p=panel.below().relative(front.getOpposite());
+        return level.isLoaded(p)&&level.getBlockState(p).is(CHISELED_TUFF);
+    }
+
+    private WorkingVessel(Exhibit t,boolean modern,boolean extended) {
         cycle=modern?PlantCycle.valueOf(t.name()):null;
         type=t;
         r=t.radius();
         z=t.axis();
         turbineX=-r-10;
-        supplyZ=z+14;
+        this.extended=extended;
+        vesselHeight=extended&&t==Exhibit.GFR?12:t.height;
+        int extra=extended?switch(t){
+            case SFR -> 36;
+            case VHTR -> 28;
+            case PWR,BWR -> 22;
+            case RBMK,PHWR,MAGNOX -> 21;
+            case SCWR -> 20;
+            case LFR -> 16;
+            case SMR -> 10;
+            case GFR -> 8;
+            default -> 0;
+        }:0;
+        inletX=turbineX+extra;
+        shaftLength=cycle==null?15:cycle.shaft+extra;
+        supplyZ=z+(extended&&type==Exhibit.SFR?17:14);
         coolant = switch(t) {
             case BWR, RBMK, PRODUCTION -> CoolantType.BOILING_WATER;
             case MSR -> CoolantType.MOLTEN_SALT;
@@ -159,7 +194,13 @@ public final class WorkingVessel {
         blocks.keySet().removeIf(p -> p.getX()>r);
         if(modern)new PlantSilhouette(blocks,t);
         put(0,0,4,marker(t));
-        put(0,0,5,modern?CHISELED_TUFF_BRICKS:WAXED_CHISELED_COPPER);
+        if(extended&&type==Exhibit.GFR){
+            // Separate the vessel head from the exchanger frames above it.
+            blocks.keySet().removeIf(p->p.getY()>12&&Math.abs(p.getX())<=1&&Math.abs(p.getZ()-z)<=1);
+            for(int y=1;y<=12;y++)for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
+                if(Math.abs(dx)+Math.abs(dz)<=1)put(dx,y,z+dz,y==12?POLISHED_ANDESITE:VESSEL_HULL.get());
+        }
+        put(0,0,5,extended?CHISELED_TUFF:modern?CHISELED_TUFF_BRICKS:WAXED_CHISELED_COPPER);
         put(0,1,4,REACTOR_CONTROLLER.get());
         section();
         supply();
@@ -180,7 +221,7 @@ public final class WorkingVessel {
     }
 
     private void section() {
-        int d=type.diameter, h=type.height;
+        int d=type.diameter, h=vesselHeight;
         if (type==Exhibit.PHWR || type==Exhibit.PRODUCTION) {
             // Cut through the face of a horizontal channel bank. Keep its end ring.
             int nose=type==Exhibit.PRODUCTION?4:3;
@@ -227,7 +268,7 @@ public final class WorkingVessel {
     }
 
     private void vertical(int axis) {
-        int d=type.diameter, h=type.height;
+        int d=type.diameter, h=vesselHeight;
         int span=Math.min(4,(d-1)/2);
         int coreRadius=Math.max(0,Math.min(3,(d-3)/2));
         int low=h<=4?2:Math.max(2,h/5);
@@ -314,11 +355,14 @@ public final class WorkingVessel {
                 put(hx,2,z,STEAM_GENERATOR.get());
                 put(hx,top+1,z,SEA_LANTERN);
             }
-            for (int a=z;a<=supplyZ;a++) {
+            int turn=extended?supplyZ-4:supplyZ;
+            for (int a=z;a<=turn;a++) {
                 put(branch,2,a,COOLANT_PIPE.get());
                 if((a-z)%4==0) put(branch,1,a,POLISHED_ANDESITE);
             }
-            put(turbineX+1,2,supplyZ,COOLANT_PIPE.get());
+            for(int x=Math.min(branch,inletX+1);x<=Math.max(branch,inletX+1);x++)
+                put(x,2,turn,COOLANT_PIPE.get());
+            for(int a=turn+1;a<=supplyZ;a++)put(inletX+1,2,a,COOLANT_PIPE.get());
         }
         for(int x=branch;x<-r;x++) for(int a=z-3;a<=z+1;a++)
             if(!(heatOnly() && x==branch && a==z)) put(x,0,a,a==z-3?POLISHED_DEEPSLATE:SMOOTH_STONE);
@@ -342,12 +386,12 @@ public final class WorkingVessel {
     }
 
     public Inspection inspect(ServerLevel level, BlockPos panel, Direction front) {
-        var turbine=at(panel,front,new BlockPos(turbineX,2,supplyZ));
+        var turbine=at(panel,front,new BlockPos(inletX,2,supplyZ));
         var sink=at(panel,front,new BlockPos(turbineX-11,0,z));
         // A partially loaded site must not request chunks or latch a false
         // structural failure when the player's save is being opened.
         var lo=at(panel,front,new BlockPos(turbineX-19,0,1));
-        var hi=at(panel,front,new BlockPos(r,0,Math.max(z*2-2,supplyZ+2)));
+        var hi=at(panel,front,new BlockPos(r,0,extended&&type==Exhibit.SFR?depth():Math.max(z*2-2,supplyZ+2)));
         for(int x=Math.min(lo.getX(),hi.getX())>>4;x<=(Math.max(lo.getX(),hi.getX())>>4);x++)
             for(int a=Math.min(lo.getZ(),hi.getZ())>>4;a<=(Math.max(lo.getZ(),hi.getZ())>>4);a++) {
                 var p = new BlockPos(x<<4,panel.getY(),a<<4);
@@ -395,7 +439,7 @@ public final class WorkingVessel {
         int w=small?5:type==Exhibit.MAGNOX?9:7;
         int h=type==Exhibit.NAVAL?7:type==Exhibit.SMR||type==Exhibit.MAGNOX?13:11;
         int groups=small||moderator==ModeratorType.NONE||type==Exhibit.MSR?5:type==Exhibit.MAGNOX?25:13;
-        var center=at(panel,front,new BlockPos(0,Math.max(2,type.height/3),z));
+        var center=at(panel,front,new BlockPos(0,Math.max(2,vesselHeight/3),z));
         var result=PlantTopologyScanner.loops(level,center,w,h,true,coolant,groups,
                 moderator==ModeratorType.NONE?0:groups-1,moderator==ModeratorType.NONE?16:0,
                 moderator,route,positions(ports,panel,front),positions(drives,panel,front),
@@ -404,7 +448,7 @@ public final class WorkingVessel {
             return fault(panel,turbine,TURBINE_CONTROLLER.get(),false);
         if (!sink.equals(result.coolingTowerBasin())) return fault(panel,sink,CONDENSER_BASIN.get(),false);
         if(cycle!=null && !cycle.connected(result.spec()))return fault(panel,panel,REACTOR_CONTROLLER.get(),false);
-        return new Inspection(new PlantTopologyScanner.ScanResult(result.spec(),center,type.diameter,type.height,
+        return new Inspection(new PlantTopologyScanner.ScanResult(result.spec(),center,type.diameter,vesselHeight,
                 result.crdms(),result.primaryPipes(),result.secondaryPipes(),result.pumps(),result.pressurizers(),
                 result.freezePlugs(),result.turbineController(),result.coolingTowerBasin(),result.reformers(),
                 result.refuelers()),null);

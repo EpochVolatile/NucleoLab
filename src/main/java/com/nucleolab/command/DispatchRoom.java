@@ -21,7 +21,16 @@ final class DispatchRoom {
             var p=base.relative(f,z).relative(f.getClockWise(),x).above(y);
             blocks.putIfAbsent(p,state);
         });
-        if(gif)dispatch(v);else control(v);
+        if(gif)dispatch(v);
+        else {
+            for(int i=0;i<3;i++){
+                int x=2*i-2;
+                CampusStations.mesh(blocks,base.relative(f,8).relative(f.getClockWise(),x).above(),f,"panel"+i);
+                v.strut(x,4,8,x,4,11,i==0?CYAN_CONCRETE:i==1?ORANGE_TERRACOTTA:LIGHT_BLUE_CONCRETE);
+                v.set(x,4,7,SEA_LANTERN);
+            }
+            control(v);
+        }
     }
     private static void dispatch(Vault v){
         var f=new Finish(IRON_BLOCK,BLUE_TERRACOTTA,LIGHT_BLUE_STAINED_GLASS);

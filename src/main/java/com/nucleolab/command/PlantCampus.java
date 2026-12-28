@@ -65,7 +65,7 @@ final class PlantCampus {
         var panel=origin.relative(f,4).above();
         panels.put(type,panel);
         var lo=origin.relative(f).relative(f.getClockWise(),unit.turbineX-19);
-        var hi=origin.relative(f,Math.max(type.axis()*2-2,unit.supplyZ+2)+6).relative(f.getClockWise(),type.radius())
+        var hi=origin.relative(f,unit.depth()).relative(f.getClockWise(),type.radius())
                 .above(unit.construction().keySet().stream().mapToInt(BlockPos::getY).max().orElseThrow());
         blocked=ScaleSites.obstruction(player,lo,hi);
         if(blocked!=null)return;
@@ -73,8 +73,10 @@ final class PlantCampus {
             var p=unit.at(panel,f.getOpposite(),key);
             if(blocks.putIfAbsent(p,unit.oriented(key,f))!=null) {blocked=p;return;}
         }
-        var plate=ScalePlate.plan(blocks,origin,f,type.displayName(),"Ref. "+type.diameter+"×"+type.height+" m");
+        var plate=ScalePlate.plan(blocks,origin,f,type.displayName(),"Ref. "+type.diameter+"×"+unit.vesselHeight+" m");
         if(plate!=null)plates.add(plate);
+        var shaft=ScalePlate.machine(blocks,origin,f,unit);
+        if(shaft!=null)plates.add(shaft);
     }
 
     BlockPos obstruction() {

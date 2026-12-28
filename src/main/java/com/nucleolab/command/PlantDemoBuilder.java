@@ -72,14 +72,15 @@ final class PlantDemoBuilder {
         int left=-unit.turbineX+19,extent=exhibit.radius();
         int high=Math.max(CoolingTowerStructure.DEFAULT_HEIGHT+1,1+blocks.keySet().stream()
                 .mapToInt(p->p.getY()-origin.getY()).max().orElse(0));
-        int depth=Math.max(2*exhibit.axis()-2,unit.supplyZ+2)+6;
+        int depth=unit.depth();
         if (preview) {
             source.sendSuccess(()->Component.translatable("nucleolab.scale.size",exhibit.id,left,extent,high,depth,0),false);
             return 1;
         }
 
         var plate=upgrade?null:ScalePlate.plan(blocks,origin,forward,exhibit.displayName(),
-                "Ref. "+exhibit.diameter+"×"+exhibit.height+" m");
+                "Ref. "+exhibit.diameter+"×"+unit.vesselHeight+" m");
+        var shaft=upgrade?null:ScalePlate.machine(blocks,origin,forward,unit);
         // A retrofit accepts only the exact original blocks. The old east-side
         // walkway, equipment, player inventories and independent machine stay put.
         Map<BlockPos,BlockState> old=new LinkedHashMap<>();
@@ -117,6 +118,7 @@ final class PlantDemoBuilder {
             if(!PlannedPlacement.place(source,level,blocks))return 0;
         } else blocks.forEach((p,s)->{if(!s.equals(old.get(p)))level.setBlockAndUpdate(p,s);});
         if(plate!=null)plate.write(level);
+        if(shaft!=null)shaft.write(level);
         var panel=local(0,1,4);
         if(!(level.getBlockEntity(panel) instanceof PlantReactorControllerBlockEntity core))return 0;
         core.bind(exhibit);

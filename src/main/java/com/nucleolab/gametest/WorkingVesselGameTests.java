@@ -117,6 +117,28 @@ public final class WorkingVesselGameTests {
         h.succeed();
     }
 
+    @GameTest(template="lab")
+    public static void twinTrainSharesOneBusAndKeepsItsOriginalOutlet(GameTestHelper h) {
+        var unit=WorkingVessel.of(VesselGallery.Exhibit.SFR);
+        var blocks=unit.layout();
+        h.assertTrue(unit.shaftLength==53,"Long train");
+        for(int row:new int[]{0,WorkingVessel.SECOND_LINE}){
+            for(int i=1;i<unit.shaftLength-1;i++){
+                var pos=new BlockPos(unit.inletX-i,3,unit.supplyZ+row);
+                var expected=i>=unit.shaftLength-4?PlantContent.GENERATOR_COIL:
+                        i%2==0?PlantContent.TURBINE_BLADE:PlantContent.TURBINE_SHAFT;
+                h.assertTrue(blocks.get(pos).is(expected.get()),"Broken rotor "+pos);
+            }
+        }
+        var port=new BlockPos(unit.turbineX-17,2,unit.supplyZ);
+        var buffer=com.nucleolab.power.PowerContent.BUFFER.get();
+        h.assertTrue(blocks.get(port).is(buffer)&&blocks.values().stream().filter(s->s.is(buffer)).count()==1,
+                "Both rows share one historic electrical outlet");
+        h.assertTrue(blocks.values().stream().filter(s->s.is(PlantContent.TURBINE_CONTROLLER.get())).count()==1,
+                "Second row must not double FE generation");
+        h.succeed();
+    }
+
     @GameTest(template="towerplant",timeoutTicks=200)
     public static void scalePanelControlsPowerAndRequiresRepair(GameTestHelper h) {
         var level=h.getLevel();
@@ -137,7 +159,18 @@ public final class WorkingVesselGameTests {
             var scan=c.inspect();
             h.assertTrue(c.isRunning() && scan.spec().hasTurbine() && scan.spec().hasCoolingTower(),"Power island");
             var turbine=(GiantTurbineControllerBlockEntity)level.getBlockEntity(scan.turbineController());
+            h.assertTrue(turbine.inspect().length()==37&&!turbine.paired(),"Single long shaft");
+            var rotor=turbine.getBlockPos().relative(turbine.front().getOpposite(),18).above();
+            var blade=level.getBlockState(rotor);
+            h.assertTrue(blade.is(PlantContent.TURBINE_BLADE.get()),"Rotor beyond the old tail");
             var menu=player.inspect(c);
+            level.removeBlock(rotor,false);
+            c.advance(.25);
+            h.assertTrue(!c.isRunning()&&!turbine.visualRunning()&&rotor.equals(c.fault().pos())
+                    &&!menu.clickMenuButton(player,3),"Missing blade must lock the controller");
+            level.setBlockAndUpdate(rotor,blade);
+            c.advance(.25);
+            h.assertTrue(!c.isRunning()&&menu.clickMenuButton(player,3)&&c.isRunning(),"Manual turbine restart");
             for(int i=0;i<20;i++) c.advance(.25);
             var buffer=level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
                     base.offset(-unit.turbineX+15,2,unit.supplyZ),(Direction)null);

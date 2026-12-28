@@ -182,7 +182,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
         return null;
     }
 
-    private boolean modern;
+    private boolean modern, longTrain;
     private Exhibit reference;
     private WorkingVessel.Fault fault;
 
@@ -194,6 +194,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
     public void bind(Exhibit type) {
         reference=type;
         modern=level instanceof ServerLevel server && WorkingVessel.modernAt(server,worldPosition,front());
+        longTrain=level instanceof ServerLevel server && WorkingVessel.longAt(server,worldPosition,front());
         coolant=WorkingVessel.of(type).coolant;
         setChanged();
     }
@@ -238,7 +239,8 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
                 scan=PlantTopologyScanner.inspect(server,worldPosition,front(),coolant);
                 classified=ReactorClassifier.classify(scan.spec());
             } else {
-                var result=(modern?WorkingVessel.of(reference):WorkingVessel.original(reference)).inspect(server,worldPosition,front());
+                var result=(!modern?WorkingVessel.original(reference):longTrain?
+                        WorkingVessel.of(reference):WorkingVessel.shortTrain(reference)).inspect(server,worldPosition,front());
                 var next=ReactorClassifier.classify(result.scan().spec());
                 if(!next.operable()) {
                     if(fault==null) disconnect();
@@ -566,7 +568,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
                     | ((c != null ? c.purpose().ordinal() : 0) << 7)
                     | (reference==null?0:(reference.ordinal()+1)<<9) | (fault==null?0:8192) | (modern?32768:0) | (pumpDemand>.5?16384:0);
             case 17 -> reference!=null?reference.diameter:s != null ? s.vesselWidth() : 0;
-            case 18 -> reference!=null?reference.height:s != null ? s.vesselHeight() : 0;
+            case 18 -> reference!=null?(longTrain?WorkingVessel.of(reference).vesselHeight:reference.height):s != null ? s.vesselHeight() : 0;
             case 20 -> fault==null?0:fault.pos().getX();
             case 21 -> fault==null?0:fault.pos().getY();
             case 22 -> fault==null?0:fault.pos().getZ();
@@ -578,6 +580,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
         var tag = new CompoundTag();
         if(modern)tag.putBoolean("cyclePlant",true);
+        if(longTrain)tag.putBoolean("extendedTrain",true);
         if(reference!=null) tag.putString("referencePlant",reference.id);
         tag.putFloat("glow", visualGlow);
         tag.putInt("vw", visualWidth);
@@ -593,6 +596,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.saveAdditional(tag, lookup);
         if(modern)tag.putBoolean("cyclePlant",true);
+        if(longTrain)tag.putBoolean("extendedTrain",true);
         if(reference!=null) tag.putString("referencePlant",reference.id);
         if(remote!=null) {
             tag.putLong("remotePlant",remote.asLong());
@@ -631,6 +635,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
         modern=tag.getBoolean("cyclePlant");
+        longTrain=modern&&tag.getBoolean("extendedTrain");
         if(tag.contains("remotePlant"))for(var t:Exhibit.values())if(t.id.equals(tag.getString("remoteType"))) {
             remote=BlockPos.of(tag.getLong("remotePlant"));
             remoteType=t;

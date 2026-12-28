@@ -22,6 +22,7 @@ final class IslandWorks {
     private final Exhibit type;
     private final PlantCycle route;
     private final int length;
+    private final boolean extended;
     private int height, stages;
     private final BlockPos outlet;
     private static final Block STEEL=POLISHED_ANDESITE, GRATE=WAXED_EXPOSED_COPPER_GRATE,
@@ -30,9 +31,10 @@ final class IslandWorks {
     IslandWorks(WorkingVessel unit,Map<BlockPos,BlockState> blocks) {
         type=unit.type;
         route=unit.cycle;
-        length=route.shaft;
+        extended=unit.extended;
+        length=unit.shaftLength;
         outlet=new BlockPos(4-length,0,-2);
-        int tx=unit.turbineX, z=type.axis(), sx=tx-11;
+        int tx=unit.inletX, z=type.axis(), sx=unit.turbineX-11;
         // Service aprons are replaceable. Leave the inspection inlays, buried
         // return lines and the air gap above each pad unobstructed.
         for(int x=-8;x<=8;x++)for(int a=-7;a<=7;a++) {
@@ -40,23 +42,25 @@ final class IslandWorks {
             var tile=Math.abs(x)==8||Math.abs(a)==7?DARK:x%4==0 && a%4==0?SEA_LANTERN:SMOOTH_STONE;
             blocks.putIfAbsent(new BlockPos(sx+x,0,z+a),tile.defaultBlockState());
         }
-        for(int x=sx+6;x<=tx+2;x++)for(int a=-4;a<=1;a++)
+        for(int x=sx+6;x<=unit.turbineX+2;x++)for(int a=-4;a<=1;a++)
             blocks.putIfAbsent(new BlockPos(x,0,z+a),(a==-4?STEEL:SMOOTH_STONE).defaultBlockState());
         if(route.generates()) {
-            for(int i=-3;i<=length+1;i++)for(int a=-4;a<=2;a++) {
+            for(int i=Math.max(-3,tx-type.radius());i<=length+1;i++)for(int a=-4;a<=2;a++) {
                 var b=a==-4 || a==2 ? i%4==0?SEA_LANTERN:DARK:i%4==0?STEEL:SMOOTH_STONE;
-                blocks.putIfAbsent(new BlockPos(tx-i,0,z+14+a),b.defaultBlockState());
+                blocks.putIfAbsent(new BlockPos(tx-i,0,unit.supplyZ+a),b.defaultBlockState());
             }
-            for(int x=tx-3;x<=tx+3;x++)for(int a=0;a<=10;a++)
-                blocks.putIfAbsent(new BlockPos(x,0,z+a),(x==tx?STEEL:SMOOTH_STONE).defaultBlockState());
+            for(int x=unit.turbineX-3;x<=unit.turbineX+3;x++)for(int a=0;a<=unit.supplyZ-z-4;a++)
+                blocks.putIfAbsent(new BlockPos(x,0,z+a),(x==unit.turbineX?STEEL:SMOOTH_STONE).defaultBlockState());
             for(int x=sx-1;x<=sx+1;x++)for(int a=6;a<=10;a++)
                 blocks.putIfAbsent(new BlockPos(x,0,z+a),STEEL.defaultBlockState());
-            blocks.put(new BlockPos(tx-length,1,z+14),DARK.defaultBlockState());
+            blocks.put(new BlockPos(tx-length,1,unit.supplyZ),DARK.defaultBlockState());
             rotor();
+            if(extended&&type==Exhibit.SFR)secondTrain();
             var base=new BlockPos(tx,2,unit.supplyZ);
             train.forEach((p,b)->blocks.put(base.offset(p),b.defaultBlockState()));
             int ex=tx+outlet.getX();
             for(int a=-3;a>=-5;a--) pipe(blocks,ex,2,unit.supplyZ+a);
+            for(int a=z+9;a<unit.supplyZ-5;a++)pipe(blocks,ex,2,a);
             for(int y=0;y<=1;y++)pipe(blocks,ex,y,z+9);
             for(int x=Math.min(ex,sx);x<=Math.max(ex,sx);x++)pipe(blocks,x,0,z+9);
             for(int a=1;a<9;a++) pipe(blocks,sx,0,z+a);
@@ -71,7 +75,7 @@ final class IslandWorks {
         }
         sink(0,0,0,CONDENSER_BASIN.get());
         sink(0,1,0,WorkingVessel.marker(type));
-        sink(0,2,0,CHISELED_TUFF_BRICKS);
+        sink(0,2,0,extended?CHISELED_TUFF:CHISELED_TUFF_BRICKS);
         var basin=new BlockPos(sx,0,z);
         cooler.forEach((p,b)->blocks.put(basin.offset(p),b.defaultBlockState()));
     }
@@ -97,6 +101,10 @@ final class IslandWorks {
         for(int i=0;i<length;i++) {
             boolean generator=i>=length-4;
             int radius=generator || i==0 || i<length/3 && type!=Exhibit.GFR ? 1:2;
+            if(extended&&!generator&&i>0&&i>=length/3){
+                int section=(i-length/3)*3/(length-4-length/3);
+                if(i==length/3+section*(length-4-length/3)/3)radius=1;
+            }
             for(int a=-2;a<=2;a++) part(i,1,a,i%4==0?DARK:STEEL);
             for(int y=-radius;y<=radius;y++)for(int a=-radius;a<=radius;a++) {
                 double d=Math.hypot(a,y);
@@ -128,9 +136,31 @@ final class IslandWorks {
         if(type==Exhibit.GFR)for(int i=1;i<=4;i++)for(int a=-1;a<=1;a++)
             part(i,5,a,i%2==0?GRATE:STEEL);
         part(0,0,0,WorkingVessel.marker(type));
-        part(0,1,0,CHISELED_TUFF_BRICKS);
+        part(0,1,0,extended?CHISELED_TUFF:CHISELED_TUFF_BRICKS);
         part(0,2,0,TURBINE_CONTROLLER.get());
         train.put(outlet,COOLANT_PORT.get());
+    }
+
+    // A second mechanical train shares the station controller, cooling model
+    // and electrical bus. Never clone a controller, capability or source.
+    private void secondTrain() {
+        int shift=WorkingVessel.SECOND_LINE;
+        var first=new LinkedHashMap<>(train);
+        first.forEach((p,b)->{
+            if(p.getY()< -1)return;
+            if(b==TURBINE_CONTROLLER.get()||b==COOLANT_PORT.get())b=STEEL;
+            if(p.equals(new BlockPos(0,-1,0)))b=ORANGE_CONCRETE;
+            train.put(p.offset(0,0,shift),b);
+        });
+        for(int i:new int[]{2,length/2}){
+            for(int side:new int[]{0,shift})for(int y=6;y<=10;y++)part(i,y,side,COPPER);
+            for(int j=1;j<shift;j++)part(i,10,j,j%4==0?STEEL:COPPER);
+        }
+    }
+
+    static boolean paired(ServerLevel level,BlockPos controller){
+        return level.getBlockState(controller.below()).is(CHISELED_TUFF)
+                && level.getBlockState(controller.below(2)).is(WorkingVessel.marker(Exhibit.SFR));
     }
 
     private void tower() {
@@ -191,8 +221,10 @@ final class IslandWorks {
 
     private static IslandWorks identify(ServerLevel level,BlockPos marker) {
         var state=level.getBlockState(marker);
-        if(level.getBlockState(marker.above()).is(CHISELED_TUFF_BRICKS))
-            for(var t:Exhibit.values())if(state.is(WorkingVessel.marker(t)))return WorkingVessel.of(t).island;
+        var inlay=level.getBlockState(marker.above());
+        if(inlay.is(CHISELED_TUFF_BRICKS)||inlay.is(CHISELED_TUFF))
+            for(var t:Exhibit.values())if(state.is(WorkingVessel.marker(t)))
+                return (inlay.is(CHISELED_TUFF)?WorkingVessel.of(t):WorkingVessel.shortTrain(t)).island;
         return null;
     }
     private static BlockPos world(BlockPos base,Direction front,BlockPos p) {
