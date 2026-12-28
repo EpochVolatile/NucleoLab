@@ -1,0 +1,104 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_carbon"
+        },
+        "east": {
+          "texture": "#lab_carbon"
+        },
+        "north": {
+          "texture": "#lab_carbon"
+        },
+        "south": {
+          "texture": "#lab_carbon"
+        },
+        "up": {
+          "texture": "#lab_carbon"
+        },
+        "west": {
+          "texture": "#lab_carbon"
+        }
+      },
+      "from": [
+        0,
+        8,
+        14
+      ],
+      "to": [
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_carbon"
+        },
+        "east": {
+          "texture": "#lab_carbon"
+        },
+        "north": {
+          "texture": "#lab_carbon"
+        },
+        "south": {
+          "texture": "#lab_carbon"
+        },
+        "up": {
+          "texture": "#lab_carbon"
+        },
+        "west": {
+          "texture": "#lab_carbon"
+        }
+      },
+      "from": [
+        2,
+        10,
+        14
+      ],
+      "to": [
+        4,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#lab_carbon"
+        },
+        "east": {
+          "texture": "#lab_carbon"
+        },
+        "north": {
+          "texture": "#lab_carbon"
+        },
+        "south": {
+          "texture": "#lab_carbon"
+        },
+        "up": {
+          "texture": "#lab_carbon"
+        },
+        "west": {
+          "texture": "#lab_carbon"
+        }
+      },
+      "from": [
+        4,
+        12,
+        14
+      ],
+      "to": [
+        6,
+        16,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "lab_carbon": "nucleolab:block/lab_carbon",
+    "particle": "nucleolab:block/lab_ceramic"
+  }
+}

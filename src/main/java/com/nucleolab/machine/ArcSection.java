@@ -191,7 +191,7 @@ public sealed class ArcSection extends Block {
     // Keep the legacy sector names intact and index the new drawings in small pages.
     public static final class Field extends ArcSection {
         private static final int WIDTH=16;
-        private static final List<String> names=List.copyOf(FieldMeshes.PROFILES.keySet());
+        private static final List<String> names=List.copyOf(FieldMeshes.SLOTS);
         public static final IntegerProperty PAGE=IntegerProperty.create("page",0,(names.size()-1)/WIDTH);
         public static final IntegerProperty SLOT=IntegerProperty.create("slot",0,WIDTH-1);
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){

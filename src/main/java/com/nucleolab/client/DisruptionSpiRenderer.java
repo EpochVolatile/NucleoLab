@@ -15,12 +15,13 @@ final class DisruptionSpiRenderer implements BlockEntityRenderer<DisruptionSpiBl
     @Override public int getViewDistance() { return 96; }
 
     @Override public AABB getRenderBoundingBox(DisruptionSpiBlockEntity be) {
-        return new AABB(be.getBlockPos()).inflate(9);
+        return new AABB(be.getBlockPos()).inflate(42);
     }
 
     @Override public void render(DisruptionSpiBlockEntity be, float partial, PoseStack pose,
                                  MultiBufferSource buffers, int light, int overlay) {
         if (be.halted() || !FacilityEffects.near(be)) return;
+        if (ChamberEffects.plasma(be,MonumentalKind.SPI_MITIGATOR_1TO1,partial,pose,buffers)) return;
         if (ChamberEffects.render(be, MonumentalKind.SPI_MITIGATOR_1TO1,
                 be.monumentalScale(), partial, pose, buffers)) return;
         var out = PlantMeshHelper.buffer(buffers);

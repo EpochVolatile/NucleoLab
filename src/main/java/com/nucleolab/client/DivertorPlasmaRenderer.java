@@ -21,6 +21,7 @@ final class DivertorPlasmaRenderer implements BlockEntityRenderer<DivertorPlasma
     @Override public void render(DivertorPlasmaBlockEntity be, float partial, PoseStack pose,
                                  MultiBufferSource buffers, int light, int overlay) {
         if (be.halted() || !FacilityEffects.near(be)) return;
+        if (ChamberEffects.plasma(be,MonumentalKind.DIVERTOR_TESTBED_1TO1,partial,pose,buffers)) return;
         var match = LandmarkScene.draw(be, partial, pose, buffers, MonumentalKind.DIVERTOR_TESTBED_1TO1);
         var out = PlantMeshHelper.buffer(buffers);
         long t = be.getLevel().getGameTime();

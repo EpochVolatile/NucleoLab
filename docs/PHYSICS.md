@@ -1,4 +1,10 @@
 # Physics and interpretation / 物理模型与适用范围
+### 24.10.0 · 等离子体装置 / Plasma installations
+
+[原型出处与模型尺寸](RELEASE-24.10.0.md)分别说明 SPI 管束、偏滤器盒体与 Norman 的尺度。碎丸喷散、靶前指示和 FRC 汇合使用演示时间。FRC 两端的转换模块为教学附件。房间和检修架按玩家通行需要布置。
+
+The reference dimensions apply to the named components. The shot clock and visible plasma paths are illustrative. The teaching equations retain their previous units and presets.
+
 ### 24.9.0 · 聚变剖面与比例 / Fusion cutaways
 
 [七处装置的尺寸与来源](RELEASE-24.9.0.md)列出可复核的原型尺寸和实测模型外廓。ITER、EAST、J-TEXT、MAST-U 的画面按等离子体大、小半径定位。真空室、磁体与支架各有独立尺度。GDT 的两镜间距不含两端扩张室。Z 机台面示意 36 条支路，中心放电柱为视觉放大。CRAFT 是多个试验系统，样段外接圆直径不能当作平台占地宽度。

@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.9.0 · MIT · [WP-206](#wp-206)** · 242 JUnit tests · 259 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.10.0 · MIT · [WP-207](#wp-207)** · 242 JUnit tests · 260 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-207"></a>
+
+## WP-207 · 24.10.0 · 碎丸注入、偏滤器与场反位形 / SPI, divertor and FRC
+
+[原型尺寸、六处侧厅与指令](docs/RELEASE-24.10.0.md) · 新增赤道注入架、三盒试验台和双端合并装置。新建侧厅同步单建图纸，旧结构沿用原部件地址和检修规则。
+
+New sectional models share their geometry with collision and selection. The four-direction test covers dropped part state, interlocks, fault location and restart.
 
 <a id="wp-206"></a>
 

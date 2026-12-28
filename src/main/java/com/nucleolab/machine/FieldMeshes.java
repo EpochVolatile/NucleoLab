@@ -17,6 +17,8 @@ public final class FieldMeshes {
             TILE="lab_ceramic", NAVY="lab_navy";
     private static final Map<String,Map<BlockPos,Integer>> CELLS=new LinkedHashMap<>();
     static final Map<String,List<Strip>> PROFILES;
+    // The last 24.9 page contains unused slots which already resolve to the first profile.
+    static final List<String> SLOTS=new ArrayList<>();
     static {
         var out=new LinkedHashMap<String,List<Strip>>();
         register(out);
@@ -39,6 +41,10 @@ public final class FieldMeshes {
         raster(out,"gdt",2,7,0,4,FieldMeshes::gdt);
         raster(out,"pulse",8,16,0,6,FieldMeshes::pulse);
         raster(out,"craft",4,11,0,20,FieldMeshes::craft);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"spi",2,5,0,3,FieldMeshes::injector);
+        raster(out,"cassette",1,2,0,3,FieldMeshes::cassette);
+        raster(out,"norman",2,12,0,7,FieldMeshes::norman);
     }
     // Greedily merge adjacent voxels of like material. The resulting boxes feed both
     // model baking and collision, with the depth axis reflected into the north model.
@@ -70,8 +76,10 @@ public final class FieldMeshes {
             if(!pieces.isEmpty()){
                 var strips=List.copyOf(pieces);
                 int index=names.computeIfAbsent(strips,s->{
-                    int next=out.size();
-                    out.put("field_"+id+"_"+names.size(),s);
+                    int next=SLOTS.size();
+                    String key="field_"+id+"_"+names.size();
+                    SLOTS.add(key);
+                    out.put(key,s);
                     return next;
                 });
                 cells.put(new BlockPos(x,y,z),index);
@@ -80,6 +88,90 @@ public final class FieldMeshes {
         CELLS.put(id,Collections.unmodifiableMap(cells));
     }
     // Append only. Earlier profiles are addressed by page and slot in saved chunks.
+    // One exposed equatorial injector rack. Tube spacing and the terminal bends
+    // are enlarged for readability. Keep the first row open above the operator.
+    private static String injector(double x,double y,double z) {
+        if(abs(x)>1.5||y<0||y>2.5||abs(z)>5)return null;
+        double t=z+5, v=y-1.25, a=abs(x);
+        if(t<2.5){
+            if(t<.25||t>2.25)return a>1.25||abs(v)>1?INK:SHELL;
+            if(a>1.25||abs(v)>1)return t<.5||t>2?RIM:NAVY;
+            if(abs(v)<.125||abs(a-.5)<.125)return COLD;
+        }
+        if(t>2.5&&t<8.5&&(abs(t-3)<.125||abs(t-7)<.125)
+                &&(abs(v)<.125||a>1||abs(v)>.75))return SHELL;
+        double dx=min(abs(a-.25),abs(a-.75));
+        double dy=abs(abs(v+max(0,t-9)*.44)-.5);
+        double tube=hypot(dx,dy);
+        if(tube<.16)return t>9?RIM:t<2.5?LAMP:t%1<.25?AZURE:TILE;
+        if(tube<.23&&(t<3.1||t>8.7||t%2<.25))return t<2.25?COIL:COLD;
+        if(a<1.4&&abs(v)>.94&&abs(v)<1.12&&t<8.5)return INK;
+        return null;
+    }
+
+    // A single ITER cassette, broadside. Two inclined strike plates flank the dome.
+    private static String cassette(double x,double y,double z) {
+        if(abs(x)>1.75||abs(z)>.405||y>=2.32)return null;
+        double a=abs(x), w=abs(z);
+        if(y<.25)return a>.94?INK:null;
+        if(y<.5)return w>.31?AZURE:SHELL;
+        double top=x<0?2.31:1.94;
+        if(y>top)return null;
+        if(y<.875 && (a>1.05||a<.45))return w<.28?SHELL:COIL;
+        double tilt=.88+(y-.5)*(x<0?.31:.52);
+        if(a>=tilt && a<tilt+.32){
+            if(a>tilt+.21)return w>.28?RIM:SHELL;
+            if(y<.89)return INK;
+            return (int)(y*5)%2==0?NAVY:INK;
+        }
+        if(a>=tilt+.32 && w<.24 && (y<1||a<tilt+.44))return COLD;
+        if(a<.67&&y<1.32-.73*x*x&&y>.95-.32*x*x)return y>1.17-.65*x*x?INK:TILE;
+        if(a<.34&&w<.25&&y<1.1)return COLD;
+        if(w<.3&&a<1.48&&y<.65)return COLD;
+        if(y<.96&&a>1.39&&w<.33)return SHELL;
+        return null;
+    }
+
+    // Norman: opposed formation sections, flared end vessels and a central
+    // confinement vessel. The cut opens towards the visitor along negative Z.
+    private static String norman(double x,double y,double z) {
+        double a=abs(x), v=y-3, b=abs(z), r=hypot(v,z);
+        if(a>=12||b>3.75)return null;
+        if(y<2.9 && ((abs(a-10.5)<.44 && b<1.32)||
+                ((abs(a-6)<.31||abs(a-2)<.38)&&b<.92))){
+            if(y<.25)return INK;
+            if(y<.5||y>1.94||b<.24||b>(a>9?1:.61))return y>1.94?SHELL:NAVY;
+        }
+        if(a>=9.25){
+            double outer=a>=11.4?1.7-(a-11.4)*.66:a<9.86?1.1+(a-9.25):1.7;
+            if(r<=outer&&(r>outer-.25||a>11.8||a<9.5))
+                return a>11.8&&r<.6?INK:abs(a-10)<.14||abs(a-11.25)<.14?COLD:SHELL;
+            if(y>4.5&&y<5.35&&abs(a-10.6)<.31&&b<.31)return y>5?RIM:INK;
+            return null;
+        }
+        if(a>3.25){
+            if(a<4.5||a>8.43){
+                if(r<1.18&&r>.31)return a%1<.25?INK:a<5?AZURE:COLD;
+            }else{
+                if(r<.55&&r>.31)return TILE;
+                if(r<.81&&r>.46&&a%.625<.32)return COIL;
+            }
+            return null;
+        }
+        // Angled beam ducts and service flanges on two sides of the vessel.
+        if(b>.6 && b<3.65){
+            double t=abs(a-.64-b*.47);
+            double duct=hypot(t,v);
+            if(duct<(b>2.8?.56:.32))return b>3.46?INK:b>2.8?AZURE:b%1<.26?RIM:SHELL;
+            if(b>3&&b<3.4&&t<.27&&y<2.65)return NAVY;
+        }
+        if(b<.34&&a<.34&&v>.65&&y<7)return y>6.6?LAMP:y%1<.2?RIM:COLD;
+        if(a<.49&&b<.51&&y>3.72&&y<4.4)return SHELL;
+        if(r<.81&&r>.56 && !(z<0&&abs(v)<.47&&a<2.7))return SHELL;
+        if(r<1.08&&r>.75&&(a>2.85||abs(a-1.98)<.16||abs(a-.75)<.14))
+            return a>2.85?INK:COIL;
+        return null;
+    }
     private static double rib(double x,double z,int n){
         return abs(IEEEremainder(atan2(z,x),2*PI/n))*hypot(x,z);
     }

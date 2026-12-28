@@ -69,7 +69,7 @@ public final class MonumentalScanner {
     }
 
     private static boolean legacyEquipment(MonumentalKind kind){
-        return ClinicalRooms.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1;
+        return kind==MonumentalKind.DIVERTOR_TESTBED_1TO1 || ClinicalRooms.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1;
     }
 
     static Shape assembly(MonumentalKind kind, Block plinth, boolean variant) {
@@ -98,7 +98,7 @@ public final class MonumentalScanner {
         var parts = new java.util.ArrayList<Part>();
         var consoles = new java.util.ArrayList<Part>();
         plan.hardware().forEach((p, block) -> {
-            String sector=block instanceof ArcSection && (kind==MonumentalKind.MUON_G2_RING_1TO1
+            String sector=block instanceof ArcSection && (block instanceof ArcSection.Field || kind==MonumentalKind.MUON_G2_RING_1TO1
                     || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1 && ArcSection.key(plan.blocks().get(p)).startsWith("field_")
                     || kind==MonumentalKind.NEP_THRUSTER_BAY_1TO1)?ArcSection.key(plan.blocks().get(p)):null;
             var item = new Part(p,block,matchBit(kind,block),sector);

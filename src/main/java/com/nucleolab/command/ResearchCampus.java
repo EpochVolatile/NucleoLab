@@ -73,6 +73,7 @@ public final class ResearchCampus {
             Map.entry("frontier_spaceport",List.of("ntr_rocket","nep_thruster_bay")),
             Map.entry("cosmos_antimatter_dome",List.of("ligo_kilonova","solar_core_lab")));
     private static final Set<String> PRECISION=Set.of(
+            "spi_mitigator","aneutronic_frc",
             "penning_trap","wu_cryostat","ucn_bottle","alpha_g_tower",
             "radiobiology_lab","th229_nuclear_clock","ams_facility","bubble_chamber",
             "neutron_sans","gamma_bunker","divertor_testbed","msr_chemistry_loop",
@@ -249,6 +250,9 @@ public final class ResearchCampus {
             }
         });
         String reference=switch(name){
+            case "spi_mitigator" -> "SPI / 8";
+            case "aneutronic_frc" -> "FRC L24 m";
+            case "divertor_testbed" -> "W / 3.50 m";
             case "medical_cyclotron" -> "PET H1.91 m";
             case "muon_g2_ring" -> "g−2 R7.112 m";
             case "nep_thruster_bay" -> "Xe Ø4.6 m";
@@ -646,6 +650,22 @@ public final class ResearchCampus {
         return site;
     }
 
+    // Use exactly the same orientation, secondary desks and sample loading as
+    // a standalone installation. ScaleSites already checked each wing's volume.
+    static boolean placeWing(CommandSourceStack src,ScaleSites.Hall hall) throws CommandSyntaxException {
+        var site=new ResearchCampus(src);
+        String id=ScaleSites.singleName(hall.kind());
+        site.wing(id,hall.x(),0,1,0,0,"");
+        return site.install();
+    }
+    private boolean install() {
+        if(!PlannedPlacement.place(source,level,plan))return false;
+        halls.forEach(this::commission);
+        desks.forEach((desk,hall)->((HallConsole)level.getBlockEntity(desk)).linkDesk(hall));
+        setup.forEach(Runnable::run);
+        return true;
+    }
+
     static int build(CommandSourceStack src,String name,boolean preview) throws CommandSyntaxException {
         var site=project(src,name);
         site.source.sendSuccess(()->Component.translatable("nucleolab.scale.size",name,-site.left,site.right,
@@ -658,10 +678,6 @@ public final class ResearchCampus {
             }
         }
         if(preview)return 1;
-        if(!PlannedPlacement.place(site.source,site.level,site.plan))return 0;
-        site.halls.forEach(site::commission);
-        site.desks.forEach((desk,hall)->((HallConsole)site.level.getBlockEntity(desk)).linkDesk(hall));
-        site.setup.forEach(Runnable::run);
-        return 1;
+        return site.install()?1:0;
     }
 }

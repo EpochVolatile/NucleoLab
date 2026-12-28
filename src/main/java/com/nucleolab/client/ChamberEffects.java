@@ -59,6 +59,60 @@ final class ChamberEffects {
         return active;
     }
 
+    /** Physical floor effects use the controller's saved state and the actual inlay
+     * orientation. Older and compact exhibits keep their own scene coordinates. */
+    static boolean plasma(com.nucleolab.frontier.HallConsole be, MonumentalKind kind,
+                          float partial, PoseStack poses, MultiBufferSource buffers) {
+        var level=be.getLevel();
+        var pos=be.getBlockPos();
+        if(!level.getBlockState(pos.below()).is(net.minecraft.world.level.block.Blocks.WHITE_GLAZED_TERRACOTTA))
+            return false;
+        var f=MonumentalScanner.physicalFacing(level,pos);
+        if(f==null || !be.running() || !LabClientConfig.CHAMBERS.get())return true;
+        poses.pushPose();
+        poses.translate(.5,0,.5);
+        poses.mulPose(Axis.YP.rotationDegrees(180-f.toYRot()));
+        double time=(level.getGameTime()%24000+partial)/20;
+        var fx=new ChamberEffects(poses,PlantMeshHelper.buffer(buffers),time,be);
+        switch(kind){
+            case SPI_MITIGATOR_1TO1 -> {
+                double phase=time*.48%1;
+                double distance=phase*13;
+                double x=.25+.5*((int)(time*.48)%4);
+                double y=14.25+(((int)(time*.48)/4)%2==0?-.5:.5);
+                if(distance<9)fx.spark(new Vec3(x,y,-3-distance),.14,ICE);
+                else for(int i=0;i<22;i++){
+                    double spread=distance-9;
+                    fx.spark(new Vec3(x+.2*spread*cos(i*2.4),y+spread*(-.42+.22*sin(i*2.4)),
+                            -12-spread*(.68+.014*i)),.075,ICE);
+                }
+                fx.curve(72,u->new Vec3(6.2*cos(TURN*u),14.5,-21+6.2*sin(TURN*u)),.32,PINK,180);
+            }
+            case ANEUTRONIC_FRC_1TO1 -> {
+                double u=(1+cos(time*2.2))*.5;
+                for(int side:new int[]{-1,1}){
+                    double x=side*7*u;
+                    for(int i=-2;i<=2;i++){
+                        double radius=(.21+.19*(1-u))*(1-.1*abs(i));
+                        double centre=x+.16*i;
+                        fx.curve(24,v->new Vec3(centre,3+radius*cos(TURN*v),-7+radius*sin(TURN*v)),
+                                .05,side==1?PINK:BLUE,225);
+                    }
+                }
+                fx.spark(new Vec3(0,3,-7),.46*exp(-8*u),GOLD);
+            }
+            case DIVERTOR_TESTBED_1TO1 -> {
+                var result=((com.nucleolab.engfrontier.DivertorPlasmaBlockEntity)be).evaluate();
+                int color=result.detachedSafe()&&result.elmSuppressed()?BLUE:0xff6433;
+                for(int x:new int[]{-4,0,4})for(int side:new int[]{-1,1})
+                    fx.curve(14,u->new Vec3(x+side*(.64+.45*u),1.85+u+.045*sin(7*time+u),-6),.07,color,205);
+            }
+            default -> throw new IllegalArgumentException(kind.id);
+        }
+        poses.popPose();
+        return true;
+    }
+
     private ChamberEffects(PoseStack poses, VertexConsumer out, double t, BlockEntity be) {
         this.poses = poses;
         this.out = out;

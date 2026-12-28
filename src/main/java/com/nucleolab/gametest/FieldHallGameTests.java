@@ -23,6 +23,48 @@ import static com.nucleolab.fusionlab.FusionDesign.*;
 @GameTestHolder(NucleoLab.MODID)
 @PrefixGameTestTemplate(false)
 public final class FieldHallGameTests {
+    @GameTest(template="lab",timeoutTicks=900)
+    public static void plasmaHallsRetainProfileAndTripOnWrongSegment(GameTestHelper h) {
+        try(var user=new LabTestPlayer(h.getLevel())) {
+            for(var dir:Direction.Plane.HORIZONTAL)for(var name:List.of("spi_mitigator","divertor_testbed","aneutronic_frc")){
+                try(var site=new ResearchCampusGameTests.Plot(h,user,dir,name)){
+                    var ctrl=site.at(0,1,3);
+                    var c=(HallConsole)site.level.getBlockEntity(ctrl);
+                    var hall=ScaleSites.halls(name).getFirst();
+                    var kind=hall.kind();
+                    var prefix=switch(name){
+                        case "spi_mitigator" -> "field_spi_";
+                        case "divertor_testbed" -> "field_cassette_";
+                        default -> "field_norman_";
+                    };
+                    var p=site.writes.entrySet().stream().filter(e->e.getValue().getBlock() instanceof ArcSection.Field
+                            &&ArcSection.key(e.getValue()).startsWith(prefix)).findFirst().orElseThrow().getKey();
+                    var s=site.level.getBlockState(p);
+                    var menu=user.inspect(c);
+                    h.assertTrue(MonumentalScanner.scan(site.level,ctrl,kind).fullOneToOneScale()
+                            && menu.clickMenuButton(user,4)&&c.running(),"Run "+name+dir);
+                    var drops=net.minecraft.world.level.block.Block.getDrops(s,site.level,p,null);
+                    h.assertTrue(drops.size()==1 && drops.getFirst().is(NucleoLab.FIELD_ITEM.get()),"Return sector");
+                    var state=drops.getFirst().get(net.minecraft.core.component.DataComponents.BLOCK_STATE);
+                    h.assertTrue(state!=null&&state.apply(NucleoLab.FIELD_SECTION.get().defaultBlockState())==s,"Sector data");
+                    for(var wrong:List.of(s.cycle(ArcSection.Field.SLOT),s.cycle(ArcSection.Field.PAGE),
+                            s.setValue(ArcSection.FACE,dir.getOpposite()),Blocks.AIR.defaultBlockState())){
+                        site.level.setBlock(p,wrong,18);
+                        menu=user.inspect(c);
+                        var gap=MonumentalScanner.nextPart(site.level,ctrl,kind,dir);
+                        h.assertTrue(!c.running()&&gap!=null&&gap.pos().equals(p)&&gap.remaining()==1
+                                &&!menu.clickMenuButton(user,HallConsole.RESTART),"Interlock "+name+dir);
+                    }
+                    site.level.setBlock(p,s,18);
+                    h.assertTrue(menu.clickMenuButton(user,HallConsole.RESTART)&&!c.running()
+                            &&menu.clickMenuButton(user,4)&&c.running(),"Repair "+name+dir);
+                    user.closeContainer();
+                }
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest(template="lab",timeoutTicks=1200)
     public static void sectionalFusionHalls(GameTestHelper h){
         var l=h.getLevel();

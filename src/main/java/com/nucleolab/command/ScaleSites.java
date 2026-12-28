@@ -108,13 +108,19 @@ public final class ScaleSites {
         campus("civilization_pavilion",CivilizationPavilionBuilder::build,HEAVY_WATER_TOWER_1TO1,ANEUTRONIC_FRC_1TO1);
     }
 
+    static String singleName(MonumentalKind kind) {
+        return SITES.entrySet().stream().filter(e->!e.getKey().equals("spect_suite")
+                && e.getValue().halls.size()==1 && e.getValue().halls.getFirst()==kind)
+                .map(Map.Entry::getKey).findFirst().orElseThrow();
+    }
+
     public static List<Hall> halls(String name) {
         if(name.equals("spect_suite"))return List.of(new Hall(0,PET_CT_SUITE_1TO1,
                 com.nucleolab.frontier.ClinicalRooms.spect()));
         var kinds = SITES.get(name).halls;
-        var first = kinds.size()==1 ? HumanScaleLayout.of(kinds.getFirst()) : HumanScaleLayout.prior(kinds.getFirst());
+        var first = HumanScaleLayout.of(kinds.getFirst());
         if (kinds.size()==1) return List.of(new Hall(0,kinds.getFirst(),first));
-        var second = HumanScaleLayout.prior(kinds.getLast());
+        var second = HumanScaleLayout.of(kinds.getLast());
         return List.of(new Hall(24-first.left(),kinds.getFirst(),first),
                 new Hall(-24-second.right(),kinds.getLast(),second));
     }
@@ -244,6 +250,10 @@ public final class ScaleSites {
             if(result==0 || !PlannedPlacement.place(source,source.getLevel(),walk)) return 0;
         }
         for(var hall:wings) {
+            if (hall.plan()!=HumanScaleLayout.prior(hall.kind())) {
+                if(!ResearchCampus.placeWing(source,hall))return 0;
+                continue;
+            }
             var entry = at(base,forward,hall.x,0);
             if (MonumentalDemoBuilder.atScale(source,entry,hall.kind)==0) return 0;
             for (var part:hall.plan.hardware().entrySet()) {
