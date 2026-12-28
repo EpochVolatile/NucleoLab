@@ -285,6 +285,7 @@ public final class FieldSites {
             put(x,0,z,SMOOTH_STONE);
             if(abs(x)==6)for(int y=1;y<5;y++)put(x,y,z,y==1?CYAN_TERRACOTTA:z%7==0?SEA_LANTERN:LIGHT_BLUE_STAINED_GLASS);
         }
+        station(-3,-93,1);station(3,-93,0);
         put(-3,1,-96,CDI.get());put(3,1,-96,NANO.get());
         for(int side:new int[]{-1,1})for(int z=-147;z<=-87;z+=10)
             put(side*4,1,z,MAGNET.get());
@@ -316,11 +317,17 @@ public final class FieldSites {
             if(n==0)nanoHall(x,z);
             else if(n==7)diffractionHall(x,z);
             else sampleHutch(x,z,n);
+            // Leave the front of both live machines open for interaction.
+            station(x,z+2,n==7?1:n%4);
             put(x,1,z,n%2==0?NANO.get():CDI.get());
             put(x+2,1,z,RELAY.get());
         }
     }
 
+    private void station(int x,int z,int type){
+        com.nucleolab.machine.FieldMeshes.draw("station"+type,forward,(p,s)->
+                blocks.put(at(x+p.getX(),1+p.getY(),z+p.getZ()),s));
+    }
     private void nanoHall(int x,int z){
         // Octagonal clean enclosure with a raised glazed lantern and separate control bay.
         deck(x,z,8,CYAN_CONCRETE);

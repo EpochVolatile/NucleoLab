@@ -357,6 +357,16 @@ public final class ResearchCampus {
         if(upstream) {
             for(int i=0;i<=8;i++)put(-3-i,5,10,tube(i));
             for(int z=11;z<=13;z++)put(-3,4,z,IRON_BLOCK);
+            // Suspended rail and carriage above the medical transfer tube. Keep all live couplings.
+            for(int i=3;i<=11;i++){
+                plan.putIfAbsent(at(-i,6,10),POLISHED_DEEPSLATE.defaultBlockState());
+                if(i%4==3)for(int s:new int[]{-1,1})
+                    plan.putIfAbsent(at(-i,5,10+s),WAXED_CUT_COPPER.defaultBlockState());
+            }
+            for(int s:new int[]{-1,1})for(int i=4;i<=6;i++)
+                plan.putIfAbsent(at(-7,i,10+s),YELLOW_CONCRETE.defaultBlockState());
+            label(at(-7,1,7),f,"18F /输送线/Transfer");
+            label(at(-10,1,19),f,"SRC /研究回旋机/Research");
         }
         label(at(-4,1,8),f,"HOT CELL/机械手 · HEPA");
         label(at(5,1,8),f,"WELL/井型活度计");
@@ -592,6 +602,8 @@ public final class ResearchCampus {
                 put(17,1,7,com.nucleolab.field.Field.NANO.get());
                 put(21,1,7,com.nucleolab.field.Field.CDI.get());
                 for (int x : new int[]{17,21}) put(x,2,7,com.nucleolab.NucleoLab.STATION_TOP.get());
+                for(int x:new int[]{17,21})com.nucleolab.machine.FieldMeshes.draw(x==17?"station0":"station1",f,
+                        (p,s)->plan.put(at(x+p.getX(),1+p.getY(),10+p.getZ()),s));
                 label(at(19,1,7),f,"HEPS · 完整环/nucleolab/scale heps_ring/size");
                 walk(-97,106,1,4,BLUE_CONCRETE);
                 walk(-97,-93,-1,1,BLUE_CONCRETE);

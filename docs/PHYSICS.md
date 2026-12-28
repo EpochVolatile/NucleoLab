@@ -1028,3 +1028,9 @@ The two light sources use published design parameters with an illustrative coher
 JUNO uses an inward radial optical axis. Super-K uses a horizontal inward axis on its cylindrical wall and opposite vertical normals at the caps. Pixel faces approximate these directions. Angular coverage and tube counts in the cutaways are visual samples and do not alter the event kernels.
 
 Borexino 的两层球囊对应不同缓冲边界。对撞探测器沿用六种教学材料，外形参考 CMS。锗串采用 LEGEND-200 光纤罩图示，四组电子学通道和原吨级灵敏度课程保持独立。切面间距、检修通道和展示照明不参与物理计算。
+
+## WP-210 · Accelerator sections / 加速器剖面
+
+For a circular reference orbit, use r = C / (2π) before rounding coordinates. The quoted circumference belongs to the orbit, not the outer building. For axial lengths we round the end positions, so all 32 display sections together span 198 blocks. Sample pins, coils and optical features are enlarged. Beam behaviour, the two live flight paths and the selection of the eight AMS positions keep the same simulation.
+
+比例标注以参考轨道和设备外形为准。参观剖口与实验室支架经过简化，游戏联锁只代表装置完整程度。[逐台尺寸及依据 / Dimensions and references](RELEASE-24.13.0.md)

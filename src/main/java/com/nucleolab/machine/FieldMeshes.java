@@ -66,6 +66,19 @@ public final class FieldMeshes {
         }
         raster(out,"strings",1,1,0,4,ParticleSections::strings);
         raster(out,"balloon",4,6,0,12,ParticleSections::balloon);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"src",4,9,0,8,BeamlineSections::src);
+        raster(out,"tandem",2,7,0,4,BeamlineSections::tandem);
+        raster(out,"turn",2,1,0,3,BeamlineSections::turn);
+        raster(out,"wheel",2,2,0,5,BeamlineSections::wheel);
+        raster(out,"shield",4,4,0,13,BeamlineSections::shield);
+        raster(out,"insertion",2,1,0,3,(x,y,z)->abs(x)<.5?BeamlineSections.insertion(x,y,z):null);
+        raster(out,"insertion_z",2,1,0,3,(x,y,z)->abs(z)<.5?BeamlineSections.insertion(z,y,x):null);
+        for(int i=0;i<4;i++){
+            int mode=i;
+            raster(out,"station"+mode,1,1,0,3,(x,y,z)->BeamlineSections.station(mode,x,y,z));
+            raster(out,"cold"+mode,2,1,0,3,(x,y,z)->abs(x)<.5?BeamlineSections.cold(mode,x,y,z):null);
+        }
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

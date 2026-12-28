@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.12.0 · MIT · [WP-209](#wp-209)** · 242 JUnit tests · 266 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.13.0 · MIT · [WP-210](#wp-210)** · 242 JUnit tests · 267 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+
+<a id="wp-210"></a>
+
+## WP-210 · 24.13.0 · 沿束线参观 / Along the beamline
+
+- SRC 六扇区、CSNS 导管扇区、SSRF 插入件、CiADS 低温段、AMS 串列筒体与 HEPS 端站。五种新厅的剖面与控制台缺件检查相连，原基座仍能识别旧图纸。
+- Added a rotated-section fault and repair exercise, including the initial CiADS stock. New voxel sections share one geometry for rendering, picking and movement. [Dimensions and layouts / 实物参照](docs/RELEASE-24.13.0.md)
 
 <a id="wp-209"></a>
 

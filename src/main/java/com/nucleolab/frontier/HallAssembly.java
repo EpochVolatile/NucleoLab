@@ -45,7 +45,7 @@ final class HallAssembly {
         for (var part : parts) {
             var d = part.position().subtract(origin);
             var p = center.relative(right,d.getX()).relative(forward,d.getZ()).above(d.getY());
-            if (part.block() == Blocks.WAXED_COPPER_BULB && !(plinth==Blocks.MAGENTA_GLAZED_TERRACOTTA
+            if (part.block() == Blocks.WAXED_COPPER_BULB && !((plinth==Blocks.MAGENTA_GLAZED_TERRACOTTA || plinth==Blocks.WHITE_GLAZED_TERRACOTTA)
                     && controller==com.nucleolab.accelerator.AcceleratorContent.TANDEM_LINAC_INJECTOR.get())) lamp = p;
             indexed.computeIfAbsent(new ChunkPos(p), ignored -> new ArrayList<>()).add(new Member(p,part.block(),part));
         }

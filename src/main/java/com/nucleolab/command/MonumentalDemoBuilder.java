@@ -978,10 +978,7 @@ public final class MonumentalDemoBuilder {
     }
 
     void initAdsAt(int cx, int cz) {
-        if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof AdsTransmutationBlockEntity ads) {
-            ads.configure(5.0, 0.97, false);
-            ads.inventory().setStackInSlot(0, new ItemStack(MINOR_ACTINIDE_TARGET.get(), 4));
-        }
+        loadExhibit(level.getBlockEntity(at(cx, 1, cz - 4)), false);
     }
 
     private int fail(BlockPos blocked) {
@@ -1016,6 +1013,10 @@ public final class MonumentalDemoBuilder {
 
     /** Configure actual wing instruments with the same working points as their compact demonstrations. */
     static void loadExhibit(net.minecraft.world.level.block.entity.BlockEntity instrument, boolean full) {
+        if (instrument instanceof AdsTransmutationBlockEntity ads) {
+            ads.configure(5.0, 0.97, false);
+            ads.inventory().setStackInSlot(0, new ItemStack(MINOR_ACTINIDE_TARGET.get(), 4));
+        }
         if (instrument instanceof BubbleChamberBlockEntity bc) {
             bc.configure(BubbleEventKind.PAIR_PRODUCTION_EE, 27, true, 2.5);
             bc.inventory().setStackInSlot(0, new ItemStack(LIQUID_HYDROGEN_TANK.get()));
