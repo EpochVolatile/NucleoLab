@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.6.0 · MIT · [WP-203](#wp-203)** · 242 JUnit tests · 253 GameTests · 499 items · 311 blocks · 5,824 bilingual keys · 176 optional recipes
+**24.7.0 · MIT · [WP-204](#wp-204)** · 242 JUnit tests · 256 GameTests · 499 items · 311 blocks · 5,824 bilingual keys · 176 optional recipes
+
+<a id="wp-204"></a>
+
+## WP-204 · 24.7.0 · 光源、储存环、真空舱与蒸汽机组 / Beam halls and steam plant
+
+[新图纸、原型尺寸和命令 / Drawings and references](docs/RELEASE-24.7.0.md) · HEPS 增加 14 条切线支路。μ 子环与氙舱用分段曲面构造磁隙和真空腔。发电机露出轴系，村庄锅炉在供热切换时更换前面板和碰撞面。旧版基座继续匹配旧图纸。
+
+New tests cover sector orientation, interlock and restart, four-way orbit clearance, both boiler states and the two HEPS station families. The test JVM has a separate heap allowance for NeoForge discovery.
 
 <a id="wp-203"></a>
 

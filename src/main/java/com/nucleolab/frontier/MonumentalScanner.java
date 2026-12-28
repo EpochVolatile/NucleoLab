@@ -1,6 +1,8 @@
 package com.nucleolab.frontier;
 
 import com.nucleolab.accelerator.AcceleratorContent;
+import com.nucleolab.machine.ArcSection;
+import net.minecraft.world.level.block.state.BlockState;
 import com.nucleolab.applied.AppliedContent;
 import com.nucleolab.centennial.CentennialContent;
 import com.nucleolab.history.HistoryContent;
@@ -33,7 +35,13 @@ import static com.nucleolab.frontier.FrontierContent.*;
 public final class MonumentalScanner {
     private MonumentalScanner() {}
 
-    record Part(BlockPos position, Block block, int subsystem) {}
+    record Part(BlockPos position, Block block, int subsystem, String sector) {
+        Part(BlockPos p,Block b,int bit) { this(p,b,bit,null); }
+        boolean matches(BlockState actual,Direction forward) {
+            return actual.is(block) && (sector==null || sector.equals(actual.getValue(ArcSection.PART))
+                    && actual.getValue(ArcSection.FACE)==forward);
+        }
+    }
     record Shape(List<Part> parts, List<Part> consoles, int centerX, int centerZ, boolean variant) {}
     private static final Map<MonumentalKind, List<Shape>> SHAPES = new ConcurrentHashMap<>();
 
@@ -86,7 +94,9 @@ public final class MonumentalScanner {
         var parts = new java.util.ArrayList<Part>();
         var consoles = new java.util.ArrayList<Part>();
         plan.hardware().forEach((p, block) -> {
-            var item = new Part(p,block,matchBit(kind,block));
+            String sector=block instanceof ArcSection && (kind==MonumentalKind.MUON_G2_RING_1TO1
+                    || kind==MonumentalKind.NEP_THRUSTER_BAY_1TO1)?plan.blocks().get(p).getValue(ArcSection.PART):null;
+            var item = new Part(p,block,matchBit(kind,block),sector);
             parts.add(item);
             if (block instanceof com.nucleolab.machine.InstrumentBlock) consoles.add(item);
         });
@@ -183,7 +193,7 @@ public final class MonumentalScanner {
                     cursor.set(center.getX() + right.getStepX() * x + forward.getStepX() * z,
                             center.getY() + part.position.getY() - anchor.position.getY(),
                             center.getZ() + right.getStepZ() * x + forward.getStepZ() * z);
-                    if (level.isLoaded(cursor) && level.getBlockState(cursor).is(part.block)) {
+                    if (level.isLoaded(cursor) && part.matches(level.getBlockState(cursor),forward)) {
                         count++;
                         if (part.subsystem >= 0) mask |= 1 << part.subsystem;
                     }
@@ -223,7 +233,7 @@ public final class MonumentalScanner {
             for (var part : shape.parts) {
                 var offset = part.position.subtract(anchor.position);
                 var pos = center.relative(right, offset.getX()).above(offset.getY()).relative(forward, offset.getZ());
-                if (level.isLoaded(pos) && level.getBlockState(pos).is(part.block)) continue;
+                if (level.isLoaded(pos) && part.matches(level.getBlockState(pos),forward)) continue;
                 remaining++;
                 needed.computeIfAbsent(offset.getY(), y -> new java.util.LinkedHashMap<>())
                         .computeIfAbsent(part.block, b -> new java.util.ArrayList<>()).add(pos);

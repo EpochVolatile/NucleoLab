@@ -16,7 +16,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /** Project a drawing into world coordinates once. Only coordinates and block
  * types survive the scan, never chunks, levels or neighbouring entities. */
 final class HallAssembly {
-    record Member(BlockPos pos, Block block) {}
+    record Member(BlockPos pos, Block block, MonumentalScanner.Part drawing) {
+        Member(BlockPos pos,Block block) {this(pos,block,null);}
+    }
     record Fault(Member member, boolean unloaded) {}
     private record Section(ChunkPos chunk, List<Member> members) {}
     private final List<Section> sections;
@@ -45,7 +47,7 @@ final class HallAssembly {
             var p = center.relative(right,d.getX()).relative(forward,d.getZ()).above(d.getY());
             if (part.block() == Blocks.WAXED_COPPER_BULB && !(plinth==Blocks.MAGENTA_GLAZED_TERRACOTTA
                     && controller==com.nucleolab.accelerator.AcceleratorContent.TANDEM_LINAC_INJECTOR.get())) lamp = p;
-            indexed.computeIfAbsent(new ChunkPos(p), ignored -> new ArrayList<>()).add(new Member(p,part.block()));
+            indexed.computeIfAbsent(new ChunkPos(p), ignored -> new ArrayList<>()).add(new Member(p,part.block(),part));
         }
         sections = indexed.entrySet().stream().map(e -> new Section(e.getKey(),e.getValue())).toList();
         size = parts.size();
@@ -82,7 +84,7 @@ final class HallAssembly {
             }
             for (var member : section.members) {
                 var actual = chunk.getBlockState(member.pos);
-                if (!actual.is(member.block) || (member.block == plinth
+                if (!member.drawing.matches(actual,forward) || (member.block == plinth
                         && actual.getValue(BlockStateProperties.HORIZONTAL_FACING) != forward))
                     return new Fault(member,false);
             }

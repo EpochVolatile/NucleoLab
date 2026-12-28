@@ -105,11 +105,15 @@ public class FieldGameTests {
                     h.assertTrue(run(p,cmd)==1,"Placement "+dir+name);
                     if(ring){
                         h.assertTrue(l.getBlockState(first).is(CDI.get())&&l.getBlockState(last).is(NANO.get()),"Two stations");
-                        int bends=0;
+                        int bends=0,probes=0,diffraction=0;
                         for(var q:plan.blocks.keySet()){
+                            var state=l.getBlockState(q);
+                            if(state.is(NANO.get()))probes++;
+                            if(state.is(CDI.get()))diffraction++;
                             double distance=Math.hypot(q.getX()-plan.at(0,0,54).getX(),q.getZ()-plan.at(0,0,54).getZ());
                             if(Math.abs(distance-217)<1 && l.getBlockState(q).is(MAGNET.get()))bends++;
                         }
+                        h.assertTrue(probes==8 && diffraction==8,"14 end stations plus injector pair "+probes+"/"+diffraction);
                         h.assertTrue(bends==336,"48 seven-bend cells, found "+bends);
                     }else{
                         var box=(Container)l.getBlockEntity(last);

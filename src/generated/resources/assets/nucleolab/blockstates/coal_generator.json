@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=east": {
+      "model": "nucleolab:block/coal_generator",
+      "y": 90
+    },
+    "facing=north": {
       "model": "nucleolab:block/coal_generator"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/coal_generator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nucleolab:block/coal_generator",
+      "y": 270
     }
   }
 }

@@ -75,6 +75,22 @@ public final class ModDataGenerators {
         generator.addProvider(event.includeClient(), new Translations(output, true));
         generator.addProvider(event.includeClient(),
                 new BlockStateProvider(output, NucleoLab.MODID, event.getExistingFileHelper()) {
+                    private net.neoforged.neoforge.client.model.generators.ModelFile scienceModel(
+                            com.nucleolab.climate.ScienceBlock science,boolean clean){
+                        var m=models().getBuilder(clean?"district_boiler":science.kind.id)
+                                .texture("shell",clean?NucleoLab.id("block/lab_ceramic"):blockTexture(science))
+                                .texture("particle",blockTexture(science))
+                                .texture("trim",NucleoLab.id(clean?"block/lab_teal":"block/lab_brass"))
+                                .texture("dial",NucleoLab.id("block/lab_signal"));
+                        if(science instanceof com.nucleolab.climate.ScienceBlock.Power)
+                            m.texture("dark",NucleoLab.id("block/lab_carbon")).texture("metal",NucleoLab.id("block/lab_alloy"))
+                                    .texture("amber",NucleoLab.id("block/lab_amber")).texture("winding",NucleoLab.id("block/lab_winding"));
+                        String[] faces={"#shell","#trim","#dial","#dark","#metal","#amber","#winding"};
+                        for(int[] box:com.nucleolab.climate.ScienceBlock.parts(science.kind,clean))
+                            m.element().from(box[0],box[1],box[2]).to(box[3],box[4],box[5])
+                                    .allFaces((face,b)->b.texture(faces[box[6]])).end();
+                        return m;
+                    }
                     @Override
                     protected void registerStatesAndModels() {
                         var instruments = new InstrumentModels(models());
@@ -120,21 +136,14 @@ public final class ModDataGenerators {
                                 continue;
                             }
                             if(block instanceof com.nucleolab.climate.ScienceBlock science){
-                                var m=models().getBuilder(science.kind.id).texture("shell",blockTexture(block))
-                                    .texture("particle",blockTexture(block)).texture("trim",NucleoLab.id("block/lab_brass"))
-                                    .texture("dial",NucleoLab.id("block/lab_signal"));
-                                for(int[] box:com.nucleolab.climate.ScienceBlock.parts(science.kind)){
-                                    String side=switch(box[6]){case 1->"#trim";case 2->"#dial";default->"#shell";};
-                                    m.element().from(box[0],box[1],box[2]).to(box[3],box[4],box[5])
-                                        .allFaces((face,b)->b.texture(side)).end();
-                                }
-                                if(science instanceof com.nucleolab.climate.ScienceBlock.Boiler){
-                                    var clean=models().getBuilder("district_boiler").parent(m)
-                                        .texture("shell",NucleoLab.id("block/climate_observatory"))
-                                        .texture("trim",NucleoLab.id("block/lab_teal"))
-                                        .texture("dial",NucleoLab.id("block/lab_signal"));
-                                    getVariantBuilder(block).forAllStates(state->ConfiguredModel.builder().modelFile(
-                                        state.getValue(com.nucleolab.climate.ScienceBlock.Boiler.CLEAN)?clean:m).build());
+                                var m=scienceModel(science,false);
+                                if(science instanceof com.nucleolab.climate.ScienceBlock.Power){
+                                    var clean=science instanceof com.nucleolab.climate.ScienceBlock.Boiler?
+                                            scienceModel(science,true):m;
+                                    getVariantBuilder(block).forAllStates(state->ConfiguredModel.builder()
+                                            .modelFile(state.hasProperty(com.nucleolab.climate.ScienceBlock.Boiler.CLEAN)
+                                                    &&state.getValue(com.nucleolab.climate.ScienceBlock.Boiler.CLEAN)?clean:m)
+                                            .rotationY(((int)state.getValue(com.nucleolab.climate.ScienceBlock.AXIS).toYRot()+180)%360).build());
                                     simpleBlockItem(block,m);
                                 }else simpleBlockWithItem(block,m);
                                 continue;

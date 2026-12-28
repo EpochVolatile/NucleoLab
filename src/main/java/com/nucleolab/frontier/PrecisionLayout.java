@@ -15,6 +15,8 @@ import static com.nucleolab.grand20.Grand20Content.ENRICHED_GE76_CRYOSTAT;
 /** The console datum stays fixed. Each room has its own working envelope and beam axis. */
 final class PrecisionLayout extends FacilityLayout {
     static HumanScaleLayout.Plan draw(MonumentalKind k,HumanScaleLayout.Plan old) {
+        if(k==MonumentalKind.MUON_G2_RING_1TO1)return BeamHalls.storageRing();
+        if(k==MonumentalKind.NEP_THRUSTER_BAY_1TO1)return BeamHalls.propulsion();
         var d=new PrecisionLayout();
         switch (k) {
             case PENNING_TRAP_1TO1 -> d.penning();

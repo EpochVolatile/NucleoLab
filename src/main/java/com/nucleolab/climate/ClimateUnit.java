@@ -12,6 +12,7 @@ import net.minecraft.server.level.*;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -237,16 +238,44 @@ public final class ClimateUnit extends BlockEntity {
         if(ore)cycles=(cycles+1)%10;
         l.sendParticles(ParticleTypes.END_ROD,worldPosition.getX()+.5,worldPosition.getY()+1.15,worldPosition.getZ()+.5,5,.25,.14,.25,.005);
     }
+    // A standalone unit vents locally. Only use a connected, already loaded stack.
+    private BlockPos exhaust(ServerLevel l){
+        var axis=getBlockState().getValue(ScienceBlock.AXIS);
+        var right=axis.getClockWise();
+        var stack=worldPosition.relative(axis,kind==BOILER?1:2).relative(right,kind==BOILER?1:-2);
+        if(!l.isLoaded(stack)||!l.isLoaded(worldPosition.relative(axis)))return worldPosition;
+        if(kind==BOILER){
+            var collar=l.getBlockState(worldPosition.above());
+            if(!(collar.getBlock() instanceof com.nucleolab.machine.ArcSection)
+                    ||!collar.getValue(com.nucleolab.machine.ArcSection.PART).equals("steam_flue")
+                    ||collar.getValue(com.nucleolab.machine.ArcSection.FACE)!=axis
+                    ||!l.getBlockState(worldPosition.above().relative(axis)).is(Blocks.POLISHED_BLACKSTONE))
+                return worldPosition;
+        }else{
+            var pipe=worldPosition.relative(axis).relative(right,-1).above();
+            if(!l.isLoaded(pipe)||!l.getBlockState(pipe).is(Blocks.WAXED_CUT_COPPER))
+                return worldPosition;
+        }
+        for(int y=0;y<6;y++){
+            var s=l.getBlockState(stack.above(y));
+            if(y==5&&s.isAir()&&kind==BOILER)return stack.above(4);
+            if(!s.is(Blocks.POLISHED_BLACKSTONE)
+                    &&!s.is(kind==BOILER?Blocks.BRICKS:
+                    Blocks.ORANGE_TERRACOTTA))return worldPosition;
+        }
+        return stack.above(5);
+    }
     private void smoke(ServerLevel l){
         if(!ClimateData.enabled())return;
         var d=ClimateData.get(l);
+        var outlet=exhaust(l);
         int extra=ClimateData.effects()?d.stage().ordinal():0;
-        l.sendParticles(ParticleTypes.LARGE_SMOKE,worldPosition.getX()+.5,worldPosition.getY()+1.12,
-            worldPosition.getZ()+.5,3+extra*3,.14,.14,.14,.045);
-        l.sendParticles(ParticleTypes.SQUID_INK,worldPosition.getX()+.5,worldPosition.getY()+1.4,
-            worldPosition.getZ()+.5,2+extra,.09,.28,.09,.015);
-        l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,worldPosition.getX()+.5,worldPosition.getY()+1.18,
-            worldPosition.getZ()+.5,1+extra,.09,.13,.09,.02);
+        l.sendParticles(ParticleTypes.LARGE_SMOKE,outlet.getX()+.5,outlet.getY()+1.12,
+            outlet.getZ()+.5,3+extra*3,.14,.14,.14,.045);
+        l.sendParticles(ParticleTypes.SQUID_INK,outlet.getX()+.5,outlet.getY()+1.4,
+            outlet.getZ()+.5,2+extra,.09,.28,.09,.015);
+        l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,outlet.getX()+.5,outlet.getY()+1.18,
+            outlet.getZ()+.5,1+extra,.09,.13,.09,.02);
     }
     // Current referrals are recomputed locally. Do not add them to the saved school inventory.
     private String referral="",scan="";

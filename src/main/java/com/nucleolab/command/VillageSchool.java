@@ -27,7 +27,16 @@ public final class VillageSchool {
         front=f;
         v=new Vault(f,(x,y,z,b)->cells.put(new BlockPos(x,y,z),b));
     }
-    private void set(int x,int y,int z,Block b){v.set(x,y,z,b);}
+    private void set(int x,int y,int z,Block b){
+        if(b instanceof ScienceBlock.Power)cells.put(new BlockPos(x,y,z),
+                b.defaultBlockState().setValue(ScienceBlock.AXIS,front));
+        else v.set(x,y,z,b);
+    }
+    private void boiler(int x,int z){
+        set(x,1,z,BOILER.get());
+        cells.put(new BlockPos(x,2,z),com.nucleolab.machine.BeamSections.cell("steam_flue",front));
+        set(x,2,z+1,POLISHED_BLACKSTONE);
+    }
     private void floor(int x,int z,int r,Block core,Block edge){
         for(int i=-r;i<=r;i++)for(int j=-r;j<=r;j++){
             double d=hypot(i,j);
@@ -79,7 +88,7 @@ public final class VillageSchool {
         v.ring(5,4,2,2.2,2.2);
         v.bow(5,2,0,2,2,false,false);
         for(int h=1;h<=6;h++)set(6,h,3,h%3==0?POLISHED_BLACKSTONE:BRICKS);
-        set(5,1,2,BOILER.get());
+        boiler(5,2);
     }
     // Snowy and desert streets reserve narrower lots. Keep the same stations and entry socket.
     private void courtyardSchool(){
@@ -93,7 +102,7 @@ public final class VillageSchool {
         set(-2,1,8,BOOKSHELF);set(2,1,8,com.nucleolab.oncology.Clinic.DESK.get());set(2,2,8,RED_TERRACOTTA);
         for(int x=2;x<=5;x++)for(int z=0;z<=2;z++)set(x,0,z,STONE_BRICKS);
         v.bow(4,1,0,1.45,1.75,false,false);
-        set(4,1,1,BOILER.get());
+        boiler(4,1);
         for(int y=1;y<=5;y++)set(5,y,2,y==4?POLISHED_BLACKSTONE:BRICKS);
         for(int y=1;y<=2;y++){set(3,y,1,BRICKS);set(5,y,1,BRICKS);}
     }
@@ -121,6 +130,20 @@ public final class VillageSchool {
         floor(0,10,3,SMOOTH_STONE,CYAN_TERRACOTTA);
         set(0,1,10,GRID.get());
         set(-2,1,3,ClimateContent.Kind.FURNACE.get());set(2,1,3,KILN.get());
+        // Open power shed. Leave the transfer face against the induction furnace clear.
+        for(int x=-6;x<=-3;x++)for(int z=1;z<=5;z++)set(x,0,z,DEEPSLATE_TILES);
+        for(int x:new int[]{-6,-3}){
+            v.column(x,5,1,3,Vault.AMBER);
+            for(int z=1;z<5;z++)set(x,3,z,WAXED_CUT_COPPER_SLAB);
+        }
+        v.column(-6,1,1,3,Vault.AMBER);
+        for(int x=-6;x<=-3;x++)for(int z=1;z<=5;z++)
+            set(x,4,z,x==-4?ORANGE_STAINED_GLASS:z==1?YELLOW_CONCRETE:WAXED_CUT_COPPER_SLAB);
+        for(int y=1;y<=6;y++)set(-5,y,5,y%3==0?ORANGE_TERRACOTTA:POLISHED_BLACKSTONE);
+        set(-5,1,4,BLAST_FURNACE);
+        set(-5,2,4,IRON_BLOCK);
+        set(-4,2,4,WAXED_CUT_COPPER);
+        set(-4,1,4,POLISHED_ANDESITE);
         set(-3,1,3,GENERATOR.get());
     }
     public static int build(CommandSourceStack source,boolean campus,boolean preview)throws CommandSyntaxException {

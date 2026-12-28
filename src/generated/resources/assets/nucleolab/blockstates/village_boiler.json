@@ -1,10 +1,34 @@
 {
   "variants": {
-    "district_heat=false": {
+    "district_heat=false,facing=east": {
+      "model": "nucleolab:block/village_boiler",
+      "y": 90
+    },
+    "district_heat=false,facing=north": {
       "model": "nucleolab:block/village_boiler"
     },
-    "district_heat=true": {
+    "district_heat=false,facing=south": {
+      "model": "nucleolab:block/village_boiler",
+      "y": 180
+    },
+    "district_heat=false,facing=west": {
+      "model": "nucleolab:block/village_boiler",
+      "y": 270
+    },
+    "district_heat=true,facing=east": {
+      "model": "nucleolab:block/district_boiler",
+      "y": 90
+    },
+    "district_heat=true,facing=north": {
       "model": "nucleolab:block/district_boiler"
+    },
+    "district_heat=true,facing=south": {
+      "model": "nucleolab:block/district_boiler",
+      "y": 180
+    },
+    "district_heat=true,facing=west": {
+      "model": "nucleolab:block/district_boiler",
+      "y": 270
     }
   }
 }

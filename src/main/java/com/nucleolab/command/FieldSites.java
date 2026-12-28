@@ -269,7 +269,18 @@ public final class FieldSites {
             int roof=abs(d)<2.7?6:5;
             put(x,roof,z,abs(d)<1.4?LIGHT_BLUE_STAINED_GLASS:SMOOTH_QUARTZ);
         }
-        vault.barrel(0,4,-145,6,3,55,7,false,Vault.CLINIC);
+        // Sawtooth skylights distinguish the straight injector from the circular storage hall.
+        for(int z=-145;z<=-90;z++){
+            int phase=Math.floorMod(z+145,8);
+            int h=5+phase/2;
+            for(int x=-6;x<=6;x++){
+                put(x,h,z,abs(x)==6||phase==0?BLUE_CONCRETE:phase==7?SEA_LANTERN:SMOOTH_QUARTZ);
+                if(phase==0&&z!=-145)for(int y=6;y<=8;y++)
+                    put(x,y,z,x%3==0?IRON_BLOCK:CYAN_STAINED_GLASS);
+                if(abs(x)==6)for(int y=5;y<h;y++)put(x,y,z,phase%4==0?IRON_BLOCK:LIGHT_BLUE_STAINED_GLASS);
+            }
+        }
+        for(int z=-145;z<=-90;z+=8)vault.bow(0,2,z,6,3,false,false);
         for(int z=-145;z<=-90;z++)for(int x=-6;x<=6;x++){
             put(x,0,z,SMOOTH_STONE);
             if(abs(x)==6)for(int y=1;y<5;y++)put(x,y,z,y==1?CYAN_TERRACOTTA:z%7==0?SEA_LANTERN:LIGHT_BLUE_STAINED_GLASS);
@@ -278,6 +289,89 @@ public final class FieldSites {
         for(int side:new int[]{-1,1})for(int z=-147;z<=-87;z+=10)
             put(side*4,1,z,MAGNET.get());
     }
+    // Tangents start just outboard of the dipoles. Bearings are chosen for the game plot.
+    private void beamlines(int radius,int z0){
+        int[] bearings={0,25,47,77,103,129,154,180,206,231,257,294,315,337};
+        for(int n=0;n<bearings.length;n++){
+            double a=toRadians(bearings[n]);
+            int end=n==0||n==7?256:n==2?299:239;
+            int x=(int)round(end*cos(a)),z=z0+(int)round(end*sin(a));
+            double start=a-acos((radius+2.)/end);
+            double x0=(radius+2)*cos(start),zz=z0+(radius+2)*sin(start);
+            int steps=(int)ceil(hypot(x-x0,z-zz));
+            // Connected conduit, service pavement and raised optical benches.
+            int lastX=(int)round(x0),lastZ=(int)round(zz);
+            for(int j=0;j<=steps-3;j++){
+                double t=(double)j/steps;
+                int u=(int)round(x0+t*(x-x0)),v=(int)round(zz+t*(z-zz));
+                if(u!=lastX&&v!=lastZ)put(u,2,lastZ,WAXED_CUT_COPPER);
+                for(int k=-2;k<=2;k++){
+                    int dx=abs(x-x0)>abs(z-zz)?0:k,dz=dx==0?k:0;
+                    blocks.putIfAbsent(at(u+dx,0,v+dz),(abs(k)==2?CYAN_TERRACOTTA:SMOOTH_STONE).defaultBlockState());
+                }
+                if(j%5==0)blocks.put(at(u,1,v),com.nucleolab.machine.BeamSections.cell("xe_spindle",forward));
+                put(u,2,v,j%17==0?SEA_LANTERN:j%5==0?POLISHED_DEEPSLATE:WAXED_CUT_COPPER);
+                lastX=u;lastZ=v;
+            }
+            if(n==0)nanoHall(x,z);
+            else if(n==7)diffractionHall(x,z);
+            else sampleHutch(x,z,n);
+            put(x,1,z,n%2==0?NANO.get():CDI.get());
+            put(x+2,1,z,RELAY.get());
+        }
+    }
+
+    private void nanoHall(int x,int z){
+        // Octagonal clean enclosure with a raised glazed lantern and separate control bay.
+        deck(x,z,8,CYAN_CONCRETE);
+        for(int u=-7;u<=7;u++)for(int v=-7;v<=7;v++){
+            int edge=max(abs(u),abs(v));
+            if(edge>6||abs(u)+abs(v)>9)continue;
+            if((edge==6||abs(u)+abs(v)==9)&&!(abs(u)<=1&&v<0)&&!(u<0&&v<0))
+                for(int h=1;h<=4;h++)put(x+u,h,z+v,h==1?CYAN_CONCRETE:h==4?SMOOTH_QUARTZ:
+                        (u+v)%3==0?QUARTZ_PILLAR:LIGHT_BLUE_STAINED_GLASS);
+            if(hypot(u,v)>4.6)put(x+u,5,z+v,SMOOTH_QUARTZ);
+        }
+        vault.lantern(x,5,z,5,5,3,1,12,0,Vault.CLINIC);
+        vault.ring(x,5,z,5.3,5.3);
+        vault.bow(x,1,z-6,2.2,3.5,false,false);
+        for(int u=-3;u<=3;u++){
+            put(x+u,1,z+3,SMOOTH_QUARTZ);
+            put(x+u,2,z+3,u%3==0?SEA_LANTERN:CYAN_STAINED_GLASS);
+            put(x+u,3,z+3,LIGHT_BLUE_STAINED_GLASS);
+        }
+        put(x-2,1,z,SMOOTH_QUARTZ);
+        put(x-2,2,z,END_ROD);
+        put(x-1,2,z,AMETHYST_BLOCK);
+    }
+    private void diffractionHall(int x,int z){
+        // Long flight gallery, roof ribs and an accessible detector carriage.
+        for(int u=-6;u<=6;u++)for(int v=-10;v<=10;v++){
+            put(x+u,0,z+v,abs(u)==6?POLISHED_DEEPSLATE:abs(u)==2?YELLOW_CONCRETE:SMOOTH_STONE);
+            if(abs(u)==6&&!(u<0&&v>=0&&v<=4))for(int y=1;y<=4;y++)
+                put(x+u,y,z+v,y==1?POLISHED_DEEPSLATE:v%5==0?WAXED_CUT_COPPER:ORANGE_STAINED_GLASS);
+        }
+        vault.barrel(x,4,z-10,6,4,20,5,false,Vault.AMBER);
+        for(int u:new int[]{-4,4})vault.column(x+u,z-9,1,6,Vault.AMBER);
+        for(int v=2;v<=8;v++){
+            put(x-1,1,z+v,IRON_BLOCK);put(x+1,1,z+v,IRON_BLOCK);
+        }
+        for(int u=-2;u<=2;u++)for(int h=1;h<=5;h++)
+            put(x+u,h,z+7,abs(u)==2||h==1||h==5?POLISHED_DEEPSLATE:u==0&&h==3?SEA_LANTERN:CYAN_CONCRETE);
+    }
+    private void sampleHutch(int x,int z,int n){
+        var finish=switch(n%3){case 0->Vault.MAGNET;case 1->Vault.IVORY;default->Vault.STEEL;};
+        deck(x,z,5,finish.band());
+        for(int side:new int[]{-1,1}){
+            for(int v:new int[]{-3,3})vault.column(x+side*3,z+v,1,4,finish);
+            for(int u=-3;u<=3;u++)put(x+u,4,z+side*3,finish.frame());
+        }
+        for(int u=-3;u<=3;u++)for(int v=-3;v<=3;v++)
+            put(x+u,5,z+v,u==0?finish.glass():abs(u)==3?finish.band():SMOOTH_QUARTZ_SLAB);
+        for(int u=-2;u<=2;u++)put(x+u,1,z+3,u==0?SEA_LANTERN:finish.band());
+        if(n==2)vault.bow(x,1,z-4,3,4,false,false);
+    }
+
     private void heps(){
         int r=(int)round(FieldPhysics.HEPS.radius());
         int z0=54;
@@ -317,18 +411,7 @@ public final class FieldSites {
             if(abs(x)==3 && z< -r-1){put(x,1,k,IRON_BLOCK);put(x,2,k,z%4==0?MAGNET.get():WAXED_CUT_COPPER);}
         }
         vault.barrel(0,5,z0-r-105,8,3,95,9,false,Vault.IVORY);
-        for(int s:new int[]{-1,1}){
-            for(int i=0;i<40;i++)for(int dz=-4;dz<=4;dz++){
-                int x=s*(r+i);
-                put(x,0,z0+dz,dz==-3?CYAN_CONCRETE:SMOOTH_QUARTZ);
-                if(dz==0 && i>1 && i<32){put(x,1,z0,IRON_BLOCK);put(x,2,z0,i%5==0?MAGNET.get():WAXED_CUT_COPPER);}
-            }
-            vault.barrel(s<0?-r-32:r+11,4,z0,4,3,21,6,true,Vault.CLINIC);
-            int x=s*(r+39);
-            dome(x,z0,7,Vault.CLINIC);
-            for(int k=-1;k<=1;k++)for(int y=1;y<=3;y++)put(x-7*s,y,z0+k,AIR);
-            put(x,1,z0,s==1?NANO.get():CDI.get());put(x+2,1,z0,RELAY.get());
-        }
+        beamlines(r,z0);
         booster(z0-r);
         for(int z=z0-r+9;z<=0;z++)for(int x=-2;x<=2;x++)
             if(z< -1)put(x,0,z,abs(x)==2?CYAN_TERRACOTTA:SMOOTH_STONE);
@@ -368,7 +451,7 @@ public final class FieldSites {
             return 0;
         }
         for(var entity:l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-                new net.minecraft.world.phys.AABB(site.base).inflate(name.equals("heps_ring")?290:45),e->!e.isSpectator())){
+                new net.minecraft.world.phys.AABB(site.base).inflate(name.equals("heps_ring")?310:45),e->!e.isSpectator())){
             var box=entity.getBoundingBox();
             for(var p:BlockPos.betweenClosed(BlockPos.containing(box.minX,box.minY,box.minZ),BlockPos.containing(box.maxX,box.maxY,box.maxZ))){
                 if(!site.blocks.containsKey(p))continue;

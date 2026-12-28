@@ -1,4 +1,10 @@
 # Physics and interpretation / 物理模型与适用范围
+### 24.7.0 · 轨道和机械外廓 / Orbits and envelopes
+
+HEPS 用设计周长除以 2π 后取整，游戏中心线半径 217 格。μ 子环用 7.112 m 作为理想轨道半径，以双像素采样磁轭截面。检验对象是轨道周围的狭缝，不能从磁体外径反推束流半径。氙舱的筒壁、外法兰和观察剖口分别处理。详见[尺寸来源与教学简化](RELEASE-24.7.0.md)。
+
+Ring radii describe the orbit. Vacuum vessel dimensions describe the shell. The cutaway, supports, calorimeter spacing on the grid, sample rooms and steam plant illustrate scale and access. Display geometry does not change beam dynamics, thrust, heat, emissions or energy conversion.
+
 ### 24.6.0 · 检查床与等中心 / Patient positioning
 
 以 1 格为 1 m，普通站立玩家高 1.8 m。MRI 名义孔径取 11/16 m，PET/CT 取 12/16 m，扫描床垫上表面距完成地面 13/16 m。孔径指中心截面，像素台阶、内衬、头枕和床板会缩小可用截面。SPECT 以 8 × 6 像素表达有效视野，探头壳体更大。质子机架的治疗层抬高 5 格，床面和机架轴线按同一个局部地面定位。详见[尺寸依据与近似](RELEASE-24.6.0.md)。

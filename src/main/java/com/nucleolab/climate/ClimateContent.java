@@ -29,7 +29,7 @@ public final class ClimateContent {
             block=BLOCKS.register(id,this::create);
             ITEMS.registerSimpleBlockItem(block);
         }
-        private ScienceBlock create(){return this==BOILER?new ScienceBlock.Boiler():new ScienceBlock(this);}
+        private ScienceBlock create(){return this==BOILER?new ScienceBlock.Boiler():this==GENERATOR?new ScienceBlock.Power(this):new ScienceBlock(this);}
         public ScienceBlock get(){return block.get();}
         public boolean consumer(){return this==FURNACE||this==KILN||this==GRID||this==DAC;}
     }

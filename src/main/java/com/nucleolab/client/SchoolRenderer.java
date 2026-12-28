@@ -32,7 +32,7 @@ public final class SchoolRenderer implements BlockEntityRenderer<ClimateUnit> {
     @Override public void render(ClimateUnit unit,float delta,PoseStack pose,MultiBufferSource out,int light,int overlay){
         if(unit.kind==ClimateContent.Kind.BOILER && unit.getBlockState().getValue(ScienceBlock.Boiler.CLEAN)){
             pose.pushPose();
-            pose.translate(.5,1.55,.5);
+            pose.translate(.5,1.93,.5);
             pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
             pose.scale(-.015f,-.015f,.015f);
             var font=Minecraft.getInstance().font;

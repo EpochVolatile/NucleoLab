@@ -76,7 +76,7 @@ public final class ResearchCampus {
             "penning_trap","wu_cryostat","ucn_bottle","alpha_g_tower",
             "radiobiology_lab","th229_nuclear_clock","ams_facility","bubble_chamber",
             "neutron_sans","gamma_bunker","divertor_testbed","msr_chemistry_loop",
-            "legend_ge76");
+            "legend_ge76","nep_thruster_bay","muon_g2_ring");
     static boolean handles(String name) {
         return SITES.contains(name)||GROUPS.containsKey(name)||PRECISION.contains(name);
     }
@@ -249,6 +249,8 @@ public final class ResearchCampus {
             }
         });
         String reference=switch(name){
+            case "muon_g2_ring" -> "g−2 R7.112 m";
+            case "nep_thruster_bay" -> "Xe Ø4.6 m";
             case "bubble_chamber" -> "LH₂";
             case "linac_ring" -> "Ring C48 m";
             case "ssrf_ring" -> "SSRF C432 m";
@@ -561,7 +563,7 @@ public final class ResearchCampus {
                 put(17,1,7,com.nucleolab.field.Field.NANO.get());
                 put(21,1,7,com.nucleolab.field.Field.CDI.get());
                 for (int x : new int[]{17,21}) put(x,2,7,com.nucleolab.NucleoLab.STATION_TOP.get());
-                label(at(19,1,7),f,"HEPS/6 GeV ? 7BA/scale/ heps_ring");
+                label(at(19,1,7),f,"HEPS/6 GeV · 7BA/scale/ heps_ring");
                 walk(-97,106,1,4,BLUE_CONCRETE);
                 walk(-97,-93,-1,1,BLUE_CONCRETE);
                 walk(102,106,-1,1,BLUE_CONCRETE);

@@ -51,7 +51,12 @@ public final class ClimateGameTests {
                 if(cmd.equals("village_school")){
                     h.assertTrue(l.getBlockState(base.relative(f,12).above()).is(Kind.PODIUM.get()),"Missing podium");
                     h.assertTrue(l.getBlockState(floor.relative(right,5).above()).is(Kind.BOILER.get()),"Missing coal boiler");
-                }else h.assertTrue(l.getBlockState(base.relative(f,7).relative(right,8).above()).is(Kind.DAC.get()),"Missing DAC");
+                    h.assertTrue(l.getBlockState(floor.relative(right,5).above()).getValue(com.nucleolab.climate.ScienceBlock.AXIS)==f,"Boiler facing");
+                }else{
+                    h.assertTrue(l.getBlockState(base.relative(f,7).relative(right,8).above()).is(Kind.DAC.get()),"Missing DAC");
+                    var gen=l.getBlockState(base.relative(f,5).relative(right,-3).above());
+                    h.assertTrue(gen.is(Kind.GENERATOR.get()) && gen.getValue(com.nucleolab.climate.ScienceBlock.AXIS)==f,"Generator facing");
+                }
                 int arcs=0;
                 for(var b:BlockPos.betweenClosed(base.offset(-20,0,-20),base.offset(20,15,20))){
                     var state=l.getBlockState(b);
