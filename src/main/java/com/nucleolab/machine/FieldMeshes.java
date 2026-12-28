@@ -151,6 +151,14 @@ public final class FieldMeshes {
         while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
         raster(out,"ironcore",1,2,0,4,MagnetSections::jtext);
         raster(out,"expander",1,7,0,4,MagnetSections::gdt);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"mobilebeam",1,2,0,3,ClinicalSections::mobile);
+        raster(out,"pulsemeter",1,0,0,2,ClinicalSections::meter);
+        raster(out,"bnctport",1,1,0,3,ClinicalSections::port);
+        raster(out,"bnctchair",1,0,0,2,ClinicalSections::chair);
+        raster(out,"rfbench",1,0,0,2,(x,y,z)->ClinicalSections.rack(x,y,z,true));
+        raster(out,"petbench",1,0,0,2,(x,y,z)->ClinicalSections.rack(x,y,z,false));
+        raster(out,"compactpet",1,2,0,3,ClinicalSections::pet);
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

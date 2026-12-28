@@ -130,7 +130,10 @@ public final class MonumentalScanner {
         var consoles = new java.util.ArrayList<Part>();
         plan.blocks().forEach((pos, state) -> {
             int bit = matchBit(kind, state.getBlock());
-            boolean section = state.getBlock() instanceof ArcSection;
+            // Keep the removable sample rack on the placement drawing but out of
+            // the magnet interlock. Earlier classroom magnets have no such rack.
+            boolean section = state.getBlock() instanceof ArcSection
+                    && !(kind==MonumentalKind.MRI_3T_SUITE_1TO1 && ArcSection.key(state).startsWith("field_rfbench_"));
             var part = new Part(pos,state.getBlock(),bit,section?ArcSection.key(state):null);
             if (bit >= 0 || section) parts.add(part);
             if (state.hasBlockEntity()) consoles.add(part);

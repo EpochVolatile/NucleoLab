@@ -28,7 +28,10 @@ final class RadiotherapyScreen extends MachineScreen {
     @Override protected void updateControls() {
         int f = v(0);
         boolean bnct = (f & 1) != 0;
-        modeBtn.setMessage(Component.translatable(bnct ? "ui2.nucleolab.clinic_bnct" : "ui2.nucleolab.clinic_bragg"));
+        boolean fixed = (f & 8) != 0;
+        modeBtn.active = !fixed;
+        modBtn.active = !bnct;
+        modeBtn.setMessage(Component.translatable(fixed ? "oncology.nucleolab.port" : bnct ? "ui2.nucleolab.clinic_bnct" : "ui2.nucleolab.clinic_bragg"));
         if (!bnct) {
             var m = BeamModality.values()[Math.floorMod(v(1), 3)];
             modBtn.setMessage(Component.translatable("ui2.nucleolab.rt_beam", m.id.toUpperCase()));

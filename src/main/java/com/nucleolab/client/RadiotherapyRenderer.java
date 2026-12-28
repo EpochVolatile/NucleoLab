@@ -21,7 +21,8 @@ final class RadiotherapyRenderer implements BlockEntityRenderer<RadiotherapyBloc
 
     @Override public void render(RadiotherapyBlockEntity be, float partial, PoseStack pose,
                                  MultiBufferSource buffers, int light, int overlay) {
-        if (be.halted() || !FacilityEffects.near(be)) return;
+        // A fixed-port desk signals at the chair, never with a rotating head above the screen.
+        if (be.fixedPort() || be.halted() || !FacilityEffects.near(be)) return;
         var match = LandmarkScene.draw(be, partial, pose, buffers, MonumentalKind.PROTON_GANTRY_1TO1);
         boolean expanded = match != null && be.monumentalScale();
         var out = PlantMeshHelper.buffer(buffers);

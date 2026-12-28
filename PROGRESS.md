@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.20.0 · MIT · [WP-217](#wp-217)** · 242 JUnit tests · 273 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
+**24.21.0 · MIT · [WP-218](#wp-218)** · 242 JUnit tests · 276 GameTests · 500 items · 312 blocks · 5,828 bilingual keys · 176 optional recipes
+
+<a id="wp-218"></a>
+
+## WP-218 · 24.21.0 · 临床核医学中心 / Clinical nuclear medicine
+
+- 两座中心增设接诊与质控工位、FLASH 舱。完整版新增带体模测量车的移动电子束研究机及独立 BNCT 固定束口，紧凑馆增加实体双探头与井型活度计。[参观与尺寸](docs/RELEASE-24.21.0.md)
+- PET/CT and MRI exhibits gain separate detector readout and coil benches. Existing treatment routes remain available. The new rooms check component orientation and report missing parts before a case proceeds.
 
 <a id="wp-217"></a>
 

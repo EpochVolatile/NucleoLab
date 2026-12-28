@@ -77,6 +77,9 @@ final class ClinicText {
         t.accept("oncology.nucleolab.need_bpa", "Use B-10 BPA with this report first.", "请先凭本次诊断书使用硼-10 BPA。");
         t.accept("oncology.nucleolab.distance", "I-131 · limit close contact temporarily. Real precautions follow your care team's written instructions.", "碘-131 防护提示 · 短期减少近距离接触。现实中的距离和时长遵医嘱。");
         t.accept("oncology.nucleolab.pulse", "10 Gy / 80 ms · 125 Gy/s. Simulated sparing only. Real toxicity remains possible.", "10 Gy / 80 ms · 125 Gy/s。组织保护为模拟效果，实际仍可能有毒副作用。");
+        t.accept("oncology.nucleolab.inspect", "Check the bay at %s, %s, %s. Restore the part and orientation.", "请检查治疗位 %s, %s, %s 的部件和朝向。");
+        t.accept("oncology.nucleolab.phantom", "FLASH phantom · pulse detected (simulation). Hold a report for a case.", "FLASH 体模已记录模拟脉冲。持病历可进入教学疗程。");
+        t.accept("oncology.nucleolab.port", "BNCT · fixed port", "BNCT · 固定束口");
         t.accept("oncology.nucleolab.broken", "Restore the FLASH enclosure before firing.", "请先恢复完整舱体。");
         t.accept("oncology.nucleolab.weak", "Check depth, beam filter or residual activity. No drug spent.", "请检查深度、束流过滤或剩余活度，未扣药品。");
         t.accept("oncology.nucleolab.recovery", "%s recovered · %s · follow-up certificate issued.", "%s 已康复 · %s · 已签发随访证明。");

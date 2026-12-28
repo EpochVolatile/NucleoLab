@@ -31,7 +31,7 @@ import net.minecraft.world.phys.AABB;
 import static com.nucleolab.medicine.MedicineContent.*;
 
 /**
- * Walkable 27x18x9 Nuclear Medicine, Cross-Section Physics & Senior Operator Training Center (/nucleolab nuclear_medicine_center):
+ * Walkable 27x32x8 Nuclear Medicine, Cross-Section Physics & Senior Operator Training Center (/nucleolab nuclear_medicine_center):
  *  - Left Wing: True 1:1 7x5x9 Clinical TOF PET/CT Suite + SPECT Gamma Camera Comparison Station
  *  - Center Hall: Neutron Cross-Section & Breit-Wigner Doppler Broadening Lab (U-238 / Xe-135 / Gd-157 / C-12)
  *  - Right Wing: Nuclear Control Room Emergency Operating Procedure (EOP) Drill Simulator + SRO License Hall
@@ -67,8 +67,8 @@ public final class NuclearMedicineCenterBuilder {
         blocks.put(at(rx, dy, rz), st);
     }
 
-    private int execute() {
-        var blocked = checkClearance(-13, 13, 0, 7, 2, 18);
+    private int execute() throws CommandSyntaxException {
+        var blocked = checkClearance(-13, 13, 0, 7, 2, 33);
         if (blocked != null) {
             source.sendFailure(Component.translatable("command.nucleolab.blocked",
                     blocked.getX(), blocked.getY(), blocked.getZ()));
@@ -88,22 +88,13 @@ public final class NuclearMedicineCenterBuilder {
 
         // LEFT WING (-8, 10): True 1:1 7x5x9 Clinical TOF PET/CT Imaging Suite + SPECT Comparison Console!
         int cx = -8, cz = 10;
-        var lyso = PET_LYSO_DETECTOR_RING.get().defaultBlockState();
-        var ct = CT_HELICAL_GANTRY_ARCH.get().defaultBlockState();
-        var couch = FrontierContent.TREATMENT_COUCH_BLOCK.get().defaultBlockState();
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int y = 1; y <= 4; y++) {
-                boolean bore = Math.abs(dx) <= 1 && (y == 2 || y == 3);
-                if (!bore) {
-                    put(cx + dx, y, cz, lyso);
-                    put(cx + dx, y, cz + 1, lyso);
-                    put(cx + dx, y, cz + 2, ct);
-                    put(cx + dx, y, cz + 3, ct);
-                }
-            }
-        }
-        for (int dz = -2; dz <= 2; dz++) put(cx, 1, cz + dz, couch);
-        put(cx, 1, cz - 3, PET_CT_SCANNER_CONSOLE.get().defaultBlockState());
+        var petPlan=com.nucleolab.frontier.ClassroomLayout.of(
+                com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind.PET_CT_SUITE_1TO1);
+        petPlan.blocks().forEach((p,state)->{
+            var oriented=state.getBlock() instanceof com.nucleolab.machine.ArcSection
+                    ?state.setValue(com.nucleolab.machine.ArcSection.FACE,forward):state;
+            put(cx+p.getX(),p.getY(),cz-petPlan.centerZ()+p.getZ(),oriented);
+        });
         put(-8, 1, 5, PET_CT_SCANNER_CONSOLE.get().defaultBlockState()); // SPECT comparison desk!
 
         // CENTER HALL (0, 8): Neutron Cross-Section & Breit-Wigner Doppler Broadening Bench + Xe-135 Comparison Bench
@@ -118,7 +109,9 @@ public final class NuclearMedicineCenterBuilder {
         put(5, 1, 6, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
 
         CampusDesign.decorate(CampusDesign.Site.MEDICINE, blocks, origin, forward);
+        var finish=ResearchCampus.compactClinic(source,blocks);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        finish.run();
 
         // Preload clinical tracers, nuclide samples & supply barrel (ZERO free discoveries!)
         if (level.getBlockEntity(at(cx, 1, cz - 3)) instanceof PetCtScannerBlockEntity pet) {

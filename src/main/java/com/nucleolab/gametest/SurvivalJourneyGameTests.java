@@ -50,7 +50,7 @@ import static net.minecraft.world.InteractionHand.*;
 @GameTestHolder("nucleolab")
 @PrefixGameTestTemplate(false)
 public final class SurvivalJourneyGameTests {
-    @GameTest(template="megaplant", batch="journey244", timeoutTicks=1450, skyAccess=true)
+    @GameTest(template="megaplant", batch="journey244", timeoutTicks=4400, skyAccess=true)
     public static void schoolToClosedCycle(GameTestHelper helper) {
         new Journey(helper).start();
     }
@@ -136,6 +136,9 @@ public final class SurvivalJourneyGameTests {
             find(ClimateContent.COMPASS);
             h.assertTrue(Integer.bitCount(air.study(player.getUUID()) & 15)==4,"Four credits");
 
+            // Other test batches share the overworld and may already have captured
+            // carbon. Start this coal-to-recovery experiment in a fresh atmosphere.
+            air.teach(Atmosphere.START);
             // Each furnace lights a fresh coal block. Stop as soon as we enter haze.
             int ignitions = 0;
             double before = air.ppm();
@@ -174,7 +177,16 @@ public final class SurvivalJourneyGameTests {
             h.assertTrue(boiler.heated(),"District supplied");
             mining();
             clinic();
-            h.runAfterDelay(560,this::discharge);
+            // Check the original production deadline. From a clean start, seven
+            // coal blocks can overshoot the haze boundary by nearly three ppm.
+            // Keep running the real tower until the air has also recovered.
+            h.runAfterDelay(560,()->{
+                h.assertTrue(boiler.heated() && tower.automation().getStackInSlot(1).getCount()>=2
+                        && tower.automation().getStackInSlot(1).is(ClimateContent.STONE.asItem())
+                        && furnace.automation().getStackInSlot(1).is(Items.IRON_INGOT)
+                        && kiln.automation().getStackInSlot(1).is(ClimateContent.GRAPHITE.get()),"Production at tick 560");
+                awaitRecovery(0);
+            });
         }
 
         // Simulate a cable, debiting only energy accepted by the destination.
@@ -389,6 +401,18 @@ public final class SurvivalJourneyGameTests {
             h.assertTrue(hot.processAndRelease(player),"Hot cell release");
             var vial = verify(well,hot.inventory().extractItem(3,1,false),ClinicalNuclide.I131);
             h.assertTrue(Treatment.synthesize(player,vial) && Treatment.medicate(player,find(Clinic.IODINE)),"Iodine");
+        }
+
+        private void awaitRecovery(int waited){
+            // Continue through recharge, not just the tower's processing time.
+            // Reserve the glass kiln's FE before the reactor is shut down.
+            if((!air.harvest() || electricity.getEnergyStored()<3200) && waited<3000){
+                h.runAfterDelay(20,()->awaitRecovery(waited+20));
+                return;
+            }
+            System.out.println("Journey capture ticks="+(560+waited)+" ppm="+air.ppm()
+                    +" turbineFE="+electricity.getEnergyStored()+" minerals="+tower.automation().getStackInSlot(1).getCount());
+            discharge();
         }
 
         private void discharge() {

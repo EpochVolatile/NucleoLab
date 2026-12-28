@@ -22,7 +22,7 @@ public final class ClassroomLayout {
         return switch(k) {
             case BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
                     OKLO_REACTOR_1TO1,SOLAR_CORE_1TO1,MEDICAL_CYCLOTRON_1TO1,DIVERTOR_TESTBED_1TO1,
-                    LEGEND_GE76_1TO1,NEP_THRUSTER_BAY_1TO1,SPI_MITIGATOR_1TO1,MRI_3T_SUITE_1TO1,
+                    LEGEND_GE76_1TO1,NEP_THRUSTER_BAY_1TO1,SPI_MITIGATOR_1TO1,MRI_3T_SUITE_1TO1,PET_CT_SUITE_1TO1,
                     RADIOBIOLOGY_LAB_1TO1,TH229_NUCLEAR_CLOCK_1TO1,HEAVY_WATER_TOWER_1TO1,
                     ANEUTRONIC_FRC_1TO1,NUCLEAR_DESALINATION_1TO1 -> true;
             default -> false;
@@ -42,7 +42,7 @@ public final class ClassroomLayout {
     private ClassroomLayout(MonumentalKind k){
         kind=k;
         var old=MonumentalLayout.of(k);
-        z=old.centerZ();
+        z=k==MonumentalKind.PET_CT_SUITE_1TO1?6:old.centerZ();
         old.blocks().forEach((p,s)->{
             if(p.getY()==0 || s.hasBlockEntity())cells.put(p,s);
             if(s.hasBlockEntity())cells.put(p.below(),LIME_GLAZED_TERRACOTTA.defaultBlockState());
@@ -172,8 +172,20 @@ public final class ClassroomLayout {
                 for(int y=1;y<=3;y++)span(2,y,3,shell);
                 span(2,4,3,main);
             }
+            case PET_CT_SUITE_1TO1 -> {
+                mesh("compactpet",0,1,0);
+                mesh("petbench",2,1,1);
+                put(2,1,-1,shell);
+                put(2,1,2,main);
+                for(int d=-2;d<=2;d++){
+                    put(-3,1,d,SMOOTH_QUARTZ);
+                    put(-3,2,d,com.nucleolab.radiation.RadiationContent.LEAD_GLASS.get());
+                    put(-3,3,d,d==0?SEA_LANTERN:CYAN_CONCRETE);
+                }
+            }
             case MRI_3T_SUITE_1TO1 -> {
                 mesh("cmri",0,1,0);
+                mesh("rfbench",2,1,-2);
                 for(int d=0;d<=3;d++)jambs(3,d,d<2?1:3,shell);
                 for(int y=1;y<=3;y++)for(int x=-2;x<=2;x++)
                     put(x,y,3,Math.abs(x)<2&&y==2?LIGHT_BLUE_STAINED_GLASS:main);

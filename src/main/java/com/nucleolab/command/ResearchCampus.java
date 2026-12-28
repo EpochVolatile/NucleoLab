@@ -18,6 +18,12 @@ import com.nucleolab.physics.megascience.CosmicAndRibSimulator.RibTargetMode;
 import com.nucleolab.physics.metrology.ActivityStandardsSimulator.ClinicalNuclide;
 import com.nucleolab.radiation.RadiationContent;
 import com.nucleolab.sample.SampleContent;
+import com.nucleolab.oncology.Clinic;
+import com.nucleolab.oncology.ClinicalBay;
+import com.nucleolab.oncology.FlashSuite;
+import com.nucleolab.oncology.Station;
+import com.nucleolab.oncology.StationTop;
+import com.nucleolab.machine.FieldMeshes;
 import java.util.*;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -273,6 +279,12 @@ public final class ResearchCampus {
             var plate=ScalePlate.plan(plan,origin,dir,reference,"Hall "+drawing.width()+"×"+drawing.depth()+" m");
             if(plate!=null)setup.add(()->plate.write(level));
         }
+        // Free-standing accessory benches do not change the saved room's inspection drawing.
+        if(name.equals("mri_3t_suite")||name.equals("pet_ct_suite")){
+            boolean mri=name.equals("mri_3t_suite");
+            var bench=local(origin,dir,mri?0:3,1,mri?11:10);
+            FieldMeshes.draw(mri?"rfbench":"petbench",dir,(p,s)->plan.put(StandardsRoom.at(bench,dir,p),s));
+        }
         switch(name) {
             case "ligo_kilonova" -> {
                 var corner=local(origin,dir,-30,0,10);
@@ -350,6 +362,15 @@ public final class ResearchCampus {
         return i%4==0 ? WAXED_EXPOSED_COPPER_BULB : i%2==0 ? WAXED_CUT_COPPER : CYAN_STAINED_GLASS;
     }
 
+    private void well(int x,int z){
+        var origin=at(x,1,z);
+        put(x,1,z,MetrologyContent.CLINICAL_CALIBRATOR_BENCH.get());
+        ReferenceStation.WELL.plan().forEach((p,b)->{
+            if(b!=AIR)plan.put(StandardsRoom.at(origin,f,p),
+                    b instanceof ReferenceHeadBlock head?head.facing(f):b.defaultBlockState());
+        });
+    }
+
     private void pharmacy(boolean upstream) {
         var hot=at(-3,1,10);
         var well=at(5,1,10);
@@ -371,11 +392,7 @@ public final class ResearchCampus {
         }
         label(at(-4,1,8),f,"HOT CELL/机械手 · HEPA");
         label(at(5,1,8),f,"WELL/井型活度计");
-        put(5,1,10,MetrologyContent.CLINICAL_CALIBRATOR_BENCH.get());
-        ReferenceStation.WELL.plan().forEach((p,b)->{
-            if(b!=AIR)plan.put(StandardsRoom.at(well,f,p),
-                    b instanceof ReferenceHeadBlock head?head.facing(f):b.defaultBlockState());
-        });
+        well(5,10);
         put(1,1,9,BARREL);
         setup.add(()->{
             var bench=(ClinicalCalibratorBlockEntity)level.getBlockEntity(well);
@@ -581,6 +598,91 @@ public final class ResearchCampus {
         }
     }
 
+    private void station(int x,int z,Block block){
+        var state=block.defaultBlockState().setValue(Station.FACE,f.getOpposite());
+        var pos=at(x,1,z);
+        plan.put(pos,state);
+        if(StationTop.needed(state))plan.put(pos.above(),com.nucleolab.NucleoLab.STATION_TOP.get().defaultBlockState());
+    }
+
+    private void admissions(boolean compact){
+        station(-2,5,Clinic.DESK.get());
+        label(at(-3,1,4),f,"接诊/Consult/病历 · Report");
+        station(2,10,Clinic.BENCH.get());
+        label(at(3,1,9),f,"GMP · QC/核药标记/Release");
+        for(int x=1;x<=3;x++){
+            put(x,1,11,SMOOTH_QUARTZ);
+            put(x,2,11,x==2?CYAN_STAINED_GLASS:RadiationContent.LEAD_GLASS.get());
+            put(x,3,11,x==2?SEA_LANTERN:CYAN_CONCRETE);
+        }
+        if(!compact){
+            label(at(2,1,4),f,"↑ 治疗/Therapy/← PET · MRI →/↑ SPECT");
+            for(int x=-4;x<=-2;x++)put(x,1,16,x==-3?CYAN_CONCRETE:SMOOTH_QUARTZ);
+            label(at(-5,1,16),f,"荣誉墙/Awards");
+        }
+    }
+
+    private void pulse(int x,int z){
+        var root=at(x,1,z);
+        var face=f.getOpposite();
+        var state=Clinic.FLASH.get().defaultBlockState().setValue(FlashSuite.FACE,face);
+        for(int i=0;i<=18;i++)plan.put(root.offset(FlashSuite.offset(i,face)),state.setValue(FlashSuite.PART,i));
+    }
+
+    // A glazed drum for the mobile laboratory, a faceted horseshoe with a
+    // service alcove behind the fixed port. Keep both front aprons step free.
+    private void treatmentRoom(int cx,int cz,int radius,boolean mobile){
+        var band=mobile?CYAN_CONCRETE:BLUE_CONCRETE;
+        for(int x=-radius;x<=radius;x++)for(int z=-radius;z<=radius;z++){
+            int a=Math.abs(x),b=Math.abs(z);
+            double r=mobile?Math.hypot(x,z):Math.max(Math.max(a,b),(a+b)*.71);
+            if(r>radius+.48)continue;
+            int u=cx+x,v=cz+z;
+            boolean edge=r>radius-.66;
+            boolean rib=mobile?(a==0||b==0||a==b):(a==3||b==3);
+            boolean door=z<0&&a<=3;
+            put(u,0,v,edge?band:r>radius-1.6&&rib?SEA_LANTERN:SMOOTH_QUARTZ);
+            if(edge&&!door)for(int y=1;y<=4;y++)
+                put(u,y,v,y==4?band:y==1||rib||!mobile&&z>=3?QUARTZ_BLOCK:
+                        mobile?LIGHT_BLUE_STAINED_GLASS:RadiationContent.LEAD_GLASS.get());
+            int h=r>radius-1.6?5:r>radius-3.3?6:7;
+            put(u,h,v,edge?SMOOTH_QUARTZ:rib?band:r<1.6?SEA_LANTERN:WHITE_STAINED_GLASS);
+            if(rib&&h>5)put(u,h-1,v,SMOOTH_QUARTZ);
+            if(edge&&door)put(u,4,v,a==0?SEA_LANTERN:band);
+        }
+        if(!mobile){
+            for(int x=-3;x<=1;x++)for(int y=1;y<=4;y++){
+                put(cx+x,y,cz+3,y==4?BLUE_CONCRETE:SMOOTH_QUARTZ);
+                if(Math.abs(x+1)==2)put(cx+x,y,cz+2,y==2?SEA_LANTERN:POLISHED_ANDESITE);
+            }
+        }
+    }
+
+    // Contribute to the caller's single clearance/placement pass. Only
+    // commission the instruments after the entire plan has been placed.
+    static Runnable compactClinic(CommandSourceStack src,Map<BlockPos,BlockState> target) throws CommandSyntaxException {
+        var site=new ResearchCampus(src);
+        site.admissions(true);
+        site.wing("spect_suite",-6,18,1,0,0,"");
+        site.walk(-13,13,18,19,CYAN_CONCRETE);
+        site.walk(1,13,20,22,CYAN_CONCRETE);
+        site.treatmentRoom(7,27,6,true);
+        site.pulse(7,27);
+        site.well(10,24);
+        site.label(site.at(11,1,24),site.f,"WELL/活度复核/99mTc");
+        site.setup.add(()->{
+            var well=(ClinicalCalibratorBlockEntity)site.level.getBlockEntity(site.at(10,1,24));
+            well.installReference(StandardsRoom.WELL,site.f);
+            well.configureWell(ClinicalNuclide.TC99M,true,true);
+            well.inventory().setStackInSlot(0,SampleContent.sample("tc99m"));
+            well.inventory().setStackInSlot(1,MetrologyContent.CALIBRATION_CERTIFICATE.toStack());
+        });
+        site.label(site.at(5,1,25),site.f,"FLASH/教学舱/Ring");
+        site.label(site.at(1,1,17),site.f,"← SPECT/FLASH →");
+        target.putAll(site.plan);
+        return site::activate;
+    }
+
     private void prepare(String name) throws CommandSyntaxException {
         if(GROUPS.containsKey(name)){gallery(name);return;}
         switch(name) {
@@ -593,6 +695,24 @@ public final class ResearchCampus {
                 pharmacy(false);
                 walk(-21,21,5,9,CYAN_CONCRETE);
                 walk(-13,14,18,20,CYAN_CONCRETE);
+                admissions(false);
+                walk(-2,2,21,40,CYAN_CONCRETE);
+                label(at(-1,1,19),f,"↑ FLASH/↑ BNCT/研究治疗区");
+                plot(-16,16,39,55,9);
+                walk(-15,15,40,44,CYAN_CONCRETE);
+                treatmentRoom(-8,48,7,true);
+                treatmentRoom(8,48,7,false);
+                pulse(-12,48);
+                label(at(-13,1,46),f,"FLASH/教学舱/Ring");
+                label(at(-6,1,45),f,"e⁻ FLASH/移动机/Mobile");
+                var meter=at(-8,1,47);
+                plan.putAll(ClinicalBay.ELECTRON.draw(meter,f));
+                label(at(-9,1,46),f,"测量 · 操作/Pulse test/+ 病历/Report");
+                var port=at(10,1,46);
+                plan.put(port,RADIOTHERAPY_GANTRY.get().defaultBlockState());
+                plan.putAll(ClinicalBay.CAPTURE.draw(port,f));
+                label(at(9,1,45),f,"BNCT/固定水平束/Fixed port");
+                setup.add(()->((RadiotherapyBlockEntity)level.getBlockEntity(port)).installPort(f));
             }
             case "accelerator_isotope_center" -> {
                 court(name);
@@ -709,10 +829,14 @@ public final class ResearchCampus {
     }
     private boolean install() {
         if(!PlannedPlacement.place(source,level,plan))return false;
+        activate();
+        return true;
+    }
+
+    private void activate(){
         halls.forEach(this::commission);
         desks.forEach((desk,hall)->((HallConsole)level.getBlockEntity(desk)).linkDesk(hall));
         setup.forEach(Runnable::run);
-        return true;
     }
 
     static int build(CommandSourceStack src,String name,boolean preview) throws CommandSyntaxException {

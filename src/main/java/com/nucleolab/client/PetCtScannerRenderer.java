@@ -30,15 +30,17 @@ final class PetCtScannerRenderer implements BlockEntityRenderer<PetCtScannerBloc
         pose.pushPose();
         if (expanded) LandmarkScene.align(pose, match, 0);
         if (expanded) {
-            pose.translate(0.5, 2.2, 0.5);
+            // Align the coincidence line with the rear crystal plane of the cutaway.
+            // Rotate a narrow bar so oblique lines never become filled rectangles.
+            boolean split=match.variant();
+            pose.translate(0.5, split?1.125:2.2, split?.19:.5);
+            pose.mulPose(com.mojang.math.Axis.ZP.rotation((float)ang));
+            if(split)pose.scale(.4f,.4f,.4f);
             var p = pose.last();
-            // Back-to-back 511 keV annihilation Line-of-Response (LOR) flashing across the 1:1 LYSO ring!
-            float lx = (float) (Math.cos(ang) * 2.2);
-            float ly = (float) (Math.sin(ang) * 2.0);
             int col = be.modality() == ImagingModality.TOF_PET_CT ? 0x22D3EE : 0xFACC15;
             PlantMeshHelper.box(out, p, -0.14f, -0.14f, -0.14f, 0.14f, 0.14f, 0.14f, 0xFEF08A, 245);
-            PlantMeshHelper.box(out, p, Math.min(-lx, lx) - 0.05f, Math.min(-ly, ly) - 0.05f, -0.05f,
-                    Math.max(-lx, lx) + 0.05f, Math.max(-ly, ly) + 0.05f, 0.05f, col, 160);
+            PlantMeshHelper.box(out, p, -2.0f, -0.05f, -0.05f,
+                    2.0f, 0.05f, 0.05f, col, 160);
         } else {
             pose.translate(0.5, 1.0, 0.5);
             var p = pose.last();

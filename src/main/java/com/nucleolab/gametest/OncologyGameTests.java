@@ -173,6 +173,33 @@ public class OncologyGameTests {
         h.succeed();
     }
 
+    @GameTest(template="lab",batch="mobileFlash")
+    public static void mobilePulseFromBothCells(GameTestHelper h){
+        var l=h.getLevel();
+        try(var player=new LabTestPlayer(l);var site=new Plot(h,player,Direction.EAST,"nuclear_medicine_center")){
+            var meter=site.at(-8,1,47);
+            var part=site.at(-5,3,50);
+            var original=l.getBlockState(part);
+            h.assertFalse(original.isAir(),"Mobile head");
+            for(var pos:java.util.List.of(meter,meter.above())){
+                var state=player.getData(HEALTH).onset(Lesion.SOLID);
+                player.setData(HEALTH,state);
+                var paper=REPORT.toStack();
+                paper.set(RECORD.get(),new Report(player.getUUID(),"case",state.episode(),Lesion.SOLID,1,"pet",3,2,""));
+                player.setItemInHand(InteractionHand.MAIN_HAND,paper);
+                var hit=new BlockHitResult(pos.getCenter(),Direction.WEST,pos,false);
+                l.setBlock(part,Blocks.AIR.defaultBlockState(),18);
+                l.getBlockState(pos).useItemOn(paper,l,player,InteractionHand.MAIN_HAND,hit);
+                h.assertTrue(player.getData(HEALTH).stage()>0,"Head must be present");
+                l.setBlock(part,original,18);
+                l.getBlockState(pos).useItemOn(paper,l,player,InteractionHand.MAIN_HAND,hit);
+                h.assertTrue(player.getData(HEALTH).stage()==0&&find(player,FOLLOWUP.get()).has(RECORD.get()),"Pulse "+pos);
+                player.getInventory().clearContent();
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest(template="megaplant",batch="clinicFlash")
     public static void flashAssemblyAndClinicalPulse(GameTestHelper h){
         var l=h.getLevel();var root=h.absolutePos(new BlockPos(18,3,18));

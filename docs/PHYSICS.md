@@ -1,4 +1,10 @@
 # Physics and interpretation / 物理模型与适用范围
+### 24.21.0 · 移动治疗头与固定束口 / Mobile head and fixed port
+
+[设备尺寸与来源](RELEASE-24.21.0.md)区分治疗端的外形和游戏疗程。移动电子束推车读取体模或已有病历，BNCT 定位椅与束口采用固定水平轴。空手测量只显示模拟脉冲。游戏脉冲反馈不表示真实剂量、临床有效性或治疗建议。
+
+Geometry checks cover the installed components and orientation. The pulse and capture routes use the existing educational response model. The cart does not compute absorbed dose or prescribe treatment.
+
 ### 24.20.0 · 铜线圈与磁镜 / Copper coils and magnetic mirrors
 
 [原型与图纸](RELEASE-24.20.0.md)分别说明 J-TEXT 等离子体半径和真空室剖面，以及 GDT 镜距和主机全长。两端展示不同年代的电极实验。双色绕组、管路和剖口只用于辨识部件。

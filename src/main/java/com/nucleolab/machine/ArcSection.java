@@ -201,6 +201,16 @@ public sealed class ArcSection extends Block {
             return NucleoLab.FIELD_SECTION.get().defaultBlockState().setValue(PAGE,index/WIDTH)
                     .setValue(SLOT,index%WIDTH).setValue(FACE,forward);
         }
+        @Override protected net.minecraft.world.ItemInteractionResult useItemOn(
+                net.minecraft.world.item.ItemStack stack,BlockState state,net.minecraft.world.level.Level level,
+                BlockPos pos,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,
+                net.minecraft.world.phys.BlockHitResult hit) {
+            String id=profile(state);
+            if(!id.startsWith("field_pulsemeter_"))return super.useItemOn(stack,state,level,pos,player,hand,hit);
+            if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer p)
+                com.nucleolab.oncology.ClinicalBay.measure(p,id.endsWith("_1")?pos.below():pos,state.getValue(FACE));
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         private static String profile(BlockState s){
             int index=s.getValue(PAGE)*WIDTH+s.getValue(SLOT);
             return names.get(index<names.size()?index:0);
