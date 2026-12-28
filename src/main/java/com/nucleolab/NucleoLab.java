@@ -64,6 +64,9 @@ public final class NucleoLab {
     public static final DeferredBlock<com.nucleolab.machine.ArcSection> ARC_SECTION =
             BLOCKS.register("arc_section", com.nucleolab.machine.ArcSection::new);
     public static final DeferredItem<net.minecraft.world.item.BlockItem> ARC_ITEM = ITEMS.registerSimpleBlockItem(ARC_SECTION);
+    public static final DeferredBlock<com.nucleolab.machine.ArcSection.Field> FIELD_SECTION =
+            BLOCKS.register("field_section", com.nucleolab.machine.ArcSection.Field::new);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> FIELD_ITEM = ITEMS.registerSimpleBlockItem(FIELD_SECTION);
     public static final DeferredBlock<com.nucleolab.machine.InstrumentSection> INSTRUMENT_SECTION =
             BLOCKS.register("instrument_section", com.nucleolab.machine.InstrumentSection::new);
     public static final DeferredBlock<com.nucleolab.oncology.StationTop> STATION_TOP =

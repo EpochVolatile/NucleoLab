@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "functions": [
+    {
+      "block": "nucleolab:field_section",
+      "function": "minecraft:copy_state",
+      "properties": [
+        "page",
+        "slot",
+        "facing"
+      ]
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "nucleolab:field_section"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "nucleolab:blocks/field_section"
+}

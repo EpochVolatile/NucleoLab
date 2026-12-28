@@ -1,7 +1,7 @@
 # Physics and interpretation / 物理模型与适用范围
 ### 24.8.0 · 聚变装置的尺度 / Plasma and hardware dimensions
 
-SPARC 和 KTX 的 R、a 分别指等离子体主半径与小半径。W7-X 的平均主半径、线圈高度及低温容器直径属于不同的几何量。NIF 标称直径取靶室的参考球面，外侧还要加上壳体及光束口。医用回旋机的厂家数据只用于主机。详见[24.8.0 尺寸与简化](RELEASE-24.8.0.md)。
+SPARC 和 KTX 的 R、a 分别指等离子体主半径与小半径。W7-X 的平均主半径、线圈高度及低温容器直径属于不同的几何量。NIF 标称直径取靶室的参考球面，外侧还要加上壳体及光束口。医用回旋机的厂家数据只用于主机。壳体分段按体素生成，测量主机时不计外接配管。体素分辨率是显示精度，不能用来推断实际线圈厚度、材料用量或屏蔽能力。详见[24.8.0 尺寸与简化](RELEASE-24.8.0.md)。
 
 These dimensions locate the display meshes and the visible plasma. The pre-existing teaching model still determines plasma performance, heat exhaust, pulses and isotope yield. A finer voxel mesh does not give extra heat removal. NIF uses 48 visual groups for 192 beams. The cutaways show internal parts and cannot serve as engineering or shielding specifications.
 

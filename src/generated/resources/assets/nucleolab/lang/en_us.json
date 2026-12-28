@@ -624,6 +624,7 @@
   "block.nucleolab.energy_buffer": "Energy Buffer",
   "block.nucleolab.enriched_ge76_cryostat": "1:1 LEGEND/CDEX ⁷⁶Ge Liquid-Argon Veto Cryostat",
   "block.nucleolab.fertile_blanket_column": "Fertile Breeding Blanket Column",
+  "block.nucleolab.field_section": "Instrument shell segment",
   "block.nucleolab.flash_suite": "FLASH Ultra-High Dose-Rate Therapy Suite",
   "block.nucleolab.fluorite_cluster": "Fluorite Cluster",
   "block.nucleolab.fodo_dipole_magnet": "1:1 FODO Synchrotron Bending Dipole",

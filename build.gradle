@@ -76,7 +76,7 @@ processResources {
 test {
     useJUnitPlatform()
     // NeoForge loads the complete block-state registry before JUnit discovery.
-    maxHeapSize = '3g'
+    maxHeapSize = '1536m'
     systemProperty 'nucleolab.projectRoot', projectDir.absolutePath
     inputs.dir('src/main/java')
     inputs.dir('src/main/resources')

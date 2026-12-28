@@ -65,6 +65,7 @@ final class LabRecipes extends RecipeProvider {
             com.nucleolab.radiation.RadiationContent.LEAD);
         mix(out,com.nucleolab.oncology.Clinic.FLASH,1,com.nucleolab.accelerator.AcceleratorContent.RADIOTHERAPY_GANTRY,
             Items.NETHER_STAR,Items.BEACON,Items.DIAMOND_BLOCK,Items.REPEATER,Items.LIGHTNING_ROD,Items.QUARTZ_BLOCK);
+        mix(out, NucleoLab.FIELD_ITEM, 8, Items.IRON_INGOT, Items.QUARTZ, Items.BLUE_DYE);
         mix(out, NucleoLab.ARC_ITEM, 8, Items.IRON_INGOT, Items.QUARTZ, Items.CYAN_DYE);
         mix(out, NucleoLab.LAB_BADGE, 1, Items.IRON_NUGGET, Items.LIGHT_BLUE_DYE);
         mix(out, GuideContent.NOTEBOOK, 1, Items.BOOK, Items.BLUE_DYE);

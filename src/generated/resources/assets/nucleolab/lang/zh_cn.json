@@ -624,6 +624,7 @@
   "block.nucleolab.energy_buffer": "储能箱",
   "block.nucleolab.enriched_ge76_cryostat": "1:1 LEGEND/CDEX ⁷⁶Ge 液氩反符合杜瓦壁",
   "block.nucleolab.fertile_blanket_column": "易转换核素增殖包层柱",
+  "block.nucleolab.field_section": "仪器壳体分段",
   "block.nucleolab.flash_suite": "FLASH 超高剂量率毫秒放疗舱",
   "block.nucleolab.fluorite_cluster": "萤石晶簇",
   "block.nucleolab.fodo_dipole_magnet": "1:1 同步储存环二极弯转磁铁",

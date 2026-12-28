@@ -12,13 +12,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** One cell of a split annulus. Mesh and pick/collision volume are cut from the same
  * radial profile. An open bore is empty space, even on a chunk boundary. */
-public final class ArcSection extends Block {
+public sealed class ArcSection extends Block {
     public record Strip(int x,int y,int z,int x2,int y2,int z2,String surface) {}
     public enum Rim {
         SCAN(3,1.49,3.47,"lab_teal",false),
@@ -172,7 +173,6 @@ public final class ArcSection extends Block {
         profiles.put("mast_vane",List.of(new Strip(6,0,6,10,16,10,"lab_alloy"),
                 new Strip(0,7,7,16,9,9,"lab_navy"),new Strip(0,3,6,5,13,10,"lab_amber")));
         BeamSections.register(profiles);
-        FieldMeshes.register(profiles);
         CELLS=Collections.unmodifiableMap(profiles);
     }
     public static final Property<String> PART=new Property<>("sector",String.class){
@@ -183,7 +183,34 @@ public final class ArcSection extends Block {
     public static final Property<Direction> FACE=BlockStateProperties.HORIZONTAL_FACING;
     private static final Map<BlockState,VoxelShape> SHAPES=new java.util.concurrent.ConcurrentHashMap<>();
     public ArcSection(){super(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion());
-        registerDefaultState(defaultBlockState().setValue(PART,"scan_3_6").setValue(FACE,Direction.NORTH));
+        var base=defaultBlockState().setValue(FACE,Direction.NORTH);
+        registerDefaultState(base.hasProperty(PART)?base.setValue(PART,"scan_3_6"):base);
+    }
+
+    // Vanilla builds a transition table to every other value of each property per state.
+    // Keep the legacy sector names intact and index the new drawings in small pages.
+    public static final class Field extends ArcSection {
+        private static final int WIDTH=16;
+        private static final List<String> names=List.copyOf(FieldMeshes.PROFILES.keySet());
+        public static final IntegerProperty PAGE=IntegerProperty.create("page",0,(names.size()-1)/WIDTH);
+        public static final IntegerProperty SLOT=IntegerProperty.create("slot",0,WIDTH-1);
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){
+            b.add(PAGE,SLOT,FACE);
+        }
+        static BlockState cell(int index,Direction forward){
+            return NucleoLab.FIELD_SECTION.get().defaultBlockState().setValue(PAGE,index/WIDTH)
+                    .setValue(SLOT,index%WIDTH).setValue(FACE,forward);
+        }
+        private static String profile(BlockState s){
+            int index=s.getValue(PAGE)*WIDTH+s.getValue(SLOT);
+            return names.get(index<names.size()?index:0);
+        }
+    }
+    public static String key(BlockState s){
+        return s.getBlock() instanceof Field?Field.profile(s):s.getValue(PART);
+    }
+    public Map<String,List<Strip>> profiles(){
+        return this instanceof Field?FieldMeshes.PROFILES:CELLS;
     }
     @Override protected BlockState rotate(BlockState state,net.minecraft.world.level.block.Rotation rot) {
         return state.setValue(FACE,rot.rotate(state.getValue(FACE)));
@@ -194,7 +221,7 @@ public final class ArcSection extends Block {
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(PART,FACE);}
     private static VoxelShape shape(BlockState state) {
         VoxelShape result=Shapes.empty();
-        for(var s:CELLS.get(state.getValue(PART))){
+        for(var s:((ArcSection)state.getBlock()).profiles().get(key(state))){
             int x=s.x,z=s.z,x2=s.x2,z2=s.z2;
             var strip=switch(state.getValue(FACE)) {
                 case NORTH -> box(x,s.y,z,x2,s.y2,z2);

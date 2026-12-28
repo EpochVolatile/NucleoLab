@@ -1,6 +1,7 @@
 {
   "values": [
     "nucleolab:arc_section",
+    "nucleolab:field_section",
     "nucleolab:instrument_section",
     "nucleolab:station_top",
     "nucleolab:consultation_desk",

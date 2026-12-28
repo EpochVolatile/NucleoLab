@@ -15,12 +15,18 @@ public final class FieldMeshes {
     private static final String SHELL="lab_alloy", COIL="lab_winding", AZURE="lab_cobalt",
             INK="lab_carbon", COLD="lab_teal", RIM="lab_brass", LAMP="lab_signal",
             TILE="lab_ceramic", NAVY="lab_navy";
-    private static final Map<String,Map<BlockPos,String>> CELLS=new LinkedHashMap<>();
+    private static final Map<String,Map<BlockPos,Integer>> CELLS=new LinkedHashMap<>();
+    static final Map<String,List<Strip>> PROFILES;
+    static {
+        var out=new LinkedHashMap<String,List<Strip>>();
+        register(out);
+        PROFILES=Collections.unmodifiableMap(out);
+    }
     public static void draw(String id,Direction forward,java.util.function.BiConsumer<BlockPos,BlockState> out) {
-        CELLS.get(id).forEach((pos,name)->out.accept(pos,BeamSections.cell(name,forward)));
+        CELLS.get(id).forEach((pos,name)->out.accept(pos,ArcSection.Field.cell(name,forward)));
     }
     private interface Paint {String at(double x,double y,double z);}
-    static void register(Map<String,List<Strip>> out) {
+    private static void register(Map<String,List<Strip>> out) {
         raster(out,"sparc",4,4,0,8,FieldMeshes::sparc);
         raster(out,"ktx",2,3,0,3,FieldMeshes::ktx);
         raster(out,"w7x",4,8,2,7,FieldMeshes::w7);
@@ -31,8 +37,8 @@ public final class FieldMeshes {
     // model baking and collision, with the depth axis reflected into the north model.
     private static void raster(Map<String,List<Strip>> out,String id,int pitch,int radius,int lo,int hi,Paint paint) {
         int n=16/pitch;
-        var cells=new LinkedHashMap<BlockPos,String>();
-        var names=new HashMap<List<Strip>,String>();
+        var cells=new LinkedHashMap<BlockPos,Integer>();
+        var names=new HashMap<List<Strip>,Integer>();
         for(int y=lo;y<hi;y++)for(int z=-radius;z<=radius;z++)for(int x=-radius;x<=radius;x++){
             var grid=new String[n][n][n];
             for(int j=0;j<n;j++)for(int k=0;k<n;k++)for(int i=0;i<n;i++)
@@ -56,9 +62,12 @@ public final class FieldMeshes {
             }
             if(!pieces.isEmpty()){
                 var strips=List.copyOf(pieces);
-                String name=names.computeIfAbsent(strips,s->"field_"+id+"_"+names.size());
-                out.putIfAbsent(name,strips);
-                cells.put(new BlockPos(x,y,z),name);
+                int index=names.computeIfAbsent(strips,s->{
+                    int next=out.size();
+                    out.put("field_"+id+"_"+names.size(),s);
+                    return next;
+                });
+                cells.put(new BlockPos(x,y,z),index);
             }
         }
         CELLS.put(id,Collections.unmodifiableMap(cells));

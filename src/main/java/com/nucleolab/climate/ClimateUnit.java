@@ -247,7 +247,7 @@ public final class ClimateUnit extends BlockEntity {
         if(kind==BOILER){
             var collar=l.getBlockState(worldPosition.above());
             if(!(collar.getBlock() instanceof com.nucleolab.machine.ArcSection)
-                    ||!collar.getValue(com.nucleolab.machine.ArcSection.PART).equals("steam_flue")
+                    ||!com.nucleolab.machine.ArcSection.key(collar).equals("steam_flue")
                     ||collar.getValue(com.nucleolab.machine.ArcSection.FACE)!=axis
                     ||!l.getBlockState(worldPosition.above().relative(axis)).is(Blocks.POLISHED_BLACKSTONE))
                 return worldPosition;

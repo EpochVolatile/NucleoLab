@@ -34,6 +34,10 @@ final class LabBlockLoot extends BlockLootSubProvider {
                         .when(natural).when(doesNotHaveSilkTouch())));
             } else if (block == NucleoLab.INSTRUMENT_SECTION.get() || block == NucleoLab.STATION_TOP.get())
                 add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable());
+            else if(block==NucleoLab.FIELD_SECTION.get())
+                add(block,createSingleItemTable(block).apply(net.minecraft.world.level.storage.loot.functions.CopyBlockState
+                        .copyState(block).copy(com.nucleolab.machine.ArcSection.Field.PAGE)
+                        .copy(com.nucleolab.machine.ArcSection.Field.SLOT).copy(com.nucleolab.machine.ArcSection.FACE)));
             else if(block==NucleoLab.ARC_SECTION.get())
                 add(block,createSingleItemTable(block).apply(net.minecraft.world.level.storage.loot.functions.CopyBlockState
                         .copyState(block).copy(com.nucleolab.machine.ArcSection.PART).copy(com.nucleolab.machine.ArcSection.FACE)));

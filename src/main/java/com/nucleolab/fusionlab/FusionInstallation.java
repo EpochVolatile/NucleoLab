@@ -229,7 +229,7 @@ public final class FusionInstallation {
             if(!level.isLoaded(p)){problem(p,block,4);continue;}
             var state=level.getBlockState(p);
             if(!state.is(block) || (block instanceof ArcSection &&
-                    !state.getValue(ArcSection.PART).equals(part.state.getValue(ArcSection.PART)))){problem(p,block,1);continue;}
+                    !ArcSection.key(state).equals(ArcSection.key(part.state)))){problem(p,block,1);continue;}
             if(device)installed++;
             if(state.hasProperty(HORIZONTAL_FACING)&&state.getValue(HORIZONTAL_FACING)!=part.state.getValue(HORIZONTAL_FACING)){
                 problem(p,block,5);continue;

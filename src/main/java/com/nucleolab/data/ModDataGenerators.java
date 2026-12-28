@@ -167,9 +167,9 @@ public final class ModDataGenerators {
                                 simpleBlockItem(block,model);
                                 continue;
                             }
-                            if (block instanceof ArcSection) {
+                            if (block instanceof ArcSection section) {
                                 var cells = new java.util.HashMap<String,net.neoforged.neoforge.client.model.generators.ModelFile>();
-                                ArcSection.CELLS.forEach((name,strips)->{
+                                section.profiles().forEach((name,strips)->{
                                     var model=models().getBuilder("rim/"+name).texture("particle","nucleolab:block/lab_ceramic");
                                     if(name.startsWith("canopy_"))model.renderType("minecraft:translucent");
                                     for(var strip:strips) {
@@ -181,9 +181,9 @@ public final class ModDataGenerators {
                                     cells.put(name,model);
                                 });
                                 getVariantBuilder(block).forAllStates(s->ConfiguredModel.builder()
-                                        .modelFile(cells.get(s.getValue(ArcSection.PART)))
+                                        .modelFile(cells.get(ArcSection.key(s)))
                                         .rotationY(((int)s.getValue(ArcSection.FACE).toYRot()+180)%360).build());
-                                simpleBlockItem(block,cells.get("scan_3_6"));
+                                simpleBlockItem(block,cells.get(ArcSection.key(block.defaultBlockState())));
                                 continue;
                             }
                             if (block instanceof InstrumentSection) {
@@ -2318,6 +2318,7 @@ public final class ModDataGenerators {
             pair("item.nucleolab.calcium48_ion_capsule", "Doubly-Magic ⁴⁸Ca Heavy-Ion Beam Capsule", "双幻数 ⁴⁸Ca 超重元素轰击束流源");
             pair("block.nucleolab.spallation_neutron_source", "Spallation Neutron Source (CSNS / SNS / ESS)", "散裂中子源靶站与飞行时间谱仪 (CSNS)");
             pair("block.nucleolab.synchrotron_light_source", "Synchrotron Light Source & XFEL (SSRF / HEPS)", "同步辐射光源与自由电子激光束线 (SSRF/HEPS)");
+            pair("block.nucleolab.field_section","Instrument shell segment","仪器壳体分段");
             pair("block.nucleolab.arc_section","Segmented instrument fairing","仪器弧形护罩");
             pair("block.nucleolab.instrument_section", "Instrument housing", "仪器外壳");
             pair("block.nucleolab.station_top", "Equipment upper section", "设备上部");

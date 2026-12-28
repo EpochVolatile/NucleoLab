@@ -1,6 +1,6 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.8.0 · MIT · [WP-205](#wp-205)** · 242 JUnit tests · 259 GameTests · 499 items · 311 blocks · 5,824 bilingual keys · 176 optional recipes
+**24.8.0 · MIT · [WP-205](#wp-205)** · 242 JUnit tests · 259 GameTests · 500 items · 312 blocks · 5,825 bilingual keys · 176 optional recipes
 
 <a id="wp-205"></a>
 
@@ -8,7 +8,7 @@
 
 [原型、比例及命令 / References and commands](docs/RELEASE-24.8.0.md) · SPARC 高场机厅、KTX 脉冲电源实验室、W7-X 五周期大厅、NIF 靶室和医用回旋机屏蔽室各用独立图纸。新分段同时驱动立体模型、选区、碰撞与控制台校验。
 
-Existing controllers keep their previous drawings. The new halls have orientation-sensitive segments and retain the hot-cell transfer interface. Regression tests cover four directions, reload with damaged equipment, service isolation, repair and restart.
+New shell segments use page and slot properties to keep the vanilla block-state transition tables small. Drops carry both indices and facing. Existing controllers keep their previous drawings. The new halls have orientation-sensitive segments and retain the hot-cell transfer interface. Regression tests cover four directions, reload with damaged equipment, service isolation, repair and restart.
 
 <a id="wp-204"></a>
 

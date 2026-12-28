@@ -56,10 +56,15 @@ public final class FieldHallGameTests {
                             .findFirst().orElseThrow();
                     var original=piece.state();
                     var p=piece.pos();
+                    var drops=net.minecraft.world.level.block.Block.getDrops(original,l,p,null);
+                    h.assertTrue(drops.size()==1 && drops.getFirst().is(NucleoLab.FIELD_ITEM.get()),"Recover "+d);
+                    var props=drops.getFirst().get(net.minecraft.core.component.DataComponents.BLOCK_STATE);
+                    h.assertTrue(props!=null && props.apply(NucleoLab.FIELD_SECTION.get().defaultBlockState())==original,
+                            "Retain section and facing "+d+f);
                     l.setBlock(p,original.setValue(ArcSection.FACE,f.getOpposite()),18);
                     rig.inspect(l);
                     h.assertTrue(p.equals(rig.fault)&&rig.reason==5,"Facing "+d);
-                    l.setBlock(p,original.setValue(ArcSection.PART,"scan_3_6"),18);
+                    l.setBlock(p,original.cycle(ArcSection.Field.SLOT),18);
                     rig.inspect(l);
                     h.assertTrue(p.equals(rig.fault)&&rig.reason==1,"Wrong sector "+d);
                     // The drawing must survive a reload even with a missing inlay.
@@ -116,8 +121,8 @@ public final class FieldHallGameTests {
     @GameTest(template="lab",timeoutTicks=400)
     public static void sectorSelection(GameTestHelper h){
         var p=h.absolutePos(BlockPos.ZERO);
-        for(var state:NucleoLab.ARC_SECTION.get().getStateDefinition().getPossibleStates()){
-            if(!state.getValue(ArcSection.PART).startsWith("field_"))continue;
+        for(var state:NucleoLab.FIELD_SECTION.get().getStateDefinition().getPossibleStates()){
+            h.assertTrue(ArcSection.key(state).startsWith("field_"),"Field profile "+state);
             var solid=state.getCollisionShape(h.getLevel(),p);
             h.assertTrue(!solid.isEmpty()&&!Shapes.joinIsNotEmpty(solid,state.getShape(h.getLevel(),p),BooleanOp.NOT_SAME),
                     "Sector "+state);

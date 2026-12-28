@@ -38,7 +38,7 @@ public final class MonumentalScanner {
     record Part(BlockPos position, Block block, int subsystem, String sector) {
         Part(BlockPos p,Block b,int bit) { this(p,b,bit,null); }
         boolean matches(BlockState actual,Direction forward) {
-            return actual.is(block) && (sector==null || sector.equals(actual.getValue(ArcSection.PART))
+            return actual.is(block) && (sector==null || sector.equals(ArcSection.key(actual))
                     && actual.getValue(ArcSection.FACE)==forward);
         }
     }
@@ -99,8 +99,8 @@ public final class MonumentalScanner {
         var consoles = new java.util.ArrayList<Part>();
         plan.hardware().forEach((p, block) -> {
             String sector=block instanceof ArcSection && (kind==MonumentalKind.MUON_G2_RING_1TO1
-                    || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1 && plan.blocks().get(p).getValue(ArcSection.PART).startsWith("field_")
-                    || kind==MonumentalKind.NEP_THRUSTER_BAY_1TO1)?plan.blocks().get(p).getValue(ArcSection.PART):null;
+                    || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1 && ArcSection.key(plan.blocks().get(p)).startsWith("field_")
+                    || kind==MonumentalKind.NEP_THRUSTER_BAY_1TO1)?ArcSection.key(plan.blocks().get(p)):null;
             var item = new Part(p,block,matchBit(kind,block),sector);
             parts.add(item);
             if (block instanceof com.nucleolab.machine.InstrumentBlock) consoles.add(item);
