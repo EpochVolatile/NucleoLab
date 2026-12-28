@@ -6,7 +6,7 @@
 <p align="center">Trace a particle. Power a village. Walk the beamline.</p>
 
 <p align="center">
-  <a href="https://github.com/EpochVolatile/NucleoLab/releases/download/v24.4.1/nucleolab-24.4.1.jar"><strong>↓ 下载 24.4.1 JAR</strong></a>　·　
+  <a href="https://github.com/EpochVolatile/NucleoLab/releases/download/v24.5.0/nucleolab-24.5.0.jar"><strong>↓ 下载 24.5.0 JAR</strong></a>　·　
   <a href="docs/ENGLISH.md">English</a>　·　
   <a href="docs/GALLERY.md">实机图册</a>　·　
   <a href="docs/RELEASE-24.4.0.md">生存指南</a>　·　
@@ -39,15 +39,27 @@
 </tr>
 </table>
 
-[**看全部 12 张实机图 →**](docs/GALLERY.md)　从同一扇拱门看锅炉改造前后，再站到 ITER 的检修层下，看看玩家和等离子体环相差多大。
+[**看全部 18 张实机图 →**](docs/GALLERY.md)　从同一扇拱门看锅炉改造前后，再站到 ITER 的检修层下，看看玩家和等离子体环相差多大。
+
+## 24.5.0 · 看轮廓，猜仪器
+
+先遮住图注。哪一件看起来像薄环，哪一件有深长的内壁？哪台线站把探测器伸到了样品侧面？
+
+| ![玩家身旁的薄型 PET 分段探测环](docs/images/pet-ring.png) | ![同一机位下的深筒 MRI 磁体孔](docs/images/mri-bore.png) |
+|:---|:---|
+| **PET 探测环** · 一段段晶体围成薄环，两侧支脚之间留出床位。 | **MRI 磁体孔** · 顺着青色入口往里看，能看到一整段筒壁。 |
+| ![HEPS 纳米成像线站的桥架和样品台](docs/images/nano-probe.png) | ![HEPS 相干衍射线站的测角弧架和侧置探测器](docs/images/diffractometer.png) |
+| **HEPS 纳米成像** · 从横梁正中往下找，物镜下方就是样品台。 | **HEPS 相干衍射** · 看弧架旁的青色探测面。带上封闭古匣，两座线站都能帮你找暗锁。 |
+
+本次为 [18 件设备](docs/RELEASE-24.5.0.md) 分别建模。前两张展示的是多方块装置的部件，后两张展示的是线站的样品端。再去[图册里认一认两种线圈](docs/GALLERY.md#instruments)。
 
 ## 第一次进世界
 
-1. **装好模组。** 安装 [NeoForge](https://neoforged.net/)，把 [`nucleolab-24.4.1.jar`](https://github.com/EpochVolatile/NucleoLab/releases/download/v24.4.1/nucleolab-24.4.1.jar) 放进实例的 `mods/`。联机时，客户端与服务端使用相同版本。无需其他前置模组。
+1. **装好模组。** 安装 [NeoForge](https://neoforged.net/)，把 [`nucleolab-24.5.0.jar`](https://github.com/EpochVolatile/NucleoLab/releases/download/v24.5.0/nucleolab-24.5.0.jar) 放进实例的 `mods/`。联机时，客户端与服务端使用相同版本。无需其他前置模组。
 2. **找玻璃圆顶。** 新生成的村庄有机会出现科学学校。空手右键青色制服的导师，领取手札和检测仪。[完成第一堂课 →](docs/RELEASE-24.0.0.md)
 3. **没遇见学校也能先找矿。** 铜锭、紫水晶碎片、指南针、红石粉各一份，合成便携 γ 能谱寻矿仪。主手拿稳，沿计数升高的方向走，再用钻机看矿层深度。[从矿脉到电网 →](docs/RELEASE-24.3.0.md)
 
-> **老玩家升级**　先备份存档，再替换旧 JAR。24.4.1 修复了 [13 台高设备](docs/RELEASE-24.4.1.md) 的上格占用和其中 4 台的点击穿透。旧箱子照常保留，移走遮挡后设备上部自动恢复。
+> **老玩家升级**　先备份存档，再替换旧 JAR。24.5.0 保留原有安装位置，旧世界里的设备会直接换上新造型，无需拆装。瞄准线圈和支架时，选取框与碰撞范围都跟随新轮廓。
 
 ## 第一座电站，先给谁供电？
 

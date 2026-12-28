@@ -15,13 +15,25 @@ Smoke still curls out of the village boiler. Can you replace its coal supply wit
 
 Start from scratch in the Overworld. Follow the notebook through **128 experiments**, from a village classroom to a fusion hall. Prefer to explore? Follow a rising gamma signal into the hills, log the layers beneath your feet and turn your first haul into electricity.
 
-**[Download 24.4.1 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v24.4.1/nucleolab-24.4.1.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
+**[Download 24.5.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v24.5.0/nucleolab-24.5.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
+
+## 24.5.0 · Name that instrument
+
+Cover the captions. Which scanner has a thin ring and which has a deep bore? Which beamline station has a detector off to one side?
+
+| ![A player beside a thin, segmented PET ring](images/pet-ring.png) | ![A deep MRI bore from the same angle](images/mri-bore.png) |
+|:---|:---|
+| **PET detector ring** · Follow the individual crystal segments around the opening. The two feet leave room for the patient bed. | **MRI magnet bore** · Look past the teal rim to see how far the barrel extends. |
+| ![A bridge over the HEPS nanoprobe sample stage](images/nano-probe.png) | ![A curved frame and an offset detector on the HEPS diffraction station](images/diffractometer.png) |
+| **HEPS nanoprobe** · Look straight down from the bridge to find the objective and sample stage. | **HEPS coherent diffraction** · Spot the teal detector beside the arc. Bring a sealed case to either station to locate its hidden lock. |
+
+All [18 instruments and components](RELEASE-24.5.0.md) now have distinct models. The top row shows parts of larger scanners. The bottom row shows the sample end of each beamline. [Try the two coils next →](GALLERY.md#instruments)
 
 ## Install
 
 Use Minecraft Java **1.21.1**, [NeoForge **21.1.215**](https://neoforged.net/) and **Java 21**. Put the JAR in your instance’s `mods/` folder. Use the same version on clients and servers. Create, AE2 and Tinkers’ Construct are optional. Both English and Simplified Chinese are built in.
 
-Back up existing worlds before replacing the old JAR. [24.4.1](RELEASE-24.4.1.md) fixes placement above 13 tall machines and click-through on four of them. Existing blocks above a machine stay in place. Clear the obstruction and the upper section returns automatically.
+Back up existing worlds before replacing the old JAR. Existing equipment takes on its new shape in place. You can leave your builds intact. Collision and selection now follow the new contours, including the openings in the coils.
 
 ## Your first expedition
 
@@ -33,7 +45,7 @@ Back up existing worlds before replacing the old JAR. [24.4.1](RELEASE-24.4.1.md
 | ![The FLASH treatment gantry](images/flash-suite.png) | ![Copper arches along the gallery](images/fusion-gallery.png) |
 | Escort a villager to the clinic. Read the scan report and check the treatment room before starting the next step. | Walk through the copper arches and climb the stairs behind ITER to reach its five service levels. |
 
-[**See all 12 in-game captures →**](GALLERY.md) Compare the boiler room before and after electrification, then stand under ITER’s plasma ring.
+[**See all 18 in-game captures →**](GALLERY.md) Compare the boiler room before and after electrification, then stand under ITER’s plasma ring.
 
 No school nearby? Craft a portable gamma spectrometer with one copper ingot, an amethyst shard, a compass and redstone dust. Hold it in your main hand and follow the stronger signal. A logging rig will show you how far down to dig.
 

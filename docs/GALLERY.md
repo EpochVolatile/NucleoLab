@@ -1,7 +1,7 @@
-[中文首页](../README.md)　·　[English](ENGLISH.md)　·　[Download 24.4.1](https://github.com/EpochVolatile/NucleoLab/releases/tag/v24.4.1)
+[中文首页](../README.md)　·　[English](ENGLISH.md)　·　[Download 24.5.0](https://github.com/EpochVolatile/NucleoLab/releases/tag/v24.5.0)
 
 # 核理视界 · 走进实验现场
-**NucleoLab / A field trip in 12 frames**　·　[EpochVolatile](https://github.com/EpochVolatile)
+**NucleoLab / A field trip in 18 frames**　·　[EpochVolatile](https://github.com/EpochVolatile)
 
 ![玩家站在 ITER 下方的控制台旁，粉色等离子体环悬在检修层上方](images/iter-deck.png)
 
@@ -63,9 +63,30 @@ Walk beneath the copper arches to the rotunda. See how many machines you can ide
 | 从上方看，沿环道辨认反复扭转的线圈。 | 从下层看，找出朝向球形靶室的端口。 |
 | From above, trace the twists in the coils. | From the lower walkway, look for the ports facing the target chamber. |
 
+<a id="instruments"></a>
+
+## 13 — 18　仪器特写 / Inside the instruments
+
+同一位玩家、同一个机位。先找绕组的轴线，再试着分辨薄环和长筒。<br>
+The player and camera stay in place. Find the axis of each winding, then compare the depth of the two scanner components.
+
+| 13　脉冲铜线圈 / Pulsed copper coil | 14　纵场线圈 / Toroidal field coil |
+|:---|:---|
+| ![水平叠放的铜绕组与侧面集电排](images/copper-coil.png) | ![蓝色 D 形纵场线圈](images/d-coil.png) |
+| 从上往下看铜绕组中央的孔。 | 找到竖直的一边，沿外弧画一个 D。 |
+| Look down the opening in the stack of copper turns. | Start at the straight leg and trace the curve of the D. |
+
+| 15　PET 探测环 / PET detector ring | 16　MRI 磁体孔 / MRI magnet bore |
+|:---|:---|
+| ![薄型 PET 探测环](images/pet-ring.png) | ![青色入口的 MRI 磁体孔](images/mri-bore.png) |
+| 17　纳米成像 / HEPS nanoprobe | 18　相干衍射 / HEPS coherent diffraction |
+| ![横梁下的样品台](images/nano-probe.png) | ![弧架与侧置面探测器](images/diffractometer.png) |
+
+[18 件设备的比例与实物参考 / Scale and references](RELEASE-24.5.0.md) · [24.5.0](https://github.com/EpochVolatile/NucleoLab/releases/tag/v24.5.0)
+
 [23 个园区 / Campus directory](RELEASE-23.15.0.md)　·　[物理模型与教学简化 / Models and approximations](PHYSICS.md)
 
 ---
 
-**实机图源 / Capture notes**　Minecraft Java 1.21.1，1440 × 900。第 10 张来自 23.15，第 3、4 张来自 24.0，第 1、5、11、12 张来自 24.1，其余来自 24.4。部分画面启用光影。点击图片查看原图。<br>
-All twelve images are unedited in-game captures from the releases above. Some views use shaders. Click a frame for the full-size PNG.
+**实机图源 / Capture notes**　Minecraft Java 1.21.1，1440 × 900。第 10 张来自 23.15，第 3、4 张来自 24.0，第 1、5、11、12 张来自 24.1，第 2、6–9 张来自 24.4，第 13–18 张来自 24.5.0。部分画面启用光影。点击图片查看原图。<br>
+All 18 images are unedited in-game captures. Frames 13–18 use Complementary Reimagined r5.10.1 in 24.5.0. Click a frame for the full-size PNG.
