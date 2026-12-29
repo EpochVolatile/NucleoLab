@@ -46,7 +46,11 @@ final class InstrumentDisplay<T extends BlockEntity> implements BlockEntityRende
             StandardsScene.draw(meter,partial,pose,buffers);
             return;
         }
-        if (FittingIndex.match(be) != null) {
+        // Full halls have no compact FittingIndex entry. A valid server event
+        // must be visible from the viewing gallery without targeting its console.
+        if (FittingIndex.match(be) != null
+                || be instanceof com.nucleolab.megascience.OnionColliderBlockEntity c && c.barrel()!=null
+                || be instanceof com.nucleolab.nobel.BubbleChamberBlockEntity b && b.sceneAxis()!=null) {
             delegate.render(be,partial,pose,buffers,light,overlay);
             return;
         }

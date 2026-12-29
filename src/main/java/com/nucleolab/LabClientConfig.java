@@ -10,6 +10,19 @@ public final class LabClientConfig {
             BUILDER.defineInRange("geigerVolume", 0.20, 0.0, 1.0);
     public static final ModConfigSpec.DoubleValue MACHINE_VOLUME =
             BUILDER.defineInRange("facilityVolume", 0.35, 0.0, 1.0);
+    public record Channel(ModConfigSpec.BooleanValue enabled, ModConfigSpec.DoubleValue volume) {
+        private Channel(String key,double gain) {
+            this(BUILDER.define(key+"Enabled",true),BUILDER.defineInRange(key+"Volume",gain,0.0,1.0));
+        }
+        public float gain(){return enabled.get()?(float)(volume.get()*MACHINE_VOLUME.get()):0;}
+    }
+    public static final Channel TURBINE=new Channel("turbine",.86);
+    public static final Channel IGNITION=new Channel("tokamak",.92);
+    public static final Channel MOTOR=new Channel("roverMotor",1);
+    public static final Channel BRAKE=new Channel("roverBrake",.82);
+    public static final Channel MAINS=new Channel("transformer",.55);
+    public static final ModConfigSpec.BooleanValue MOTION=BUILDER.define("machineMotion",true);
+    public static final ModConfigSpec.BooleanValue TRACKS=BUILDER.define("eventHolograms",true);
     public static final ModConfigSpec.BooleanValue CHAMBERS = BUILDER.define("chamberEffects", true);
     public static final ModConfigSpec.IntValue RANGE = BUILDER.defineInRange("effectDistance", 40, 8, 96);
     public static final ModConfigSpec.IntValue DETAIL = BUILDER.comment("1 = low, 2 = normal, 3 = high")

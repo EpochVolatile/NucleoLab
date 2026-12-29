@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Condenser rain-hall basin at the center of a 15x21x15 hyperbolic cooling tower. */
 public final class CondenserBasinBlockEntity extends BlockEntity {
     private CoolingTowerStructure.TowerStatus status = new CoolingTowerStructure.TowerStatus(false, 0, 0, 5.5f);
+    private boolean fitted;
+    public boolean fitted(){return fitted;}
     private float plumeIntensity;
     private int visualHeight = CoolingTowerStructure.DEFAULT_HEIGHT;
     private float visualCrownRadius = 5.6f;
@@ -34,7 +36,8 @@ public final class CondenserBasinBlockEntity extends BlockEntity {
     void syncPlume(float nextPlume) {
         inspect();
         float clamped = status.valid() ? Math.clamp(nextPlume, 0f, 1f) : 0f;
-        if ((clamped>0 || plumeIntensity==0) && Math.abs(clamped - plumeIntensity) < 0.03f && status.height() == visualHeight) return;
+        if (fitted==status.valid() && (clamped>0 || plumeIntensity==0) && Math.abs(clamped - plumeIntensity) < 0.03f && status.height() == visualHeight) return;
+        fitted=status.valid();
         plumeIntensity = clamped;
         visualHeight = status.valid() ? status.height() : CoolingTowerStructure.DEFAULT_HEIGHT;
         visualCrownRadius = status.crownRadius();
@@ -46,6 +49,7 @@ public final class CondenserBasinBlockEntity extends BlockEntity {
 
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
         var tag = new CompoundTag();
+        tag.putBoolean("Assist", fitted);
         tag.putFloat("plume", plumeIntensity);
         tag.putInt("h", visualHeight);
         tag.putFloat("cr", visualCrownRadius);
@@ -66,6 +70,7 @@ public final class CondenserBasinBlockEntity extends BlockEntity {
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
         plumeIntensity = Math.clamp(tag.getFloat("plume"), 0f, 1f);
+        fitted=tag.getBoolean("Assist");
         if (tag.contains("h")) visualHeight = Math.clamp(tag.getInt("h"), 1, 30);
         if (tag.contains("cr")) visualCrownRadius = tag.getFloat("cr");
     }

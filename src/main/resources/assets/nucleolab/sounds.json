@@ -52,5 +52,17 @@
     "sounds": [
       "nucleolab:rover_drive"
     ]
+  },
+  "rover_brake": {
+    "subtitle": "subtitles.nucleolab.rover_brake",
+    "sounds": [
+      "nucleolab:rover_brake"
+    ]
+  },
+  "substation_hum": {
+    "subtitle": "subtitles.nucleolab.substation_hum",
+    "sounds": [
+      "nucleolab:substation_hum"
+    ]
   }
 }

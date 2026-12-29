@@ -22,6 +22,12 @@ public final class OnionColliderBlockEntity extends HallConsole {
     private boolean hcalMounted = true;
     private boolean muonChambersMounted = true;
     private int visualLayers;
+    private long eventEnd;
+    private net.minecraft.core.Direction barrel;
+    public long eventEnd(){return eventEnd;}
+    public net.minecraft.core.Direction barrel(){return barrel;}
+    public PhysicsChannel channel(){return PhysicsChannel.values()[channelOrdinal];}
+    @Override protected void clearOperation(){eventEnd=0;}
 
 
     OnionColliderBlockEntity(BlockPos pos, BlockState state) {
@@ -31,6 +37,7 @@ public final class OnionColliderBlockEntity extends HallConsole {
     public int visualLayers() { return visualLayers; }
 
     public void configure(PhysicsChannel ch, boolean hcal, boolean muon) {
+        eventEnd=0;
         channelOrdinal = ch.ordinal();
         hcalMounted = hcal;
         muonChambersMounted = muon;
@@ -52,6 +59,7 @@ public final class OnionColliderBlockEntity extends HallConsole {
 
     @Override protected boolean experiment(ServerPlayer player) {
         var r = evaluate();
+        eventEnd = r.eventReconstructed()?level.getGameTime()+100:0;
         syncVisuals();
         if (r.eventReconstructed() && r.installedLayers() == 6 && player != null) {
             GuideProgress.observeMegascience(player, 2);
@@ -61,7 +69,7 @@ public final class OnionColliderBlockEntity extends HallConsole {
         return r.eventReconstructed();
     }
 
-    @Override protected void slotChanged(int slot) { super.slotChanged(slot); syncVisuals(); }
+    @Override protected void slotChanged(int slot) { super.slotChanged(slot); eventEnd=0; syncVisuals(); }
 
     private void syncVisuals() {
         visualLayers = evaluate().installedLayers();
@@ -69,6 +77,7 @@ public final class OnionColliderBlockEntity extends HallConsole {
     }
 
     @Override protected boolean adjust(ServerPlayer player, int button) {
+        eventEnd=0;
         switch (button) {
             case 0 -> channelOrdinal = (channelOrdinal + 1) % 3;
             case 1 -> hcalMounted = !hcalMounted;
@@ -100,6 +109,8 @@ public final class OnionColliderBlockEntity extends HallConsole {
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
         super.loadAdditional(tag, r);
+        eventEnd=tag.getLong("EventEnd");
+        barrel=net.minecraft.core.Direction.byName(tag.getString("Barrel"));
         channelOrdinal = Math.floorMod(tag.getInt("Ch"), PhysicsChannel.values().length);
         hcalMounted = !tag.contains("Hcal") || tag.getBoolean("Hcal");
         muonChambersMounted = !tag.contains("Mu") || tag.getBoolean("Mu");
@@ -110,6 +121,9 @@ public final class OnionColliderBlockEntity extends HallConsole {
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider r) {
         var tag = new CompoundTag();
         tag.putInt("L", visualLayers);
+        tag.putInt("Ch",channelOrdinal);
+        tag.putLong("EventEnd",eventEnd);
+        if(physicalAxis()!=null)tag.putString("Barrel",physicalAxis().getName());
         savePanel(tag);
         return tag;
     }

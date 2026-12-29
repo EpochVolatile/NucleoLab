@@ -29,20 +29,28 @@ abstract class FuelProcessor extends PoweredMachine {
     @Override protected final void slotChanged(int slot) { progress = 0; }
 
     @Override protected final void work(ServerLevel world) {
-        if(stack(0).isEmpty())return;
-        for (int i=inputs;i<items.getSlots();i++)if(!stack(i).isEmpty())return;
+        boolean paid = advance(world);
+        drive(world,paid);
+    }
+
+    protected void drive(ServerLevel world, boolean paid) {}
+
+    private boolean advance(ServerLevel world) {
+        if(stack(0).isEmpty())return false;
+        for (int i=inputs;i<items.getSlots();i++)if(!stack(i).isEmpty())return false;
         var recipe=inputs==1?ProcessRecipe.find(world,getBlockState().getBlock(),stack(0)):
                 ProcessRecipe.find(world,getBlockState().getBlock(),stack(0),stack(1),stack(2));
-        if(recipe==null)return;
+        if(recipe==null)return false;
         if(current!=null && recipe!=current || progress>=recipe.ticks())progress=0;
         current=recipe;
         int debit=recipe.specification().debit(progress);
-        if(debit>0 && !spend(debit))return;
+        if(debit>0 && !spend(debit))return false;
         progress++;
         if(progress==recipe.ticks()){
             for(int i=0;i<recipe.products().size();i++)items.setStackInSlot(inputs+i,recipe.products().get(i).copy());
             for(int i=0;i<inputs;i++)items.setStackInSlot(i,ItemStack.EMPTY);
         } else setChanged();
+        return true;
     }
 
     @Override protected final int reading(int index) {

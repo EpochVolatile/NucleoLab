@@ -1,5 +1,17 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 26.5.0 · 转动的机房与可听的事件 / Inside a running plant
+
+**轴系 / Rotation.** 服务端给出工况。大型汽轮机取动力岛模拟转速，3,600 rpm 映射到画面 58 rpm，便于观察叶片。小汽轮机沿用实际接收的换热发电量，转鼓取加工扣电状态，排氡扇取红石信号或 FE 预付时段，塔内风扇取散热负荷。后四类显示的是等效转速。压缩后的运动不参与能量结算，不应据此校准真实设备。
+
+For display speed `v` in revolutions per minute, held target `u` and elapsed seconds `dt`, take `Δv=(u−v)(1−exp(−dt/τ))`, then advance by `6(u·dt−τ·Δv)` degrees. An extra shadow pass at the same timestamp adds no angle. A large time gap reinitializes the drive. Display response times are 0.12, 0.30, 0.17 and 0.65 s for turbine, drum, fan and tower. The positive load indicator is `clamp(ceil(16√(FE/reference)),1,16)`. Zero delivery sets it to zero. A redstone signal runs the radon fan directly. Without one, 10 FE buys 20 ticks of operation. These bins and pitch shifts are game indicators.
+
+**水和热 / Water and heat.** [蒸发散热与水量 / DOE](https://www.energy.gov/cmei/femp/best-management-practice-10-cooling-tower-management) · [塔型与可见羽流 / Cooling tower report](https://www.energy.gov/sites/default/files/oeprod/DocumentsandMedia/Cooling_Tower_Report.pdf#page=17). 双曲线自然通风塔通常靠浮力抽风。游戏在雨区上方放置辅助通风机，便于同时演示机械通风。白雾表现微小液滴，强度受散热工况控制。The fan-assisted model deliberately combines two teaching views. The visible cloud represents droplets. It carries no source term. Wind, humidity and plume transport are illustrative.
+
+**计数与声场 / Counts and listening.** 按 [NIST 的泊松分布](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm) 对独立的 50 ms 游戏窗口逆变换抽样。窗口均值 `λ=0.008+0.59·clamp(ln(1+R)/6,0,1)`，R 为游戏剂量率数值。不同探头的能量响应、效率和死时间各异，无法把这个映射当作实测换算。The mixer permits four simultaneous clicks per tick and limits nearby machinery to six loops. The transformer clip uses a 50 Hz fundamental and a strong 100 Hz component. Profiles, durations and spectra are original synthetic cues.
+
+**哪些线能看见 / Reading an event.** [CERN 对探测器的介绍](https://home.cern/science/experiments/how-detector-works/) 和 [事件重建](https://home.cern/science/physics/12-steps-idea-discovery/) 区分带电径迹、量能器簇和缺失动量。金色虚线帮助定位光子方向，中微子不画直接入射线。云室沿用已采样的水平路径，抬升仅为分开各次曝光。The collider and bubble chamber sketches encode the selected event and last recorded field where applicable. The short trail lifetime, axial displacements, colours, multiplicity and curvature are for recognition. They provide no momentum fit.
+
 ### 26.4.0 · 巡迹号驶向浮岛 / Pathfinder among the islands
 
 #### 用同一根燃料做散热实验 / One charge, three environments

@@ -1569,6 +1569,8 @@ public final class ModDataGenerators {
             pair("scale.nucleolab.metriccounter", "Super-K · The tank is 39.3 m across and 41.4 m high. This open section shows a single enlarged light sensor and the water side.", "超级神冈 · 水箱直径 39.3 米、高 41.4 米。此处从切口查看放大的光电探头和水侧。");
             pair("scale.nucleolab.metricsample", "Small-angle scattering · Sight across the sample holder along the guide. The short teaching bench folds a much longer instrument into one bay.", "小角散射 · 沿导管侧看样品座。教学台把长仪器压缩到一个展位。");
             pair("scale.nucleolab.metricsightglass", "Molten-salt loop · Look through the divided window to see the sample interface and the external return. The flange and liquid level are enlarged for the lesson.", "熔盐回路 · 透过分格观察窗查看样品界面和外侧回管。法兰和液面为教学放大。");
+            pair("subtitles.nucleolab.rover_brake", "Rover brakes engage", "巡迹号制动器咬合");
+            pair("subtitles.nucleolab.substation_hum", "Transformer hums", "变压器低鸣");
             pair("subtitles.nucleolab.geiger_click", "Geiger counter clicks", "盖革计数器咔嗒声");
             pair("subtitles.nucleolab.reactor_scram_alarm", "Reactor trips", "反应堆紧急停堆");
             pair("subtitles.nucleolab.mri_larmor_pulse", "MRI emits pulses", "磁共振脉冲");

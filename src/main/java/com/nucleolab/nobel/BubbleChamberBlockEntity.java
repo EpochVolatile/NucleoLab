@@ -24,6 +24,9 @@ public final class BubbleChamberBlockEntity extends HallConsole {
     private boolean pistonExpanded = true;
     private int bFieldTenthsT = 25; // 2.5 T
     private boolean visualTracks;
+    private long eventEnd;
+    public long eventEnd(){return eventEnd;}
+    public double fieldTesla(){return bFieldTenthsT/10.0;}
 
     BubbleChamberBlockEntity(BlockPos pos, BlockState state) {
         super(BUBBLE_ENTITY.get(), pos, state, BUBBLE_MENU,
@@ -34,6 +37,7 @@ public final class BubbleChamberBlockEntity extends HallConsole {
     public BubbleEventKind eventKind() { return eventKind; }
 
     public void configure(BubbleEventKind kind, int temp, boolean expanded, double bT) {
+        eventEnd=0;
         eventKind = kind;
         tempK = Math.clamp(temp, 20, 40);
         pistonExpanded = expanded;
@@ -52,11 +56,12 @@ public final class BubbleChamberBlockEntity extends HallConsole {
         return operate(player);
     }
 
-    @Override protected void clearOperation() { visualTracks = false; }
+    @Override protected void clearOperation() { visualTracks = false; eventEnd=0; }
 
     @Override protected boolean experiment(ServerPlayer player) {
         var r = evaluate();
         visualTracks = r.eventIdentified();
+        eventEnd=visualTracks?level.getGameTime()+100:0;
         if (r.eventIdentified() && player != null) {
             GuideProgress.observeNobelHall(player, eventKind == BubbleEventKind.GARGAMELLE_NEUTRAL_CURRENT ? 1 : 0);
             if (monumentalScale) GuideProgress.observeMonumental1to1(player);
@@ -71,6 +76,7 @@ public final class BubbleChamberBlockEntity extends HallConsole {
     }
 
     @Override protected boolean adjust(ServerPlayer player, int button) {
+        eventEnd=0;
         switch (button) {
             case 0 -> eventKind = BubbleEventKind.values()[(eventKind.ordinal() + 1) % BubbleEventKind.values().length];
             case 1 -> pistonExpanded = !pistonExpanded;
@@ -113,6 +119,7 @@ public final class BubbleChamberBlockEntity extends HallConsole {
         pistonExpanded = !tag.contains("Exp") || tag.getBoolean("Exp");
         bFieldTenthsT = tag.contains("B10") ? tag.getInt("B10") : 25;
         visualTracks = tag.getBoolean("Vis");
+        eventEnd = tag.getLong("EventEnd");
         monumentalScale = tag.getBoolean("Mon");
     }
 
@@ -120,6 +127,8 @@ public final class BubbleChamberBlockEntity extends HallConsole {
         var tag = new CompoundTag();
         tag.putInt("Ev", eventKind.ordinal());
         tag.putBoolean("Vis", visualTracks);
+        tag.putInt("B10",bFieldTenthsT);
+        tag.putLong("EventEnd",eventEnd);
         savePanel(tag);
         return tag;
     }

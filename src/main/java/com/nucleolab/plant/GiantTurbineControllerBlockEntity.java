@@ -35,6 +35,8 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
     private PowerIslandState island = PowerIslandState.IDLE;
     private boolean directCycleBwr;
     private boolean hasCoolingTower;
+    private int electricalLoad;
+    public int electricalLoad() { return electricalLoad; }
     private float visualRpm;
     // A single panel has no shaft. A legacy save may contain the old 5×15
     // defaults, so verify it once the surrounding chunks have loaded.
@@ -109,10 +111,12 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
         int stages = visible ? layout.stages() : 0;
         float speed = visible ? rpm : 0;
         boolean active = visible && running;
+        int load = active ? com.nucleolab.physics.feedback.Drive.load(island.electricalFePerTick(), 2000) : 0;
         boolean pair=visible&&IslandWorks.paired(server,worldPosition);
-        if (Math.abs(speed - visualRpm) > 18f || (speed == 0f && visualRpm != 0f)
+        if (load != electricalLoad || Math.abs(speed - visualRpm) > 18f || (speed == 0f && visualRpm != 0f)
                 || width != visualWidth || length != visualLength || stages != visualStages || active != visualRunning || paired!=pair) {
             paired=pair;
+            electricalLoad = load;
             visualRpm = speed;
             visualWidth = width;
             visualLength = length;
@@ -186,6 +190,7 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
 
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
         var tag = new CompoundTag();
+        tag.putInt("AudioLoad",electricalLoad);
         tag.putFloat("rpm", visualRpm);
         tag.putInt("w", visualWidth);
         tag.putInt("l", visualLength);
@@ -215,6 +220,7 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
+        electricalLoad = Math.clamp(tag.getInt("AudioLoad"),0,16);
         if (tag.contains("rpm")) visualRpm = tag.getFloat("rpm");
         if (tag.contains("w")) visualWidth = tag.getInt("w");
         if (tag.contains("l")) visualLength = tag.getInt("l");

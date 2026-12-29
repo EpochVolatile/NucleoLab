@@ -1,6 +1,6 @@
 # NucleoLab / 核理视界 — Engineering plan
 
-## 26.4.0 之后的版本队列 / Work after 26.4.0
+## 26.5.0 之后的版本队列 / Work after 26.5.0
 
 各版本单独实现并验收。已交付的内容见 [进度记录](../PROGRESS.md)。每一项后续规划以实测为准。
 
@@ -8,7 +8,6 @@ See the [release log](../PROGRESS.md) for completed work. The remaining mileston
 
 | 阶段 / Phase | 版本与目标 / Proposal | 建议实测 / What to demonstrate |
 | --- | --- | --- |
-| 远征 / Expeditions | 26.5.0 工程动画与声场 / Motion and sound | 汽轮机、离心机、塔羽流、排风扇和径迹由设备状态驱动。实测转速插值、关机衰减、光影和多人声源上限，独立审核程序声效。 Compare operation with shutdown, including shaders, motion interpolation, spatial sound and client load. |
 | 远征 / Expeditions | 26.6.0 双座破冰科考艇与深海阵列 / Icebreaker and submerged observatory | 船体、声呐、可破冰范围与领地权限联测。布放光学浮标，比较不同水深的探测背景并追踪资源去向。 Check navigation, protected ice, sonar, optical sensors and deep-sea resource use. |
 | 生存 / Survival | 26.7.0 安全演练与荣誉馆 / Drills and exhibit cases | 验证主泵停转、氙毒等教学情境的可重复评分，明确游戏评分与现实认证的区别。检查展柜归属、装裱、拆除返还和旧收藏迁移。 Repeat classroom drills and verify ownership and recovery of mounted collections. |
 | 发布 / Distribution | 26.8.0 生存与整合包平衡 / Modpack balance | 在原生与联动环境分别记录开荒、能量供需、资源瓶颈和可达性。区分实际游玩时长与加速模拟，逐条复核中英文说明。 Compare standalone and modded progression. Report simulated time separately from player hours. |

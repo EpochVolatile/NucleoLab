@@ -25,34 +25,18 @@ final class BubbleChamberRenderer implements BlockEntityRenderer<BubbleChamberBl
         var match = LandmarkScene.draw(be, partial, pose, buffers, MonumentalKind.BUBBLE_CHAMBER_1TO1);
         boolean expanded = match != null && be.monumentalScale() && be.visualTracks();
         var out = PlantMeshHelper.buffer(buffers);
-        long t = be.getLevel().getGameTime();
-        double ph = ((t + partial) * 0.14) % (Math.PI * 2.0);
         pose.pushPose();
-        if (expanded) LandmarkScene.align(pose, match, 0);
         if (expanded) {
-            pose.translate(0.5, 3.0, 0.5);
-            var p = pose.last();
-            for (int i = 0; i < 16; i++) {
-                double a = ph + i * 0.36;
-                float r = 1.6f - i * 0.08f;
-                float x = (float) (Math.cos(a) * r);
-                float z = (float) (Math.sin(a) * r);
-                PlantMeshHelper.box(out, p, x - 0.07f, -0.07f, z - 0.07f, x + 0.07f, 0.07f, z + 0.07f, 0x38BDF8, 220);
-                PlantMeshHelper.box(out, p, -x - 0.07f, 0.35f, z - 0.07f, -x + 0.07f, 0.49f, z + 0.07f, 0xF43F5E, 220);
-            }
+            LandmarkScene.align(pose, match, 0);
+            pose.translate(.5,2.36,.5);
+            pose.scale(1.46f,1.58f,1.7f);
         } else {
-            pose.translate(0.5, 1.0, 0.5);
-            var p = pose.last();
-            PlantMeshHelper.box(out, p, -0.30f, 0.06f, -0.30f, 0.30f, 0.44f, 0.30f, 0x38BDF8, 70);
-            if (be.visualTracks()) {
-                for (int i = 0; i < 6; i++) {
-                    double a = ph + i * 0.7;
-                    float x = (float) (Math.cos(a) * 0.18);
-                    float z = (float) (Math.sin(a) * 0.18);
-                    PlantMeshHelper.box(out, p, x - 0.03f, 0.22f, z - 0.03f, x + 0.03f, 0.28f, z + 0.03f, 0xE0F2FE, 240);
-                }
-            }
+            pose.translate(.5,1,.5);
+            PlantMeshHelper.box(out,pose.last(),-.30f,.06f,-.30f,.30f,.44f,.30f,0x38BDF8,70);
+            pose.translate(0,.21,0);
+            pose.scale(.33f,.27f,.51f);
         }
+        if (be.visualTracks())EventDisplay.chamber(be,partial,pose,out,false);
         pose.popPose();
     }
 }

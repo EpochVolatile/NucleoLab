@@ -49,6 +49,24 @@ public final class SteamTurbineBlock extends com.nucleolab.machine.EquipmentBloc
 
     public static final class Entity extends BlockEntity {
         private final Generator output = new Generator();
+        private int load;
+        private long lastWork = -1;
+        public int electricalLoad(){return load;}
+
+        private void setLoad(int next) {
+            if (load==next) return;
+            load=next;
+            level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
+        }
+
+        @Override public CompoundTag getUpdateTag(HolderLookup.Provider r) {
+            var tag=new CompoundTag();
+            tag.putInt("AudioLoad",load);
+            return tag;
+        }
+        @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket(){
+            return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+        }
 
         public Entity(BlockPos pos, BlockState state) { super(PowerContent.TURBINE_ENTITY.get(), pos, state); }
 
@@ -58,12 +76,18 @@ public final class SteamTurbineBlock extends com.nucleolab.machine.EquipmentBloc
             if(!(level instanceof net.minecraft.server.level.ServerLevel s))return output.generate(amount);
             int spare=com.nucleolab.climate.CleanGrid.dispatch(s,worldPosition,amount);
             int n=amount-spare+output.generate(spare);
-            if(n>0)com.nucleolab.climate.ClimateData.get(s).power(n,true);
+            if(n>0){
+                com.nucleolab.climate.ClimateData.get(s).power(n,true);
+                lastWork=s.getGameTime();
+                setLoad(com.nucleolab.physics.feedback.Drive.load(n,2560));
+            }
             return n;
         }
 
         private void push() {
-            if (level == null || output.getEnergyStored() == 0) return;
+            if (level == null) return;
+            if (load>0 && level.getGameTime()-lastWork>10) setLoad(0);
+            if (output.getEnergyStored() == 0) return;
             int budget = output.extractEnergy(512, true);
             for (Direction dir : Direction.values()) {
                 if (budget == 0) break;
@@ -101,6 +125,7 @@ public final class SteamTurbineBlock extends com.nucleolab.machine.EquipmentBloc
 
         @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
             super.loadAdditional(tag, lookup);
+            load=Math.clamp(tag.getInt("AudioLoad"),0,16);
             if (tag.contains("energy")) output.deserializeNBT(lookup, tag.get("energy"));
         }
 

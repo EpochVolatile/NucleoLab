@@ -26,19 +26,21 @@ final class OnionColliderRenderer implements BlockEntityRenderer<OnionColliderBl
         var out = PlantMeshHelper.buffer(buffers);
         int layers = Math.max(1, be.visualLayers());
         int[] cols = {0x22D3EE, 0x38BDF8, 0xFACC15, 0x34D399, 0xA855F7, 0xF43F5E};
-        long t = be.getLevel().getGameTime();
-        float pulse = 0.5f + 0.5f * (float) Math.sin((t + partial) * 0.25);
         pose.pushPose();
-        if (expanded) LandmarkScene.align(pose, match, 0);
-        if (expanded) {
-            // Monumental 1:1 interaction point collision vertex + concentric detector beams & penetrating muon tracks!
-            pose.translate(0.5, 5.5, 0.5);
-            var p = pose.last();
-            PlantMeshHelper.box(out, p, -5.0f, -0.08f, -0.08f, 5.0f, 0.08f, 0.08f, 0x38BDF8, 190); // Beam pipe
-            PlantMeshHelper.box(out, p, -0.25f, -0.25f, -0.25f, 0.25f, 0.25f, 0.25f, 0xFFFBEB, (int) (170 + 80 * pulse));
-            // 2 back-to-back Higgs diphoton ECAL sprays + penetrating outer muon tracks
-            PlantMeshHelper.box(out, p, -0.10f, -2.6f, -0.10f, 0.10f, 2.6f, 0.10f, 0xFACC15, (int) (130 + 70 * pulse));
-            PlantMeshHelper.box(out, p, -0.06f, -0.06f, -4.4f, 0.06f, 0.06f, 4.4f, 0xF43F5E, 175);
+        if (be.barrel()!=null && be.monumentalScale()) {
+            // Controller (0,1,3). Centre the display on the beam axis, on the
+            // observer side of the extracted endcap and its support bogies.
+            var forward=be.barrel();
+            pose.translate(.5,9.5,.5);
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180-forward.toYRot()));
+            boolean bogie=be.getLevel().getBlockState(be.getBlockPos().below())
+                    .is(net.minecraft.world.level.block.Blocks.WHITE_GLAZED_TERRACOTTA);
+            pose.translate(0,0,bogie?-.53:-2.2);
+            pose.scale(6.4f,6.4f,3.6f);
+        } else if (expanded) {
+            LandmarkScene.align(pose, match, 0);
+            pose.translate(.5,5.5,6.5);
+            pose.scale(4.55f,4.55f,2.7f);
         } else {
             pose.translate(0.5, 1.0, 0.5);
             var p = pose.last();
@@ -46,7 +48,10 @@ final class OnionColliderRenderer implements BlockEntityRenderer<OnionColliderBl
                 float r = 0.08f + i * 0.055f;
                 PlantMeshHelper.box(out, p, -0.34f, 0.36f - r, -r, 0.34f, 0.36f + r, r, cols[i], i == 0 ? 220 : 65);
             }
+            pose.translate(0,.42,-.48);
+            pose.scale(.57f,.57f,.42f);
         }
+        EventDisplay.barrel(be,partial,pose,out);
         pose.popPose();
     }
 }

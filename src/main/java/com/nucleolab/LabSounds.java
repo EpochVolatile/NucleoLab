@@ -23,6 +23,9 @@ public final class LabSounds {
 
     public static final Supplier<SoundEvent> MOTOR = sound("rover_drive");
 
+    public static final Supplier<SoundEvent> BRAKE = sound("rover_brake");
+    public static final Supplier<SoundEvent> MAINS = sound("substation_hum");
+
     private LabSounds() {}
     static void register(IEventBus bus) { EVENTS.register(bus); }
 

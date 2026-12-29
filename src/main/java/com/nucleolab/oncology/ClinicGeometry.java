@@ -83,12 +83,7 @@ public final class ClinicGeometry {
                     g.add(i,8-r,11,i+1,8+r,14,2);
                     g.add(i,8-r,9,i+1,9-r,11,0);g.add(i,7+r,9,i+1,8+r,11,0);
                 }
-                for(int d=1;d<6;d++){
-                    g.add(8+d,7+d/2,10,9+d,9+d/2,11,3);
-                    g.add(7-d,7-d/2,10,8-d,9-d/2,11,3);
-                    g.add(7-d/2,8+d,10,9-d/2,9+d,11,3);
-                    g.add(7+d/2,7-d,10,9+d/2,8-d,11,3);
-                }
+                // Stationary guard and hub. The impeller runs behind the grille.
                 g.add(6,6,9,10,10,11,4);
                 for(int i=2;i<16;i+=3)g.add(1,i,9,15,i+1,10,1);
             }

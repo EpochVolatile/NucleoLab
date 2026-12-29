@@ -66,6 +66,7 @@ public final class ClientEvents {
             NeoForge.EVENT_BUS.addListener(ProcessScreen::notice);
             NeoForge.EVENT_BUS.addListener(ProcessScreen::hotkey);
             NeoForge.EVENT_BUS.addListener(ExpeditionHud::tick);
+            NeoForge.EVENT_BUS.addListener(EventDisplay::frame);
             NeoForge.EVENT_BUS.addListener(FacilityEffects::tick);
             NeoForge.EVENT_BUS.addListener(FacilityEffects::volume);
             NeoForge.EVENT_BUS.addListener(LabNotebookScreen::receive);
@@ -273,7 +274,7 @@ public final class ClientEvents {
         event.registerBlockEntityRenderer(QuantumContent.PENNING_ENTITY.get(), InstrumentDisplay.inspect(PenningTrapRenderer::new));
         event.registerBlockEntityRenderer(QuantumContent.WU_ENTITY.get(), InstrumentDisplay.inspect(WuParityRenderer::new));
         event.registerBlockEntityRenderer(AppliedContent.IRRADIATOR_ENTITY.get(), InstrumentDisplay.inspect(IndustrialIrradiatorRenderer::new));
-        event.registerBlockEntityRenderer(AppliedContent.RADON_ENTITY.get(), InstrumentDisplay.inspect(RadonMitigationRenderer::new));
+        event.registerBlockEntityRenderer(AppliedContent.RADON_ENTITY.get(), RadonMitigationRenderer::new);
         event.registerBlockEntityRenderer(AppliedContent.RTG_BAY_ENTITY.get(), InstrumentDisplay.inspect(SpaceRtgBayRenderer::new));
         event.registerBlockEntityRenderer(CentennialContent.MUOGRAPHY_ENTITY.get(), InstrumentDisplay.inspect(MuographyScannerRenderer::new));
         event.registerBlockEntityRenderer(CentennialContent.TRITIUM_PLANT_ENTITY.get(), InstrumentDisplay.inspect(TritiumFuelPlantRenderer::new));
@@ -306,6 +307,9 @@ public final class ClientEvents {
         event.registerBlockEntityRenderer(PlantContent.PUMP_ENTITY.get(), CoolantPumpRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.PRESSURIZER_ENTITY.get(), PressurizerRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.FREEZE_PLUG_ENTITY.get(), FreezePlugRenderer::new);
+        event.registerBlockEntityRenderer(FuelContent.CENTRIFUGE_ENTITY.get(),ctx->new ShaftArt.Drum());
+        event.registerBlockEntityRenderer(com.nucleolab.oncology.Clinic.UNIT.get(),ctx->ShaftArt::exhaust);
+        event.registerBlockEntityRenderer(com.nucleolab.power.PowerContent.TURBINE_ENTITY.get(),ctx->ShaftArt::small);
         event.registerBlockEntityRenderer(PlantContent.TURBINE_ENTITY.get(), GiantTurbineRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.CONDENSER_ENTITY.get(), CoolingTowerRenderer::new);
     }

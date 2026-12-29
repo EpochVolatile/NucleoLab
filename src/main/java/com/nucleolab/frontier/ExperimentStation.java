@@ -321,6 +321,8 @@ final class ExperimentStation {
     }
 
     boolean moving(){return type==BUBBLE||type==GAMMA;}
+    boolean replaying(){return type==BUBBLE && replay && !unsafe && event>0;}
+    int eventField(){return lastField;}
     long sceneEnd(){return flash;}
     int sceneSignal(){
         if(unsafe)return 0;

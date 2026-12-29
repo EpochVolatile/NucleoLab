@@ -1,5 +1,15 @@
 # NucleoLab / 核理视界 — Progress
 
+**26.5.0 · MIT · [WP-238](#wp-238)** · 312 JUnit tests · 436 GameTests · 6,755 bilingual keys · 61 machine processes · 176 optional recipes
+
+<a id="wp-238"></a>
+## WP-238 · 26.5.0 · 转动的机房与可听的事件 / Inside a running plant
+
+- Tie motion to paid work, shaft speed and heat rejection. Stop the drive, plume and load sound on plant disconnect. Keep event envelopes on server time and isolate sound and geometry from dedicated servers.
+- Show all three collider channels, four bubble signatures and measured cloud samples in 3D. Protect the frame budget across repeated passes. Expose motion, hologram and per-source gain controls.
+- Synthesize eleven original mono effects offline. Check Vorbis framing and subtitles, shaft integration, count statistics, fan and drum gating, replay, expiry and disconnect.
+- [玩法与升级 / Release notes](docs/RELEASE-26.5.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
+
 **26.4.0 · MIT · [WP-237](#wp-237)** · 305 JUnit tests · 430 GameTests · 6,753 bilingual keys · 61 machine processes · 176 optional recipes
 
 <a id="wp-237"></a>

@@ -42,6 +42,11 @@ public abstract class HallConsole extends LabMachine {
     private Direction sceneAxis;
     private long sceneEnd;
     private int sceneSignal;
+    private boolean replay;
+    private int sceneField;
+    public final boolean replaying(){return replay;}
+    public final int sceneField(){return sceneField;}
+    protected final Direction physicalAxis(){return plinth==null?null:facing;}
     public final Direction sceneAxis(){return sceneAxis;}
     public final long sceneEnd(){return sceneEnd;}
     public final int sceneSignal(){return sceneSignal;}
@@ -385,6 +390,10 @@ public abstract class HallConsole extends LabMachine {
             tag.putString("SceneAxis",facing.getName());
             tag.putLong("SceneEnd",station.sceneEnd());
             tag.putInt("SceneSignal",station.sceneSignal());
+            if(station.replaying()){
+                tag.putBoolean("Replay",true);
+                tag.putInt("SceneField",station.eventField());
+            }
         }
     }
 
@@ -410,6 +419,8 @@ public abstract class HallConsole extends LabMachine {
             sceneAxis=Direction.byName(tag.getString("SceneAxis"));
             sceneEnd=tag.getLong("SceneEnd");
             sceneSignal=tag.getInt("SceneSignal");
+            replay=tag.getBoolean("Replay");
+            sceneField=tag.getInt("SceneField");
             return;
         }
         remote=tag.contains("HallTarget")?BlockPos.of(tag.getLong("HallTarget")):null;

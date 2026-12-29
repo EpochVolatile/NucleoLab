@@ -490,6 +490,16 @@ def cloud_chamber():
             opacity = min(255, int(420 * a**3)) * (85 + noise(x, y) % 16) // 100
             p[y][x] = (255, 255, 255, opacity)
     write("effect/vapor", p)
+    # Soft pixel-edged condensate. Transparent corners keep the billboards
+    # from outlining squares against the sky, including shader shadow passes.
+    p = canvas()
+    for y in range(16):
+        for x in range(16):
+            r2 = ((2*x-15)**2 + (2*y-15)**2)
+            edge = max(0, 240 - r2 + noise(x,y) % 38 - 18)
+            alpha = min(226, edge * edge // 227)
+            p[y][x] = (242, 248, 255, alpha)
+    write("effect/condensate", p)
     p = canvas(rgba("f7ffff04"))
     frame(p, 0, 0, 15, 15, "b7ecff27", "51829918")
     for x in range(1, 6):

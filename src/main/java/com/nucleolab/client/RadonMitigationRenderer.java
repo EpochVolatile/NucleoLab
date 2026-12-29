@@ -6,24 +6,21 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
-/** 3D Renderer projecting a spinning sub-slab exhaust fan & green/red radon plume status beacon! */
+/** Cutaway demonstrator on the mitigation teaching console. */
 final class RadonMitigationRenderer implements BlockEntityRenderer<RadonMitigationBlockEntity> {
     RadonMitigationRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override public void render(RadonMitigationBlockEntity be, float partial, PoseStack pose,
                                  MultiBufferSource buffers, int light, int overlay) {
-        var out = PlantMeshHelper.buffer(buffers);
-        long t = be.getLevel() != null ? be.getLevel().getGameTime() : 0L;
-        double a = ((t + partial) * (be.subSlabFan() ? 0.35 : 0.04)) % (Math.PI * 2.0);
+        if(!ShaftArt.nearby(be))return;
+        var out=PlantMeshHelper.buffer(buffers);
+        float phase=ShaftArt.angle(be,partial,com.nucleolab.physics.feedback.Drive.Shaft.FAN,be.subSlabFan()?1:0);
         pose.pushPose();
-        pose.translate(0.5, 1.15, 0.5);
-        var p = pose.last();
-        int col = be.safeLocked() ? 0x22C55E : 0xEF4444;
-        PlantMeshHelper.box(out, p, -0.14f, 0.0f, -0.14f, 0.14f, 0.22f, 0.14f, col, 180);
-        float bx = (float) (Math.cos(a) * 0.22);
-        float bz = (float) (Math.sin(a) * 0.22);
-        PlantMeshHelper.box(out, p, bx - 0.04f, 0.24f, bz - 0.04f, bx + 0.04f, 0.32f, bz + 0.04f, 0x38BDF8, 220);
-        PlantMeshHelper.box(out, p, -bx - 0.04f, 0.24f, -bz - 0.04f, -bx + 0.04f, 0.32f, -bz + 0.04f, 0x38BDF8, 220);
+        pose.translate(.75,.91,.5625);
+        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+        ShaftArt.impeller(out,pose,phase,.124f,4,.15f);
         pose.popPose();
+        int col=be.safeLocked()?0x50edb7:0xff7651;
+        PlantMeshHelper.box(out,pose.last(),.694f,.318f,.18f,.805f,.412f,.19f,col,206);
     }
 }

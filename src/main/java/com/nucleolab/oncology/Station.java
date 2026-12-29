@@ -191,6 +191,17 @@ public class Station extends Block {
             }
             void consume(int n){energy-=n;setChanged();}
         }
+        // Send the drive edge only. The FE balance and prepaid interval stay server-side.
+        private boolean blades;
+        public boolean spinning(){return blades;}
+        @Override public CompoundTag getUpdateTag(HolderLookup.Provider r){
+            var tag = new CompoundTag();
+            if(getBlockState().is(FAN.get()))tag.putBoolean("Blades",blades);
+            return tag;
+        }
+        @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket(){
+            return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+        }
         private boolean invite;
         private long until;
         public Unit(BlockPos pos,BlockState s){
@@ -209,9 +220,10 @@ public class Station extends Block {
                 if(!powered() && fe.getEnergyStored()>=10){
                     fe.extractEnergy(10,false);until=l.getGameTime()+20;setChanged();
                 }
-                if(powered() && l.getGameTime()%20==0){
-                    var tip=worldPosition.relative(getBlockState().getValue(FACE)).getCenter();
-                    l.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD,tip.x,tip.y,tip.z,2,.12,.12,.12,.01);
+                boolean next=powered();
+                if(blades!=next){
+                    blades=next;
+                    l.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
                 }
             }else{
                 if(invite && l.getGameTime()%20==0 && Screening.invite(l,worldPosition)){invite=false;setChanged();}
@@ -239,6 +251,7 @@ public class Station extends Block {
                 return;
             }
             invite=t.getBoolean("invite");
+            blades=t.getBoolean("Blades");
             until=t.getLong("fanUntil");
             fe.deserializeNBT(registry,net.minecraft.nbt.IntTag.valueOf(t.getInt("fe")));
         }

@@ -44,22 +44,23 @@ final class RadiationHud {
         LabUi.fit(g, mc.font, bottom, x + 7, y + 16, box.width() - 14, 0xd9e6ee);
     }
 
-    private static int cooldown;
+    private static final net.minecraft.util.RandomSource CLICKS = net.minecraft.util.RandomSource.create();
 
     static void tick(ClientTickEvent.Post event) {
         var mc = Minecraft.getInstance();
         var player = mc.player;
-        if (player == null || !player.isHolding(GEIGER.get())) { cooldown = 0; return; }
-        if (mc.isPaused()) return;
+        if (player == null || mc.isPaused() || !player.isHolding(GEIGER.get())
+                || !LabClientConfig.GEIGER.get() || LabClientConfig.CLICK_VOLUME.get() <= 0) return;
         double rate = player.getData(RADIATION).rate().total();
-        if (cooldown > 0) { cooldown--; return; }
-        double intensity = Math.min(1, Math.log1p(Math.max(0, rate)) / 6);
-        double probability = 0.008 + intensity * 0.91;
-        if (LabClientConfig.GEIGER.get() && LabClientConfig.CLICK_VOLUME.get() > 0
-                && player.getRandom().nextDouble() < probability) {
-            cooldown = intensity < 0.25 ? 5 : intensity < 0.65 ? 3 : 1;
-            float gain = (float) (LabClientConfig.CLICK_VOLUME.get() * (0.55 + 0.45 * intensity));
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(LabSounds.CLICK.get(), 1.0f, gain));
+        int count = com.nucleolab.physics.feedback.Drive.pulses(rate, CLICKS.nextDouble());
+        if (count == 0) return;
+        // Keep all MC ticks independent. Bound simultaneous mixer voices in rare bursts.
+        int voices = Math.min(4,count);
+        double amplitude = .55 + .45 * com.nucleolab.physics.feedback.Drive.strength(rate);
+        float gain = (float)(LabClientConfig.CLICK_VOLUME.get()*amplitude/Math.sqrt(voices));
+        for (int i=0; i<voices; i++) {
+            float pitch=.89f+.22f*CLICKS.nextFloat();
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(LabSounds.CLICK.get(), pitch, gain));
         }
     }
 }

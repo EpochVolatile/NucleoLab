@@ -46,8 +46,7 @@ public final class GiantTurbineRenderer implements BlockEntityRenderer<GiantTurb
         if (be.getLevel() == null || w < 5 || len < 11) return;
         float rpm = be.visualRpm();
         double time = (be.getLevel().getGameTime() % 24000 + partial) / 20.0;
-        // Scale angular rate smoothly so individual blade motion stays visibly dramatic up to 3600 RPM
-        float spinDeg = (float) ((time * Math.min(rpm, 3600f) * 0.28) % 360.0);
+        float spinDeg = ShaftArt.angle(be,partial,com.nucleolab.physics.feedback.Drive.Shaft.TURBINE,rpm);
         int half = w / 2;
         float maxRadius = half - 0.58f; // ~1.92m radius (3.84m diameter!) in 5x5, ~2.92m in 7x7!
         Direction front = be.front();
@@ -119,7 +118,7 @@ public final class GiantTurbineRenderer implements BlockEntityRenderer<GiantTurb
         poses.popPose();
 
         // Translucent high-speed axial steam streamlines rushing along the expanding turbine stages
-        if (rpm > 80f) {
+        if (rpm > 80f && com.nucleolab.LabClientConfig.PARTICLES.get()) {
             float steamAlpha = Math.min(1f, rpm / 1800f);
             for (int i = 0; i < 6; i++) {
                 double phase = (time * (1.5 + steamAlpha * 2.0) + i / 6.0) % 1.0;

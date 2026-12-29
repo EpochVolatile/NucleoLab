@@ -14,6 +14,11 @@ final class CloudTrails {
     private static final WeakHashMap<CloudChamberBlockEntity, CloudTrails> WINDOWS = new WeakHashMap<>();
     private final ArrayDeque<Trail> trails = new ArrayDeque<>();
     private int field;
+    private boolean active;
+    static boolean active(CloudChamberBlockEntity be) {
+        var view=WINDOWS.get(be);
+        return view!=null && view.active;
+    }
 
     @FunctionalInterface interface Strip {
         void quad(double x0, double z0, double x1, double z1, double x2, double z2, double x3, double z3);
@@ -54,6 +59,7 @@ final class CloudTrails {
                 || !(world.getBlockEntity(batch.pos()) instanceof CloudChamberBlockEntity be)) return;
         var view = WINDOWS.computeIfAbsent(be, key -> new CloudTrails());
         if (view.field != batch.halfTesla() || !batch.active()) view.trails.clear();
+        view.active=batch.active();
         view.field = batch.halfTesla();
         for (var track : batch.tracks()) {
             if (view.trails.size() == 24) view.trails.removeFirst();

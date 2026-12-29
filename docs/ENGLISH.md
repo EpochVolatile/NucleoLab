@@ -17,6 +17,12 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 26.5.0 · Inside a running plant
+
+Listen to a turbine spin up and follow the line to the transformer. Look up through the cooling tower’s rain deck. Cut power to an exhaust fan and follow the copper tip as the rotor slows. From the collider gallery, try to tell a diphoton event from a muon pair or a spray of jets before the display fades. Each player can adjust motion and the mix independently.
+
+[Play guide and upgrade notes](RELEASE-26.5.0.md)
+
 ## 26.4.0 · Pathfinder among the islands
 
 Park Pathfinder on the yellow pad inside the copper arch. Fit a core arm, protect both riders in the Nether and use ion assist to cross short gaps in the End. Send a reading back to the dock from the field. Mount both finds beside a HEPS station and watch the same core scan drop from **160 to 120 FE**.

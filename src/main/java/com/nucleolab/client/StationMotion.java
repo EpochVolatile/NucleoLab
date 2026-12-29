@@ -20,24 +20,20 @@ final class StationMotion {
         var p=poses.last();
         float left=lab.sceneEnd()-lab.getLevel().getGameTime()-partial;
         if(bubble){
-            float stroke=left>0?(float)Math.sin(Math.PI*Math.clamp(1-left/16,0,1))*.72f:0;
+            float stroke=left>0 && com.nucleolab.LabClientConfig.MOTION.get()?(float)Math.sin(Math.PI*Math.clamp(1-left/16,0,1))*.72f:0;
             float y=4.69f+stroke;
             drum(out,p,-.29f,y,-7.29f,.29f,5.98f,-6.71f,0x7b94a2,255);
             drum(out,p,-1.35f,y-.27f,-8.35f,1.35f,y,-5.65f,0xdca052,255);
+            drum(out,p,-1.21f,y-.32f,-8.21f,1.21f,y-.27f,-5.79f,0x3e5361,255);
+            drum(out,p,-.78f,y-.345f,-7.78f,.78f,y-.32f,-6.22f,0x607888,255);
+            for(int i=0;i<8;i++){
+                float x=(float)Math.cos(i*Math.PI/4),z=-7+(float)Math.sin(i*Math.PI/4);
+                box(out,p,x-.075f,y-.39f,z-.075f,x+.075f,y-.32f,z+.075f,0xc88d4c,255);
+            }
             if(lab.sceneSignal()!=0&&left<=11){
-                int kind=lab.sceneSignal()-1;
-                for(int branch=0;branch<(kind==2?1:2);branch++)for(int j=0;j<38;j++){
-                    float u=j/37f;
-                    float x=(branch==0?1:-1)*1.21f*u;
-                    float h=2.15f+(kind==1&&branch==1?-1:1)*u;
-                    if(kind==0){
-                        x=(branch==0?1:-1)*(.73f-.67f*u)*(1-(float)Math.cos(8*u));
-                        h=2.25f+(.8f-.68f*u)*(float)Math.sin(8*u);
-                    }else if(kind==2||kind==3&&branch==1)h=1.8f+1.2f*u*u;
-                    float z=-6.3f-.74f*u;
-                    box(out,p,x-.027f,h-.027f,z-.027f,x+.027f,h+.027f,z+.027f,
-                            branch==0?0xfdffea:0xffd762,250);
-                }
+                poses.translate(0,2.2,-6.83);
+                poses.scale(1.42f,1.55f,1.8f);
+                EventDisplay.chamber((com.nucleolab.nobel.BubbleChamberBlockEntity)lab,partial,poses,out,lab.replaying());
             }
         }else if(lab.sceneSignal()!=0){
             float distance=Math.clamp((40-left)*.3f,0,12);
