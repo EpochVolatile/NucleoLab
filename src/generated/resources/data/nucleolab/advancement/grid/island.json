@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "grid.nucleolab.goal.island"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:priority_tap"
+    },
+    "title": {
+      "translate": "grid.nucleolab.ach.island"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

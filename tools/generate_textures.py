@@ -5450,7 +5450,76 @@ def lighting():
         write("block/feeder_" + ("live" if on else "idle"),p)
 
 
+def microgrid():
+    sprite("item/reserve_pack", [
+        "................",
+        "................",
+        ".......dddd.....",
+        ".....ddmmmbdd...",
+        "...ddmmwbwbbbdd.",
+        ".ddmwwwbbbbsbbbd",
+        "dbbbbbbbbsbbbsbd",
+        "dttbbbbbbbbbbbsd",
+        "dgxttbbbbbbbsbsd",
+        "dgxrrttbbbbssbdd",
+        "dddbbrrttbbdd...",
+        "..dddbaaadd.....",
+        ".....dddd.......",
+        "................",
+        "................",
+        "................"
+    ], {"d":"101c2e", "m":"87a9bb", "w":"cde1e6", "b":"405976", "s":"59738a",
+        "t":"92a7ad", "g":"4bdbb0", "x":"d7ffdc", "r":"bd4836", "a":"e5b157"})
+    for name,lo,mid,hi in [
+            ("bus","8c5222","dda435","ffe78a"),
+            ("orange","9a3d1b","e87529","ffb747"),
+            ("gold","8b511f","ebaa3b","ffdb63"),
+            ("red","6a2531","c4433e","fa8064"),
+            ("blue","193d69","2467a3","5aabdf"),
+            ("drawer","111527","1d3044","3d5569"),
+            ("vent","0b1825","233447","587081")]:
+        p=canvas(rgba(mid))
+        for y in range(16):
+            for x in range(16):
+                if name=="bus":
+                    col=lo if x in [0,15] or y in [0,15] else hi if x in [3,4] else mid
+                elif name=="vent":
+                    col=(lo,mid,hi,lo)[y%4] if 1<=x<=14 else mid
+                elif name=="drawer":
+                    col=hi if y in [0,2,14] or x in [0,15] else lo if y>=12 or (x<6 and y<5) else mid
+                else:
+                    col=lo if x==15 or y==15 else hi if min(x,y)==0 else mid
+                p[y][x]=rgba(col)
+        write("block/grid_"+name,p)
+    fan=canvas(rgba("132237"))
+    for y in range(16):
+        for x in range(16):
+            u,v=2*x-15,2*y-15
+            for i in range(4):
+                if 0<=u<=7 and 1<=v<=12 and abs(2*u-v)<=6:
+                    fan[y][x]=rgba("88a6b5" if 2*u<v else "506982")
+                u,v=v,-u
+            q=u*u+v*v
+            if q<20 or 182<q<240:
+                fan[y][x]=rgba("b9c8c2" if x+y<=14 else "748792")
+            elif q>240:
+                fan[y][x]=rgba("202f3b")
+    write("block/grid_fan",fan)
+    for lit in (False,True):
+        p=canvas(rgba("0f1c29"))
+        for i in (3,7,11):
+            box(p,i,0,i,15,"1c3745")
+            box(p,0,i,15,i,"1c3745")
+        if lit:
+            for x,y in enumerate([8,6,5,4,4,5,7,9,11,12,12,11,10,8,7,6]):
+                p[y][x]=rgba("85ffdf")
+                p[y+1][x]=rgba("37b8ad")
+            box(p,12,2,14,2,"ffab49")
+        write("block/grid_"+("sine" if lit else "idle"),p)
+
+
 def generate():
+    microgrid()
     lighting()
     isotope_art()
     fieldwork()

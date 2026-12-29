@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "grid.nucleolab.goal.return"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:island_inverter"
+    },
+    "title": {
+      "translate": "grid.nucleolab.ach.return"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

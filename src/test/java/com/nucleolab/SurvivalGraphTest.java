@@ -57,6 +57,7 @@ class SurvivalGraphTest {
         processes("field_torch", "minecraft:torch");
         processes("@lit", "@power light_feeder light_conduit work_strip charcoal_wick field_torch");
         processes("@lighting", "@lit @clean high_bay yard_flood");
+        processes("@microgrid", "@lighting island_inverter storage_frame reserve_pack power_trunk priority_tap load_bank");
         processes("@course", "science_lectern mist_lab geiger_desk science_board village_boiler carbon_analyzer");
         processes("nuclear_graphite", "@clean graphite_kiln minecraft:coal");
         processes("stored_carbonate", "@clean dac_tower");
@@ -132,7 +133,7 @@ class SurvivalGraphTest {
     @Test void standaloneOverworldClosure() throws IOException {
         Set<String> items = ids(ASSETS.resolve("models/item"));
         Set<String> goals = new TreeSet<>(items);
-        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes","@lighting"));
+        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes","@lighting","@microgrid"));
         Set<String> known = new TreeSet<>();
         // Explicit vanilla supply. Quartz blocks and brewing stands come from villages.
         for (String id : ("""

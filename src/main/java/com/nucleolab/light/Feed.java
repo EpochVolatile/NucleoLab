@@ -25,6 +25,15 @@ public final class Feed extends BlockEntity {
     public static final int CAPACITY = LIGHT_LIMIT * 3 * SERVICE;
     private boolean open, external, drawing;
     private int stored, cursor, signal;
+    private int requested;
+    /** A local priority tap may reserve only the next payment for each enabled light. */
+    public int requestedInput() {
+        if (!input.canReceive() || (status!=Status.ONLINE && status!=Status.SHORT && status!=Status.EMPTY)) return 0;
+        return Math.max(0,requested-stored);
+    }
+    public void receiveFromGrid() {
+        if (!external) { external=true; setChanged(); }
+    }
     private Supply bank = Supply.NONE, last = Supply.NONE;
     private Status status = Status.UNWIRED;
     private long spent, lastDelivery = -1;
@@ -151,7 +160,7 @@ public final class Feed extends BlockEntity {
         long now = world.getGameTime();
         wires = circuit.length();
         lamps = points.size();
-        enabled = demand = waiting = lit = 0;
+        enabled = demand = waiting = lit = requested = 0;
         Arrays.fill(counts, 0);
         int target = 0;
         for (var f : points) {
@@ -159,6 +168,7 @@ public final class Feed extends BlockEntity {
             if (!f.requested()) continue;
             enabled++;
             demand += f.fixture.rate;
+            if (f.remaining(now)<=2*CHECK) requested+=f.fixture.pulse();
             if (f.due(now)) target += f.fixture.pulse();
         }
         status = open ? Status.OPEN : locked(world) ? Status.SIGNAL : circuit.exceeded ? Status.LIMIT :
@@ -177,6 +187,7 @@ public final class Feed extends BlockEntity {
                 last = lastDelivery == now ? mix(last, bank) : bank;
                 lastDelivery = now;
                 stored -= cost;
+                requested -= cost;
                 spent += cost;
                 if (stored == 0) bank = Supply.NONE;
                 setChanged();

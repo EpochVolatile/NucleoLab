@@ -1155,3 +1155,15 @@ The game clock follows each lot across transfers. A press preserves the batch ID
 配电箱每 10 刻检查可达负荷。每盏请求点亮的灯最多提前 10 刻续约 40 刻的服务，分别消耗 40、80、120 FE。灯上的到期时间对相连的全部电源可见，闭环和双馈只需一次付费。未满一份的电量留在箱内。关灯不会倒拨世界时间或退费。供电中断后，已付时段最多延续 50 刻。面板显示已交付的总 FE、上次来源、灯具额定需求与本地储能。接线数量上限为 128 段及 32 盏灯。遇到未加载区块只服务当前可达部分，返回后重新寻路。发电与排放统计沿用原始电源，灯端不重复记账。机箱、线槽和三种灯的实物参考及游戏尺度见[尺寸说明](RELEASE-25.0.0.md)。
 
 A torch has 12,000 world ticks of fuel. Each accounting step spends the lesser of elapsed ticks and remaining fuel. The shared climate model applies its configured multiplier to a teaching budget of 24 grams per wick. The fixture meter measures FE delivered in 40-tick reservations. Each lamp keeps one expiry for all connected feeds, avoiding duplicate charges. The shortest service includes the full pulse. A disconnected lamp may still have up to 50 ticks of purchased service. FE/t, block light, scaled carbon and torch lifetime are game parameters. They do not predict a real installation's energy, light distribution or emissions.
+
+### 25.1.0 · 孤网调度 / Island dispatch
+
+`Dispatch` 以整 FE 记账。每 10 个世界刻，逆变器先确认干线连通和支路优先级，再读取请求。单轮总预算 1,200 FE，输入缓冲上限 2,400 FE，储能架的每个实物抽屉可装 24,000 FE，最多四个。切断输入时封存缓冲。既有的照明配电箱只申请下一轮需要的照明额，避免空闲箱抢占其他支路的供电。
+
+红路、蓝路、黄路依次报价。同级资源不足时轮换起点。对于一笔已接受的用量，先扣可用进线，再扣储能。红路可用所有剩余储能，蓝路只能用超过容量的 0%、25%、50% 或 75% 保留线的部分，黄路只用进线。单轮累计放电上限 480 FE。模拟报价不产生费用。调用受电端后以对方实际接受量入账。检测到同一个相邻双向缓存既是主动取电来源又是受电端时，暂停整条干线的调度，避免同一批电量循环计入吞吐。
+
+当轮未放电且允许回充时，取未用进线、剩余调度预算、抽屉空间和 360 FE 中的最小值 n 作为充电输入。设上次余数为 r，写入电量为 ⌊(9n + r) / 10⌋，新余数为 (9n + r) mod 10，损失为输入减去写入。余数只影响后续舍入。储能架保存余数，抽屉自带整 FE。无外部拆装时，期初缓冲与储能加上进口量，等于期末缓冲与储能加上负载实收和损失。历史表底不在开关切换时复位。
+
+面板用至多八轮关键请求的平均值向上取整为每刻需求 p。按 20 刻每秒，关键续航约为 ⌊储能 / (20p)⌋ 秒。没有样本负荷、没有抽屉或平均需求超过放电上限时显示横线。该读数只估算关键用电，不预测脉冲峰值、普通支路消耗、停服时间或未来来电。参照[设备尺寸与接线说明](RELEASE-25.1.0.md)。
+
+An island dispatches at most 1,200 FE every ten world ticks. Only actual receipts count. Essential loads may use the entire rack, ordinary loads draw above the selected reserve and surplus taps cannot discharge storage. A single interval can spend up to 480 FE from the rack or send up to 360 FE into the charging stage. Conversion saves nine tenths on average by carrying the rounding remainder. The estimate considers recent essential demand alone at 20 ticks per second. These are game units and a scheduling exercise. They do not represent physical battery ratings or engineering protection settings.

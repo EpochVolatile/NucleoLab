@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "down=false,east=false,north=false,south=false,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_0"
+    },
+    "down=false,east=false,north=false,south=false,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_16"
+    },
+    "down=false,east=false,north=false,south=false,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_2"
+    },
+    "down=false,east=false,north=false,south=false,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_18"
+    },
+    "down=false,east=false,north=false,south=true,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_8"
+    },
+    "down=false,east=false,north=false,south=true,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_24"
+    },
+    "down=false,east=false,north=false,south=true,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_10"
+    },
+    "down=false,east=false,north=false,south=true,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_26"
+    },
+    "down=false,east=false,north=true,south=false,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_4"
+    },
+    "down=false,east=false,north=true,south=false,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_20"
+    },
+    "down=false,east=false,north=true,south=false,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_6"
+    },
+    "down=false,east=false,north=true,south=false,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_22"
+    },
+    "down=false,east=false,north=true,south=true,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_12"
+    },
+    "down=false,east=false,north=true,south=true,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_28"
+    },
+    "down=false,east=false,north=true,south=true,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_14"
+    },
+    "down=false,east=false,north=true,south=true,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_30"
+    },
+    "down=false,east=true,north=false,south=false,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_32"
+    },
+    "down=false,east=true,north=false,south=false,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_48"
+    },
+    "down=false,east=true,north=false,south=false,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_34"
+    },
+    "down=false,east=true,north=false,south=false,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_50"
+    },
+    "down=false,east=true,north=false,south=true,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_40"
+    },
+    "down=false,east=true,north=false,south=true,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_56"
+    },
+    "down=false,east=true,north=false,south=true,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_42"
+    },
+    "down=false,east=true,north=false,south=true,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_58"
+    },
+    "down=false,east=true,north=true,south=false,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_36"
+    },
+    "down=false,east=true,north=true,south=false,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_52"
+    },
+    "down=false,east=true,north=true,south=false,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_38"
+    },
+    "down=false,east=true,north=true,south=false,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_54"
+    },
+    "down=false,east=true,north=true,south=true,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_44"
+    },
+    "down=false,east=true,north=true,south=true,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_60"
+    },
+    "down=false,east=true,north=true,south=true,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_46"
+    },
+    "down=false,east=true,north=true,south=true,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_62"
+    },
+    "down=true,east=false,north=false,south=false,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_1"
+    },
+    "down=true,east=false,north=false,south=false,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_17"
+    },
+    "down=true,east=false,north=false,south=false,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_3"
+    },
+    "down=true,east=false,north=false,south=false,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_19"
+    },
+    "down=true,east=false,north=false,south=true,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_9"
+    },
+    "down=true,east=false,north=false,south=true,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_25"
+    },
+    "down=true,east=false,north=false,south=true,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_11"
+    },
+    "down=true,east=false,north=false,south=true,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_27"
+    },
+    "down=true,east=false,north=true,south=false,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_5"
+    },
+    "down=true,east=false,north=true,south=false,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_21"
+    },
+    "down=true,east=false,north=true,south=false,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_7"
+    },
+    "down=true,east=false,north=true,south=false,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_23"
+    },
+    "down=true,east=false,north=true,south=true,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_13"
+    },
+    "down=true,east=false,north=true,south=true,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_29"
+    },
+    "down=true,east=false,north=true,south=true,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_15"
+    },
+    "down=true,east=false,north=true,south=true,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_31"
+    },
+    "down=true,east=true,north=false,south=false,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_33"
+    },
+    "down=true,east=true,north=false,south=false,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_49"
+    },
+    "down=true,east=true,north=false,south=false,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_35"
+    },
+    "down=true,east=true,north=false,south=false,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_51"
+    },
+    "down=true,east=true,north=false,south=true,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_41"
+    },
+    "down=true,east=true,north=false,south=true,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_57"
+    },
+    "down=true,east=true,north=false,south=true,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_43"
+    },
+    "down=true,east=true,north=false,south=true,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_59"
+    },
+    "down=true,east=true,north=true,south=false,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_37"
+    },
+    "down=true,east=true,north=true,south=false,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_53"
+    },
+    "down=true,east=true,north=true,south=false,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_39"
+    },
+    "down=true,east=true,north=true,south=false,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_55"
+    },
+    "down=true,east=true,north=true,south=true,up=false,west=false": {
+      "model": "nucleolab:block/power_trunk_45"
+    },
+    "down=true,east=true,north=true,south=true,up=false,west=true": {
+      "model": "nucleolab:block/power_trunk_61"
+    },
+    "down=true,east=true,north=true,south=true,up=true,west=false": {
+      "model": "nucleolab:block/power_trunk_47"
+    },
+    "down=true,east=true,north=true,south=true,up=true,west=true": {
+      "model": "nucleolab:block/power_trunk_63"
+    }
+  }
+}

@@ -1,6 +1,15 @@
 # NucleoLab / 核理视界 — Progress
 
-**25.0.0 · MIT · [WP-229](#wp-229)** · 259 JUnit tests · 325 GameTests · 524 items · 324 blocks · 6,170 bilingual keys · 176 optional recipes
+**25.1.0 · MIT · [WP-230](#wp-230)** · 265 JUnit tests · 338 GameTests · 530 items · 329 blocks · 6,256 bilingual keys · 176 optional recipes
+
+<a id="wp-230"></a>
+
+## WP-230 · 25.1.0 · 孤网试验亭 / Island pavilion
+
+- [接线、停电演练与实物尺寸](docs/RELEASE-25.1.0.md)。五种方块、一种带电量的可拆装抽屉、六条无序配方、十一张 16 × 16 贴图、三项个人目标。手札蓝图第 22 页分五步讲解。试验亭命令为 `/nucleolab demo grid_pavilion`。
+- 池堆、换热器和汽轮机给孤网逆变器供电。红路维持工作照明，蓝路只用保留线以上的储能，黄路投光灯随余电切换。模拟过载时可比较电量和放电速率。面板显示三组负荷、损耗、累计送电和关键续航。储能架逐层改变几何、碰撞和选取范围。
+- 修正装入当刻多人读表滞后、同一缓冲回接虚增吞吐以及计划内切负载与关键缺电提示混淆。用四朝向接线、同级轮换、临界余量、跨区块重启、失效菜单、拆除与带电回收复验。
+- A four-drawer rack supplies an islandable inverter. Wire taps, compare priorities and carry a charged drawer to another site. The pool-powered pavilion demonstrates a real lighting outage, reserve protection and recharging. Its controls and five guide steps are bilingual. One inverter per trunk, no added chunk tickets or required mods.
 
 <a id="wp-229"></a>
 

@@ -126,6 +126,7 @@ public final class ModDataGenerators {
                     protected void registerStatesAndModels() {
                         var instruments = new InstrumentModels(models());
                         var illumination = new LightModels(models());
+                        var microgrid = new GridModels(models());
                         for (var holder : NucleoLab.BLOCKS.getEntries()) {
                             var block = holder.get();
                             if (LightModels.has(block)) {
@@ -139,6 +140,17 @@ public final class ModDataGenerators {
                                     view = view.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST,true)
                                             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST,true);
                                 simpleBlockItem(block, illumination.model(key, view));
+                                continue;
+                            }
+                            if (GridModels.has(block)) {
+                                var key = holder.getId().getPath();
+                                getVariantBuilder(block).forAllStates(s -> ConfiguredModel.builder()
+                                        .modelFile(microgrid.model(key, s)).rotationY(microgrid.rotation(s)).build());
+                                var view = block.defaultBlockState();
+                                if (block instanceof com.nucleolab.grid.Bus)
+                                    view = view.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST,true)
+                                            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST,true);
+                                simpleBlockItem(block, microgrid.model(key, view));
                                 continue;
                             }
                             if (block == NucleoLab.STATION_TOP.get()) {
@@ -627,6 +639,19 @@ public final class ModDataGenerators {
                         .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                         .save(save, NucleoLab.id("lighting/" + id), files);
             }
+            for (String id : List.of("drawer", "island", "return")) {
+                var icon = switch (id) {
+                    case "drawer" -> com.nucleolab.grid.Grid.PACK.toStack();
+                    case "island" -> com.nucleolab.grid.Grid.TAP.toStack();
+                    default -> com.nucleolab.grid.Grid.HUB.toStack();
+                };
+                new Advancement.Builder().parent(notebook)
+                        .display(icon, com.nucleolab.grid.Grid.say("ach." + id),
+                                com.nucleolab.grid.Grid.say("goal." + id), null,
+                                AdvancementType.GOAL, true, false, false)
+                        .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                        .save(save, NucleoLab.id("grid/" + id), files);
+            }
             for (String id : List.of("trace", "cell", "measure")) {
                 var icon = switch (id) {
                     case "trace" -> com.nucleolab.isotope.Isotopes.RABBIT.toStack();
@@ -1078,6 +1103,7 @@ public final class ModDataGenerators {
             FieldText.add(this::pair);
             IsotopeText.add(this::pair);
             LightingText.add(this::pair);
+            GridText.add(this::pair);
             pair("block.nucleolab.plant_reactor_controller", "Modular Reactor Vessel Controller", "巨型反应堆容器主控台");
             pair("block.nucleolab.vessel_hull", "Reactor Pressure Vessel Hull", "反应堆压力容器外壳");
             pair("block.nucleolab.vessel_window", "Armored Vessel Observation Window", "压力容器装甲观察窗");

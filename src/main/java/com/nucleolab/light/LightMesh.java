@@ -13,9 +13,9 @@ public record LightMesh(List<Part> parts, VoxelShape shape) {
     public record Part(float x, float y, float z, float x2, float y2, float z2, String material) {
         Part turn() { return new Part(16-z2, y, x, 16-z, y2, x2, material); }
     }
-    private static final class Build {
+    public static final class Build {
         final ArrayList<Part> parts = new ArrayList<>();
-        void box(double x, double y, double z, double x2, double y2, double z2, String material) {
+        public void box(double x, double y, double z, double x2, double y2, double z2, String material) {
             parts.add(new Part((float)x, (float)y, (float)z, (float)x2, (float)y2, (float)z2, material));
         }
         void disc(double y, double height, double r, String material) {
@@ -28,7 +28,7 @@ public record LightMesh(List<Part> parts, VoxelShape shape) {
                 box(a, y, b, a+r*.25, y+height, b+r*.25, material);
             }
         }
-        LightMesh draw(int turns) {
+        public LightMesh draw(int turns) {
             var rotated = new ArrayList<Part>(parts.size());
             var shape = Shapes.empty();
             for (Part p : parts) {

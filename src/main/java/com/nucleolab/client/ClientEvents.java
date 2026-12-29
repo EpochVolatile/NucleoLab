@@ -82,6 +82,7 @@ public final class ClientEvents {
         event.register(com.nucleolab.field.Field.LOG_MENU.get(), WellScreen::new);
         event.register(com.nucleolab.climate.ClimateContent.MENU.get(), ClimateScreen::new);
         event.register(com.nucleolab.light.Lighting.MENU.get(), FeedScreen::new);
+        event.register(com.nucleolab.grid.Grid.MENU.get(), GridScreen::new);
         event.register(SampleContent.MENU.get(), NuclideAnalyzerScreen::new);
         event.register(ReactorContent.MENU.get(), PoolReactorScreen::new);
         event.register(AppsContent.MEDICAL_MENU.type.get(), MedicalGeneratorScreen::new);
