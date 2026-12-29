@@ -65,19 +65,22 @@ public class EquipmentBlock extends Block {
 
     /** Resolve line axes from the complete plan, before any neighbour updates. */
     public static void orient(Map<BlockPos, BlockState> plan) {
-        plan.replaceAll((p,s) -> {
-            if (!(s.getBlock() instanceof Line)) return s;
-            int best=0;
-            for (var axis:Direction.Axis.values()) {
-                int score=0;
-                for (int n:new int[]{-1,1}) {
-                    BlockState next=plan.get(p.relative(axis,n));
-                    if (next!=null && next.getBlock() instanceof EquipmentBlock)
-                        score+=next.is(s.getBlock())?4:next.getBlock() instanceof Line?2:1;
-                }
-                if (score>best) { s=s.setValue(AXIS,axis); best=score; }
+        plan.replaceAll((p,s) -> oriented(plan,p,s));
+    }
+
+    /** Queued campuses orient one cell at a time against the same complete plan. */
+    public static BlockState oriented(Map<BlockPos, BlockState> plan,BlockPos p,BlockState s) {
+        if (!(s.getBlock() instanceof Line)) return s;
+        int best=0;
+        for (var axis:Direction.Axis.values()) {
+            int score=0;
+            for (int n:new int[]{-1,1}) {
+                BlockState next=plan.get(p.relative(axis,n));
+                if (next!=null && next.getBlock() instanceof EquipmentBlock)
+                    score+=next.is(s.getBlock())?4:next.getBlock() instanceof Line?2:1;
             }
-            return s;
-        });
+            if (score>best) { s=s.setValue(AXIS,axis); best=score; }
+        }
+        return s;
     }
 }

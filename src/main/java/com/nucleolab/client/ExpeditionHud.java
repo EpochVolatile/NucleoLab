@@ -51,7 +51,13 @@ final class ExpeditionHud {
                 || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
         boolean driver=car.getFirstPassenger()==me;
         var font=mc.font;
-        int w=Math.min(g.guiWidth()/2-10,161), x=g.guiWidth()-w-6;
+        boolean meter=me.isHolding(com.nucleolab.radiation.RadiationContent.GEIGER.get())
+                || me.isHolding(com.nucleolab.radiation.RadiationContent.DOSIMETER.get());
+        var box=HudLayout.vehicle(g.guiWidth(),meter,ToastSpace.width());
+        int w=box.width(), x=box.x();
+        if(w<92)return;
+        g.pose().pushPose();
+        g.pose().translate(0,box.y()-6,0);
         int tone=switch(car.status()) {
             case LOW, OBSTACLE, WATER, BORDER -> ALERT;
             case MOVING -> GREEN;
@@ -77,5 +83,6 @@ final class ExpeditionHud {
             else hint=say("ready",line==null?1:line.points().size()+1,mc.options.keyUse.getTranslatedKeyMessage());
         } else hint=driver?say("brake",mc.options.keyJump.getTranslatedKeyMessage()):say("observe");
         fit(g,font,hint,x+6,61,w-11,PAPER);
+        g.pose().popPose();
     }
 }

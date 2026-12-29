@@ -28,7 +28,7 @@ public final class LightBlock extends Block implements EntityBlock {
 
     LightBlock() { this(null); }
     LightBlock(Fixture fixture) {
-        super(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().strength(1.25f)
+        super(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().forceSolidOn().strength(1.25f)
                 .lightLevel(s -> s.getValue(LIT) ? (fixture == null ? 3 : fixture.light) : 0));
         this.fixture = fixture;
         registerDefaultState(defaultBlockState().setValue(FACE, Direction.NORTH).setValue(LIT, false));

@@ -48,17 +48,13 @@ final class TelemetryHud {
         var font=mc.font;
         int width=Math.max(font.width(card.first()),Math.max(font.width(card.second()),
                 Math.max(font.width(card.name())+13,font.width(card.access())+13)));
-        int w=Math.min(g.guiWidth()-12,Math.clamp(width+22,142,224));
         boolean detail=!card.second().getString().isEmpty();
         int h=detail?54:43;
-        var dock=LabClientConfig.DOCK.get();
-        int x=switch(dock){
-            case LEFT->6;
-            case RIGHT->g.guiWidth()-6-w;
-            case TOP->(g.guiWidth()-w)/2;
-        };
         boolean meter=mc.player.isHolding(RadiationContent.GEIGER.get())||mc.player.isHolding(RadiationContent.DOSIMETER.get());
-        int y=dock==LabClientConfig.Dock.TOP?(meter && x<196?39:7):Math.max(40,g.guiHeight()/2-h-20);
+        var box=HudLayout.card(g.guiWidth(),g.guiHeight(),LabClientConfig.DOCK.get(),width,h,
+                meter,mc.player.getVehicle() instanceof Rover,ToastSpace.width());
+        if(box.width()<92)return;
+        int x=box.x(),y=box.y(),w=box.width();
         int accent=switch(card.right()){case HIDDEN->ALERT;case READ->GOLD;case WRITE->CYAN;};
         g.fill(x+2,y+2,x+w+2,y+h+2,0x55000000);
         g.fill(x,y,x+w,y+h,0xde071622);

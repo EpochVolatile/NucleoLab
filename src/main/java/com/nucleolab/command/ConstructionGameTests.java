@@ -99,7 +99,13 @@ public final class ConstructionGameTests {
         }
         var core=(PoolReactorControllerBlockEntity)level.getBlockEntity(panel);
         h.assertTrue(core.inspect().valid(),"Invalid pool fixture");
-        for(int i=0;i<8;i++)level.setBlockAndUpdate(panel.offset(i-4,1,-4),RadiationContent.GAMMA.get().defaultBlockState());
+        for(int i=0;i<100;i++)
+            level.setBlockAndUpdate(panel.offset(i%10-5,5,i/10-6),RadiationContent.GAMMA.get().defaultBlockState());
+        var station=panel.west(7);
+        level.setBlockAndUpdate(station,com.nucleolab.climate.ClimateContent.Kind.OBSERVER.get().defaultBlockState());
+        level.setBlockAndUpdate(station.above(),com.nucleolab.oncology.Clinic.FAN.get().defaultBlockState()
+                .setValue(com.nucleolab.oncology.Station.FACE,Direction.UP));
+        var exhaust=level.getCapability(Capabilities.EnergyStorage.BLOCK,station.above(),Direction.EAST);
 
         var hub=panel.east(7);
         level.setBlockAndUpdate(hub,Grid.HUB.get().defaultBlockState());
@@ -149,6 +155,7 @@ public final class ConstructionGameTests {
             h.runAfterDelay(t+1,()->{
                 long start=System.nanoTime();
                 energy.receiveEnergy(320,false);
+                exhaust.receiveEnergy(10,false);
                 for(int i=0;i<students.length;i++){
                     var p=students[i];
                     var dose=RadiationField.at(level,RadiationField.center(p.blockPosition()));
@@ -162,6 +169,8 @@ public final class ConstructionGameTests {
         }
         h.runAfterDelay(nanos.length+2,()->{
             h.assertTrue(finished[0] && drawer.stored()>0 && core.insertion()==1.0,"Incomplete concurrent load");
+            h.assertTrue(level.getBlockEntity(station.above()) instanceof com.nucleolab.oncology.Station.Unit fan
+                    && fan.powered(),"No concurrent ventilation");
             try{
                 var commands=level.getServer().getCommands().getDispatcher();
                 h.assertTrue(commands.execute("nucleolab perf",source)>0 && !rows.isEmpty()
@@ -172,6 +181,61 @@ public final class ConstructionGameTests {
             System.out.printf(Locale.ROOT,"SMP26 GameTest 16 players 100 callbacks mean=%.1f p95=%.1f max=%.1f us grid=%d FE%n",
                     Arrays.stream(nanos).average().orElseThrow()/1000,nanos[94]/1000.0,nanos[99]/1000.0,drawer.stored());
             h.succeed();
+        });
+    }
+
+    @GameTest(template="campus",timeoutTicks=270,batch="campus_phases")
+    public static void campusPlansYieldBetweenDrawingsAndBeforeInstallation(GameTestHelper h)throws CommandSyntaxException{
+        var l=h.getLevel();
+        var builder=new FakePlayer(l,new GameProfile(UUID.randomUUID(),"Architect"));
+        var s=builder.createCommandSourceStack().withPermission(2).withSuppressedOutput();
+        var left=drawing(h,1);
+        var right=drawing(h,24);
+        var first=left.keySet().iterator().next();
+        var last=h.absolutePos(new BlockPos(39,8,17));
+        List<Long> frames=new ArrayList<>();
+        Runnable section=()->frames.add(l.getGameTime());
+        long[] assembled={-1};
+        long[] finished={-1};
+        var schedule=List.of(section,section,section,section);
+        h.assertTrue(PlannedPlacement.collect(s,builder,false,()->PlannedPlacement.campus(schedule,()->{
+            assembled[0]=l.getGameTime();
+            if (!PlannedPlacement.place(s,l,left)||!PlannedPlacement.place(s,l,right))return 0;
+            return PlannedPlacement.finish(()->{finished[0]=l.getGameTime();return 1;});
+        })?1:0)==1,"Could not schedule campus");
+        h.succeedWhen(()->{
+            h.assertTrue(finished[0]>=0,"Awaiting commissioning");
+            h.assertTrue(l.getBlockState(first)==left.get(first)&&l.getBlockState(last)==right.get(last),"Parts lost in stages");
+        });
+        h.onEachTick(()->{
+            if(assembled[0]<0)return;
+            h.assertTrue(frames.size()==4 && new HashSet<>(frames).size()==4 && frames.getLast()<assembled[0],
+                    "Campus combined multiple drawings and the final assembly in one server tick");
+        });
+    }
+
+    @GameTest(template="campus",timeoutTicks=270,batch="campus_clearance")
+    public static void campusInspectsAllJoinedSheetsBeforeWriting(GameTestHelper h)throws CommandSyntaxException{
+        var l=h.getLevel();
+        var builder=new FakePlayer(l,new GameProfile(UUID.randomUUID(),"Draftsman"));
+        var s=builder.createCommandSourceStack().withPermission(2).withSuppressedOutput();
+        var left=drawing(h,1);
+        var right=drawing(h,24);
+        var first=left.keySet().iterator().next();
+        var last=h.absolutePos(new BlockPos(39,8,17));
+        var marker=new boolean[2];
+        h.assertTrue(PlannedPlacement.collect(s,builder,false,()->PlannedPlacement.campus(List.of(),()->{
+            if (!PlannedPlacement.place(s,l,left)||!PlannedPlacement.place(s,l,right))return 0;
+            // A later section encounters storage after the sheets have been handed in.
+            l.setBlockAndUpdate(last,Blocks.BARREL.defaultBlockState());
+            marker[0]=true;
+            return PlannedPlacement.finish(()->{marker[1]=true;return 1;});
+        })?1:0)==1,"Could not schedule second campus");
+        h.onEachTick(()->h.assertTrue(l.isEmptyBlock(first),"A rejected campus started writing the first drawing"));
+        h.succeedWhen(()->{
+            h.assertTrue(marker[0] && !PlannedPlacement.reserved(l,first),"Survey still pending");
+            h.assertTrue(l.getBlockState(last).is(Blocks.BARREL) && l.isEmptyBlock(first) && !marker[1],
+                    "Campus had already written the first drawing when the final sheet was rejected");
         });
     }
 

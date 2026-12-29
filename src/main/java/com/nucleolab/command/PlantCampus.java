@@ -1,5 +1,6 @@
 package com.nucleolab.command;
 
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.command.VesselGallery.Exhibit;
 import com.nucleolab.ic.NeutronDetectorBenchBlockEntity;
 import com.nucleolab.plant.PlantReactorControllerBlockEntity;
@@ -44,17 +45,24 @@ final class PlantCampus {
                 .mapToInt(BlockPos::getY).max().orElseThrow();
     }
 
-    PlantCampus(ServerPlayer player,boolean gif,List<ScaleSites.Hall> wings) {
+    PlantCampus(ServerPlayer player,boolean gif,List<ScaleSites.Hall> wings) throws CommandSyntaxException {
         this.player=player;
         this.gif=gif;
         base=PlannedPlacement.origin(player);
         forward=PlannedPlacement.forward(player);
         if(!gif) {
-            reserve(Exhibit.PWR,14,15,forward);
+            PlannedPlacement.section(()->{reserve(Exhibit.PWR,14,15,forward);return 1;});
             return;
         }
         int far=farRow(wings);
-        for(var p:GIF)reserve(p.type,p.x,p.rear?far:-6,p.rear?forward:forward.getOpposite());
+        for(var p:GIF)PlannedPlacement.section(()->{
+            reserve(p.type,p.x,p.rear?far:-6,p.rear?forward:forward.getOpposite());
+            return 1;
+        });
+        PlannedPlacement.section(()->{paths(far);return 1;});
+    }
+
+    private void paths(int far){
         for(int x=-79;x<=79;x++)for(int a:new int[]{-6,-5,far,far-1})
             blocks.put(at(x,a),(x%8==0?Blocks.SEA_LANTERN:Blocks.POLISHED_ANDESITE).defaultBlockState());
         for(int z=44;z<far-1;z++)for(int x=-1;x<=1;x++)
@@ -86,7 +94,9 @@ final class PlantCampus {
 
     BlockPos obstruction() {
         if(blocked!=null)return blocked;
-        for(var p:blocks.keySet()) {
+        // The queued path checks every cell in joinSheets, including borders,
+        // ownership and clearance, after all plots are known and before any write.
+        if(!PlannedPlacement.stagingCampus())for(var p:blocks.keySet()) {
             var level=player.serverLevel();
             if(!level.isInWorldBounds(p)||!level.getWorldBorder().isWithinBounds(p)||!level.isLoaded(p)
                     ||!level.isEmptyBlock(p)||!level.mayInteract(player,p))return p;

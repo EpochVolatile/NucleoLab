@@ -17,6 +17,12 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 26.0.1 · Handing over the lab
+
+Flowing water leaves the top of a tall instrument intact. Fans remember the time they have already paid for. A read-only badge fits small displays, and the rover, radiation and inspection displays make room for notifications.
+
+[Play guide and upgrade notes](RELEASE-26.0.1.md)
+
 ## 26.0.0 · The shared lab
 
 **Let a visitor shadow your shift.** Sneak-use a facility card on the pool reactor. Visitors can watch temperature and power, even as the server blocks changes to the controls. Invite a friend to the team and hand over the next shift. Existing equipment starts in public mode.

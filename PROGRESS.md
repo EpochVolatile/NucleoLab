@@ -1,5 +1,16 @@
 # NucleoLab / 核理视界 — Progress
 
+**26.0.1 · MIT · [WP-233](#wp-233)** · 286 JUnit tests · 404 GameTests · 6,490 bilingual keys · 59 machine processes · 176 optional recipes
+
+<a id="wp-233"></a>
+## WP-233 · 26.0.1 · 实验室交接班 / Handing over the lab
+
+- GIF 和仪控园区分开绘制堆区及侧厅，按预算合图并核查全部投建位置，再落下第一个方块。保留同步施工，原地检查后来出现的障碍。
+- 修正实验台上半部受水冲刷、排风电费重扣、异常时间戳仍可送样、死亡后仍能提交控制和模拟堆锁区遗漏。保留既有存档格式，补读旧锁区与可选风机时间。
+- 增加专服字节码检查、跨区块与断电恢复、权限及自动化矩阵、极值输入、时钟跳变、液体与活塞、窄屏和通知相交的回归测试。客户端重载、进出世界和多人负载另由实机复测。
+- Verify compiled server boundaries, machine access, clock discontinuities, automation, fluids and panel layout. Retain the existing save, recipe and progression identifiers.
+- [玩法与升级 / Release notes](docs/RELEASE-26.0.1.md) · [物理模型 / Model notes](docs/PHYSICS.md)
+
 **26.0.0 · MIT · [WP-232](#wp-232)** · 281 JUnit tests · 388 GameTests · 6,490 bilingual keys · 59 machine processes · 176 optional recipes
 
 <a id="wp-232"></a>

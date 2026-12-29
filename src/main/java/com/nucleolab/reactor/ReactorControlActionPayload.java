@@ -21,9 +21,9 @@ public record ReactorControlActionPayload(BlockPos pos, int menuId, Action actio
     @Override public Type<ReactorControlActionPayload> type() { return TYPE; }
 
     public boolean apply(ServerPlayer player) {
-        if (!(player.containerMenu instanceof PoolReactorMenu menu) || menu.containerId != menuId
-                || !menu.pos().equals(pos) || player.isSpectator() || !menu.stillValid(player)
-                || !player.serverLevel().isLoaded(pos) || player.serverLevel().getBlockEntity(pos) != menu.reactor()
+        if (!player.isAlive() || !(player.containerMenu instanceof PoolReactorMenu menu) || menu.containerId != menuId
+                || !menu.pos().equals(pos) || player.isSpectator() || !player.serverLevel().isLoaded(pos)
+                || !menu.stillValid(player) || player.serverLevel().getBlockEntity(pos) != menu.reactor()
                 || !Access.write(player,pos) || !player.mayBuild() || !player.serverLevel().mayInteract(player, pos)) return false;
         var reactor = menu.reactor();
         int step = (int) Math.round(reactor.insertion() * 20);

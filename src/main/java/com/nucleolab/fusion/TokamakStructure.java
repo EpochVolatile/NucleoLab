@@ -49,6 +49,22 @@ public final class TokamakStructure {
         return List.copyOf(parts);
     }
 
+    /** Use the inspection map, including the empty plasma channel. The independent
+     * power buffer and the four open roof corners are outside the interlock. */
+    public static boolean protectedCells(ServerLevel world, BlockPos panel, Direction front,
+                                         java.util.function.Consumer<BlockPos> mark) {
+        for (int y=0; y<MAP.length; y++) for (int z=0; z<5; z++) for (int x=0; x<5; x++) {
+            char symbol=MAP[y][z].charAt(x);
+            if (symbol==' ' || symbol=='+') continue;
+            var pos=at(panel,front,x,y,z);
+            if (!world.isLoaded(pos)) return false;
+            var state=world.getBlockState(pos);
+            if (state.isAir() || (symbol=='I' ? cold(state.getBlock()) : state.is(material(symbol))))
+                mark.accept(pos);
+        }
+        return true;
+    }
+
     private static boolean cold(Block b) {
         return b == Blocks.ICE || b == Blocks.PACKED_ICE || b == Blocks.BLUE_ICE;
     }

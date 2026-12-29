@@ -78,21 +78,13 @@ final class ProcessScreen extends Screen {
         }
         var g=event.getGuiGraphics();
         var font=Minecraft.getInstance().font;
-        int top=screen.getGuiTop(),left=screen.getGuiLeft();
-        int span=Math.min(screen.getXSize()-20,font.width(label)+19);
-        int x=left+(screen.getXSize()-span)/2,y=top-16;
-        if(y<1){
-            // Keep the lookup tab and all inventory slots clickable at small GUI sizes.
-            if(left>=64){
-                span=left-5;x=2;y=top+3;
-            }else{
-                span=Math.min(screen.width-104,span);x=(screen.width-span)/2;y=0;
-                if(top<13)return;
-            }
-        }
+        var box=HudLayout.notice(screen.width,screen.getGuiLeft(),screen.getGuiTop(),screen.getXSize(),font.width(label));
+        int x=box.x(),y=box.y(),span=box.width();
         int accent=waiting?CYAN:GOLD;
-        g.fill(x,y,x+span,y+14,0xf0091926);
-        g.fill(x,y,x+2,y+14,accent);
+        boolean stack=x+span<=screen.getGuiLeft() && font.width(label)+17>span;
+        int height=stack?19+font.split(label,span-9).size()*11:14;
+        g.fill(x,y,x+span,y+height,0xf0091926);
+        g.fill(x,y,x+2,y+height,accent);
         if(guest){
             g.fill(x+5,y+6,x+11,y+11,accent);
             g.fill(x+6,y+3,x+10,y+6,accent);
@@ -101,7 +93,8 @@ final class ProcessScreen extends Screen {
             g.fill(x+5,y+4,x+7,y+10,accent);
             g.fill(x+9,y+4,x+11,y+10,accent);
         }
-        fit(g,font,label,x+14,y+3,span-17,accent);
+        if(stack)paragraph(g,font,label,x+5,y+15,span-9,height-17,accent);
+        else fit(g,font,label,x+14,y+3,span-17,accent);
     }
     static void hotkey(ClientTickEvent.Post event){
         var mc=Minecraft.getInstance();

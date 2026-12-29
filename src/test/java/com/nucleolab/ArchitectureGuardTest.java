@@ -32,6 +32,25 @@ class ArchitectureGuardTest {
     }
 
     @Test
+    void compiledServerTypesDoNotLinkToClientCode() throws IOException {
+        // Class names and descriptors use ASCII within modified UTF-8. Inspect the
+        // complete files so signatures, synthetic lambdas and inner classes count too.
+        Path classes = Path.of(System.getProperty("nucleolab.classes"));
+        var client = classes.resolve("com/nucleolab/client");
+        var pattern = Pattern.compile("(net/minecraft/client/|com/mojang/blaze3d/|com/nucleolab/client/)[a-zA-Z0-9_/$]+");
+        var artifacts = files(classes, ".class");
+        assertTrue(artifacts.contains(classes.resolve("com/nucleolab/NucleoLab.class")));
+        int checked = 0;
+        for (Path file : artifacts) {
+            if (file.startsWith(client)) continue;
+            var links = pattern.matcher(Files.readString(file, java.nio.charset.StandardCharsets.ISO_8859_1));
+            if (links.find()) fail(file.getFileName() + " links to " + links.group());
+            ++checked;
+        }
+        System.out.println("Server isolation: " + checked + " common classes, no client references");
+    }
+
+    @Test
     void clientTypesStayOffTheDedicatedServer() throws IOException {
         for (var source : files(SOURCES, ".java")) {
             if (source.startsWith(SOURCES.resolve("client"))) continue;

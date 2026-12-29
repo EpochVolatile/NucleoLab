@@ -25,7 +25,9 @@ public abstract class InstrumentBlock extends Block {
     private static final Map<Profile, VoxelShape> SHAPES = new ConcurrentHashMap<>();
     private volatile VoxelShape fixed;
 
-    protected InstrumentBlock(Properties settings) { super(settings); }
+    // Non-cubic instruments still exclude flowing fluid. This legacy material
+    // flag does not fill the collision, selection or light-occlusion shape.
+    protected InstrumentBlock(Properties settings) { super(settings.forceSolidOn()); }
 
     @Override public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tips,
                                           TooltipFlag flag) {

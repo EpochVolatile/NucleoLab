@@ -78,6 +78,7 @@ test {
     // NeoForge loads the complete block-state registry before JUnit discovery.
     maxHeapSize = '4096m'
     systemProperty 'nucleolab.projectRoot', projectDir.absolutePath
+    systemProperty 'nucleolab.classes', tasks.named('compileJava').get().destinationDirectory.get().asFile.absolutePath
     inputs.dir('src/main/java')
     inputs.dir('src/main/resources')
     inputs.files(fileTree('src/generated/resources') { exclude '.cache/**' })

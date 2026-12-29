@@ -50,6 +50,8 @@ public final class ClientEvents {
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             NeoForge.EVENT_BUS.addListener(RadiationHud::tick);
+            NeoForge.EVENT_BUS.addListener(ToastSpace::added);
+            NeoForge.EVENT_BUS.addListener(ToastSpace::tick);
             NeoForge.EVENT_BUS.addListener(TelemetryHud::tick);
             NeoForge.EVENT_BUS.addListener(ProcessScreen::bind);
             NeoForge.EVENT_BUS.addListener(ProcessScreen::notice);

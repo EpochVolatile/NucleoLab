@@ -40,6 +40,8 @@ public record ClinicalBatch(UUID id,String isotope,long epoch,double mbq,double 
         return new ClinicalBatch(UUID.randomUUID(),isotope,tick,1000*gbq,target.halfLifeMin,TARGET);
     }
     public double activity(long tick) {
+        // A nonsensical future or wrapped timestamp must not rejuvenate a vial.
+        if(tick<epoch || (epoch<0 && tick>Long.MAX_VALUE+epoch))return 0;
         return com.nucleolab.physics.oncology.Theranostics.Isotope.vial(mbq,halfMinutes,tick-epoch);
     }
     public ItemStack capsule() {

@@ -240,12 +240,12 @@ public final class ScaleSites {
         }
         return assemble(source,name);
     }
-    private static int assemble(CommandSourceStack source,String name) throws CommandSyntaxException {
+    private static int assemble(CommandSourceStack incoming,String name) throws CommandSyntaxException {
         var site=SITES.get(name);
-        var player=source.getPlayerOrException();
+        var player=incoming.getPlayerOrException();
         // Like the teaching builders, always use the operator's actual level.
         // Also keep the preflight and the concourse in that level for /execute in.
-        source=source.withLevel(player.serverLevel());
+        var source=incoming.withLevel(player.serverLevel());
         var base=PlannedPlacement.origin(player);
         var forward=PlannedPlacement.forward(player);
         var wings=halls(name);
@@ -257,11 +257,11 @@ public final class ScaleSites {
         }
         boolean gif=name.equals("gif_park");
         var plants=gif||name.equals("ic_campus")?new PlantCampus(player,gif,wings):null;
-        if(plants!=null) {
-            var blockedAt=plants.obstruction();
-            if(blockedAt!=null)return blocked(source,blockedAt);
-        }
-        if (site.court!=null) {
+        if(site.court!=null && PlannedPlacement.section(()->{
+            if(plants!=null) {
+                var blockedAt=plants.obstruction();
+                if(blockedAt!=null)return blocked(source,blockedAt);
+            }
             var walk=concourse(base,forward,wings);
             for (var pos:walk.keySet()) {
                 var hit=obstruction(player,pos,pos.above(2));
@@ -269,13 +269,11 @@ public final class ScaleSites {
             }
             int result=plants==null?site.court.build(source)
                     :gif?GifParkBuilder.full(source,plants):IcCampusBuilder.full(source,plants);
-            if(result==0 || !PlannedPlacement.place(source,source.getLevel(),walk)) return 0;
-        }
-        for(var hall:wings) {
-            if (hall.plan()!=HumanScaleLayout.prior(hall.kind())) {
-                if(!ResearchCampus.placeWing(source,hall))return 0;
-                continue;
-            }
+            return result!=0 && PlannedPlacement.place(source,source.getLevel(),walk)?1:0;
+        })==0)return 0;
+        for(var hall:wings)if(PlannedPlacement.section(()->{
+            if (hall.plan()!=HumanScaleLayout.prior(hall.kind()))
+                return ResearchCampus.placeWing(source,hall)?1:0;
             var entry = at(base,forward,hall.x,0);
             if (MonumentalDemoBuilder.atScale(source,entry,hall.kind)==0) return 0;
             for (var part:hall.plan.hardware().entrySet()) {
@@ -285,8 +283,12 @@ public final class ScaleSites {
                 source.sendSuccess(() -> Component.translatable("nucleolab.scale.console",part.getValue().getName(),
                         console.getX(),console.getY(),console.getZ()),false);
             }
-        }
-        if(plants!=null)PlannedPlacement.finish(()->{plants.linkHall(wings);return 1;});
+            return 1;
+        })==0)return 0;
+        if(plants!=null)return PlannedPlacement.section(()->{
+            PlannedPlacement.finish(()->{plants.linkHall(wings);return 1;});
+            return size(source,name);
+        });
         if (name.equals("ligo_kilonova")) {
             var corner = at(base,forward,-30,10);
             source.sendSuccess(() -> Component.translatable("nucleolab.scale.arm",forward.getName(),

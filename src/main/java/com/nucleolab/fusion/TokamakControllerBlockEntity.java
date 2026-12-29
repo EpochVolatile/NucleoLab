@@ -58,14 +58,20 @@ public final class TokamakControllerBlockEntity extends LabMachine implements Ra
     public Direction front() { return getBlockState().getValue(TokamakControllerBlock.FACING); }
     public BlockPos center() { return worldPosition.relative(front().getOpposite(), 2); }
 
-    private boolean waiting;
+    private boolean waiting, checkedCoverage;
     public boolean standby() {return waiting;}
 
     public TokamakConfig inspect() {
         if (level instanceof ServerLevel world) {
             waiting=com.nucleolab.server.LoadedArea.missing(world,TokamakStructure.at(worldPosition,front(),0,0,0),
                     TokamakStructure.at(worldPosition,front(),4,0,4))!=null;
-            if(!waiting)config = TokamakStructure.inspect(world, worldPosition, front());
+            if(!waiting) {
+                config = TokamakStructure.inspect(world, worldPosition, front());
+                if(!checkedCoverage && config.sealed()) {
+                    Access.restoreRing(world,this);
+                    checkedCoverage=true;
+                }
+            }
         }
         return config;
     }

@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
 @EventBusSubscriber(modid = NucleoLab.MODID)
 public final class StationTop extends Block {
     public StationTop() {
-        super(Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().dynamicShape().pushReaction(PushReaction.BLOCK));
+        super(Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().forceSolidOn().dynamicShape().pushReaction(PushReaction.BLOCK));
     }
 
     public static boolean needed(BlockState state) {

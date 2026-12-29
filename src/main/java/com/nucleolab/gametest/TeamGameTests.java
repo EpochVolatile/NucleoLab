@@ -251,4 +251,54 @@ public final class TeamGameTests {
         } finally {car.discard();}
         h.succeed();
     }
+
+    @GameTest(template="lab")
+    public static void lockedClassroomRingProtectsItsVacuumAndWindings(GameTestHelper h) {
+        var l=h.getLevel();
+        var p=h.absolutePos(new BlockPos(6,4,4));
+        var front=Direction.NORTH;
+        for(int y=0;y<3;y++) for(var part:com.nucleolab.fusion.TokamakStructure.layer(y)) {
+            var at=com.nucleolab.fusion.TokamakStructure.at(p,front,part.x(),part.y(),part.z());
+            l.setBlockAndUpdate(at,part.block().defaultBlockState());
+        }
+        var panel=(com.nucleolab.fusion.TokamakControllerBlockEntity)l.getBlockEntity(p);
+        front=panel.front();
+        try(var owner=new LabTestPlayer(l);var guest=new LabTestPlayer(l)){
+            point(owner,p);point(guest,p);
+            Access.placed(panel,owner);
+            cycle(h,owner,p);
+            var coil=com.nucleolab.fusion.TokamakStructure.at(p,front,2,1,2);
+            var space=com.nucleolab.fusion.TokamakStructure.at(p,front,2,1,1);
+            h.assertTrue(denied(guest,coil) && !denied(owner,coil),"Locked tokamak still allows visitors to break its central coil");
+            h.assertTrue(!install(guest,space,Blocks.DIRT),"Visitor filled the protected plasma channel");
+            h.assertTrue(!denied(guest,p.below()),"Independent power buffer was claimed");
+            cycle(h,owner,p);cycle(h,owner,p);
+            h.assertTrue(!denied(guest,coil),"Public coil still locked");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab")
+    public static void reactorMenuCannotCommandAfterDeathOrRemoval(GameTestHelper h) {
+        var l=h.getLevel();
+        var panel=PoolFixture.standard(h);
+        var p=panel.getBlockPos();
+        try(var user=new LabTestPlayer(l)){
+            point(user,p);
+            user.containerMenu=new PoolReactorMenu(1,user.getInventory(),p);
+            var command=new ReactorControlActionPayload(p,1,ReactorControlActionPayload.Action.SCRAM);
+            for(int bad:new int[]{Integer.MIN_VALUE,-1,0,2,Integer.MAX_VALUE})
+                h.assertTrue(!new ReactorControlActionPayload(p,bad,command.action()).apply(user),"Wrong menu "+bad);
+            user.setPos(p.east(16).getCenter());
+            h.assertTrue(!command.apply(user),"Out of reach command");
+            point(user,p);
+            user.setHealth(0);
+            h.assertTrue(!command.apply(user) && !panel.state().scramActive(),"Dead operator could still change a reactor");
+            user.setHealth(20);
+            h.assertTrue(command.apply(user),"Live operator refused");
+            l.removeBlock(p,false);
+            h.assertTrue(!command.apply(user),"Stale panel commanded a removed reactor");
+        }
+        h.succeed();
+    }
 }

@@ -19,7 +19,7 @@ public final class Wire extends Block {
             BlockStateProperties.NORTH, BlockStateProperties.SOUTH, BlockStateProperties.WEST, BlockStateProperties.EAST};
 
     Wire() {
-        super(Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().strength(.65f));
+        super(Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().forceSolidOn().strength(.65f));
         var initial = defaultBlockState();
         for (var property : ARMS) initial = initial.setValue(property, false);
         registerDefaultState(initial);

@@ -152,6 +152,12 @@ public final class PlannedPlacement {
     private static boolean add(CommandSourceStack source,ServerLevel level,Map<BlockPos,BlockState> plan,boolean dry) {
         var batch=DRAWING.get();
         if(batch!=null && batch.level!=level)return false;
+        if(batch!=null && batch.campus && !dry) {
+            // A submitted sheet is complete. The queue reads it in order and checks every
+            // position (including overlaps), with the same preconditions as synchronous builds.
+            batch.sheets.addLast(new Sheet(plan,plan.entrySet().iterator()));
+            return true;
+        }
         for (var pos:plan.keySet()) {
             if(!available(level,pos)||reserved(level,pos)
                     || source.getEntity() instanceof ServerPlayer sp && !level.mayInteract(sp,pos)) {
@@ -225,9 +231,24 @@ public final class PlannedPlacement {
         // operator settings collect the exact block count before choosing a path.
         if(plan==null || plan.instant || Operations.threshold.getAsInt()>Operations.DEFAULT_THRESHOLD)return false;
         plan.paper.addAll(drawings);
-        plan.assemble=assemble;
+        plan.campus=true;
+        plan.sections.add(assemble);
         return true;
     }
+
+    /** Delimit natural units such as a vessel or a whole annex. The instant command
+     * executes the very same callbacks, in the same order, before returning. */
+    static int section(Action action) throws CommandSyntaxException {
+        var plan=DRAWING.get();
+        if(plan==null || !plan.campus)return action.run();
+        plan.sections.addLast(action);
+        return 1;
+    }
+    static boolean stagingCampus(){
+        var plan=DRAWING.get();
+        return plan!=null && plan.campus;
+    }
+    private record Sheet(Map<BlockPos,BlockState> drawing, Iterator<Map.Entry<BlockPos,BlockState>> rows) {}
 
     private static final class Plan implements WorkQueue.Job {
         final ServerLevel level;
@@ -237,7 +258,9 @@ public final class PlannedPlacement {
         final boolean instant;
         final BlockPos origin;
         final net.minecraft.core.Direction forward;
-        Action assemble;
+        boolean campus;
+        final Deque<Action> sections=new ArrayDeque<>();
+        final Deque<Sheet> sheets=new ArrayDeque<>();
         Map<BlockPos,BlockState> states=new LinkedHashMap<>();
         final Map<BlockPos,BlockState> replaced=new HashMap<>();
         final List<Volume> volumes=new ArrayList<>();
@@ -271,29 +294,54 @@ public final class PlannedPlacement {
             return available(level,p) && level.mayInteract(player,p)
                     && level.getBlockState(p).isAir() && !reserved(level,p);
         }
-        boolean preparing(){return drafting || assemble!=null;}
+        boolean preparing(){return drafting || campus;}
         private boolean assemble(){
             var previous=DRAWING.get();
             DRAWING.set(this);
-            try{return assemble.run()>0 && !states.isEmpty();}
+            try{return sections.removeFirst().run()>0;}
             catch(CommandSyntaxException ex){source.sendFailure(Component.literal(ex.getMessage()));return false;}
             finally{
-                assemble=null;
                 if(previous==null)DRAWING.remove();else DRAWING.set(previous);
             }
+        }
+        /** Merge the campus incrementally. Newly seen coordinates enter the reservation
+         * map immediately. Nothing can be written until every sheet and volume is clear. */
+        private boolean joinSheets(long deadline) {
+            int count=0;
+            while(!sheets.isEmpty()) {
+                var sheet=sheets.getFirst();
+                while(sheet.rows.hasNext()) {
+                    if((count&127)==0 && (count>=2048 || System.nanoTime()>=deadline))return false;
+                    count++;
+                    var entry=sheet.rows.next();
+                    var pos=entry.getKey().immutable();
+                    if(!clear(pos))return reject(pos);
+                    var state=EquipmentBlock.oriented(sheet.drawing,pos,entry.getValue());
+                    var previous=states.putIfAbsent(pos,state);
+                    if(previous!=null && !previous.equals(state))return reject(pos);
+                    chunks.putIfAbsent(ChunkPos.asLong(pos),pos);
+                }
+                sheets.removeFirst();
+            }
+            if(states.isEmpty()){done=true;notify("cancel",id,written);return false;}
+            campus=false;
+            source.sendSuccess(()->text("queued",id,states.size()),false);
+            return true;
         }
         boolean ready(long deadline){
             while(!paper.isEmpty()){
                 if(System.nanoTime()>=deadline)return false;
                 paper.removeFirst().run();
+                if(campus)return false;
             }
-            if(assemble!=null){
+            if(!sections.isEmpty()){
                 if(System.nanoTime()>=deadline)return false;
                 if(!assemble()){
-                    done=true;notify("cancel",id,written);return false;
+                    done=true;notify("cancel",id,written);
                 }
-                source.sendSuccess(()->text("queued",id,states.size()),false);
+                return false;
             }
+            if(campus && !joinSheets(deadline))return false;
             if(drafting){
                 if(survey==null)survey=states.keySet().iterator();
                 int n=0;

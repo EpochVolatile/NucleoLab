@@ -33,11 +33,13 @@ final class RadiationHud {
         var meter = player.getMainHandItem().is(DOSIMETER.get()) ? player.getMainHandItem() : player.getOffhandItem();
         var bottom = dosimeter ? DosimeterItem.reading(meter) : Component.literal(String.format(Locale.ROOT,
                 "α %.2f  β %.2f  γ %.2f  n %.2f", rate.alpha(), rate.beta(), rate.gamma(), rate.neutron()));
-        int width = Math.max(mc.font.width(top), mc.font.width(bottom)) + 14;
+        int width = Math.min(Math.min(202, HudLayout.available(g.guiWidth(), ToastSpace.width())),
+                Math.max(mc.font.width(top), mc.font.width(bottom)) + 14);
+        if (width < 40) return;
         g.fill(6, 6, 6 + width, 34, 0xcd0b1725);
         g.fill(6, 6, 8, 34, 0xff000000 | color);
-        g.drawString(mc.font, top, 13, 10, color, false);
-        g.drawString(mc.font, bottom, 13, 22, 0xd9e6ee, false);
+        LabUi.fit(g, mc.font, top, 13, 10, width - 14, color);
+        LabUi.fit(g, mc.font, bottom, 13, 22, width - 14, 0xd9e6ee);
     }
 
     private static int cooldown;

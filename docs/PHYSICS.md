@@ -1,5 +1,17 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 26.0.1 · 实验室交接班 / Handing over the lab
+
+GIF 与仪控园区逐刻排程。大型图纸的绘制动作分开运行，每次合图最多处理 2,048 个位置，每 128 个位置检查一次剩余时间。此处是模拟调度预算，独立于实际方块写入上限。
+
+一台排氡风机一次预付 10 FE，覆盖以当前 `gameTime` 为起点的 20 个游戏刻，截止刻不计入。`fanUntil` 保存绝对截止刻。重启不会重复扣费，区块休眠期间也不会积攒排气次数。旧记录没有截止刻时沿用原有启动行为。FE 是游戏资源，不能直接换算为实际风机的功率或换气量。
+
+药瓶按游戏刻差计算衰变。未来时间戳、差值溢出和非有限活度都不给出可用批次。睡觉与时间指令调整昼夜相位 `dayTime`，不会凭空增加模拟刻。核能区块锚的离线宽限按现实时间计算。
+
+GIF and I&C campus drawings run on separate ticks. Each merge pass visits up to 2,048 positions and checks the time budget every 128 positions. Placement has its own limit.
+
+A fan prepays 10 FE for the half-open interval of 20 game ticks beginning at purchase. A saved expiry survives restarts. No ventilation is banked during chunk sleep. Old records start without a prepaid interval. These are gameplay units. Vial aging uses elapsed game ticks and rejects impossible intervals and non-finite activity. Bed skips and time commands change the solar clock. The anchor's offline grace period uses wall time.
+
 ### 26.0.0 · 时间与能量的账本 / Time and energy accounting
 
 FE、工序时间和区块锚功率是游戏平衡参数。批次总耗能 E 在 T 刻内分摊，第 k 刻扣除 ⌊(k+1)E/T⌋ − ⌊kE/T⌋，从 k=0 开始，合计恰为 E。地浸和制氢的水以 mB 结算。供电记录与清洁能源归因分开，外部输入 FE 本身不能证明零碳来源。邻接区块缺失时保留已完成结果，恢复显示不会重复曝光或重算批次。

@@ -185,7 +185,7 @@ public final class Access {
     }
     public static boolean write(ServerPlayer p,BlockPos pos) {
         var l=p.serverLevel();
-        if(!allow(p,right(p,pos)))return false;
+        if(!p.isAlive() || p.isSpectator() || !allow(p,right(p,pos)))return false;
         for(int i=0;i<3 && pos!=null;i++){
             if(!l.isLoaded(pos)){p.displayClientMessage(text("standby"),true);return false;}
             if(!l.mayInteract(p,pos))return false;
@@ -247,9 +247,16 @@ public final class Access {
         if(!mayKey(p,holder(be)))return false;
         placed(be,p);
         var policy=old==null?AccessPolicy.TEAM_VISITOR_READONLY:old.policy().next();
+        var coverage=policy==AccessPolicy.PUBLIC?new Coverage(new long[0],true):survey(l,be);
+        // A partial survey cannot replace a saved lock. In particular a loaded
+        // spur may run through an unloaded chunk and return on the other side.
+        if(!coverage.complete() || policy!=AccessPolicy.PUBLIC && old!=null
+                && Arrays.stream(old.members()).anyMatch(cell->!l.isLoaded(BlockPos.of(cell)))){
+            p.displayClientMessage(text("standby"),true);
+            return false;
+        }
         var next=new ResearchData.Lock(ResearchData.dimension(l),pos.asLong(),holder(be),
-                be.getPersistentData().getString(LABEL),policy,
-                policy==AccessPolicy.PUBLIC?new long[0]:members(l,be));
+                be.getPersistentData().getString(LABEL),policy,coverage.members());
         if(!operator(p) && policy!=AccessPolicy.PUBLIC && be instanceof Inverter){
             // A board placed beside another player's independent rack is not a claim on that rack.
             for(long member:next.members()){
@@ -269,7 +276,23 @@ public final class Access {
         p.displayClientMessage(inspect(p,pos).details(),true);
         return true;
     }
-    static long[] members(ServerLevel l,BlockEntity be){
+    /** Early team locks covered only the classroom panel. Expand such a lock
+     * on the first full inspection. Never seize a conflicting independent lock. */
+    public static void restoreRing(ServerLevel world,com.nucleolab.fusion.TokamakControllerBlockEntity ring) {
+        if(holder(ring)==null || ring.isRemoved())return;
+        var data=ResearchData.get(world);
+        var pos=ring.getBlockPos();
+        var old=data.at(world,pos);
+        if(old==null || old.host()!=pos.asLong() || old.members().length!=0 || !old.owner().equals(holder(ring)))return;
+        var coverage=survey(world,ring);
+        if(coverage.complete())data.update(old,new ResearchData.Lock(old.world(),old.host(),old.owner(),
+                old.label(),old.policy(),coverage.members()));
+    }
+
+    private record Coverage(long[] members,boolean complete) {}
+    static long[] members(ServerLevel l,BlockEntity be){return survey(l,be).members();}
+    private static Coverage survey(ServerLevel l,BlockEntity be){
+        boolean complete=true;
         var set=new LongOpenHashSet();
         var p=be.getBlockPos();
         java.util.function.Consumer<BlockPos> mark=pt->set.add(pt.asLong());
@@ -277,28 +300,35 @@ public final class Access {
         if(be instanceof PlantReactorControllerBlockEntity plant)plant.interlocks(mark);
         if(be instanceof com.nucleolab.fusionlab.FusionConsole fusion && fusion.installation()!=null)
             fusion.installation().parts().forEach(x->mark.accept(x.pos()));
+        if(be instanceof com.nucleolab.fusion.TokamakControllerBlockEntity ring)
+            complete=com.nucleolab.fusion.TokamakStructure.protectedCells(l,p,ring.front(),mark);
         if(be instanceof PoolReactorControllerBlockEntity panel) {
             if(GalleryPool.large(l,p)){
                 for(var part:GalleryPool.parts())mark.accept(GalleryPool.at(p,panel.front(),part.x(),part.y(),part.z()));
                 mark.accept(p.below());
             }else{
-                var n=panel.inspect().size();
+                var pool=panel.inspect();
+                complete=pool.fault()!=PoolStructure.Fault.UNLOADED;
+                var n=pool.size();
                 for(int x=0;x<n;x++)for(int y=0;y<n;y++)for(int z=0;z<n;z++)
                     mark.accept(PoolStructure.at(p,panel.front(),n,x,y,z));
             }
         }
         if(be instanceof Inverter) {
             var slot=p.relative(be.getBlockState().getValue(GridBlock.FACE).getCounterClockWise());
+            complete=l.isLoaded(slot);
             mark.accept(slot);
             var paths=new ArrayDeque<BlockPos>();paths.add(p.above());
             while(!paths.isEmpty()&&set.size()<160){
                 var trunk=paths.removeFirst();
-                if(!l.isLoaded(trunk)||!l.getBlockState(trunk).is(Grid.BUS.get())||!set.add(trunk.asLong()))continue;
+                if(!l.isLoaded(trunk)){complete=false;continue;}
+                if(!l.getBlockState(trunk).is(Grid.BUS.get())||!set.add(trunk.asLong()))continue;
                 if(l.getBlockState(trunk.below()).is(Grid.TAP.get()))mark.accept(trunk.below());
                 for(var dir:net.minecraft.core.Direction.values())paths.add(trunk.relative(dir));
             }
+            if(!paths.isEmpty())complete=false;
         }
         set.remove(p.asLong());
-        return set.toLongArray();
+        return new Coverage(set.toLongArray(),complete);
     }
 }

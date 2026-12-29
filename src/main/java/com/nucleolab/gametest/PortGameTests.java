@@ -322,4 +322,114 @@ public final class PortGameTests {
             });
         }
     }
+
+    @GameTest(template="lab",timeoutTicks=130)
+    public static void runningSeparationTowerResistsPistonsAndWaterAndDropsOneFeed(GameTestHelper h) {
+        var l=h.getLevel();
+        var line=Line.at(h,5,5,TOWER.get());
+        var upper=line.p.above();
+        h.assertTrue(l.getBlockState(upper).is(com.nucleolab.NucleoLab.STATION_TOP.get()),"Two-cell tower required");
+        line.insert(0,MONAZITE.toStack());
+        line.energize(400);
+        for(var at:List.of(line.p,upper)){
+            for(var d:Direction.values())
+                h.assertTrue(!net.minecraft.world.level.block.piston.PistonBaseBlock.isPushable(l.getBlockState(at),
+                        l,at,d,true,d),"Piston can split a running tower "+at+" "+d);
+            h.assertTrue(!l.getBlockState(at).canBeReplaced(Fluids.WATER),"Water can replace "+at);
+        }
+        l.setBlockAndUpdate(upper.above(),Blocks.WATER.defaultBlockState());
+        h.runAfterDelay(10,()->{
+            var be=l.getBlockEntity(line.p);
+            h.assertTrue(be!=null && l.getBlockState(upper).is(com.nucleolab.NucleoLab.STATION_TOP.get())
+                    && be.saveWithoutMetadata(l.registryAccess()).getCompound("BatchLine").getInt("Ticks")>0,
+                    "Water destroyed a working tower");
+            h.assertTrue(l.destroyBlock(upper,true) && !l.destroyBlock(line.p,true),"Double dismantle");
+            var stacks=l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(line.p).inflate(2)).stream()
+                    .map(net.minecraft.world.entity.item.ItemEntity::getItem).toList();
+            h.assertTrue(stacks.stream().filter(x->x.is(MONAZITE.asItem())).mapToInt(ItemStack::getCount).sum()==1
+                    && stacks.stream().filter(x->x.is(TOWER.asItem())).mapToInt(ItemStack::getCount).sum()==1
+                    && stacks.stream().noneMatch(x->x.is(RARE.asItem())),"Lost or duplicated interrupted batch "+stacks);
+            h.assertTrue(line.power.receiveEnergy(1,false)==0 &&
+                    !line.io.insertItem(0,MONAZITE.toStack(),false).isEmpty(),"Cached port still active");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="lab",timeoutTicks=130)
+    public static void halfwaySaveAndCompetingHoppersCommitTheLotOnlyOnce(GameTestHelper h) {
+        var l=h.getLevel();
+        var start=Line.at(h,4,5,TOWER.get());
+        var pos=start.p;
+        start.insert(0,MONAZITE.toStack());start.energize(400);
+        h.runAfterDelay(10,()->{
+            var registry=l.registryAccess();
+            var state=l.getBlockState(pos);
+            var tag=l.getBlockEntity(pos).saveWithFullMetadata(registry);
+            int done=tag.getCompound("BatchLine").getInt("Ticks");
+            h.assertTrue(done>=9 && done<=11,"Not a halfway batch "+done);
+            l.removeBlockEntity(pos);
+            var restored=net.minecraft.world.level.block.entity.BlockEntity.loadStatic(pos,state,tag,registry);
+            h.assertTrue(restored!=null,"No restored batch");
+            l.setBlockEntity(restored);
+            var live=Line.get(h,pos);
+            h.assertTrue(start.io.getStackInSlot(0).isEmpty() && live.power.getEnergyStored()==400
+                    && live.io.getStackInSlot(0).getCount()==1,"Detached batch reference");
+        });
+        h.runAfterDelay(24,()->{
+            var first=Line.get(h,pos);
+            var second=l.getCapability(Capabilities.ItemHandler.BLOCK,pos,Direction.NORTH);
+            h.assertTrue(first.io.getStackInSlot(0).isEmpty() && first.power.getEnergyStored()==0,
+                    "Batch restarted or charged twice");
+            var promised=second.extractItem(2,64,true);
+            first.expect(1,SampleContent.SAMPLE,1);first.expect(2,RARE,2);
+            h.assertTrue(promised.getCount()==2 && second.extractItem(2,64,false).isEmpty(),"Second hopper duplicated a quoted product");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="lab",batch="station_top")
+    public static void waterFlowCannotStripTheUpperFitting(GameTestHelper h) {
+        var l=h.getLevel();
+        var p=h.absolutePos(new BlockPos(4,4,4));
+        l.setBlockAndUpdate(p,TOWER.get().defaultBlockState());
+        var cap=l.getBlockState(p.above());
+        h.assertTrue(cap.is(com.nucleolab.NucleoLab.STATION_TOP.get()),"No cap");
+        l.setBlockAndUpdate(p.above(2),Blocks.WATER.defaultBlockState());
+        h.runAfterDelay(12,()->{
+            h.assertTrue(l.getBlockState(p.above())==cap && l.getBlockState(p).is(TOWER.get()),
+                    "Natural flow took a machine fitting");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="lab",batch="station_top")
+    public static void bucketsCannotWashOutRegisteredInstruments(GameTestHelper h) {
+        var fragile=new java.util.TreeSet<String>();
+        var l=h.getLevel();
+        var probe=h.absolutePos(new BlockPos(5,5,5));
+        int shapes=0;
+        for(var block:net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+            var key=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
+            if(!key.getNamespace().equals("nucleolab") || block instanceof com.nucleolab.light.HandTorch)continue;
+            if(!block.defaultBlockState().hasBlockEntity() && !(block instanceof com.nucleolab.oncology.StationTop)
+                    && !(block instanceof com.nucleolab.oncology.Station)
+                    && !(block instanceof com.nucleolab.machine.InstrumentBlock)
+                    && !(block instanceof com.nucleolab.machine.EquipmentBlock)
+                    && !(block instanceof com.nucleolab.light.Wire))continue;
+            for(var s:block.getStateDefinition().getPossibleStates()){
+                if(!s.isCollisionShapeFullBlock(l,probe)){
+                    shapes++;
+                    h.assertTrue(!s.isSuffocating(l,probe) && !s.isViewBlocking(l,probe) && !s.isSolidRender(l,probe),
+                            "Partial instrument became an opaque or suffocating cube "+s);
+                }
+                if(s.canBeReplaced(Fluids.WATER) || s.canBeReplaced(Fluids.LAVA)){
+                    fragile.add(key.getPath());break;
+                }
+            }
+        }
+        System.out.println("NucleoLab non-cubic dry equipment states="+shapes);
+        h.assertTrue(shapes>0 && fragile.isEmpty(),"Washable equipment "+fragile);
+        h.succeed();
+    }
 }

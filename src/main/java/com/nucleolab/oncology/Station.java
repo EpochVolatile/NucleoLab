@@ -63,7 +63,7 @@ public class Station extends Block {
         this(Properties.ofFullCopy(Blocks.COPPER_BLOCK));
     }
     private Station(Properties properties) {
-        super(properties.noOcclusion());
+        super(properties.noOcclusion().forceSolidOn());
         registerDefaultState(defaultBlockState().setValue(FACE,Direction.NORTH));
     }
     // Tall passive wells have no block entity to prevent a piston splitting the pair.
@@ -223,7 +223,13 @@ public class Station extends Block {
             if(line!=null){
                 line.save(t,registry);
                 if(motor.getEnergyStored()>0)t.putInt("motor",motor.getEnergyStored());
-            }else {t.putBoolean("invite",invite);t.putInt("fe",fe.getEnergyStored());}
+            }else {
+                t.putBoolean("invite",invite);
+                t.putInt("fe",fe.getEnergyStored());
+                // Absolute game time preserves a prepaid interval without pausing
+                // or renewing it across unloaded chunks and server restarts.
+                if(until>0)t.putLong("fanUntil",until);
+            }
         }
         @Override protected void loadAdditional(CompoundTag t,HolderLookup.Provider registry){
             super.loadAdditional(t,registry);
@@ -233,6 +239,7 @@ public class Station extends Block {
                 return;
             }
             invite=t.getBoolean("invite");
+            until=t.getLong("fanUntil");
             fe.deserializeNBT(registry,net.minecraft.nbt.IntTag.valueOf(t.getInt("fe")));
         }
     }
