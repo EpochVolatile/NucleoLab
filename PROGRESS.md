@@ -1,5 +1,17 @@
 # NucleoLab / 核理视界 — Progress
 
+**26.4.0 · MIT · [WP-237](#wp-237)** · 305 JUnit tests · 430 GameTests · 6,753 bilingual keys · 61 machine processes · 176 optional recipes
+
+<a id="wp-237"></a>
+## WP-237 · 26.4.0 · 巡迹号驶向浮岛 / Pathfinder among the islands
+
+- 手札、演示和验收共用一份四向穹顶图。储能抽屉供灯、改装和测点接收，机组按余量与散热面结算。跨区块休眠不补发。
+- 四件改装件可拆回。移动、遮挡、装拆、双座防护、岩芯和回传都由专服裁决。下界与末地的实物藏品可携回主世界。
+- Added a gray-body heat model and a finite island supply. Projected construction, powered service, telemetry and assembly checks use the same footprint. Sealed exhibits retain their contents in loot and cut actual working costs on both HEPS lines, the collider and selected fusion loads.
+- 修复末地首领血条与乘车面板重叠。仪表、剂量读数与准星提示按实际绘制的首领行数避让。
+- Regression coverage includes assembly in all four orientations, private access, clearance, auger travel, off-grid accounting, lost or duplicate items, SPARC, collider and hand-fed and automated HEPS scans.
+- [玩法与升级 / Release notes](docs/RELEASE-26.4.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
+
 **26.3.0 · MIT · [WP-236](#wp-236)** · 300 JUnit tests · 423 GameTests · 6,676 bilingual keys · 59 machine processes · 176 optional recipes
 
 <a id="wp-236"></a>

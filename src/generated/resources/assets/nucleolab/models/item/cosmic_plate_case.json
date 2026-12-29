@@ -1,0 +1,11 @@
+{
+  "parent": "nucleolab:block/cosmic_plate_case_off",
+  "overrides": [
+    {
+      "model": "nucleolab:block/cosmic_plate_case_on",
+      "predicate": {
+        "nucleolab:field_sample": 1.0
+      }
+    }
+  ]
+}

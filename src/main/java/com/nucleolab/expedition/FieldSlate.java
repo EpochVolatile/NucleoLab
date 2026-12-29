@@ -32,7 +32,9 @@ public final class FieldSlate extends Item {
         // The shared model sees the installed generator as well as the environment.
         var probe=new Vec3d(car.getX(),car.getY()+1.5,car.getZ());
         double rate=RadiationField.at(world,probe).total();
-        line=line.add(new Transect.Point(at,world.getGameTime(),rate));
+        var observation=new Transect.Point(at,world.getGameTime(),rate);
+        line=line.add(observation);
+        car.transmit(user,observation);
         stack.set(LINE.get(),line);
         if (line.full()) award(user,"survey");
         return say("reading",line.points().size(),at.getX(),at.getY(),at.getZ(),format(rate));

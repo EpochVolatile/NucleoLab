@@ -14,6 +14,15 @@ final class ToastSpace {
     private ToastSpace() {}
     private static final Set<Toast> seen = Collections.newSetFromMap(new WeakHashMap<>());
     private static int width;
+    private static int top = 6;
+
+    // The client draws the vanilla bars before our instruments. Measure the rows
+    // it actually drew, including any changes in inter-row spacing by other mods.
+    static void begin(net.neoforged.neoforge.client.event.RenderGuiEvent.Pre event) { top=6; }
+    static void row(net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent.BossEventProgress event) {
+        top=Math.max(top,event.getY()+10);
+    }
+    static int top(){return top;}
 
     static void added(ToastAddEvent event) {
         var toast = event.getToast();

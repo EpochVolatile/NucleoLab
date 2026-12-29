@@ -104,6 +104,7 @@ public final class Feed extends BlockEntity {
             var be = world.getBlockEntity(near);
             var turbine = ClimateUnit.turbine(be);
             var port = turbine != null ? turbine :
+                    be instanceof com.nucleolab.expedition.Outpost station ? station.lighting(this) :
                     world.getCapability(Capabilities.EnergyStorage.BLOCK, near, d.getOpposite());
             if (port == null || !port.canExtract()) continue;
             var origin = be instanceof com.nucleolab.field.ProcessUnit demo && demo.generator() ? Supply.FUSION :

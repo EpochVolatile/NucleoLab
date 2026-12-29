@@ -128,7 +128,7 @@ public final class TokamakControllerBlockEntity extends LabMachine implements Ra
         if (next.disruptionLatched()) enabled = false;
         if (enabled) {
             int net = TokamakSimulator.netFe(next);
-            if (net < 0 && !bus.pay(world, -net)) {
+            if (net < 0 && !bus.pay(world, com.nucleolab.expedition.Polar.cost(this,-net))) {
                 enabled = false;
                 outage = true;
                 next = TokamakSimulator.step(old, config, controls(false), .05);

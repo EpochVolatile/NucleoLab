@@ -17,6 +17,16 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 26.4.0 · Pathfinder among the islands
+
+Park Pathfinder on the yellow pad inside the copper arch. Fit a core arm, protect both riders in the Nether and use ion assist to cross short gaps in the End. Send a reading back to the dock from the field. Mount both finds beside a HEPS station and watch the same core scan drop from **160 to 120 FE**.
+
+- Select **3D Plans → Campus → Extreme outpost** in the notebook. Build the 449 cells layer by layer. Check the dock for missing parts and try covering the two-sided radiator panels.
+- Existing rovers accept the same four attachments. Both riders dismount for service. In the field the driver stops to drill while either seat can log a reading.
+- With permission, try `/nucleolab demo extreme_outpost` in a test world. Take the modules and both empty mounts from the supply barrel before visiting the console.
+
+[Play guide and upgrade notes](RELEASE-26.4.0.md)
+
 ## 26.3.0 · Field Notes 2.0 · Draw on the ground
 
 Combine a book and blue dye. Choose **3D Plans → Teaching pool**, then use the field guide on the ground. Press `Page Up` to lay the nine floor grids. Advance to the core and watch the blue ghosts clear as you build. Red marks a mismatch. Press `J` for the coordinates, materials left to place and stock on hand.

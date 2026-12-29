@@ -5,6 +5,44 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HudLayoutTest {
+    @Test void fieldMeterAndRoverShareOneAbsoluteOffset() {
+        for (int scale : new int[]{2, 3}) for (int top : new int[]{6, 22, 41, 79, 6}) {
+            int w = 1440 / scale;
+            var box = HudLayout.meter(w, 0, top, 190);
+            var car = HudLayout.vehicle(w, 900 / scale, true, 0, top);
+            assertEquals(new HudLayout(6, top, 202), box);
+            assertEquals(box.y(), car.y());
+            assertTrue(car.x() > box.x() + box.width());
+            var tag = HudLayout.card(w, 900 / scale, Dock.TOP, 155, 54, true, true, 0, top);
+            assertTrue(tag.x() > box.x() + box.width() || tag.y() > box.y() + 28);
+        }
+    }
+
+    @Test void endFlightLeavesTheDragonBarVisible(){
+        // Single rendered boss row at scale 3. The 182px bar starts at (149,12).
+        int width=480, bottom=22;
+        var car=HudLayout.vehicle(width,300,false,0,bottom);
+        assertTrue(car.x()>=width/2+95||car.y()>=bottom,car::toString);
+        assertTrue(car.y()+70<150);
+        for(int rows=1;rows<=4;rows++)for(int w:new int[]{427,480,640,720})
+            for(boolean meter:new boolean[]{false,true})for(int toast:new int[]{0,160,230}) {
+                int top=22+19*(rows-1),height=w==427?240:300;
+                var dash=HudLayout.vehicle(w,height,meter,toast,top);
+                assertTrue(dash.y()>=top&&dash.width()>=142&&dash.x()+dash.width()<w-toast);
+                assertTrue(dash.y()+70<height/2-8 || dash.x()+dash.width()<w/2-8 || dash.x()>=w/2+8);
+                if(meter)assertTrue(dash.x()>=214||dash.y()>=top+33);
+                for(var dock:Dock.values())for(int h:new int[]{43,54}){
+                    var panel=HudLayout.card(w,height,dock,180,h,meter,true,toast,top);
+                    if(rows==1)assertTrue(panel.width()>=140,panel::toString);
+                    if(panel.width()==0)continue;
+                    assertTrue(panel.y()>=top&&panel.y()+h+2<height-47);
+                    assertTrue(panel.x()+panel.width()+2<dash.x()||panel.y()>=dash.y()+74,
+                            ()->dash+" "+panel);
+                    assertTrue(panel.x()+panel.width()+2<w/2-8||panel.y()+h+2<height/2-8);
+                }
+            }
+    }
+
     @Test void joinWarningCannotHideTheGridAnchor() {
         // 1440 x 900 at scale 3. The multiline vanilla warning uses 230 GUI pixels.
         var card = HudLayout.card(480,300,Dock.TOP,124,54,false,false,230);

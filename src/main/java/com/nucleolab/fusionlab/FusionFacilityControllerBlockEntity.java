@@ -232,7 +232,7 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
         }
         if (enabled && next.auxHeatingMW() > 0.0) {
             int wallFe = McfFacilitySimulator.wallPlugFePerTick(next);
-            if (!power.consumeFromGrid(world, wallFe)) {
+            if (!power.consumeFromGrid(world, com.nucleolab.expedition.Polar.cost(this,wallFe))) {
                 enabled = false;
                 powerOutage = true;
                 next = McfFacilitySimulator.step(old, scan.spec(), controls(false), 0.05);

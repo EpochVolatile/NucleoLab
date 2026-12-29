@@ -27,7 +27,7 @@ import static com.nucleolab.expedition.RunningGear.*;
 
 /** Server drives the whole chassis. The first rider sends controls, never a vehicle transform. */
 public final class Rover extends Entity implements RadiationEmitter {
-    public enum Status { READY, MOVING, LOW, OBSTACLE, BORDER, BRAKE, AIR, WATER }
+    public enum Status { READY, MOVING, LOW, OBSTACLE, BORDER, BRAKE, AIR, WATER, GLIDE }
     private static final EntityDataAccessor<Integer> POWER=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FIT=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> STATE=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
@@ -36,6 +36,9 @@ public final class Rover extends Entity implements RadiationEmitter {
     private static final EntityDataAccessor<Float> SPEED=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> STEER=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
     private final Part[] parts=Arrays.stream(PARTS).map(b->new Part(this,b)).toArray(Part[]::new);
+    private static final EntityDataAccessor<Integer> RIG=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
+    private final Refit refit=new Refit();
+    private int burn;
     private final Cells cells=new Cells();
     private Status mode=Status.READY;
     private DriveInput controls;
@@ -56,7 +59,7 @@ public final class Rover extends Entity implements RadiationEmitter {
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) {
         b.define(POWER,0).define(FIT,0).define(STATE,0).define(TRIP,0)
-                .define(RATE,0).define(SPEED,0f).define(STEER,0);
+                .define(RATE,0).define(SPEED,0f).define(STEER,0).define(RIG,0);
     }
     @Override public void setId(int id) {
         super.setId(id);
@@ -75,7 +78,7 @@ public final class Rover extends Entity implements RadiationEmitter {
     }
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (FIT.equals(key) || STEER.equals(key)) updateParts();
+        if (FIT.equals(key) || STEER.equals(key) || RIG.equals(key)) updateParts();
     }
     @Override protected AABB makeBoundingBox() { return body(position()); }
     @Override public AABB getBoundingBoxForCulling() { return bounds(position()); }
@@ -88,6 +91,26 @@ public final class Rover extends Entity implements RadiationEmitter {
     @Override public ItemStack getPickResult() { return KIT.toStack(); }
     @Override public boolean isControlledByLocalInstance() { return !level().isClientSide; }
     public int charge() { return level().isClientSide ? entityData.get(POWER) : cells.charge(); }
+    public boolean has(Polar.Gear gear){return (entityData.get(RIG)&gear.bit())!=0;}
+    public int attachmentCount(){return Integer.bitCount(entityData.get(RIG)&15);}
+    public boolean drilling(){return (entityData.get(RIG)&16)!=0;}
+    public net.minecraft.network.chat.Component kitSummary(){
+        return Polar.msg("kit",has(Polar.Gear.ARM)?"+":"–",has(Polar.Gear.SHELL)?"+":"–",
+                has(Polar.Gear.DISH)?"+":"–",has(Polar.Gear.JET)?"+":"–");
+    }
+    void terminal(BlockPos at){refit.pair(level(),at);}
+    void transmit(ServerPlayer user,Transect.Point point){refit.transmit(user,point);}
+    boolean addGear(ItemStack held){
+        if(level().isClientSide||!stationary()||isVehicle()||!refit.add(this,held))return false;
+        instruments();
+        return true;
+    }
+    ItemStack removeGear(){
+        if(level().isClientSide||!stationary()||isVehicle())return ItemStack.EMPTY;
+        var item=refit.remove();
+        instruments();
+        return item;
+    }
     public int module() { return level().isClientSide ? entityData.get(FIT)&15 : cells.type(); }
     public boolean equipped() { return level().isClientSide ? entityData.get(FIT)>=16 : cells.hasDrawer(); }
     public Status status() { return level().isClientSide ? Status.values()[entityData.get(STATE)] : mode; }
@@ -121,6 +144,7 @@ public final class Rover extends Entity implements RadiationEmitter {
         return world.addFreshEntity(car) ? car : null;
     }
     private void instruments() {
+        entityData.set(RIG,refit.mask()|(refit.spinning()?16:0));
         entityData.set(POWER,cells.charge());
         entityData.set(FIT,cells.type()|(cells.hasDrawer()?16:0));
         entityData.set(STATE,mode.ordinal());
@@ -156,6 +180,10 @@ public final class Rover extends Entity implements RadiationEmitter {
         }
         if(p instanceof ServerPlayer user && !Access.ride(user,this,true))return InteractionResult.FAIL;
         if (held.is(SLATE.get()) && p.getVehicle()==this) return InteractionResult.PASS;
+        if(Polar.Gear.of(held)!=null){
+            if(!level().isClientSide)p.displayClientMessage(Polar.msg("fit"),true);
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
         if (!held.isEmpty() && !Cells.fits(held)) return InteractionResult.PASS;
         if (hand==InteractionHand.MAIN_HAND && held.isEmpty() && Cells.fits(p.getOffhandItem())) return InteractionResult.PASS;
         if (!(p instanceof ServerPlayer user)) return InteractionResult.SUCCESS;
@@ -172,6 +200,10 @@ public final class Rover extends Entity implements RadiationEmitter {
                 if (!p.addItem(stack)) p.drop(stack,false);
                 instruments();
             } else {
+                if(attachmentCount()>0){
+                    p.displayClientMessage(Polar.msg("unfit"),true);
+                    return InteractionResult.CONSUME;
+                }
                 recovered=true;
                 discard();
                 var kit=KIT.toStack();
@@ -280,12 +312,16 @@ public final class Rover extends Entity implements RadiationEmitter {
             if (isVehicle() || tickCount%10==1 || speed!=0 || !onGround()) {
                 cells.advance(now,false);
                 travel(now);
+                refit.drill(this,cells);
+                if(drilling()!=refit.spinning())instruments();
                 if (tickCount%4==1 || entityData.get(STATE)!=mode.ordinal() || entityData.get(STEER)!=steering) instruments();
             }
         } finally { Performance.end(server,Performance.Part.ROVER,perfStart); }
     }
     private void travel(long now) {
         if (!loaded(this,position())) { stop(Status.BORDER); return; }
+        if(onGround())burn=0;
+        if(assist(now))return;
         fall=Math.max(-1.45,fall-.08);
         double dy=RunningGear.fall(this,fall);
         setOnGround(dy>fall+.000001);
@@ -300,7 +336,8 @@ public final class Rover extends Entity implements RadiationEmitter {
         int forward=trusted?controls.forward():0;
         steering=trusted?RunningGear.steering(this,controls.left(),forward):0;
         boolean brake=!trusted || controls.brake();
-        var command=Traverse.command(speed,forward,steering,brake,getPassengers().size(),cells.charge());
+        int cooling=brake||forward==0?0:RadiantBus.coolingLoad(Polar.climate(level()),has(Polar.Gear.SHELL));
+        var command=Traverse.command(speed,forward,steering,brake,getPassengers().size(),Math.max(0,cells.charge()-cooling));
         if (command.stalled()) { stop(Status.LOW); return; }
         if (command.speed()==0) { stop(brake?Status.BRAKE:Status.READY); return; }
         float yaw=Mth.wrapDegrees(getYRot()+command.yaw());
@@ -323,7 +360,7 @@ public final class Rover extends Entity implements RadiationEmitter {
                     else far=t;
                 }
                 if (near>0) {
-                    cells.pay(command.energy());
+                    cells.pay(command.energy()+cooling);
                     travel+=Math.abs(command.speed())*near;
                     setPos(position().lerp(next,near));
                 }
@@ -331,7 +368,7 @@ public final class Rover extends Entity implements RadiationEmitter {
             stop(Status.OBSTACLE);
             return;
         }
-        int cost=command.cost(rise);
+        int cost=command.cost(rise)+cooling;
         if (cost>cells.charge()) { stop(Status.LOW); return; }
         cells.pay(cost);
         speed=command.speed();
@@ -344,6 +381,32 @@ public final class Rover extends Entity implements RadiationEmitter {
             journey+=distance;
             if (journey>=Traverse.FIRST_TRIP) award(driver,"drive");
         }
+    }
+
+    /** Brake + positive input is reserved for the End assist chord. Jump alone always brakes. */
+    private boolean assist(long now){
+        if(!has(Polar.Gear.JET)||level().dimension()!=Level.END||isInWater()||isInLava()||controls==null
+                ||!controls.brake()||controls.forward()!=1||burn>=RadiantBus.AIR_TICKS
+                ||cells.charge()<RadiantBus.BOOST_FE||now<lastInput||now-lastInput>Traverse.TIMEOUT
+                ||!(getFirstPassenger() instanceof ServerPlayer driver)||!driver.getUUID().equals(operator)
+                ||driver.containerMenu!=driver.inventoryMenu||driver.isSpectator()||!driver.isAlive()
+                ||!onGround()&&mode!=Status.GLIDE)return false;
+        var f=RadiantBus.glide(burn,controls.left());
+        float yaw=Mth.wrapDegrees(getYRot()+f.turn());
+        var next=position().add(offset(0,f.lift(),f.forward(),yaw));
+        if(!loaded(this,next))return false;
+        var first=envelope(this,position(),getYRot(),getPassengers().size());
+        var last=envelope(this,next,yaw,getPassengers().size());
+        for(int i=0;i<first.size();i++){
+            var sweep=first.get(i).minmax(last.get(i)).deflate(1e-5);
+            if(!level().getWorldBorder().isWithinBounds(sweep)||!level().noCollision(this,sweep))return false;
+        }
+        cells.pay(RadiantBus.BOOST_FE);
+        burn++;
+        setOnGround(false);
+        fall=0;speed=f.forward();steering=0;mode=Status.GLIDE;
+        setYRot(yaw);setPos(next);travel+=speed;
+        return true;
     }
 
     @Override public void lerpTo(double x,double y,double z,float yaw,float pitch,int steps) {
@@ -395,6 +458,7 @@ public final class Rover extends Entity implements RadiationEmitter {
         if (level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
             for (var stack:List.of(cells.eject(true),cells.eject(false)))
                 if (!stack.isEmpty()) spawnAtLocation(stack);
+            for(var part=refit.remove();!part.isEmpty();part=refit.remove())spawnAtLocation(part);
             if (kit) spawnAtLocation(KIT.get());
         }
         super.kill();
@@ -405,10 +469,12 @@ public final class Rover extends Entity implements RadiationEmitter {
     }
     @Override protected void addAdditionalSaveData(CompoundTag tag) {
         cells.save(tag,registryAccess());
+        refit.save(tag,registryAccess());
         tag.putDouble("odometer",travel);
     }
     @Override protected void readAdditionalSaveData(CompoundTag tag) {
         cells.load(tag,registryAccess());
+        refit.load(tag,registryAccess());
         double d=tag.getDouble("odometer");
         travel=Double.isFinite(d)?Math.max(0,d):0;
         stop(Status.READY);

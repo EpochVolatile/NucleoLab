@@ -24,7 +24,7 @@ public final class ColliderContent {
             block("standard_model_display", StandardModelDisplayBlock::new);
     public static final Supplier<BlockEntityType<ColliderControllerBlockEntity>> ENTITY = ENTITIES.register(
             "collider_controller", () -> BlockEntityType.Builder.of(ColliderControllerBlockEntity::new, CONTROLLER.get()).build(null));
-    public static final MachineMenu.Layout MENU = MachineMenu.Layout.display("collider_controller", 17);
+    public static final MachineMenu.Layout MENU = MachineMenu.Layout.display("collider_controller", 18);
 
     private ColliderContent() {}
 

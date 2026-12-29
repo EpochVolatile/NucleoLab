@@ -119,6 +119,7 @@ public final class ConstructionBook {
                                 FloorInstrumentBlock.Mode.facing(face)):InstrumentSection.state(c,face));
             }));
         });
+        list.add(simple("extreme",Shelf.SITE,"extreme",com.nucleolab.expedition.DockPlan::blueprint));
         return List.copyOf(list);
     }
     public static Sheet get(String key){

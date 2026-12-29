@@ -1,5 +1,24 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 26.4.0 · 巡迹号驶向浮岛 / Pathfinder among the islands
+
+#### 用同一根燃料做散热实验 / One charge, three environments
+
+在真空里，舱内的热量可以靠固体导热传到外翼。翼面对外通过电磁辐射交换热量。周围环境也在向翼面辐射。两侧温度相等时，发射和吸收相抵，净散热为零。温度用开尔文，不能直接把摄氏温度代入四次方。
+
+The lumped gray-body model in `physics.expedition.RadiantBus` uses `P_net = ε σ A (T⁴ − T_sink⁴)` in watts. An isothermal surface sees a uniform effective background. The exchange can be negative. The controller takes no credit for a blocked face and includes neither convection nor thermal inertia. It checks the immediately adjoining cell, with no ray trace to the horizon.
+
+| 量 / Quantity | 来源与解释 / Meaning |
+| --- | --- |
+| σ | 5.670374419 × 10⁻⁸ W m⁻² K⁻⁴, rounded [NIST CODATA](https://physics.nist.gov/cgi-bin/cuu/Value?sigma%7Csearch_for=stefan+boltzmann) |
+| 10 kWe | [NASA Kilopower 概念研究 / study range](https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20200001569.pdf) 的上端。游戏圆顶、燃料与尺寸均自拟。The in-game dome and rod are fictional. The 10 kWe setting refers to electrical output. |
+| A, ε, T | 20 片双面，每可用面计 1 m²，ε = 0.88，翼温上限 450 K。Game parameters. Effective sinks are 290 K, 395 K and 55 K for Overworld, Nether and End. |
+| η | 教学设定 25%。10 kW 电功需排出 30 kW 废热。At a given cooling limit, electrical power is capped at `P_net × η / (1 − η)`. |
+
+每 10 游戏刻先核对结构、区块、权限、抽屉和记录终端耗能。按可排废热、额定功率、余量和接收空间的最小值向下取整。满功率每次 200 FE，实际存入后才扣燃料。每个燃料元件封装 240,000 FE 游戏预算。停机、满仓和卸载期间不积攒待发电量。
+
+One settlement represents 0.5 game seconds at 20 TPS. The local scale is 25 J per game FE on this generator only. Recompute the indicated equilibrium temperature from the integer amount delivered. A paused unit shows no steady temperature. The cockpit display uses dose multipliers of 0.05, 0.18, 0.48 and 0.65 for alpha, beta, gamma and neutrons. These are balance factors, unsuitable for predicting material shielding. The dish, short-range ion lift, exotic samples, depositional rule and paired energy savings are fictional gameplay abstractions. 车辆防护只作用于乘员，不降低同一位置的环境场读数。
+
 ### 26.3.0 · 手札 2.0 · 在地面上展开图纸 / Field Notes 2.0 · Draw on the ground
 
 投影按原始方块坐标施工。宽、深、高按实体外包格数显示，游戏约定 1 格对应 1 m。净空层有单独的切片和错放检查。教学池堆需要 27 个实体格，池面上方的一格必须留空。进度只统计目标实体格，分母不含净空。未加载或世界范围外的格子不作通过判定。

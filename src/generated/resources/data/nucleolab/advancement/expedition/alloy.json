@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "expedition.nucleolab.goal.alloy"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:alloy_core_case"
+    },
+    "title": {
+      "translate": "expedition.nucleolab.ach.alloy"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -27,12 +27,23 @@ public final class Outpost extends BlockEntity implements RadiationEmitter {
     private int signal, sent;
     private long transferAt=-1;
 
-    private final IEnergyStorage output=new IEnergyStorage() {
+    private final IEnergyStorage output=new Outlet(null);
+    private final class Outlet implements IEnergyStorage {
+        private final com.nucleolab.light.Feed load;
+        private Outlet(com.nucleolab.light.Feed receiver){load=receiver;}
         @Override public int receiveEnergy(int n, boolean simulate) { return 0; }
         @Override public boolean canReceive() { return false; }
         @Override public boolean canExtract() {
-            return level instanceof ServerLevel world && !isRemoved() && cells.hasDrawer() && !hold
-                    && Access.exposed(Outpost.this);
+            if(!(level instanceof ServerLevel world)||isRemoved()||!cells.hasDrawer()||hold)return false;
+            if(load==null)return Access.exposed(Outpost.this);
+            var p=load.getBlockPos();
+            return !load.isRemoved()&&load.getLevel()==world&&world.isLoaded(p)&&world.getBlockEntity(p)==load
+                    &&world.isLoaded(worldPosition)&&world.getBlockEntity(worldPosition)==Outpost.this
+                    &&worldPosition.distManhattan(p)==1
+                    &&supply(Direction.fromDelta(p.getX()-worldPosition.getX(),p.getY()-worldPosition.getY(),
+                    p.getZ()-worldPosition.getZ()))!=null
+                    &&!com.nucleolab.command.PlannedPlacement.reserved(world,worldPosition)
+                    &&Access.maySupply(Outpost.this,p)&&Access.mayConnect(load,worldPosition);
         }
         @Override public int getEnergyStored() { return cells.charge(); }
         @Override public int getMaxEnergyStored() { return cells.hasDrawer()?FieldPower.CAPACITY:0; }
@@ -52,7 +63,10 @@ public final class Outpost extends BlockEntity implements RadiationEmitter {
             }
             return paid;
         }
-    };
+    }
+
+    /** A named internal lighting load still shares the reserve and rate of the anonymous FE port. */
+    public IEnergyStorage lighting(com.nucleolab.light.Feed feed){return new Outlet(feed);}
 
     Outpost(BlockPos p,BlockState s) { super(STATION.get(),p,s); }
     public IEnergyStorage supply(Direction side) {
@@ -100,6 +114,27 @@ public final class Outpost extends BlockEntity implements RadiationEmitter {
             world.updateNeighbourForOutputSignal(worldPosition,state.getBlock());
         }
     }
+
+    /** The adjacent dock settles the recorder before charging the actual removable drawer. */
+    boolean accepts(KiloDock dock){
+        return level instanceof ServerLevel&&!isRemoved()&&!dock.isRemoved()&&dock.getLevel()==level
+                &&worldPosition.equals(dock.terminal())&&Access.maySupply(dock,worldPosition)
+                &&Access.mayConnect(dock,worldPosition)&&!hold&&cells.hasDrawer();
+    }
+    int headroom(KiloDock dock){
+        if(!accepts(dock))return 0;
+        account(level.getGameTime());
+        return cells.intake();
+    }
+    boolean deposit(KiloDock dock,int n){
+        if(n<=0||!accepts(dock)||n>cells.intake())return false;
+        cells.topUp(n);
+        setChanged();
+        return true;
+    }
+
+    boolean installed(){return cells.hasDrawer();}
+    void drawDock(int amount){cells.pay(amount);setChanged();}
 
     void tickSite(ServerLevel world) {
         if (isRemoved()) return;

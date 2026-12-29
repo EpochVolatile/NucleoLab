@@ -74,8 +74,11 @@ public final class RadiationField {
         return Math.floorDiv(player.server.overworld().getDayTime(), 24000L);
     }
 
-    record Armor(int labPieces, int exoPieces) {
-        DoseBreakdown apply(DoseBreakdown rate) { return rate.withAdvancedArmor(labPieces, exoPieces); }
+    record Armor(int labPieces, int exoPieces, boolean cabin) {
+        DoseBreakdown apply(DoseBreakdown rate) {
+            var worn=rate.withAdvancedArmor(labPieces,exoPieces);
+            return cabin?com.nucleolab.physics.expedition.RadiantBus.shell(worn):worn;
+        }
     }
 
     static Armor armor(ServerPlayer player) {
@@ -87,7 +90,8 @@ public final class RadiationField {
                 else if (armor.getMaterial().is(FrontierContent.EXOSUIT_MATERIAL.getKey())) exoPieces++;
             }
         }
-        return new Armor(labPieces, exoPieces);
+        return new Armor(labPieces,exoPieces,player.getVehicle() instanceof com.nucleolab.expedition.Rover car
+                &&car.has(com.nucleolab.expedition.Polar.Gear.SHELL));
     }
 
     public static DoseBreakdown measure(ServerPlayer player, Vec3d detector) {

@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 160,
+  "inputs": [
+    {
+      "item": "nucleolab:surface_core"
+    }
+  ],
+  "machine": "nucleolab:heps_nano",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:mineral_tailings"
+    }
+  ],
+  "ticks": 20
+}

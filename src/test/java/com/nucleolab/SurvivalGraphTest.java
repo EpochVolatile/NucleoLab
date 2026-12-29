@@ -118,6 +118,9 @@ class SurvivalGraphTest {
         processes("@lighting", "@lit @clean high_bay yard_flood");
         processes("minecraft:minecart", "minecraft:iron_ingot");
         processes("@expedition", "@microgrid @isotopes rover_kit field_slate outpost_terminal");
+        processes("@dock","@expedition stirling_dock vacuum_wing radiator_truss polar_relay carbide_ntr_fuel_rod light_feeder light_conduit work_strip high_bay");
+        processes("surface_core","@dock rover_drill minecraft:cobbled_deepslate");
+        processes("@sortie","surface_core @dock titanium_shell survey_dish island_drive alloy_core_case cosmic_plate_case");
         processes("@microgrid", "@lighting island_inverter storage_frame reserve_pack power_trunk priority_tap load_bank");
         processes("@course", "science_lectern mist_lab geiger_desk science_board village_boiler carbon_analyzer");
         processes("nuclear_graphite", "@clean graphite_kiln minecraft:coal");
@@ -194,7 +197,7 @@ class SurvivalGraphTest {
     @Test void standaloneOverworldClosure() throws IOException {
         Set<String> items = ids(ASSETS.resolve("models/item"));
         Set<String> goals = new TreeSet<>(items);
-        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes","@lighting","@microgrid","@expedition"));
+        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes","@lighting","@microgrid","@expedition","@sortie"));
         Set<String> known = new TreeSet<>();
         // Explicit vanilla supply. Quartz blocks and brewing stands come from villages.
         for (String id : ("""

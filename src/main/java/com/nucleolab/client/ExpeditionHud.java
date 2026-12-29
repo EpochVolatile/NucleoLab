@@ -31,7 +31,9 @@ final class ExpeditionHud {
         boolean brake=mc.screen!=null || keys.keyJump.isDown() || mc.isPaused();
         int forward=brake ? 0 : Boolean.compare(keys.keyUp.isDown(),keys.keyDown.isDown());
         int left=brake ? 0 : Boolean.compare(keys.keyLeft.isDown(),keys.keyRight.isDown());
-        var command=new DriveInput(car.getId(),forward,left,brake);
+        boolean assist=!brake&&forward>0&&keys.keySprint.isDown()&&car.has(Polar.Gear.JET)
+                &&mc.level.dimension()==net.minecraft.world.level.Level.END;
+        var command=new DriveInput(car.getId(),forward,left,brake||assist);
         if (!command.equals(sent) || ++age>=3 && (forward!=0 || left!=0 || car.speed()!=0)) {
             PacketDistributor.sendToServer(command);
             sent=command;
@@ -53,7 +55,7 @@ final class ExpeditionHud {
         var font=mc.font;
         boolean meter=me.isHolding(com.nucleolab.radiation.RadiationContent.GEIGER.get())
                 || me.isHolding(com.nucleolab.radiation.RadiationContent.DOSIMETER.get());
-        var box=HudLayout.vehicle(g.guiWidth(),meter,ToastSpace.width());
+        var box=HudLayout.vehicle(g.guiWidth(),g.guiHeight(),meter,ToastSpace.width(),ToastSpace.top());
         int w=box.width(), x=box.x();
         if(w<92)return;
         g.pose().pushPose();
@@ -82,6 +84,12 @@ final class ExpeditionHud {
             else if (car.speed()!=0) hint=say("stop");
             else hint=say("ready",line==null?1:line.points().size()+1,mc.options.keyUse.getTranslatedKeyMessage());
         } else hint=driver?say("brake",mc.options.keyJump.getTranslatedKeyMessage()):say("observe");
+        if(car.drilling())hint=Polar.msg("boring");
+        else if(!held.is(Expedition.SLATE.get())&&car.attachmentCount()>0){
+            if(driver&&car.has(Polar.Gear.JET)&&mc.level.dimension()==net.minecraft.world.level.Level.END)
+                hint=Polar.msg("pilot",mc.options.keySprint.getTranslatedKeyMessage(),mc.options.keyUp.getTranslatedKeyMessage());
+            else hint=car.kitSummary();
+        }
         fit(g,font,hint,x+6,61,w-11,PAPER);
         g.pose().popPose();
     }

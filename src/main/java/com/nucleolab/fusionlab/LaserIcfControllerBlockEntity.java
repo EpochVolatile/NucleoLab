@@ -42,6 +42,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
             "sphere", "hohlraum", "beams", "capacitors", "fuel", "unloaded", "interlock"
     );
 
+    public int shotCost(){return com.nucleolab.expedition.Polar.cost(this,SHOT_FE_COST);}
     private final ChargeBank bank = new ChargeBank();
     private LaserIcfScanner.ScanResult scan = new LaserIcfScanner.ScanResult(
             false, "sphere", BlockPos.ZERO, 0, 0, 0, false, List.of());
@@ -108,7 +109,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
     }
 
     private boolean fireInternal() {
-        if (standby() || !scan.valid() || bank.getEnergyStored() < SHOT_FE_COST || !hasTargetFuel()) return false;
+        if (standby() || !scan.valid() || bank.getEnergyStored() < shotCost() || !hasTargetFuel()) return false;
         bank.fire();
         items.extractItem(0, 1, false);
         items.extractItem(1, 1, false);
@@ -181,7 +182,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
         if (!scan.valid()) return scan.diagnostic();
         if (flashTicks > 0) return lastShot.targetIgnitionAchieved() ? "fired_ignition" : "fired_subignition";
         if (!hasTargetFuel()) return "fuel";
-        if (bank.getEnergyStored() < SHOT_FE_COST) return "charging";
+        if (bank.getEnergyStored() < shotCost()) return "charging";
         return "ready";
     }
 
@@ -193,7 +194,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
             case 3 -> Math.max(0, STATUS.indexOf(effectiveStatus()));
             case 4 -> scan.beamlineCount();
             case 5 -> scan.capacitorBanks();
-            case 6 -> (int) Math.round(1000.0 * bank.getEnergyStored() / SHOT_FE_COST);
+            case 6 -> (int) Math.round(1000.0 * bank.getEnergyStored() / shotCost());
             case 7 -> (int) Math.round(lastShot.fusionYieldMJ() * 100.0);
             case 8 -> (int) Math.round(lastShot.wallEnergyMJ());
             case 9 -> (int) Math.round(lastShot.qTarget() * 1000.0);
@@ -209,7 +210,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
     private final class ChargeBank extends EnergyStorage {
         ChargeBank() { super(SHOT_FE_COST * 2, 4096, 0); }
         // This is the internal pulse, not one rate-limited cable transfer.
-        void fire() { energy -= SHOT_FE_COST; setChanged(); }
+        void fire() { energy -= shotCost(); setChanged(); }
 
         void fillFull() { energy = capacity; }
 

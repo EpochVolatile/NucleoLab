@@ -43,6 +43,8 @@ public final class ColliderControllerBlockEntity extends PoweredMachine {
         return assembled;
     }
 
+    public int shotCost() { return com.nucleolab.expedition.Polar.cost(this,tier.costFe); }
+
     public int phase() {
         if (event == null) return EMPTY;
         if (answer >= 0) return event.correct(answer) ? CORRECT : WRONG;
@@ -74,7 +76,7 @@ public final class ColliderControllerBlockEntity extends PoweredMachine {
             return true;
         }
         if (button == FIRE) {
-            if (!spend(tier.costFe)) return false;
+            if (!spend(shotCost())) return false;
             LabSounds.play(this, LabSounds.BEAM);
             var world = player.serverLevel();
             if (seed == 0) seed = world.random.nextLong() | 1L;
@@ -100,6 +102,7 @@ public final class ColliderControllerBlockEntity extends PoweredMachine {
         if (i == 2) return assembled ? 1 : 0;
         if (i == 3) return phase;
         if (i == 4) return counts[tier.ordinal()];
+        if (i == 17) return shotCost();
         if (event == null || phase == FIRING) return 0;
         var o = event.observation();
         return switch (i) {

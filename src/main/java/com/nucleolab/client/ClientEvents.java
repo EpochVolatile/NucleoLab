@@ -49,7 +49,12 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            for(var stand:java.util.List.of(com.nucleolab.expedition.Polar.CORE,com.nucleolab.expedition.Polar.PLATE))
+                net.minecraft.client.renderer.item.ItemProperties.register(stand.asItem(),NucleoLab.id("field_sample"),
+                        (s,l,e,id)->com.nucleolab.expedition.Polar.full(s)?1:0);
             NeoForge.EVENT_BUS.addListener(RadiationHud::tick);
+            NeoForge.EVENT_BUS.addListener(ToastSpace::begin);
+            NeoForge.EVENT_BUS.addListener(ToastSpace::row);
             NeoForge.EVENT_BUS.addListener(ToastSpace::added);
             NeoForge.EVENT_BUS.addListener(ToastSpace::tick);
             NeoForge.EVENT_BUS.addListener(TelemetryHud::tick);

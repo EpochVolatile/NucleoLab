@@ -114,6 +114,7 @@ public final class Telemetry {
             var right=v.right();
             Component first=right==Right.HIDDEN?msg("locked"):format("%.1f km/h   ·   %d FE",Traverse.kph(r.speed()),r.charge());
             Component second=right==Right.HIDDEN?Component.empty():msg("range",(int)Traverse.nominalRange(r.charge(),r.getPassengers().size()));
+            if(right!=Right.HIDDEN&&r.attachmentCount()>0)second=r.kitSummary();
             return new Card(r.blockPosition(),r.getId(),right,r.getName(),first,second,access(v,right));
         }
         if(!(hit instanceof BlockHitResult b) || hit.getType()!=HitResult.Type.BLOCK)return null;
@@ -153,6 +154,7 @@ public final class Telemetry {
             return new Lines(com.nucleolab.town.Town.text(lamp.certified(now)?"verified":"ordinary"),
                     com.nucleolab.town.Town.text(lamp.street()&&!lamp.requested()?"wait":"credit",lamp.remaining(now)));
         }
+        if(be instanceof com.nucleolab.expedition.KiloDock dock)return new Lines(dock.first(),dock.second());
         if(be instanceof com.nucleolab.hv.LineEntity line)return new Lines(line.first(),line.second());
         if(be instanceof PoolReactorControllerBlockEntity core){
             var s=core.state();

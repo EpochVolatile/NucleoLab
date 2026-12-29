@@ -52,7 +52,7 @@ final class TelemetryHud {
         int h=detail?54:43;
         boolean meter=mc.player.isHolding(RadiationContent.GEIGER.get())||mc.player.isHolding(RadiationContent.DOSIMETER.get());
         var box=HudLayout.card(g.guiWidth(),g.guiHeight(),LabClientConfig.DOCK.get(),width,h,
-                meter,mc.player.getVehicle() instanceof Rover,ToastSpace.width());
+                meter,mc.player.getVehicle() instanceof Rover,ToastSpace.width(),ToastSpace.top());
         if(box.width()<92)return;
         int x=box.x(),y=box.y(),w=box.width();
         int accent=switch(card.right()){case HIDDEN->ALERT;case READ->GOLD;case WRITE->CYAN;};

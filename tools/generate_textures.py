@@ -5795,7 +5795,125 @@ def expedition():
         write("block/field_"+name,surface)
 
 
+def polar_equipment():
+    palette = {"k": "162538", "l": "38627d", "s": "8ea6b9", "w": "e3f4f6",
+               "g": "ac5638", "o": "ffae53", "t": "28d1d4", "h": "60454b"}
+    sprite("item/rover_drill", [
+        "....kkkkkkk.....",
+        "...kwwwwwggkk...",
+        "...ksssttookk...",
+        "....kkskkggkk...",
+        "....ktsk.kkk....",
+        "....kwwk.kkk....",
+        "....koogkkhk....",
+        "....kggkkkkk....",
+        "....kkkkkwkk....",
+        "........ksgk....",
+        "........kgsk....",
+        "........ksgk....",
+        ".........kgk....",
+        ".........kks....",
+        "..........k.....",
+        "................",
+    ], palette)
+    sprite("item/titanium_shell", [
+        "................",
+        "...kkkkkkkk.....",
+        "..kwwwsssggk....",
+        ".kwwtttsssggk...",
+        "kwtttttttsssgk..",
+        "klsstttttsssskk.",
+        "koowwwwwwwggook.",
+        "kgokkkssskkkggk.",
+        "ksswsswsswsssskk",
+        "klswsswsswssssk.",
+        ".kkwsswsswsssk..",
+        "..kksswsswssk...",
+        "....kgooogsk....",
+        ".....kkkkkk.....",
+        "................",
+        "................",
+    ], palette)
+    sprite("item/survey_dish", [
+        "...........kk...",
+        ".......kk.ktwk..",
+        ".....ksskkktk...",
+        "....kwssktskk...",
+        "...kwwsktkk.....",
+        "...kwwktkk...k..",
+        "...ksktsssk.kok.",
+        "...ksswwwwskggk.",
+        "...kkswwwwwwskk.",
+        "....kksswwsskk..",
+        ".....kggkkkk....",
+        ".....kook.......",
+        "....ksssskk.....",
+        "...kwwllsssk....",
+        "...kkkkkkkkk....",
+        "................",
+    ], palette)
+    sprite("item/island_drive", [
+        ".....kkkkkk.....",
+        "....kwwwwwsk....",
+        "...ksslllsssk...",
+        "...kgoooooggk...",
+        "..ksttttttttsk..",
+        "..kslkwwwwklsk..",
+        ".kklkwttttwklkk.",
+        ".kslktlkkltklsk.",
+        ".kslktlkkltklsk.",
+        ".kklkwttttwklkk.",
+        "..kslkwwwwklsk..",
+        "..ksskkkkssssk..",
+        "...kggssggggk...",
+        "....kkttttkk....",
+        "......kttk......",
+        ".......kk.......",
+    ], palette)
+    sprite("item/surface_core", [
+        "................",
+        ".....kkkkkk.....",
+        "....kwwwwwsk....",
+        "....kssssssk....",
+        "....kooggogk....",
+        "....kshhwshk....",
+        "....khooohhk....",
+        "....khhshhhk....",
+        "....kshhhsok....",
+        "....khhohhsk....",
+        "....ksoghhhk....",
+        "....kshhhsok....",
+        "....ktttttlk....",
+        "....kwwsssskk...",
+        ".....kkkkkk.....",
+        "................",
+    ], palette)
+    # Sintered cermet, coated radiator and the particle track in a blue crystal.
+    plate = canvas(rgba("19233f"))
+    rock = canvas(rgba("422f33"))
+    fin = canvas(rgba("15304b"))
+    for y in range(16):
+        box(fin, 0, y, 15, y, ("0e2639", "35647f", "213e56", "263e4f")[y % 4])
+        for x in range(16):
+            rock[y][x] = rgba(("403948", "78423b", "b46546", "51404a")[(7*x + (y//2) + x*y//3) % 4])
+            if (x + y//2) % 11 in (0, 1):
+                rock[y][x] = rgba("ffa654" if x % 2 == 0 else "c06c44")
+            if min(x, y, 15-x, 15-y) == 0:
+                plate[y][x] = rgba("43aaa8")
+            elif (x*x + 3*y) % 23 == 2:
+                plate[y][x] = rgba("45748e")
+        if 1 <= y <= 14:
+            plate[y][3 + 2*y//3] = rgba("d5fcff")
+            plate[y][4 + 2*y//3] = rgba("55dcf2")
+        if 5 <= y < 10:
+            plate[y][16-y] = rgba("f3b880")
+    write("block/polar_trail", plate)
+    write("block/polar_alloy", rock)
+    write("block/polar_wing", fin)
+
+
 def generate():
+    polar_equipment()
     expedition()
     microgrid()
     lighting()

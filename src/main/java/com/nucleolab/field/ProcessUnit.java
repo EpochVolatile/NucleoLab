@@ -274,7 +274,10 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
                 cooldown=recipe.ticks();setChanged();
                 p.sendSystemMessage(msg("thermal",Math.round(hydrogenEfficiency(c.reactorState().coolantOutletK())*100)));
             }
-            // Preserve the hand-operated routes. The automated sample stage has its own motor.
+            // New logged cores need the powered stage even when fed by hand.
+            // Keep the established free teaching scans intact.
+            if((kind==NANO.get()||kind==CDI.get())&&in.is(com.nucleolab.expedition.Polar.CHIP.get())
+                    &&!pay(p,com.nucleolab.expedition.Polar.cost(this,recipe.fe())))return;
             if(kind==TOWER.get() || kind==PGNA.get() || kind==ISL.get()){
                 if(!pay(p,recipe.fe()))return;
                 if(kind==ISL.get()&&!leach(l,p)){energy.add(recipe.fe());hint(p);return;}

@@ -86,6 +86,7 @@ final class ProcessData {
             if(station==RADIO){
                 run(station,"repair",160,20,item(BROKEN),Clinic.MONITOR.toStack());
             }else{
+                run(station,"surface",160,20,item(com.nucleolab.expedition.Polar.CHIP),TAIL.toStack());
                 run(station,"cracks",160,20,item(DAMAGED),SCANNED.toStack());
                 run(station,"mapping",160,20,item(ReactorContent.FUEL),SCANNED.toStack());
                 add(station,"cladding",Mode.DIRECT,160,20,0,"",List.of(item(SCANNED),item(CLAD)),REPAIRED.toStack());

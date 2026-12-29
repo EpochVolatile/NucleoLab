@@ -139,7 +139,11 @@ public final class ModDataGenerators {
                                 if (block instanceof com.nucleolab.light.Wire)
                                     view = view.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST,true)
                                             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST,true);
-                                simpleBlockItem(block, illumination.model(key, view));
+                                if(block==com.nucleolab.expedition.Polar.CORE.get()||block==com.nucleolab.expedition.Polar.PLATE.get()){
+                                    var loaded=view.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT,true);
+                                    itemModels().getBuilder(key).parent(illumination.model(key,view)).override()
+                                            .predicate(NucleoLab.id("field_sample"),1).model(illumination.model(key,loaded)).end();
+                                }else simpleBlockItem(block, illumination.model(key, view));
                                 continue;
                             }
                             if (GridModels.has(block)) {
@@ -643,9 +647,13 @@ public final class ModDataGenerators {
                         .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                         .save(save, NucleoLab.id("lighting/" + id), files);
             }
-            for (String key : List.of("drive","survey","archive","continuity")) {
+            for (String key : List.of("drive","survey","archive","continuity","refit","uplink","alloy","cosmic")) {
                 var icon=switch (key) {
                     case "drive" -> com.nucleolab.expedition.Expedition.KIT.toStack();
+                    case "refit" -> com.nucleolab.expedition.Polar.PLANT.toStack();
+                    case "uplink" -> com.nucleolab.expedition.Polar.Gear.DISH.item.toStack();
+                    case "alloy" -> com.nucleolab.expedition.Polar.CORE.toStack();
+                    case "cosmic" -> com.nucleolab.expedition.Polar.PLATE.toStack();
                     case "survey","archive" -> com.nucleolab.expedition.Expedition.SLATE.toStack();
                     default -> com.nucleolab.expedition.Expedition.HUB.toStack();
                 };
@@ -1147,6 +1155,7 @@ public final class ModDataGenerators {
             LightingText.add(this::pair);
             GridText.add(this::pair);
             ExpeditionText.add(this::pair);
+            PolarText.add(this::pair);
             OperationsText.add(this::pair);
             LineText.add(this::pair);
             TownText.add(this::pair);

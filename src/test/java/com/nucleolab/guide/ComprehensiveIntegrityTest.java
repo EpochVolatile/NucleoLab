@@ -155,6 +155,12 @@ final class ComprehensiveIntegrityTest {
         assertEquals("nucleolab:field_torch", handle.get("name").getAsString());
         dependencies.put("field_torch", List.of(Set.of("minecraft:torch")));
         dependencies.put("minecraft:torch", List.of(Set.of())); // Vanilla stick + coal or charcoal.
+        // ExtremeOutpostGameTests follows collection through the lowered drill,
+        // and checks both ways to feed the core to HEPS. Resolve all mod parts
+        // of the bay, the empty chassis and the supply before admitting a core.
+        dependencies.put("surface_core", List.of(Set.of("stirling_dock", "vacuum_wing", "radiator_truss",
+                "polar_relay", "rover_drill", "rover_kit", "reserve_pack", "outpost_terminal",
+                "light_feeder", "light_conduit", "work_strip", "high_bay", "carbide_ntr_fuel_rod")));
         // Follow the powered machines here as well as in the source-specific graph.
         dependencies.put("return_capsule", List.of(Set.of("isotope_rabbit", "nickel_target",
                 "pool_reactor_controller", "heat_exchanger", "steam_turbine", "energy_buffer")));

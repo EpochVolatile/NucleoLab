@@ -107,8 +107,8 @@ final class FieldText {
         t.accept("field.nucleolab.hint.block.nucleolab.injection_well","Place next to the recovery well.","与地浸抽液井相邻。");
         t.accept("field.nucleolab.hint.block.nucleolab.isl_wellhead","Above uranium, next to injection well. Supply 2400 FE and a water bucket.","正下方须有铀矿，紧邻注液井。供给 2400 FE 和水桶。");
         t.accept("field.nucleolab.hint.block.nucleolab.pgna_sorter","600 FE per deepslate or tailings. Use an empty hand to collect sorted ore.","深板岩或尾矿每份 600 FE，空手取自动分选产物。");
-        t.accept("field.nucleolab.hint.block.nucleolab.heps_nano","Scan fuel, a sealed case or a 12N boule. Repair with cladding in the other hand.","放入燃料、古匣或12N锗坯。修复时副手持包壳。");
-        t.accept("field.nucleolab.hint.block.nucleolab.heps_diffraction","Inspect fuel, a high-purity boule or a case.","检测燃料、高纯锗坯或古匣。");
+        t.accept("field.nucleolab.hint.block.nucleolab.heps_nano","Scan fuel, a case, a 12N boule or a surface core. Cores use FE. Repair with cladding in the other hand.","可测燃料、古匣、12N锗坯和浅层岩芯。岩芯消耗 FE，修复时副手持包壳。");
+        t.accept("field.nucleolab.hint.block.nucleolab.heps_diffraction","Inspect fuel, a high-purity boule, a case or a surface core. Cores use FE.","可测燃料、高纯锗坯、古匣和浅层岩芯。岩芯消耗 FE。");
         t.accept("field.nucleolab.hint.block.nucleolab.heps_dipole","Seven bending magnets per HEPS cell. 48 cells around the ring.","每单元七块弯铁，全环共48单元。");
         t.accept("field.nucleolab.hint.block.nucleolab.neutron_chamber","Image a case twice to open it, or check a piston or damaged meter.","古匣照相两次后开启，也能检测活塞或损坏仪表。");
         t.accept("field.nucleolab.hint.block.nucleolab.breeding_chamber","Install Co-60. Feed wheat, seeds, carrots, potatoes, saplings or bread. Sneak for a lower relative dose.","装入钴-60 样品，投小麦、种子、胡萝卜、马铃薯、树苗或面包。潜行降低相对剂量。");

@@ -261,13 +261,14 @@ public final class Access {
         }
         var next=new ResearchData.Lock(ResearchData.dimension(l),pos.asLong(),holder(be),
                 be.getPersistentData().getString(LABEL),policy,coverage.members());
-        if(!operator(p) && policy!=AccessPolicy.PUBLIC && be instanceof Inverter){
+        if(!operator(p) && policy!=AccessPolicy.PUBLIC && (be instanceof Inverter || be instanceof com.nucleolab.expedition.KiloDock)){
             // A board placed beside another player's independent rack is not a claim on that rack.
             for(long member:next.members()){
                 var pt=BlockPos.of(member);
                 if(!l.isLoaded(pt))continue;
                 var device=l.getBlockEntity(pt);
-                if(!(device instanceof Frame || device instanceof Branch))continue;
+                if(!(be instanceof com.nucleolab.expedition.KiloDock || device instanceof Frame || device instanceof Branch))continue;
+                if(!equipment(device))continue;
                 var owner=holder(device);
                 if(owner!=null && !owner.equals(p.getUUID()) && !ResearchData.get(l).roster.together(owner,p.getUUID())){
                     p.displayClientMessage(text("access.conflict"),true);return false;
@@ -300,6 +301,14 @@ public final class Access {
         var set=new LongOpenHashSet();
         var p=be.getBlockPos();
         java.util.function.Consumer<BlockPos> mark=pt->set.add(pt.asLong());
+        if(be instanceof com.nucleolab.expedition.KiloDock dock){
+            var map=new java.util.LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+            var plan=com.nucleolab.expedition.DockPlan.of(dock.getBlockState().getValue(
+                    net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING).getOpposite());
+            if(!plan.inspect(l,p).complete())return new Coverage(new long[0],false);
+            plan.draw(p,map);
+            map.keySet().forEach(mark);
+        }
         if(be instanceof com.nucleolab.hv.LineEntity unit){
             for(var cell:com.nucleolab.hv.LineShape.cells(unit.kind())){
                 var part=p.offset(cell.delta(unit.front()));

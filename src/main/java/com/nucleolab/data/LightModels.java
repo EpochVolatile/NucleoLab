@@ -17,9 +17,10 @@ final class LightModels {
     private final HashMap<String,BlockModelBuilder> made = new HashMap<>();
     LightModels(BlockModelProvider models) { this.models = models; }
 
-    static boolean has(Block b) { return b instanceof Walkover || b instanceof com.nucleolab.town.Memorial || b instanceof HandTorch || b instanceof Wire || b instanceof LightBlock; }
+    static boolean has(Block b) { return b instanceof com.nucleolab.expedition.BayBlock || b instanceof Walkover || b instanceof com.nucleolab.town.Memorial || b instanceof HandTorch || b instanceof Wire || b instanceof LightBlock; }
     private String surface(String k, String face, int glow, boolean torch) {
         return switch (face) {
+            case "trail","alloy","wing" -> "polar_"+face;
             case "patina" -> "civic_patina";
             case "pearl" -> glow>0?"civic_opal":"lab_ceramic";
             case "stem" -> "wick_stem";
@@ -74,6 +75,11 @@ final class LightModels {
         if(s.getBlock() instanceof com.nucleolab.town.Memorial trophy) {
             int rank=s.getValue(com.nucleolab.town.Memorial.RANK);
             return made.computeIfAbsent(key+"_"+rank,n->bake(key,n,trophy.mesh(Direction.NORTH),rank*5,false));
+        }
+        if(s.getBlock() instanceof com.nucleolab.expedition.BayBlock bay){
+            boolean live=s.getValue(LIT);
+            return made.computeIfAbsent(key+(live?"_on":"_off"),n->
+                    bake(key,n,bay.mesh(live,Direction.NORTH),live?8:0,false));
         }
         var b=(LightBlock)s.getBlock();
         boolean active=s.getValue(LIT);

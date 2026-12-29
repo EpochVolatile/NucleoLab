@@ -58,8 +58,8 @@ public final class ColliderScreen extends MachineScreen {
             energies[i].selected(i == tier.ordinal());
             energies[i].active = ready;
         }
-        fire.active = ready && v(1) >= tier.costFe;
-        fire.setMessage(tr("collide").copy().append("   ·   " + tier.costFe + " FE"));
+        fire.active = ready && v(1) >= v(17);
+        fire.setMessage(tr("collide").copy().append("   ·   " + v(17) + " FE"));
         for (int i = 0; i < 3; i++) {
             var button = answers[i];
             button.visible = mode >= PENDING;
@@ -88,7 +88,7 @@ public final class ColliderScreen extends MachineScreen {
         label(g, fmt("#%03d", v(4)), 121, 32, 35, CYAN);
         label(g, Component.literal("√s  /  GeV"), 173, 32, 62, PAPER);
         var stored = fmt("%d FE", v(1));
-        label(g, stored, 303 - Math.min(64, font.width(stored)), 32, 64, v(1) >= tier.costFe ? GREEN : ALERT);
+        label(g, stored, 303 - Math.min(64, font.width(stored)), 32, 64, v(1) >= v(17) ? GREEN : ALERT);
         detector(g, partial);
         int tracks = 0, muons = 0, em = 0, hcal = 0;
         if (geometry != null) {
@@ -109,7 +109,7 @@ public final class ColliderScreen extends MachineScreen {
             return;
         }
         if (observed == null) {
-            boolean low = v(1) < tier.costFe;
+            boolean low = v(1) < v(17);
             paragraph(g, font, tr(mode == FIRING ? "firing" : low ? "low" : "ready"), 174, 113, 127, 37,
                     low && mode != FIRING ? GOLD : CYAN);
             paragraph(g, font, tr(mode == FIRING ? "pulse" : "empty"), 174, 160, 127, 41, MUTED);

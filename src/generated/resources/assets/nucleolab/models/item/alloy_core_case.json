@@ -1,0 +1,11 @@
+{
+  "parent": "nucleolab:block/alloy_core_case_off",
+  "overrides": [
+    {
+      "model": "nucleolab:block/alloy_core_case_on",
+      "predicate": {
+        "nucleolab:field_sample": 1.0
+      }
+    }
+  ]
+}

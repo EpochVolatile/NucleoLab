@@ -42,6 +42,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
     public record ScanResult(boolean valid, String diagnostic, BlockPos center,
                              int spokeCount, int capacitorCount, int wireColumnHeight) {}
 
+    public int shotCost(){return com.nucleolab.expedition.Polar.cost(this,SHOT_FE_COST);}
     private final ChargeBank bank = new ChargeBank();
     private ScanResult scan = new ScanResult(false, "wire_array", BlockPos.ZERO, 0, 0, 0);
     private FusionPlasmaFuel fuel = FusionPlasmaFuel.DT;
@@ -130,7 +131,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
     }
 
     private boolean fireInternal() {
-        if (standby() || !scan.valid() || bank.getEnergyStored() < SHOT_FE_COST || !hasFuel()) return false;
+        if (standby() || !scan.valid() || bank.getEnergyStored() < shotCost() || !hasFuel()) return false;
         bank.fire();
         items.extractItem(0, 1, false);
         items.extractItem(1, 1, false);
@@ -199,7 +200,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
         if (!scan.valid()) return scan.diagnostic();
         if (flashTicks > 0) return "fired";
         if (!hasFuel()) return "fuel";
-        if (bank.getEnergyStored() < SHOT_FE_COST) return "charging";
+        if (bank.getEnergyStored() < shotCost()) return "charging";
         return "ready";
     }
 
@@ -211,7 +212,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
             case 3 -> Math.max(0, STATUS.indexOf(effectiveStatus()));
             case 4 -> scan.spokeCount();
             case 5 -> scan.capacitorCount();
-            case 6 -> (int) Math.round(1000.0 * bank.getEnergyStored() / SHOT_FE_COST);
+            case 6 -> (int) Math.round(1000.0 * bank.getEnergyStored() / shotCost());
             case 7 -> (int) Math.round(lastShot.magneticFieldTesla());
             case 8 -> (int) Math.round(lastShot.pinchPressureMBar() * 10.0);
             case 9 -> (int) Math.round(lastShot.xrayYieldMJ() * 100.0);
@@ -225,7 +226,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
     private final class ChargeBank extends EnergyStorage {
         ChargeBank() { super(SHOT_FE_COST * 2, 4096, 0); }
         // This is the internal pulse, not one rate-limited cable transfer.
-        void fire() { energy -= SHOT_FE_COST; setChanged(); }
+        void fire() { energy -= shotCost(); setChanged(); }
         void fillFull() { energy = capacity; }
         void chargeFromGrid(ServerLevel world, int maxRate) {
             if (energy >= capacity) return;

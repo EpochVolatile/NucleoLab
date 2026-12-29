@@ -37,6 +37,7 @@ import com.nucleolab.light.Lighting;
 import com.nucleolab.grid.Grid;
 import com.nucleolab.hv.HighVoltage;
 import com.nucleolab.expedition.Expedition;
+import com.nucleolab.expedition.Polar;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -1815,6 +1816,20 @@ final class LabRecipes extends RecipeProvider {
     }
 
     private static void expedition(RecipeOutput out) {
+        mix(out, Polar.PLANT, 1, FrontierContent.KILOPOWER_SPACE_REACTOR, Items.PISTON, Items.PISTON,
+                Grid.BUS, Items.COMPARATOR, Items.COPPER_BLOCK);
+        mix(out, Polar.TRUSS, 7, Items.IRON_BARS, Items.IRON_BARS, Items.COPPER_INGOT, Items.CYAN_DYE);
+        mix(out, Polar.RELAY, 1, Polar.Gear.DISH.item, Items.IRON_INGOT, Items.REDSTONE);
+        mix(out, Polar.FIN, 4, FrontierContent.SPACE_RADIATOR_PANEL, Items.IRON_BARS, Items.COPPER_INGOT,
+                Items.BLACK_DYE);
+        mix(out, Polar.Gear.ARM.item, 1, Items.IRON_PICKAXE, Items.PISTON, Items.COPPER_INGOT, Items.DIAMOND, Items.REDSTONE);
+        mix(out, Polar.Gear.SHELL.item, 1, Items.IRON_BLOCK, Items.IRON_BLOCK, LEAD,
+                Items.TINTED_GLASS, Items.WHITE_CONCRETE, Items.AMETHYST_SHARD);
+        mix(out, Polar.Gear.DISH.item, 1, Items.IRON_BARS, Items.SPYGLASS, Items.AMETHYST_SHARD, Items.COMPARATOR, Items.COPPER_INGOT);
+        mix(out, Polar.Gear.JET.item, 1, Items.ENDER_PEARL, Items.IRON_BARS, Items.GOLD_INGOT, Items.GLOWSTONE_DUST,
+                Items.COPPER_INGOT, Items.COPPER_INGOT);
+        mix(out, Polar.CORE, 1, Items.GLASS, Items.IRON_BARS, Items.COPPER_INGOT, Items.ORANGE_DYE);
+        mix(out, Polar.PLATE, 1, Items.GLASS_PANE, Items.IRON_BARS, Items.COPPER_INGOT, Items.CYAN_DYE);
         mix(out, Expedition.KIT, 1, Items.MINECART, Items.IRON_BARS, Items.IRON_BARS, Items.LEATHER, Items.LEATHER,
                 Items.COPPER_INGOT, Grid.BUS, Items.COMPASS, Items.REDSTONE);
         mix(out, Expedition.SLATE, 1, Items.BOOK, Items.COPPER_INGOT, Items.REDSTONE,

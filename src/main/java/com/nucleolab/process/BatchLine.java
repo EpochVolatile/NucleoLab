@@ -97,7 +97,11 @@ public final class BatchLine {
     public boolean tick(ServerLevel level,int energy,IntConsumer debit,Predicate<ProcessRecipe> site){
         if(completing || owner.isRemoved() || feed(0).isEmpty() && water==0)return false;
         var r=ProcessRecipe.find(level,owner.getBlockState().getBlock(),feed(0),feed(1));
-        if(r==null || energy<r.fe() || water<r.water())return false;
+        if(r==null || water<r.water())return false;
+        var station=owner.getBlockState();
+        int cost=station.is(com.nucleolab.field.Field.NANO.get())||station.is(com.nucleolab.field.Field.CDI.get())
+                ?com.nucleolab.expedition.Polar.cost(owner,r.fe()):r.fe();
+        if(energy<cost)return false;
         if(running!=null && running!=r)progress=0;
         running=r;
         if(progress<r.ticks()-1){
@@ -111,7 +115,7 @@ public final class BatchLine {
             if(!site.test(r) || owner.isRemoved())return false;
             var out=r.produce(feed(0),level.random.nextDouble(),1);
             for(int i=0;i<r.inputs().size();i++)storage.extractItem(i==0?0:auxiliary,1,false);
-            debit.accept(r.fe());
+            debit.accept(cost);
             water-=r.water();
             for(int i=0;i<out.size();i++)storage.insertItem(i+1,out.get(i),false);
             progress=0;

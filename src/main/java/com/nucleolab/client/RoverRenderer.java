@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import com.nucleolab.NucleoLab;
 import com.nucleolab.expedition.Rover;
+import com.nucleolab.expedition.Polar.Gear;
 import com.nucleolab.physics.expedition.Traverse;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
@@ -34,6 +35,7 @@ public final class RoverRenderer extends EntityRenderer<Rover> {
         }
         frame.antenna();
         frame.generator(car.module());
+        frame.hardware(car,dt);
         pose.popPose();
         super.render(car,yaw,dt,pose,buffers,light);
     }
@@ -179,6 +181,75 @@ public final class RoverRenderer extends EntityRenderer<Rover> {
             piece(STEEL,0,0,.078,.028,.028,.159);
             piece(GOLD,0,0,.167,.064,.064,.047);
             stack.popPose();
+        }
+        private void hardware(Rover car,float dt){
+            if(car.has(Gear.ARM)){
+                // Two clevises, a linear slide and the rotating fluted sample barrel.
+                piece(PANEL,0,.627,1.501,.346,.18,.234);
+                for(int s:new int[]{-1,1}){
+                    piece(ORANGE,s*.168,.825,1.547,.074,.404,.103);
+                    piece(STEEL,s*.167,.966,1.68,.041,.063,.237);
+                    piece(GOLD,s*.168,.694,1.61,.067,.067,.032);
+                }
+                piece(TEAL,0,.975,1.672,.252,.142,.215);
+                piece(MESH,0,.771,1.68,.133,.272,.135);
+                stack.pushPose();
+                stack.translate(0,car.drilling()?.39:.65,1.68);
+                if(car.drilling())stack.mulPose(Axis.YP.rotationDegrees((car.tickCount+dt)*29));
+                piece(STEEL,0,-.075,0,.11,.47,.11);
+                for(int n=0;n<9;n++){
+                    stack.mulPose(Axis.YP.rotationDegrees(35));
+                    piece(n%2==0?GOLD:IVORY,0,.068-.045*n,0,.196,.041,.062);
+                }
+                piece(PANEL,0,-.323,0,.087,.064,.087);
+                stack.popPose();
+            }
+            if(car.has(Gear.SHELL)){
+                for(int s:new int[]{-1,1}){
+                    piece(MESH,.678*s,.939,0,.096,.499,1.25);
+                    for(int n=0;n<5;n++){
+                        double z=.49-.244*n;
+                        piece(n==0?TEAL:IVORY,.74*s,.949,z,.063,.369,.222);
+                        piece(n==0?GOLD:STEEL,.773*s,.857,z,.012,.023,.202);
+                    }
+                    piece(ORANGE,.698*s,1.181,0,.118,.055,1.263);
+                    piece(STEEL,.673*s,1.252,-.052,.094,.067,1.12);
+                }
+            }
+            if(car.has(Gear.DISH)){
+                piece(ORANGE,.615,.775,-1.128,.154,.192,.14);
+                piece(RIM,.615,1.16,-1.128,.072,.719,.082);
+                stack.pushPose();
+                stack.translate(.611,1.579,-1.203);
+                stack.mulPose(Axis.XP.rotationDegrees(-24));
+                piece(PANEL,0,0,-.055,.176,.176,.154);
+                piece(IVORY,0,0,.027,.228,.218,.037);
+                for(int i=0;i<16;i++){
+                    stack.mulPose(Axis.ZP.rotationDegrees(22.5f));
+                    piece(RIM,0,.15,.027,.084,.141,.043);
+                    piece(IVORY,0,.256,.061,.11,.097,.038);
+                    piece(TEAL,0,.331,.10,.137,.062,.036);
+                    if(i%4==0)piece(GOLD,0,.163,.11,.02,.316,.018);
+                }
+                piece(MESH,0,0,.114,.034,.034,.242);
+                piece(SCREEN,0,0,.245,.073,.071,.064);
+                stack.popPose();
+            }
+            if(car.has(Gear.JET)){
+                for(int s:new int[]{-1,1}){
+                    stack.pushPose();
+                    stack.translate(s*.40,.60,-1.641);
+                    piece(COPPER,0,0,.06,.276,.247,.15);
+                    piece(PANEL,0,0,-.015,.288,.273,.118);
+                    for(int i=0;i<12;i++){
+                        stack.mulPose(Axis.ZP.rotationDegrees(30));
+                        piece(STEEL,0,.167,0,.098,.06,.222);
+                        piece(car.status()==Rover.Status.GLIDE?SCREEN:TEAL,0,.115,-.09,.057,.042,.092);
+                    }
+                    piece(car.status()==Rover.Status.GLIDE?LAMP:MESH,0,0,-.11,.113,.11,.091);
+                    stack.popPose();
+                }
+            }
         }
         private void generator(int type) {
             piece(STEEL,0,.489,-1.16,.78,.105,.687);

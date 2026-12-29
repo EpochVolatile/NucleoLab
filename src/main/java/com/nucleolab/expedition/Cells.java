@@ -80,6 +80,11 @@ final class Cells {
         var l=lot();
         return FieldPower.lifetime(l==null?null:l.isotope(),l==null?0:l.remaining(now),charge()+fraction,hasDrawer());
     }
+    int intake(){return hasDrawer()?FieldPower.CAPACITY-charge()-(fraction>0?1:0):0;}
+    void topUp(int n){
+        if(n<0||n>intake())throw new IllegalArgumentException("Drawer overflow");
+        if(n>0)Pack.set(drawer,charge()+n);
+    }
     void pay(int amount) {
         if (amount<0 || amount>charge()) throw new IllegalStateException("unfunded draw");
         if (amount>0) Pack.set(drawer,charge()-amount);
