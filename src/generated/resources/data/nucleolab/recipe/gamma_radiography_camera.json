@@ -6,7 +6,7 @@
       "item": "nucleolab:calibration_source_gamma"
     },
     {
-      "item": "nucleolab:lead_block"
+      "tag": "c:storage_blocks/lead"
     },
     {
       "item": "minecraft:spyglass"

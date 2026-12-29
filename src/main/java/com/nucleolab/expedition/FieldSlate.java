@@ -1,5 +1,7 @@
 package com.nucleolab.expedition;
 
+import com.nucleolab.team.Access;
+
 import com.nucleolab.physics.expedition.FieldPower;
 import com.nucleolab.physics.radiation.Vec3d;
 import com.nucleolab.radiation.RadiationField;
@@ -17,6 +19,7 @@ public final class FieldSlate extends Item {
 
     static Component observe(ServerPlayer user,ItemStack stack) {
         if (!(user.getVehicle() instanceof Rover car) || user.isSpectator()) return say("needRide");
+        if(!Access.ride(user,car,true))return Component.translatable("ops.nucleolab.access.read");
         if (!car.stationary()) return say("stop");
         var world=user.serverLevel();
         var line=Transect.read(stack);

@@ -97,31 +97,33 @@ public final class CivilizationPavilionBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.CIVILIZATION, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof HeavyWaterTowerBlockEntity d2oBe) {
-            d2oBe.configure(IsotopeRoute.GIRDLER_SULFIDE, true, true, true, true);
-            d2oBe.inventory().setStackInSlot(0, new ItemStack(DEUTERATED_WATER_AMPOULE.get(), 2));
-        }
-        if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof AneutronicFrcBlockEntity frcBe) {
-            frcBe.configure(AneutronicFuel.D_HE3_FRC, true, true, true);
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof NuclearCogenerationBlockEntity chpBe) {
-            chpBe.configure(CogenMode.DISTRICT_HEAT_AND_DESAL, true, true, true);
-            chpBe.inventory().setStackInSlot(0, new ItemStack(TRITIUM_WATER_TESTER.get()));
-        }
-        if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
-            trophy.setHologramMode(32); // Mode #33: Dual-Barrier Nuclear Desalination & City CHP Hologram!
-        }
-        if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(TRITIUM_WATER_TESTER.get()));
-            barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(2, new ItemStack(DEUTERATED_WATER_AMPOULE.get(), 4));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof HeavyWaterTowerBlockEntity d2oBe) {
+                d2oBe.configure(IsotopeRoute.GIRDLER_SULFIDE, true, true, true, true);
+                d2oBe.inventory().setStackInSlot(0, new ItemStack(DEUTERATED_WATER_AMPOULE.get(), 2));
+            }
+            if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof AneutronicFrcBlockEntity frcBe) {
+                frcBe.configure(AneutronicFuel.D_HE3_FRC, true, true, true);
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof NuclearCogenerationBlockEntity chpBe) {
+                chpBe.configure(CogenMode.DISTRICT_HEAT_AND_DESAL, true, true, true);
+                chpBe.inventory().setStackInSlot(0, new ItemStack(TRITIUM_WATER_TESTER.get()));
+            }
+            if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
+                trophy.setHologramMode(32); // Mode #33: Dual-Barrier Nuclear Desalination & City CHP Hologram!
+            }
+            if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(TRITIUM_WATER_TESTER.get()));
+                barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(2, new ItemStack(DEUTERATED_WATER_AMPOULE.get(), 4));
+            }
 
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.civilization_pavilion",
-                c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.civilization_pavilion",
+                    c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

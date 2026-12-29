@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ores/fluorite"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:raw_fluorite"
+  }
+}

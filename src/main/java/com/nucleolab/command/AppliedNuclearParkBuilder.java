@@ -105,30 +105,32 @@ public final class AppliedNuclearParkBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.INDUSTRY, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 5)) instanceof IndustrialIrradiatorBlockEntity ir) {
-            ir.configure(ProductBatch.MEDICAL_SYRINGE_STERILE, true, true, 2.5);
-            ir.inventory().setStackInSlot(0, SampleContent.sample("co60"));
-        }
-        if (level.getBlockEntity(at(0, 1, 8)) instanceof RadonMitigationBlockEntity rn) {
-            rn.install(forward);
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof SpaceRtgBayBlockEntity bay) {
-            bay.configure(RtgIsotope.PU238_SPACE, ConverterType.THERMOELECTRIC_SEEBECK, true, 45);
-            bay.inventory().setStackInSlot(0, new ItemStack(GPHS_PU238_MODULE.get()));
-        }
-        if (level.getBlockEntity(at(4, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(GAMMA_RADIOGRAPHY_CAMERA.get()));
-            barrel.setItem(1, new ItemStack(GPHS_PU238_MODULE.get(), 4));
-            barrel.setItem(2, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(3, SampleContent.sample("co60"));
-            barrel.setItem(4, SampleContent.sample("po210"));
-            barrel.setItem(5, SampleContent.sample("ir192"));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 5)) instanceof IndustrialIrradiatorBlockEntity ir) {
+                ir.configure(ProductBatch.MEDICAL_SYRINGE_STERILE, true, true, 2.5);
+                ir.inventory().setStackInSlot(0, SampleContent.sample("co60"));
+            }
+            if (level.getBlockEntity(at(0, 1, 8)) instanceof RadonMitigationBlockEntity rn) {
+                rn.install(forward);
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof SpaceRtgBayBlockEntity bay) {
+                bay.configure(RtgIsotope.PU238_SPACE, ConverterType.THERMOELECTRIC_SEEBECK, true, 45);
+                bay.inventory().setStackInSlot(0, new ItemStack(GPHS_PU238_MODULE.get()));
+            }
+            if (level.getBlockEntity(at(4, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(GAMMA_RADIOGRAPHY_CAMERA.get()));
+                barrel.setItem(1, new ItemStack(GPHS_PU238_MODULE.get(), 4));
+                barrel.setItem(2, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(3, SampleContent.sample("co60"));
+                barrel.setItem(4, SampleContent.sample("po210"));
+                barrel.setItem(5, SampleContent.sample("ir192"));
+            }
 
-        var c = at(0, 1, 7);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.applied_nuclear_park", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, 7);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.applied_nuclear_park", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

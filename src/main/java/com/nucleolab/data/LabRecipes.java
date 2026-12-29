@@ -59,6 +59,8 @@ final class LabRecipes extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput out) {
+        new ProcessData(out).generate();
+        commodities(out);
         overworld(out);
         field(out);
         isotopes(out);
@@ -1825,6 +1827,9 @@ final class LabRecipes extends RecipeProvider {
 
     private static void grid(RecipeOutput out) {
         mix(out, Grid.BUS, 10, Lighting.WIRE, Lighting.WIRE, Items.COPPER_INGOT, Items.GOLD_NUGGET);
+        mix(out, com.nucleolab.team.Access.CARD, 1, Items.PAPER, Items.GOLD_NUGGET, Items.COPPER_INGOT, Items.REDSTONE);
+        mix(out, Grid.ANCHOR, 1, Grid.BUS, Items.COMPASS, Items.COMPARATOR, Items.AMETHYST_SHARD,
+                Items.COPPER_INGOT, Items.COPPER_INGOT, Items.IRON_BARS, Items.IRON_BARS, Items.ENDER_PEARL);
         mix(out, Grid.PACK, 1, Items.IRON_INGOT, Items.COPPER_INGOT, Items.REDSTONE, Items.CHARCOAL, Items.REDSTONE);
         mix(out, Grid.RACK, 1, Items.IRON_BARS, Items.IRON_BARS, Items.IRON_INGOT, Grid.BUS);
         mix(out, Grid.HUB, 1, Lighting.FEED, Grid.BUS, Items.COMPARATOR, Items.COPPER_INGOT, Items.GOLD_INGOT);
@@ -1853,9 +1858,42 @@ final class LabRecipes extends RecipeProvider {
         mix(out, Isotopes.RECEIVER, 1, Items.AMETHYST_SHARD, Items.SPYGLASS, Items.REDSTONE_TORCH, Items.COPPER_INGOT);
     }
 
+    private static void commodities(RecipeOutput out) {
+        for (var ore:com.nucleolab.process.Materials.MINERALS) {
+            var mineral=LabItemTags.cTag("ores/"+ore);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,com.nucleolab.process.Materials.item("raw_materials/"+ore))
+                    .requires(mineral).unlockedBy("ore",has(mineral)).save(out);
+        }
+        for(var metal:com.nucleolab.process.Materials.METALS) {
+            var ingot=LabItemTags.cTag("ingots/"+metal);
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC,com.nucleolab.process.Materials.item("plates/"+metal),2)
+                    .pattern("II").pattern(" R").define('I',ingot).define('R',Items.REDSTONE)
+                    .unlockedBy("metal",has(ingot)).save(out);
+        }
+        var ingots=LabItemTags.cTag("ingots/lead");
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC,LEAD)
+                .pattern("III").pattern("III").pattern("III").define('I',ingots)
+                .unlockedBy("metal",has(ingots)).save(out,NucleoLab.id("pack_lead"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,com.nucleolab.process.Materials.item("ingots/lead"),9)
+                .requires(LabItemTags.C_STORAGE_LEAD).unlockedBy("lead",has(LEAD)).save(out,NucleoLab.id("unpack_lead"));
+        var lead=LabItemTags.cTag("plates/lead");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,LEAD_GLASS)
+                .requires(lead).requires(Items.GLASS).unlockedBy("plate",has(lead)).save(out,NucleoLab.id("laminated_lead_glass"));
+        var fluorite=LabItemTags.cTag("gems/fluorite");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,com.nucleolab.field.Field.GAS)
+                .requires(fluorite).requires(com.nucleolab.field.Field.CAKE)
+                .unlockedBy("gem",has(fluorite)).save(out,NucleoLab.id("fluorite_feed"));
+    }
+
     private static void mix(RecipeOutput out, ItemLike result, int count, ItemLike... ingredients) {
         var recipe = ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result, count);
-        for (var ingredient : ingredients) recipe.requires(ingredient);
+        for (var ingredient : ingredients) {
+            if(ingredient==LEAD)recipe.requires(LabItemTags.C_STORAGE_LEAD);
+            else if(ingredient==GALENA && result!=LEAD)recipe.requires(LabItemTags.C_ORES_LEAD);
+            else if(ingredient==URANINITE)recipe.requires(LabItemTags.cTag("ores/uranium"));
+            else if(ingredient==BORAX)recipe.requires(LabItemTags.cTag("ores/borax"));
+            else recipe.requires(ingredient);
+        }
         recipe.unlockedBy("ingredients", has(ingredients[0])).save(out);
     }
 

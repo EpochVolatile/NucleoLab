@@ -1,5 +1,6 @@
 package com.nucleolab.power;
 
+import com.nucleolab.team.Access;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -21,6 +22,12 @@ import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 public final class SteamTurbineBlock extends com.nucleolab.machine.EquipmentBlock implements EntityBlock {
+    @Override protected boolean hasAnalogOutputSignal(BlockState state){return true;}
+    @Override protected int getAnalogOutputSignal(BlockState state,Level level,BlockPos pos){
+        if(!(level.getBlockEntity(pos) instanceof Entity be))return 0;
+        var port=be.output();
+        return (int)Math.ceilDiv(15L*port.getEnergyStored(),Math.max(1,port.getMaxEnergyStored()));
+    }
     public SteamTurbineBlock() { super("steam_turbine", Properties.ofFullCopy(Blocks.IRON_BLOCK)); }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new Entity(pos, state); }
@@ -61,7 +68,7 @@ public final class SteamTurbineBlock extends com.nucleolab.machine.EquipmentBloc
             for (Direction dir : Direction.values()) {
                 if (budget == 0) break;
                 BlockPos next = worldPosition.relative(dir);
-                if (!level.isLoaded(next)) continue;
+                if (!Access.maySupply(this,next)) continue;
                 var receiver = level.getCapability(Capabilities.EnergyStorage.BLOCK, next, dir.getOpposite());
                 if (receiver == null || !receiver.canReceive()) continue;
                 int accepted = receiver.receiveEnergy(budget, false);

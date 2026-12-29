@@ -1,5 +1,6 @@
 package com.nucleolab.oncology;
 
+import com.nucleolab.machine.AutomationPorts;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.*;
@@ -131,6 +132,17 @@ public class Station extends Block {
         return shapes.computeIfAbsent(s.getValue(FACE), face ->
                 body(parts(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath()),face));
     }
+    public static final class Pharmacy extends Station implements Active {
+        @Override protected boolean hasAnalogOutputSignal(BlockState state){return true;}
+        @Override protected int getAnalogOutputSignal(BlockState state,Level l,BlockPos p){
+            return l.getBlockEntity(p) instanceof Unit u && u.line!=null ? u.line.signal():0;
+        }
+        @Override protected void onRemove(BlockState s,Level l,BlockPos p,BlockState next,boolean moving){
+            if(!s.is(next.getBlock()) && !l.isClientSide && l.getBlockEntity(p) instanceof Unit u && u.line!=null)
+                u.line.drop();
+            super.onRemove(s,l,p,next,moving);
+        }
+    }
     public static final class Desk extends Station implements Active {}
     public static final class Fan extends Mounted implements Active {}
     private interface Active extends EntityBlock {
@@ -142,7 +154,11 @@ public class Station extends Block {
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,
             Player player,InteractionHand hand,BlockHitResult hit){
         if(hand==InteractionHand.MAIN_HAND && player instanceof ServerPlayer p){
-            if(s.is(BENCH.get()))Treatment.synthesize(p,stack);
+            if(s.is(BENCH.get())){
+                if(stack.isEmpty() && l.getBlockEntity(pos) instanceof Unit u && u.line!=null)
+                    u.line.collect(p,p.isShiftKeyDown());
+                else Treatment.synthesize(p,stack);
+            }
             else if(s.is(DESK.get())){
                 Screening.consult(p,pos);
             }else if(l.getBlockEntity(pos) instanceof Unit u)say(p,u.powered()?"on":"off");
@@ -150,7 +166,9 @@ public class Station extends Block {
         return ItemInteractionResult.sidedSuccess(l.isClientSide);
     }
     static void capabilities(RegisterCapabilitiesEvent e){
-        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,UNIT.get(),(be,side)->be.getBlockState().is(FAN.get())?be.fe:null);
+        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,UNIT.get(),(be,side)->
+                AutomationPorts.input(be,be.line!=null?be.motor:be.getBlockState().is(FAN.get())?be.fe:null));
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,UNIT.get(),(be,side)->be.line==null?null:be.line.items);
     }
     public static final class Unit extends BlockEntity {
         private final EnergyStorage fe=new EnergyStorage(1000,100,10){
@@ -160,13 +178,34 @@ public class Station extends Block {
                 return n;
             }
         };
+        private final com.nucleolab.process.BatchLine line;
+        private final Motor motor;
+        private int signal;
+        private final class Motor extends EnergyStorage {
+            Motor(){super(12000,512,0);}
+            @Override public int receiveEnergy(int amount,boolean simulate) {
+                if(isRemoved())return 0;
+                int result=super.receiveEnergy(Math.max(0,amount),simulate);
+                if(!simulate && result>0)setChanged();
+                return result;
+            }
+            void consume(int n){energy-=n;setChanged();}
+        }
         private boolean invite;
         private long until;
-        public Unit(BlockPos pos,BlockState s){super(UNIT.get(),pos,s);}
+        public Unit(BlockPos pos,BlockState s){
+            super(UNIT.get(),pos,s);
+            line=s.is(BENCH.get())?new com.nucleolab.process.BatchLine(this,1,true):null;
+            motor=line!=null?new Motor():null;
+        }
         public void invite(){invite=true;setChanged();}
         public boolean powered(){return level.hasNeighborSignal(worldPosition) || until>level.getGameTime();}
         void tick(ServerLevel l){
-            if(getBlockState().is(FAN.get())){
+            if(line!=null){
+                line.tick(l,motor.getEnergyStored(),motor::consume,r->true);
+                int next=line.signal();
+                if(next!=signal){signal=next;l.updateNeighbourForOutputSignal(worldPosition,getBlockState().getBlock());}
+            }else if(getBlockState().is(FAN.get())){
                 if(!powered() && fe.getEnergyStored()>=10){
                     fe.extractEnergy(10,false);until=l.getGameTime()+20;setChanged();
                 }
@@ -180,10 +219,20 @@ public class Station extends Block {
             }
         }
         @Override protected void saveAdditional(CompoundTag t,HolderLookup.Provider registry){
-            super.saveAdditional(t,registry);t.putBoolean("invite",invite);t.putInt("fe",fe.getEnergyStored());
+            super.saveAdditional(t,registry);
+            if(line!=null){
+                line.save(t,registry);
+                if(motor.getEnergyStored()>0)t.putInt("motor",motor.getEnergyStored());
+            }else {t.putBoolean("invite",invite);t.putInt("fe",fe.getEnergyStored());}
         }
         @Override protected void loadAdditional(CompoundTag t,HolderLookup.Provider registry){
-            super.loadAdditional(t,registry);invite=t.getBoolean("invite");
+            super.loadAdditional(t,registry);
+            if(line!=null){
+                line.load(t,registry,false);
+                motor.deserializeNBT(registry,net.minecraft.nbt.IntTag.valueOf(Math.clamp(t.getInt("motor"),0,12000)));
+                return;
+            }
+            invite=t.getBoolean("invite");
             fe.deserializeNBT(registry,net.minecraft.nbt.IntTag.valueOf(t.getInt("fe")));
         }
     }

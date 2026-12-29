@@ -66,23 +66,10 @@ public final class Treatment {
         return true;
     }
     public static boolean synthesize(ServerPlayer p,ItemStack input){
-        var lot=ClinicalBatch.read(input);
-        ItemStack drug;
-        if(input.is(RadiationContent.BORAX.asItem()) && p.getOffhandItem().is(Items.SUGAR)){
-            p.getOffhandItem().shrink(1);
-            drug=BPA.toStack();
-        }else{
-            if(lot==null || !lot.matches(input) || lot.stage()!=ClinicalBatch.CHECKED
-                    || !(lot.activity(p.level().getGameTime())>=1)){say(p,"qc");return false;}
-            drug=switch(lot.isotope()){
-                case "i131" -> IODINE.toStack();
-                case "lu177" -> LUTETIUM.toStack();
-                case "ac225" -> ACTINIUM.toStack();
-                default -> ItemStack.EMPTY;
-            };
-            if(drug.isEmpty()){say(p,"qc");return false;}
-            drug.set(AcceleratorContent.CLINICAL_BATCH.get(),lot);
-        }
+        var recipe=com.nucleolab.process.ProcessRecipe.find(p.level(),BENCH.get(),input,p.getOffhandItem());
+        if(recipe==null){say(p,"qc");return false;}
+        var drug=recipe.produce(input,0,1).getFirst();
+        if(recipe.inputs().size()==2)p.getOffhandItem().shrink(1);
         input.shrink(1);
         ItemHandlerHelper.giveItemToPlayer(p,drug);
         say(p,"release",drug.getHoverName());

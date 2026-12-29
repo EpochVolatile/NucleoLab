@@ -386,19 +386,21 @@ final class StandardsCampus {
         for(var lab:StandardsRoom.values()) b.room(lab);
         b.arcade();
         if(!PlannedPlacement.place(source,player.serverLevel(),b.plan)) return 0;
-        var level=player.serverLevel();
-        b.label(level,-14,7,"SERVICE","X · 01","备品与仪表","←");
-        b.supplies(level,-18,new ItemStack(CALIBRATION_CERTIFICATE.get(),16),new ItemStack(ISO_WATER_PHANTOM.get()),
-                new ItemStack(AdvancedContent.TLD_BADGE.get()),new ItemStack(AdvancedContent.OSL_BADGE.get()),
-                new ItemStack(com.nucleolab.radiation.RadiationContent.GEIGER.get()));
-        b.supplies(level,-15,new ItemStack(CALIBRATION_CERTIFICATE.get(),16),SampleContent.sample("eu152"),
-                SampleContent.sample("co60"),SampleContent.sample("h3"),SampleContent.sample("tc99m"),SampleContent.sample("f18"));
-        b.supplies(level,-14,new ItemStack(CALIBRATION_CERTIFICATE.get(),16),new ItemStack(MNSO4_BATH_SOLUTION.get()),
-                new ItemStack(AMBE_NEUTRON_SOURCE.get()),SampleContent.sample("cf252"),new ItemStack(SHADOW_CONE_ASSEMBLY.get()),
-                new ItemStack(CADMIUM_FOIL_COVER.get()),new ItemStack(com.nucleolab.ic.IcContent.GOLD_ACTIVATION_FOIL.get()));
-        b.label(player.serverLevel(),-1,2,"← X · 01","03–06 ↑","07–10 ↑","计量基准院");
-        b.label(player.serverLevel(),1,2,"02 · γ →","03–06 ↑","07–10 ↑","METROLOGY");
-        for(var lab:StandardsRoom.values()) b.commission(source,lab);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            var level=player.serverLevel();
+            b.label(level,-14,7,"SERVICE","X · 01","备品与仪表","←");
+            b.supplies(level,-18,new ItemStack(CALIBRATION_CERTIFICATE.get(),16),new ItemStack(ISO_WATER_PHANTOM.get()),
+                    new ItemStack(AdvancedContent.TLD_BADGE.get()),new ItemStack(AdvancedContent.OSL_BADGE.get()),
+                    new ItemStack(com.nucleolab.radiation.RadiationContent.GEIGER.get()));
+            b.supplies(level,-15,new ItemStack(CALIBRATION_CERTIFICATE.get(),16),SampleContent.sample("eu152"),
+                    SampleContent.sample("co60"),SampleContent.sample("h3"),SampleContent.sample("tc99m"),SampleContent.sample("f18"));
+            b.supplies(level,-14,new ItemStack(CALIBRATION_CERTIFICATE.get(),16),new ItemStack(MNSO4_BATH_SOLUTION.get()),
+                    new ItemStack(AMBE_NEUTRON_SOURCE.get()),SampleContent.sample("cf252"),new ItemStack(SHADOW_CONE_ASSEMBLY.get()),
+                    new ItemStack(CADMIUM_FOIL_COVER.get()),new ItemStack(com.nucleolab.ic.IcContent.GOLD_ACTIVATION_FOIL.get()));
+            b.label(player.serverLevel(),-1,2,"← X · 01","03–06 ↑","07–10 ↑","计量基准院");
+            b.label(player.serverLevel(),1,2,"02 · γ →","03–06 ↑","07–10 ↑","METROLOGY");
+            for(var lab:StandardsRoom.values()) b.commission(source,lab);
+            return 1;
+        });
     }
 }

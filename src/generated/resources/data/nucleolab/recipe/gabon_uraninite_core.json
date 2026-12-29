@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "nucleolab:uraninite_ore"
+      "tag": "c:ores/uranium"
     },
     {
       "item": "minecraft:sandstone"

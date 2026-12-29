@@ -1,5 +1,6 @@
 package com.nucleolab.isotope;
 
+import com.nucleolab.team.Access;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -37,7 +38,7 @@ final class SourcePower extends EnergyStorage {
         for (Direction d : Direction.values()) {
             if (budget <= 0 || owner.isRemoved()) break;
             var p = owner.getBlockPos().relative(d);
-            if (!level.isLoaded(p)) continue;
+            if (!level.isLoaded(p) || canExtract() && !Access.maySupply(owner,p)) continue;
             var peer = level.getCapability(Capabilities.EnergyStorage.BLOCK, p, d.getOpposite());
             if (peer == null) continue;
             if (canExtract() && peer.canReceive()) {

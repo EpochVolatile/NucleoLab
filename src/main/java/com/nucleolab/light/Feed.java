@@ -1,5 +1,6 @@
 package com.nucleolab.light;
 
+import com.nucleolab.team.Access;
 import com.nucleolab.climate.ClimateUnit;
 import com.nucleolab.isotope.SourceBench;
 import com.nucleolab.physics.climate.LightCycle;
@@ -21,7 +22,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
  * loaded blocks only, so cuts, loops, unloaded chunks and repairs are visible. */
 public final class Feed extends BlockEntity {
     public enum Supply { NONE, TURBINE, CELL, GRID, GENERATOR, MIXED, FUSION }
-    public enum Status { OPEN, SIGNAL, LIMIT, UNWIRED, SWITCHED, EMPTY, SHORT, ONLINE }
+    public enum Status { OPEN, SIGNAL, LIMIT, UNWIRED, SWITCHED, EMPTY, SHORT, ONLINE, STANDBY }
     public static final int CAPACITY = LIGHT_LIMIT * 3 * SERVICE;
     private boolean open, external, drawing;
     private int stored, cursor, signal;
@@ -52,7 +53,7 @@ public final class Feed extends BlockEntity {
         @Override public boolean canExtract() { return false; }
         @Override public boolean canReceive() {
             return !isRemoved() && external && !open && !drawing && level instanceof ServerLevel server
-                    && server.isLoaded(worldPosition) && server.getBlockEntity(worldPosition) == Feed.this && !locked(server);
+                    && server.isLoaded(worldPosition) && server.getBlockEntity(worldPosition) == Feed.this && !standby() && !locked(server);
         }
     };
 
@@ -85,7 +86,7 @@ public final class Feed extends BlockEntity {
         var taps = new ArrayList<Tap>();
         for (var d : Direction.values()) {
             var near = worldPosition.relative(d);
-            if (!world.isLoaded(near)) continue;
+            if (!world.isLoaded(near) || !Access.mayConnect(this,near)) continue;
             var be = world.getBlockEntity(near);
             var turbine = ClimateUnit.turbine(be);
             var port = turbine != null ? turbine :
@@ -121,6 +122,8 @@ public final class Feed extends BlockEntity {
         return station && stored > before && stored < target;
     }
 
+    public boolean standby() {return status==Status.STANDBY;}
+
     private record Circuit(int length, List<LightPoint> loads, boolean exceeded) {}
     private Circuit trace(ServerLevel world) {
         var seen = new HashSet<BlockPos>();
@@ -135,7 +138,8 @@ public final class Feed extends BlockEntity {
             for (var d : Direction.values()) {
                 if (at.equals(worldPosition) && !((LightBlock)panel.getBlock()).socket(panel,d)) continue;
                 var near = at.relative(d);
-                if (seen.contains(near) || !world.isLoaded(near)) continue;
+                if (seen.contains(near)) continue;
+                if (!world.isLoaded(near)) return null;
                 var state = world.getBlockState(near);
                 if (state.getBlock() instanceof Wire) {
                     if (++length > WIRE_LIMIT) return new Circuit(length, fixtures, true);
@@ -163,6 +167,11 @@ public final class Feed extends BlockEntity {
     void check(ServerLevel world) {
         if (isRemoved()) return;
         var circuit = trace(world);
+        if(circuit==null) {
+            status=Status.STANDBY;
+            world.scheduleTick(worldPosition,getBlockState().getBlock(),CHECK);
+            return;
+        }
         var points = circuit.loads();
         long now = world.getGameTime();
         wires = circuit.length();

@@ -111,43 +111,45 @@ public final class NuclearMedicineCenterBuilder {
         CampusDesign.decorate(CampusDesign.Site.MEDICINE, blocks, origin, forward);
         var finish=ResearchCampus.compactClinic(source,blocks);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
-        finish.run();
+        return PlannedPlacement.finish(() -> {
+            finish.run();
 
-        // Preload clinical tracers, nuclide samples & supply barrel (ZERO free discoveries!)
-        if (level.getBlockEntity(at(cx, 1, cz - 3)) instanceof PetCtScannerBlockEntity pet) {
-            pet.configure(ImagingModality.TOF_PET_CT, PetCrystal.LYSO_CE_TOF, true, true, 4.5);
-            pet.inventory().setStackInSlot(0, new ItemStack(AcceleratorContent.FDG_F18_VIAL.get()));
-            pet.inventory().setStackInSlot(1, new ItemStack(AC225_TAT_VIAL.get()));
-        }
-        if (level.getBlockEntity(at(-8, 1, 5)) instanceof PetCtScannerBlockEntity spect) {
-            spect.configure(ImagingModality.SPECT_GAMMA_CAMERA, PetCrystal.LYSO_CE_TOF, true, true, 4.5);
-            spect.inventory().setStackInSlot(0, new ItemStack(AppsContent.TRACER.get()));
-        }
-        if (level.getBlockEntity(at(0, 1, 8)) instanceof NeutronCrossSectionBlockEntity xs1) {
-            xs1.configure(TargetIsotope.U238_CAPTURE, 1200, 1);
-            xs1.inventory().setStackInSlot(0, SampleContent.sample("u238"));
-        }
-        if (level.getBlockEntity(at(0, 1, 12)) instanceof NeutronCrossSectionBlockEntity xs2) {
-            xs2.configure(TargetIsotope.XE135_POISON, 600, 0);
-            xs2.inventory().setStackInSlot(0, SampleContent.sample("xe135"));
-        }
-        if (level.getBlockEntity(at(11, 1, 8)) instanceof NuclearTrophyBlockEntity t1) t1.setHologramMode(5);
-        if (level.getBlockEntity(at(11, 1, 12)) instanceof NuclearTrophyBlockEntity t2) t2.setHologramMode(6);
-        if (level.getBlockEntity(at(5, 1, 6)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(AcceleratorContent.FDG_F18_VIAL.get(), 4));
-            barrel.setItem(1, new ItemStack(AppsContent.TRACER.get(), 4));
-            barrel.setItem(2, new ItemStack(AC225_TAT_VIAL.get(), 4));
-            barrel.setItem(3, SampleContent.sample("ac225"));
-            barrel.setItem(4, SampleContent.sample("gd155"));
-            barrel.setItem(5, SampleContent.sample("be10"));
-            barrel.setItem(6, SampleContent.sample("u238"));
-            barrel.setItem(7, SampleContent.sample("xe135"));
-        }
+            // Preload clinical tracers, nuclide samples & supply barrel (ZERO free discoveries!)
+            if (level.getBlockEntity(at(cx, 1, cz - 3)) instanceof PetCtScannerBlockEntity pet) {
+                pet.configure(ImagingModality.TOF_PET_CT, PetCrystal.LYSO_CE_TOF, true, true, 4.5);
+                pet.inventory().setStackInSlot(0, new ItemStack(AcceleratorContent.FDG_F18_VIAL.get()));
+                pet.inventory().setStackInSlot(1, new ItemStack(AC225_TAT_VIAL.get()));
+            }
+            if (level.getBlockEntity(at(-8, 1, 5)) instanceof PetCtScannerBlockEntity spect) {
+                spect.configure(ImagingModality.SPECT_GAMMA_CAMERA, PetCrystal.LYSO_CE_TOF, true, true, 4.5);
+                spect.inventory().setStackInSlot(0, new ItemStack(AppsContent.TRACER.get()));
+            }
+            if (level.getBlockEntity(at(0, 1, 8)) instanceof NeutronCrossSectionBlockEntity xs1) {
+                xs1.configure(TargetIsotope.U238_CAPTURE, 1200, 1);
+                xs1.inventory().setStackInSlot(0, SampleContent.sample("u238"));
+            }
+            if (level.getBlockEntity(at(0, 1, 12)) instanceof NeutronCrossSectionBlockEntity xs2) {
+                xs2.configure(TargetIsotope.XE135_POISON, 600, 0);
+                xs2.inventory().setStackInSlot(0, SampleContent.sample("xe135"));
+            }
+            if (level.getBlockEntity(at(11, 1, 8)) instanceof NuclearTrophyBlockEntity t1) t1.setHologramMode(5);
+            if (level.getBlockEntity(at(11, 1, 12)) instanceof NuclearTrophyBlockEntity t2) t2.setHologramMode(6);
+            if (level.getBlockEntity(at(5, 1, 6)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(AcceleratorContent.FDG_F18_VIAL.get(), 4));
+                barrel.setItem(1, new ItemStack(AppsContent.TRACER.get(), 4));
+                barrel.setItem(2, new ItemStack(AC225_TAT_VIAL.get(), 4));
+                barrel.setItem(3, SampleContent.sample("ac225"));
+                barrel.setItem(4, SampleContent.sample("gd155"));
+                barrel.setItem(5, SampleContent.sample("be10"));
+                barrel.setItem(6, SampleContent.sample("u238"));
+                barrel.setItem(7, SampleContent.sample("xe135"));
+            }
 
-        var center = at(0, 1, 8);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.nuclear_medicine_center",
-                center.getX(), center.getY(), center.getZ()), false);
-        return 1;
+            var center = at(0, 1, 8);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.nuclear_medicine_center",
+                    center.getX(), center.getY(), center.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

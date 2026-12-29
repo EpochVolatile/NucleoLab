@@ -1,0 +1,19 @@
+{
+  "type": "nucleolab:process",
+  "fe": 80,
+  "inputs": [
+    {
+      "item": "minecraft:bread"
+    }
+  ],
+  "machine": "nucleolab:breeding_chamber",
+  "mode": "source",
+  "nuclide": "co60",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:sterile_ration"
+    }
+  ],
+  "ticks": 20
+}

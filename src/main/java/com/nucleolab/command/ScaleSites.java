@@ -214,6 +214,7 @@ public final class ScaleSites {
         var level=player.serverLevel();
         if(!level.isInWorldBounds(a) || !level.getWorldBorder().isWithinBounds(a)) return a;
         if(!level.isInWorldBounds(b) || !level.getWorldBorder().isWithinBounds(b)) return b;
+        if(PlannedPlacement.survey(player,a,b))return null;
         var area=AABB.encapsulatingFullBlocks(a,b);
         for (var p:BlockPos.betweenClosed(a,b)) {
             if (!level.isLoaded(p) || !level.getBlockState(p).isAir() || !level.mayInteract(player,p))
@@ -231,13 +232,22 @@ public final class ScaleSites {
 
     static int place(CommandSourceStack source,String name) throws CommandSyntaxException {
         if(ResearchCampus.handles(name))return ResearchCampus.build(source,name,false);
+        if(name.equals("gif_park")||name.equals("ic_campus")){
+            var steps=new java.util.ArrayList<Runnable>();
+            for(var kind:SITES.get(name).halls)steps.add(()->HumanScaleLayout.of(kind));
+            PlantCampus.templates(name.equals("gif_park"),steps);
+            if(PlannedPlacement.campus(steps,()->assemble(source,name)))return 1;
+        }
+        return assemble(source,name);
+    }
+    private static int assemble(CommandSourceStack source,String name) throws CommandSyntaxException {
         var site=SITES.get(name);
         var player=source.getPlayerOrException();
         // Like the teaching builders, always use the operator's actual level.
         // Also keep the preflight and the concourse in that level for /execute in.
         source=source.withLevel(player.serverLevel());
-        var base=player.blockPosition();
-        var forward=player.getDirection();
+        var base=PlannedPlacement.origin(player);
+        var forward=PlannedPlacement.forward(player);
         var wings=halls(name);
         for (var h:wings) {
             var low=at(base,forward,h.x+h.plan.left(),1);
@@ -276,7 +286,7 @@ public final class ScaleSites {
                         console.getX(),console.getY(),console.getZ()),false);
             }
         }
-        if(plants!=null)plants.linkHall(wings);
+        if(plants!=null)PlannedPlacement.finish(()->{plants.linkHall(wings);return 1;});
         if (name.equals("ligo_kilonova")) {
             var corner = at(base,forward,-30,10);
             source.sendSuccess(() -> Component.translatable("nucleolab.scale.arm",forward.getName(),

@@ -1,0 +1,19 @@
+{
+  "type": "nucleolab:process",
+  "fe": 200,
+  "inputs": [
+    {
+      "item": "nucleolab:nuclide_sample"
+    }
+  ],
+  "machine": "nucleolab:radiopharmacy_qc",
+  "mode": "checked",
+  "nuclide": "lu177",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:lutetium_rlt"
+    }
+  ],
+  "ticks": 20
+}

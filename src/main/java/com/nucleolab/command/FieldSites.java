@@ -457,10 +457,21 @@ public final class FieldSites {
         if(n==2)vault.bow(x,1,z-4,3,4,false,false);
     }
 
-    private void heps(){
-        int r=(int)round(FieldPhysics.HEPS.radius());
-        int z0=54;
-        for(int x=-r-11;x<=r+11;x++)for(int z=-r-11;z<=r+11;z++){
+    private List<Runnable> hepsSections(){
+        int r=(int)round(FieldPhysics.HEPS.radius()),z0=54;
+        List<Runnable> work=new ArrayList<>();
+        for(int x=-r-11;x<=r+11;x++){
+            int column=x;
+            work.add(()->hepsColumn(column,r,z0));
+        }
+        work.add(()->hepsRoof(r,z0));
+        work.add(()->hepsInjector(r,z0));
+        work.add(()->beamlines(r,z0));
+        work.add(()->hepsBooster(r,z0));
+        return work;
+    }
+    private void hepsColumn(int x,int r,int z0){
+        for(int z=-r-11;z<=r+11;z++){
             double d=hypot(x,z)-r;
             if(abs(d)>10.45)continue;
             double phi=atan2(z,x);
@@ -478,6 +489,8 @@ public final class FieldSites {
             if(d>10 && d<10.45 && rib)put(x,6,k,SEA_LANTERN);
             if(rib)put(x,h-1,k,SEA_LANTERN);
         }
+    }
+    private void hepsRoof(int r,int z0){
         for(int s:new int[]{-1,1}){
             vault.ring(0,8,z0,r+s*10.6,r+s*10.6);
             vault.ring(0,12,z0,r+s*3.4,r+s*3.4);
@@ -488,6 +501,8 @@ public final class FieldSites {
             var tangent=abs(cos(a))>abs(sin(a))?forward:forward.getClockWise();
             blocks.put(at(x,2,z0+z),MAGNET.get().defaultBlockState().setValue(Station.FACE,tangent));
         }
+    }
+    private void hepsInjector(int r,int z0){
         // Injector gallery, with an enclosed linac and a shielded booster return.
         for(int z=-r-105;z<=-r+9;z++)for(int x=-8;x<=8;x++){
             int k=z0+z;
@@ -496,7 +511,8 @@ public final class FieldSites {
             if(abs(x)==3 && z< -r-1){put(x,1,k,IRON_BLOCK);put(x,2,k,z%4==0?MAGNET.get():WAXED_CUT_COPPER);}
         }
         vault.barrel(0,5,z0-r-105,8,3,95,9,false,Vault.IVORY);
-        beamlines(r,z0);
+    }
+    private void hepsBooster(int r,int z0){
         booster(z0-r);
         for(int z=z0-r+9;z<=0;z++)for(int x=-2;x<=2;x++)
             if(z< -1)put(x,0,z,abs(x)==2?CYAN_TERRACOTTA:SMOOTH_STONE);
@@ -504,7 +520,7 @@ public final class FieldSites {
     private BeamGallery gallery;
     public void draw(String name){
         switch(name){
-            case "heps_ring"->heps();
+            case "heps_ring"->hepsSections().forEach(Runnable::run);
             case "flash","hiaf","lhaaso"->{
                 gallery=new BeamGallery(this,forward);
                 gallery.draw(name);
@@ -525,9 +541,24 @@ public final class FieldSites {
                     .setValue(StairBlock.FACING,forward));
         }
     }
+    private BlockPos occupant(net.minecraft.server.level.ServerLevel l,String name){
+        for(var entity:l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                new net.minecraft.world.phys.AABB(base).inflate(name.equals("heps_ring")?365:gallery!=null?165:45),e->!e.isSpectator())){
+            var box=entity.getBoundingBox();
+            for(var p:BlockPos.betweenClosed(BlockPos.containing(box.minX,box.minY,box.minZ),BlockPos.containing(box.maxX,box.maxY,box.maxZ))){
+                if(!blocks.containsKey(p))continue;
+                return p.immutable();
+            }
+        }
+        return null;
+    }
     public static int place(CommandSourceStack source,String name,boolean size)throws CommandSyntaxException{
         var player=source.getPlayerOrException();var l=player.serverLevel();
         var site=new FieldSites(player.blockPosition(),player.getDirection());
+        if(!size && name.equals("heps_ring") && PlannedPlacement.drawInStages(site.blocks,site.hepsSections(),
+                (int)FieldPhysics.HEPS.radius()*32,()->site.occupant(l,name))){
+            return PlannedPlacement.finish(()->{source.sendSuccess(()->msg("built",name),true);return 1;});
+        }
         site.draw(name);
         if(size){
             var x=new IntSummaryStatistics();var z=new IntSummaryStatistics();int h=0;
@@ -543,19 +574,18 @@ public final class FieldSites {
             source.sendFailure(net.minecraft.network.chat.Component.translatable("command.nucleolab.blocked",p.getX(),p.getY(),p.getZ()));
             return 0;
         }
-        for(var entity:l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-                new net.minecraft.world.phys.AABB(site.base).inflate(name.equals("heps_ring")?365:site.gallery!=null?165:45),e->!e.isSpectator())){
-            var box=entity.getBoundingBox();
-            for(var p:BlockPos.betweenClosed(BlockPos.containing(box.minX,box.minY,box.minZ),BlockPos.containing(box.maxX,box.maxY,box.maxZ))){
-                if(!site.blocks.containsKey(p))continue;
-                source.sendFailure(net.minecraft.network.chat.Component.translatable("command.nucleolab.blocked",p.getX(),p.getY(),p.getZ()));
-                return 0;
-            }
+        var conflict=site.occupant(l,name);
+        if(conflict!=null){
+            source.sendFailure(net.minecraft.network.chat.Component.translatable("command.nucleolab.blocked",
+                    conflict.getX(),conflict.getY(),conflict.getZ()));
+            return 0;
         }
         if(!PlannedPlacement.place(source,l,site.blocks))return 0;
-        if(site.fieldNote!=null)site.fieldNote.write(l);
-        if(site.gallery!=null)site.gallery.stock(l);
-        if(name.endsWith("_dome")&&!name.equals("breeding_dome")||name.equals("oklo_ruins"))site.stock(l,name);
-        source.sendSuccess(()->msg("built",name),true);return 1;
+        return PlannedPlacement.finish(() -> {
+            if(site.fieldNote!=null)site.fieldNote.write(l);
+            if(site.gallery!=null)site.gallery.stock(l);
+            if(name.endsWith("_dome")&&!name.equals("breeding_dome")||name.equals("oklo_ruins"))site.stock(l,name);
+            source.sendSuccess(()->msg("built",name),true);return 1;
+        });
     }
 }

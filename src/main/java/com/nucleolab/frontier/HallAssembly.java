@@ -73,15 +73,21 @@ final class HallAssembly {
         return Block.UPDATE_ALL;
     }
 
+    void interlocks(java.util.function.Consumer<BlockPos> output) {
+        for(var section:sections)for(var member:section.members())output.accept(member.pos());
+    }
+
     Fault inspect(ServerLevel level) {
-        Member waiting = null;
+        // A partial view cannot distinguish an in-flight load from physical damage.
+        for (var section : sections) {
+            var key = section.chunk;
+            if (level.getChunkSource().getChunkNow(key.x,key.z) == null)
+                return new Fault(section.members.getFirst(),true);
+        }
         for (var section : sections) {
             var p = section.chunk;
             var chunk = level.getChunkSource().getChunkNow(p.x,p.z);
-            if (chunk == null) {
-                if (waiting == null) waiting = section.members.getFirst();
-                continue;
-            }
+            if (chunk == null) return new Fault(section.members.getFirst(),true);
             for (var member : section.members) {
                 var actual = chunk.getBlockState(member.pos);
                 if (!member.drawing.matches(actual,forward) || (member.block == plinth
@@ -89,6 +95,6 @@ final class HallAssembly {
                     return new Fault(member,false);
             }
         }
-        return waiting == null ? null : new Fault(waiting,true);
+        return null;
     }
 }

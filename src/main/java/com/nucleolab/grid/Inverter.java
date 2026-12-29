@@ -1,5 +1,8 @@
 package com.nucleolab.grid;
 
+import com.nucleolab.server.Performance;
+import com.nucleolab.team.Access;
+
 import com.nucleolab.climate.ClimateUnit;
 import com.nucleolab.light.Feed;
 import com.nucleolab.physics.climate.Dispatch;
@@ -33,7 +36,7 @@ public final class Inverter extends BlockEntity {
 
     private final IEnergyStorage inlet=new IEnergyStorage() {
         @Override public boolean canReceive() {
-            return !isRemoved() && !busy && pushed && !isolated && level instanceof ServerLevel world && !locked(world);
+            return !isRemoved() && !busy && !standby() && pushed && !isolated && level instanceof ServerLevel world && !locked(world);
         }
         @Override public int receiveEnergy(int max, boolean test) {
             if (max<=0 || !canReceive()) return 0;
@@ -54,6 +57,9 @@ public final class Inverter extends BlockEntity {
     }
     public IEnergyStorage input(Direction side) { return side==null || port(side) ? inlet : null; }
     public int signal() { return signal; }
+    public int bankCharge(){return charge;}
+    public int bankCapacity(){return capacity;}
+    public int lastDelivery(){return paid[0]+paid[1]+paid[2];}
     public long delivered() { return delivered; }
     public long spent() { return spent; }
     public long imported() { return imported; }
@@ -68,7 +74,7 @@ public final class Inverter extends BlockEntity {
         var face=getBlockState().getValue(FACE);
         var next=worldPosition.relative(face.getCounterClockWise());
         return world.isLoaded(next) && world.getBlockEntity(next) instanceof Frame f
-                && f.getBlockState().getValue(FACE)==face ? f : null;
+                && f.getBlockState().getValue(FACE)==face && Access.mayConnect(this,next) ? f : null;
     }
     private boolean locked(ServerLevel world) {
         for (var side:Direction.values()) {
@@ -87,7 +93,7 @@ public final class Inverter extends BlockEntity {
         for (var d:Direction.values()) {
             if (!port(d)) continue;
             var near=worldPosition.relative(d);
-            if (!world.isLoaded(near)) continue;
+            if (!world.isLoaded(near) || !Access.mayConnect(this,near)) continue;
             var turbine=ClimateUnit.turbine(world.getBlockEntity(near));
             var source=turbine!=null ? turbine :
                     world.getCapability(Capabilities.EnergyStorage.BLOCK,near,d.getOpposite());
@@ -102,11 +108,20 @@ public final class Inverter extends BlockEntity {
     /** The only electrical connections to the trunk are the sockets below it.
      * At an unloaded continuation stop the ENTIRE island instead of silently
      * demoting a hidden critical branch or overlooking a second inverter. */
-    private State trace(ServerLevel world, List<Branch> taps) {
+    private final GridTopology topology=new GridTopology();
+    private State trace(ServerLevel world,List<Branch> taps) {
+        int cached=topology.restore(world,taps);
+        if(cached>=0){length=cached;return State.IDLE;}
+        topology.begin();
+        var state=scan(world,taps);
+        if(state==State.IDLE)topology.keep(world,taps,length);
+        return state;
+    }
+    private State scan(ServerLevel world, List<Branch> taps) {
         var first=worldPosition.above();
         var seen=new HashSet<BlockPos>();
         var queue=new ArrayDeque<BlockPos>();
-        if (!world.isLoaded(first)) return State.BORDER;
+        if (!topology.loaded(world,first)) return State.BORDER;
         if (!world.getBlockState(first).is(Grid.BUS.get())) return State.IDLE;
         seen.add(first);
         queue.add(first);
@@ -116,7 +131,7 @@ public final class Inverter extends BlockEntity {
             if (length>TRUNK) return State.LIMIT;
             var here=world.getBlockState(next);
             var socket=next.below();
-            if (!world.isLoaded(socket)) return State.BORDER;
+            if (!topology.loaded(world,socket)) return State.BORDER;
             var below=world.getBlockState(socket);
             if (below.is(Grid.HUB.get()) && !socket.equals(worldPosition)) return State.CONFLICT;
             if (below.is(Grid.TAP.get()) && world.getBlockEntity(socket) instanceof Branch tap) {
@@ -126,7 +141,7 @@ public final class Inverter extends BlockEntity {
             for (var side:Direction.values()) {
                 var near=next.relative(side);
                 if (seen.contains(near)) continue;
-                if (!world.isLoaded(near)) {
+                if (!topology.loaded(world,near)) {
                     if ((Bus.mask(here) & 1<<side.ordinal())!=0) return State.BORDER;
                     continue;
                 }
@@ -172,11 +187,12 @@ public final class Inverter extends BlockEntity {
         if (!world.isLoaded(p)) return;
         var be=world.getBlockEntity(p);
         if (be instanceof Inverter) return;
+        if (!Access.mayConnect(this,tap.getBlockPos()) || !Access.mayConnect(this,p)) return;
         if (be instanceof Branch bank && bank.loadBank()) {
             int need=Dispatch.testRate(bank.setting())*PERIOD;
             if (need>0) loads.add(new Load(tap,TIERS[index],need,null,bank));
         } else {
-            var input=world.getCapability(Capabilities.EnergyStorage.BLOCK,p,Direction.UP);
+            var input=be instanceof AnchorEntity anchor?anchor.gridPort():world.getCapability(Capabilities.EnergyStorage.BLOCK,p,Direction.UP);
             if (input==null || !input.canReceive()) return;
             int ask=be instanceof Feed feed ? Math.min(BUS,feed.requestedInput()) : BUS;
             if (ask<=0) return;
@@ -185,9 +201,30 @@ public final class Inverter extends BlockEntity {
         }
     }
 
+    public boolean standby() {return state==State.BORDER;}
+
+    // A cold start can occur just before an onLoad tick. Both enter here, so
+    // a second anchor or a queued block tick cannot settle an extra interval.
+    private long wakeUntil;
+    void wake(ServerLevel world){
+        long now=world.getGameTime();
+        if(busy || isRemoved() || now<wakeUntil)return;
+        wakeUntil=now+PERIOD;
+        tickGrid(world);
+    }
+    void dispatchIfDue(ServerLevel world) {
+        long delay=wakeUntil-world.getGameTime();
+        if(delay>0 && delay<=PERIOD) {
+            world.scheduleTick(worldPosition,getBlockState().getBlock(),(int)delay);
+            return;
+        }
+        tickGrid(world);
+    }
+
     void tickGrid(ServerLevel world) {
         if (isRemoved() || busy) return;
         busy=true;
+        long sample=Performance.begin(world,Performance.Part.GRID,worldPosition.asLong());
         try {
             Arrays.fill(requests,0);
             Arrays.fill(paid,0);
@@ -195,10 +232,16 @@ public final class Inverter extends BlockEntity {
             length=added=drained=line=0;
             var taps=new ArrayList<Branch>();
             state=trace(world,taps);
+            if(!world.isLoaded(worldPosition.relative(getBlockState().getValue(FACE).getCounterClockWise())))state=State.BORDER;
             if (state==State.IDLE) for (var tap:taps) {
+                if(!world.isLoaded(tap.getBlockPos().below())) { state=State.BORDER; break; }
                 if (backfeed(world,tap)) { state=State.FEEDBACK; break; }
             }
             branches=taps.size();
+            if(state==State.BORDER){
+                world.scheduleTick(worldPosition,getBlockState().getBlock(),PERIOD);
+                return;
+            }
             var frame=rack(world);
             charge=frame==null ? 0 : frame.stored();
             capacity=frame==null ? 0 : frame.capacity();
@@ -255,7 +298,7 @@ public final class Inverter extends BlockEntity {
                 world.updateNeighbourForOutputSignal(worldPosition,s.getBlock());
             }
             if (!isRemoved()) world.scheduleTick(worldPosition,s.getBlock(),PERIOD);
-        } finally { busy=false; }
+        } finally { busy=false; Performance.end(world,Performance.Part.GRID,sample); }
     }
 
     /** The player can open the screen in the same tick as fitting a drawer,

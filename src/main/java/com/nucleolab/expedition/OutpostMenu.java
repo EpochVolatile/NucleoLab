@@ -1,11 +1,14 @@
 package com.nucleolab.expedition;
 
+import com.nucleolab.team.FacilityMenu;
+import com.nucleolab.team.Access;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 
-public final class OutpostMenu extends AbstractContainerMenu {
+public final class OutpostMenu extends FacilityMenu {
     private final Player viewer;
     private final Outpost unit;
     private boolean recognized;
@@ -18,6 +21,7 @@ public final class OutpostMenu extends AbstractContainerMenu {
         unit=origin;
         if (origin!=null) origin.sample(this);
         addDataSlots(data);
+        watch(viewer,unit==null?null:unit.getBlockPos());
     }
     void put(int i,int v) { data.set(i,v); }
     public int v(int i) { return data.get(i); }
@@ -35,18 +39,18 @@ public final class OutpostMenu extends AbstractContainerMenu {
         return n;
     }
     @Override public boolean stillValid(Player p) {
-        return p==viewer && (unit==null || unit.getLevel()==p.level() && !unit.isRemoved()
+        return p==viewer && (unit==null || Access.view(p,unit) && unit.getLevel()==p.level() && !unit.isRemoved()
                 && p.level().isLoaded(unit.getBlockPos()) && p.level().getBlockEntity(unit.getBlockPos())==unit
                 && p.canInteractWithBlock(unit.getBlockPos(),1.0));
     }
     @Override public boolean clickMenuButton(Player p,int id) {
         if (unit==null || !(p instanceof ServerPlayer user) || p.isSpectator() || !p.mayBuild() || !stillValid(p)
-                || !user.serverLevel().mayInteract(user,unit.getBlockPos()) || !unit.change(user,id)) return false;
+                || !user.serverLevel().mayInteract(user,unit.getBlockPos()) || !Access.write(user,unit) || !unit.change(user,id)) return false;
         unit.sample(this);
         return true;
     }
     void recognizeShift() {
-        if (!recognized && unit!=null && viewer.containerMenu==this && viewer instanceof ServerPlayer user
+        if (!recognized && !readOnly() && unit!=null && viewer.containerMenu==this && viewer instanceof ServerPlayer user
                 && !user.isSpectator() && stillValid(viewer) && unit.active()
                 && unit.uninterrupted()>=com.nucleolab.physics.expedition.FieldPower.RUN) {
             Expedition.award(user,"continuity");

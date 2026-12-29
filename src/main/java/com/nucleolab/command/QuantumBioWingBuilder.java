@@ -97,31 +97,33 @@ public final class QuantumBioWingBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.BIO, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof NuclearMriBlockEntity mriBe) {
-            mriBe.configure(PulseSequence.T1_WEIGHTED, 3.0, true, true, true);
-            mriBe.inventory().setStackInSlot(0, new ItemStack(GAUSS_MAGNETOMETER_WAND.get()));
-        }
-        if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof RadiobiologyLabBlockEntity bioBe) {
-            bioBe.configure(RadiationBeam.CARBON12_ION, true, true, true);
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof ThoriumClockBlockEntity clkBe) {
-            clkBe.configure(ClockReference.THORIUM229_NUCLEAR, true, true, true, true);
-            clkBe.inventory().setStackInSlot(0, new ItemStack(TH229_CAF2_CRYSTAL.get(), 2));
-        }
-        if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
-            trophy.setHologramMode(29); // Mode #30: Thorium-229 148.38 nm VUV Nuclear Clock Hologram!
-        }
-        if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(GAUSS_MAGNETOMETER_WAND.get()));
-            barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(2, new ItemStack(TH229_CAF2_CRYSTAL.get(), 4));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof NuclearMriBlockEntity mriBe) {
+                mriBe.configure(PulseSequence.T1_WEIGHTED, 3.0, true, true, true);
+                mriBe.inventory().setStackInSlot(0, new ItemStack(GAUSS_MAGNETOMETER_WAND.get()));
+            }
+            if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof RadiobiologyLabBlockEntity bioBe) {
+                bioBe.configure(RadiationBeam.CARBON12_ION, true, true, true);
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof ThoriumClockBlockEntity clkBe) {
+                clkBe.configure(ClockReference.THORIUM229_NUCLEAR, true, true, true, true);
+                clkBe.inventory().setStackInSlot(0, new ItemStack(TH229_CAF2_CRYSTAL.get(), 2));
+            }
+            if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
+                trophy.setHologramMode(29); // Mode #30: Thorium-229 148.38 nm VUV Nuclear Clock Hologram!
+            }
+            if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(GAUSS_MAGNETOMETER_WAND.get()));
+                barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(2, new ItemStack(TH229_CAF2_CRYSTAL.get(), 4));
+            }
 
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.quantum_bio_wing",
-                c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.quantum_bio_wing",
+                    c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

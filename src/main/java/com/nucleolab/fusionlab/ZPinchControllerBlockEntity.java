@@ -69,6 +69,8 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
     public ScanResult inspect() {
         if (!(level instanceof ServerLevel world)) return scan;
         var site = inspectSite(world, worldPosition);
+        partial=false;
+        if(standby())return scan;
         if(site!=null && site.scale!=null) {
             int lines=site.count(FusionDesign.Part.LINE), banks=site.count(FusionDesign.Part.BANK);
             int wires=site.count(FusionDesign.Part.WIRE);
@@ -84,7 +86,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
                     if (r > RADIUS + 0.5) continue;
                     BlockPos pos = center.offset(dx, dy, dz);
                     if (!world.isLoaded(pos)) {
-                        scan = new ScanResult(false, "unloaded", center, 0, 0, 0);
+                        partial=true;
                         return scan;
                     }
                     BlockState st = world.getBlockState(pos);
@@ -112,6 +114,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
 
     public boolean triggerPulse(double currentMA, double radiusMm, FusionPlasmaFuel plasmaFuel, boolean chargeForDemo) {
         inspect();
+        if(standby())return false;
         this.peakCurrentMA = Math.clamp((int) Math.round(currentMA), 8, 28);
         this.radiusDeciMm = Math.clamp((int) Math.round(radiusMm * 10.0), 5, 30);
         this.fuel = plasmaFuel;
@@ -127,8 +130,8 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
     }
 
     private boolean fireInternal() {
-        if (!scan.valid() || bank.getEnergyStored() < SHOT_FE_COST || !hasFuel()) return false;
-        bank.extractEnergy(SHOT_FE_COST, false);
+        if (standby() || !scan.valid() || bank.getEnergyStored() < SHOT_FE_COST || !hasFuel()) return false;
+        bank.fire();
         items.extractItem(0, 1, false);
         items.extractItem(1, 1, false);
         lastShot = IcfPulseSimulator.fireZPinchShot(peakCurrentMA, radiusDeciMm / 10.0, fuel);
@@ -141,6 +144,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
 
     @Override protected boolean press(ServerPlayer player, int button) {
         inspect();
+        if(standby())return false;
         switch (button) {
             case 0 -> {
                 var all = FusionPlasmaFuel.values();
@@ -159,6 +163,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
 
     @Override protected void tick(ServerLevel world) {
         if (surveyDue(world)) inspect();
+        if(standby())return;
         bank.chargeFromGrid(world, 2000);
         if (flashTicks > 0) {
             flashTicks--;
@@ -180,6 +185,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
     }
 
     @Override public Optional<PointRadiationSource> emission() {
+        if(standby())return Optional.empty();
         if (flashTicks <= 0 || lastShot.xrayYieldMJ() <= 0.05) return Optional.empty();
         var center = (scan.center().equals(BlockPos.ZERO)?deckCenter(worldPosition,front()):scan.center()).above(2);
         double gammaXray = lastShot.xrayYieldMJ() * 8.0 * (flashTicks / 36.0);
@@ -189,6 +195,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
     }
 
     private String effectiveStatus() {
+        if(standby())return "unloaded";
         if (!scan.valid()) return scan.diagnostic();
         if (flashTicks > 0) return "fired";
         if (!hasFuel()) return "fuel";
@@ -216,7 +223,9 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
     }
 
     private final class ChargeBank extends EnergyStorage {
-        ChargeBank() { super(SHOT_FE_COST * 2, 4096, 4096); }
+        ChargeBank() { super(SHOT_FE_COST * 2, 4096, 0); }
+        // This is the internal pulse, not one rate-limited cable transfer.
+        void fire() { energy -= SHOT_FE_COST; setChanged(); }
         void fillFull() { energy = capacity; }
         void chargeFromGrid(ServerLevel world, int maxRate) {
             if (energy >= capacity) return;

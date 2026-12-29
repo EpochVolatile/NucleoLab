@@ -1,5 +1,6 @@
 package com.nucleolab.climate;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.google.common.collect.ImmutableSet;
 import com.nucleolab.NucleoLab;
 import java.util.*;
@@ -58,7 +59,7 @@ public final class ClimateContent {
         bus.addListener(ClimateContent::caps);
     }
     static void caps(RegisterCapabilitiesEvent e){
-        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,TYPE.get(),(be,side)->be.port());
+        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,TYPE.get(),(be,side)->AutomationPorts.energy(be,be.automationEnergy()));
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,TYPE.get(),(be,side)->be.automation());
     }
 }

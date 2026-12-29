@@ -1,0 +1,14 @@
+{
+  "type": "nucleolab:process",
+  "fe": 32000,
+  "inputs": [],
+  "machine": "nucleolab:dac_tower",
+  "mode": "capture",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:stored_carbonate"
+    }
+  ],
+  "ticks": 160
+}

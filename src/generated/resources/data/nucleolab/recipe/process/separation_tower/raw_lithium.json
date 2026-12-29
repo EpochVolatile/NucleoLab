@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 400,
+  "inputs": [
+    {
+      "tag": "c:raw_materials/lithium"
+    }
+  ],
+  "machine": "nucleolab:separation_tower",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:lithium_dust"
+    }
+  ],
+  "ticks": 20
+}

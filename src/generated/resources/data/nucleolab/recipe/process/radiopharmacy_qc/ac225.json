@@ -1,0 +1,19 @@
+{
+  "type": "nucleolab:process",
+  "fe": 200,
+  "inputs": [
+    {
+      "item": "nucleolab:nuclide_sample"
+    }
+  ],
+  "machine": "nucleolab:radiopharmacy_qc",
+  "mode": "checked",
+  "nuclide": "ac225",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:actinium_rlt"
+    }
+  ],
+  "ticks": 20
+}

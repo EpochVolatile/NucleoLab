@@ -42,6 +42,9 @@ public final class IcSignalCableItem extends Item {
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
             if (!level.isClientSide) {
+                if(!(player instanceof net.minecraft.server.level.ServerPlayer user)
+                        || !com.nucleolab.team.Access.write(user,pos)
+                        || !com.nucleolab.team.Access.write(user,link.pos()))return InteractionResult.FAIL;
                 boolean ok = target.bindIcSource(link.pos(), link.kind());
                 if (player != null) {
                     player.displayClientMessage(Component.translatable(ok

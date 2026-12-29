@@ -50,7 +50,7 @@ public final class GridBlock extends Block implements EntityBlock {
         };
     }
     @Override protected void tick(BlockState s, ServerLevel world, BlockPos p, RandomSource random) {
-        if (world.getBlockEntity(p) instanceof Inverter board) board.tickGrid(world);
+        if (world.getBlockEntity(p) instanceof Inverter board) board.dispatchIfDue(world);
         else if (world.getBlockEntity(p) instanceof Branch branch) branch.expire(world);
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState s, Level world, BlockPos p,
@@ -74,13 +74,18 @@ public final class GridBlock extends Block implements EntityBlock {
     @Override public void appendHoverText(ItemStack item, Item.TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         lines.add(Grid.say("tip."+kind.name().toLowerCase(java.util.Locale.ROOT)));
     }
-    @Override protected boolean hasAnalogOutputSignal(BlockState s) { return kind==Kind.HUB; }
+    @Override protected boolean hasAnalogOutputSignal(BlockState s) { return kind==Kind.HUB || kind==Kind.RACK; }
     @Override protected int getAnalogOutputSignal(BlockState s, Level world, BlockPos p) {
-        return world.getBlockEntity(p) instanceof Inverter i ? i.signal() : 0;
+        return world.getBlockEntity(p) instanceof Inverter i ? i.signal() : world.getBlockEntity(p) instanceof Frame f?f.comparator():0;
+    }
+    @Override protected void onPlace(BlockState s,Level level,BlockPos p,BlockState old,boolean moving) {
+        if(!old.is(this))GridTopology.dirty(level);
+        super.onPlace(s,level,p,old,moving);
     }
     @Override protected void onRemove(BlockState s, Level level, BlockPos p, BlockState next, boolean moving) {
         if (!next.is(this) && level instanceof ServerLevel world && !level.restoringBlockSnapshots
                 && level.getBlockEntity(p) instanceof Frame frame) frame.spill(world);
+        if(!next.is(this))GridTopology.dirty(level);
         super.onRemove(s,level,p,next,moving);
         if (!level.isClientSide && !next.is(this) && kind==Kind.HUB) level.updateNeighbourForOutputSignal(p,this);
     }

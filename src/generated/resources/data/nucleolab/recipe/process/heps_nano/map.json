@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 160,
+  "inputs": [
+    {
+      "item": "nucleolab:ancient_case"
+    }
+  ],
+  "machine": "nucleolab:heps_nano",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:mapped_case"
+    }
+  ],
+  "ticks": 20
+}

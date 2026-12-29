@@ -1,0 +1,19 @@
+{
+  "type": "nucleolab:process",
+  "fe": 80,
+  "inputs": [
+    {
+      "item": "minecraft:potato"
+    }
+  ],
+  "machine": "nucleolab:breeding_chamber",
+  "mode": "selection",
+  "nuclide": "co60",
+  "products": [
+    {
+      "count": 2,
+      "id": "nucleolab:hardy_potato"
+    }
+  ],
+  "ticks": 20
+}

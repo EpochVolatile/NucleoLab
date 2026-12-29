@@ -6,7 +6,7 @@
       "item": "nucleolab:polished_metal_cylinder"
     },
     {
-      "item": "nucleolab:uraninite_ore"
+      "tag": "c:ores/uranium"
     },
     {
       "item": "nucleolab:guard_ring_assembly"

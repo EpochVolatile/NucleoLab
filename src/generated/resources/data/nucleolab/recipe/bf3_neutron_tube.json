@@ -9,7 +9,7 @@
       "item": "nucleolab:tungsten_anode_wire"
     },
     {
-      "item": "nucleolab:borax_ore"
+      "tag": "c:ores/borax"
     },
     {
       "item": "nucleolab:ceramic_feedthrough"

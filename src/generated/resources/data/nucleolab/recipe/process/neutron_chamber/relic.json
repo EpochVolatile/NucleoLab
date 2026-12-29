@@ -1,0 +1,25 @@
+{
+  "type": "nucleolab:process",
+  "fe": 160,
+  "inputs": [
+    {
+      "item": "nucleolab:mapped_case"
+    }
+  ],
+  "machine": "nucleolab:neutron_chamber",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:rare_core"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:relic_plan"
+    },
+    {
+      "count": 2,
+      "id": "minecraft:diamond"
+    }
+  ],
+  "ticks": 20
+}

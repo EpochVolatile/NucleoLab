@@ -3,10 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "nucleolab:uraninite_ore"
+      "tag": "c:ores/uranium"
     },
     {
-      "item": "nucleolab:borax_ore"
+      "tag": "c:ores/borax"
     },
     {
       "item": "minecraft:magma_cream"

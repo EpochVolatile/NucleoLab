@@ -1,5 +1,6 @@
 package com.nucleolab.expedition;
 
+import com.nucleolab.team.Access;
 import com.nucleolab.physics.expedition.FieldPower;
 import com.nucleolab.physics.radiation.PointRadiationSource;
 import com.nucleolab.radiation.*;
@@ -31,7 +32,7 @@ public final class Outpost extends BlockEntity implements RadiationEmitter {
         @Override public boolean canReceive() { return false; }
         @Override public boolean canExtract() {
             return level instanceof ServerLevel world && !isRemoved() && cells.hasDrawer() && !hold
-                    && world.isLoaded(worldPosition) && world.getBlockEntity(worldPosition)==Outpost.this;
+                    && Access.exposed(Outpost.this);
         }
         @Override public int getEnergyStored() { return cells.charge(); }
         @Override public int getMaxEnergyStored() { return cells.hasDrawer()?FieldPower.CAPACITY:0; }
@@ -133,7 +134,7 @@ public final class Outpost extends BlockEntity implements RadiationEmitter {
         } else user.displayClientMessage(say(data && !active?"needSitePower":"busy"),true);
     }
 
-    void open(ServerPlayer player) {
+    public void open(ServerPlayer player) {
         account(player.serverLevel().getGameTime());
         if (player.openMenu(new SimpleMenuProvider((id,inv,u)->new OutpostMenu(id,inv,this),
                 getBlockState().getBlock().getName())).isPresent() && player.containerMenu instanceof OutpostMenu menu)

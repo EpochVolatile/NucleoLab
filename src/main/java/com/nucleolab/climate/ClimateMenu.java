@@ -1,5 +1,6 @@
 package com.nucleolab.climate;
 
+import com.nucleolab.team.FacilityMenu;
 import com.nucleolab.physics.climate.Atmosphere;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.*;
@@ -8,13 +9,14 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 
-public final class ClimateMenu extends AbstractContainerMenu {
+public final class ClimateMenu extends FacilityMenu {
     private final ContainerData values;
     private final BlockPos origin;
     public ClimateMenu(int id,Inventory inv){this(id,inv,null);}
     public ClimateMenu(int id,Inventory inv,BlockPos pos){
         super(ClimateContent.MENU.get(),id);origin=pos;
         values=new SimpleContainerData(6);addDataSlots(values);
+        watch(inv.player,pos);
         if(pos!=null){
             var level=(ServerLevel)inv.player.level();
             var d=ClimateData.get(level);
@@ -37,7 +39,8 @@ public final class ClimateMenu extends AbstractContainerMenu {
         p.openMenu(new SimpleMenuProvider((id,inv,user)->new ClimateMenu(id,inv,pos),ClimateContent.Kind.OBSERVER.get().getName()));
     }
     @Override public boolean stillValid(Player p){
-        return origin==null || p.level()==level && p.blockPosition().closerThan(origin,9)
+        return origin==null || p.level()==level && level.isLoaded(origin) && p.blockPosition().closerThan(origin,9)
+            && p instanceof ServerPlayer viewer && com.nucleolab.team.Access.right(viewer,origin)!=com.nucleolab.team.AccessPolicy.Right.HIDDEN
             && level.getBlockState(origin).is(ClimateContent.Kind.OBSERVER.get());
     }
     @Override public ItemStack quickMoveStack(Player p,int i){return ItemStack.EMPTY;}

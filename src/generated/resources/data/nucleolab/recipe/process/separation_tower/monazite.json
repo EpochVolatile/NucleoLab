@@ -1,0 +1,39 @@
+{
+  "type": "nucleolab:process",
+  "fe": 400,
+  "inputs": [
+    {
+      "tag": "c:ores/monazite"
+    }
+  ],
+  "machine": "nucleolab:separation_tower",
+  "products": [
+    {
+      "components": {
+        "nucleolab:sample": {
+          "composition": {
+            "th232": 10000.0
+          },
+          "identified": false,
+          "primary": "th232",
+          "updated": -1
+        }
+      },
+      "count": 1,
+      "id": "nucleolab:nuclide_sample"
+    },
+    {
+      "count": 2,
+      "id": "nucleolab:rare_earth"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:yb_target"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:mineral_tailings"
+    }
+  ],
+  "ticks": 20
+}

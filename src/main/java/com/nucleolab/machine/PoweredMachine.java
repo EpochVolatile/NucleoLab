@@ -50,7 +50,7 @@ public abstract class PoweredMachine extends LabMachine {
         }
 
         @Override public int receiveEnergy(int amount, boolean simulate) {
-            int accepted = super.receiveEnergy(amount, simulate);
+            int accepted = isRemoved()?0:super.receiveEnergy(Math.max(0,amount), simulate);
             if (!simulate && accepted > 0) setChanged();
             return accepted;
         }

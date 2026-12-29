@@ -21,6 +21,12 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class GiantTurbineControllerBlock extends InstrumentBlock implements EntityBlock {
+    @Override protected boolean hasAnalogOutputSignal(BlockState state){return true;}
+    @Override protected int getAnalogOutputSignal(BlockState state,Level level,BlockPos pos){
+        if(!(level.getBlockEntity(pos) instanceof GiantTurbineControllerBlockEntity be))return 0;
+        var port=be.energy();
+        return (int)Math.ceilDiv(15L*port.getEnergyStored(),Math.max(1,port.getMaxEnergyStored()));
+    }
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public GiantTurbineControllerBlock() {

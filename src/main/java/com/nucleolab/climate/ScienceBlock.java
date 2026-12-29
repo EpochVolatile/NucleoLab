@@ -160,6 +160,10 @@ public class ScienceBlock extends Block implements EntityBlock {
         if(hand==InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp && l.getBlockEntity(p) instanceof ClimateUnit u)u.use(sp,stack);
         return ItemInteractionResult.sidedSuccess(l.isClientSide);
     }
+    @Override protected boolean hasAnalogOutputSignal(BlockState s){return kind.consumer()||kind==Kind.GENERATOR;}
+    @Override protected int getAnalogOutputSignal(BlockState s,Level l,BlockPos p){
+        return l.getBlockEntity(p) instanceof ClimateUnit u?u.comparator():0;
+    }
     @Override protected void onRemove(BlockState s,Level l,BlockPos pos,BlockState next,boolean moving){
         if(!s.is(next.getBlock()) && l.getBlockEntity(pos) instanceof ClimateUnit unit)unit.drop();
         super.onRemove(s,l,pos,next,moving);

@@ -96,33 +96,35 @@ public final class NuclearHistoryMuseumBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.HISTORY, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof OkloNaturalReactorBlockEntity oklo) {
-            oklo.configure(17, true, true);
-            oklo.inventory().setStackInSlot(0, new ItemStack(GABON_URANINITE_CORE.get()));
-        }
-        if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof ChicagoPileBlockEntity cp1) {
-            cp1.configure(true, 300, false);
-            cp1.inventory().setStackInSlot(0, new ItemStack(CP1_GRAPHITE_BRICK.asItem()));
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof AmsSpectrometerBlockEntity ams) {
-            ams.configure(AmsIsotope.AL26_SOLAR_CLOCK, true, 5, true, true);
-            ams.inventory().setStackInSlot(0, new ItemStack(GABON_URANINITE_CORE.get()));
-        }
-        if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
-            trophy.setHologramMode(14); // 5 MV Tandem AMS Magnet Hologram!
-        }
-        if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(OKLO_GEOCHRON_HAMMER.get()));
-            barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(2, new ItemStack(GABON_URANINITE_CORE.get(), 4));
-            barrel.setItem(3, new ItemStack(CP1_GRAPHITE_BRICK.asItem(), 8));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof OkloNaturalReactorBlockEntity oklo) {
+                oklo.configure(17, true, true);
+                oklo.inventory().setStackInSlot(0, new ItemStack(GABON_URANINITE_CORE.get()));
+            }
+            if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof ChicagoPileBlockEntity cp1) {
+                cp1.configure(true, 300, false);
+                cp1.inventory().setStackInSlot(0, new ItemStack(CP1_GRAPHITE_BRICK.asItem()));
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof AmsSpectrometerBlockEntity ams) {
+                ams.configure(AmsIsotope.AL26_SOLAR_CLOCK, true, 5, true, true);
+                ams.inventory().setStackInSlot(0, new ItemStack(GABON_URANINITE_CORE.get()));
+            }
+            if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
+                trophy.setHologramMode(14); // 5 MV Tandem AMS Magnet Hologram!
+            }
+            if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(OKLO_GEOCHRON_HAMMER.get()));
+                barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(2, new ItemStack(GABON_URANINITE_CORE.get(), 4));
+                barrel.setItem(3, new ItemStack(CP1_GRAPHITE_BRICK.asItem(), 8));
+            }
 
-        var c = at(0, 1, 10);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.nuclear_history_museum",
-                c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, 10);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.nuclear_history_museum",
+                    c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

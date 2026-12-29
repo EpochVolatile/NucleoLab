@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "nucleolab:borax_ore"
+      "tag": "c:ores/borax"
     },
     {
       "item": "minecraft:iron_bars"

@@ -1,5 +1,7 @@
 package com.nucleolab.reactor;
 
+import com.nucleolab.team.Access;
+
 import com.nucleolab.NucleoLab;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -22,7 +24,7 @@ public record ReactorControlActionPayload(BlockPos pos, int menuId, Action actio
         if (!(player.containerMenu instanceof PoolReactorMenu menu) || menu.containerId != menuId
                 || !menu.pos().equals(pos) || player.isSpectator() || !menu.stillValid(player)
                 || !player.serverLevel().isLoaded(pos) || player.serverLevel().getBlockEntity(pos) != menu.reactor()
-                || !player.mayBuild() || !player.serverLevel().mayInteract(player, pos)) return false;
+                || !Access.write(player,pos) || !player.mayBuild() || !player.serverLevel().mayInteract(player, pos)) return false;
         var reactor = menu.reactor();
         int step = (int) Math.round(reactor.insertion() * 20);
         return switch (action) {

@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "nucleolab:galena_ore"
+      "tag": "c:ores/lead"
     },
     {
       "item": "minecraft:gold_nugget"

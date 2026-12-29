@@ -1,0 +1,19 @@
+{
+  "type": "nucleolab:process",
+  "fe": 0,
+  "inputs": [
+    {
+      "item": "minecraft:bucket"
+    }
+  ],
+  "machine": "nucleolab:iodine_plant",
+  "mode": "hydrogen",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:clean_hydrogen"
+    }
+  ],
+  "ticks": 200,
+  "water_mb": 1000
+}

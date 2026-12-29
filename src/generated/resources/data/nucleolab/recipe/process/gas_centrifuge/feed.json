@@ -1,0 +1,21 @@
+{
+  "type": "nucleolab:process",
+  "fe": 1920,
+  "inputs": [
+    {
+      "item": "nucleolab:uf6_feed"
+    }
+  ],
+  "machine": "nucleolab:gas_centrifuge",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:haleu_pellet"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:depleted_uranium_ingot"
+    }
+  ],
+  "ticks": 80
+}

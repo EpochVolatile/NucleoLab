@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 1600,
+  "inputs": [
+    {
+      "tag": "c:dusts/thorium"
+    }
+  ],
+  "machine": "nucleolab:induction_furnace",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:thorium_ingot"
+    }
+  ],
+  "ticks": 40
+}

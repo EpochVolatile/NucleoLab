@@ -2,7 +2,9 @@ package com.nucleolab.data;
 
 import com.nucleolab.NucleoLab;
 import com.nucleolab.detector.DetectorContent;
-import com.nucleolab.radiation.RadiationContent;
+import com.nucleolab.process.Materials;
+import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.Tags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -32,12 +34,26 @@ final class LabItemTags extends ItemTagsProvider {
     }
 
     @Override protected void addTags(HolderLookup.Provider lookup) {
-        tag(C_STORAGE_LEAD).add(RadiationContent.LEAD.asItem(), DetectorContent.MCA_LEAD_CASTLE.asItem());
-        tag(C_ORES_LEAD).add(RadiationContent.GALENA.asItem());
-        tag(C_DUSTS_BORAX).add(RadiationContent.BORAX.asItem());
+        copy(Tags.Blocks.ORES,Tags.Items.ORES);
+        copy(Tags.Blocks.STORAGE_BLOCKS,Tags.Items.STORAGE_BLOCKS);
+        for(var name:Materials.MINERALS) copyCommon("ores/"+name);
+        for(var name:java.util.List.of("lead","depleted_uranium")) copyCommon("storage_blocks/"+name);
+        for(var key:Materials.paths()) form(key,Materials.item(key));
+        form("ingots/depleted_uranium",com.nucleolab.fuel.FuelContent.DEPLETED.get());
+        form("ingots/germanium",com.nucleolab.advanced.AdvancedContent.HPGE_12N_INGOT.get());
+        form("rods/hafnium",com.nucleolab.field.Field.HAF.get());
         tag(NL_PROBES).add(DetectorContent.DETECTOR_PROBE.get(), DetectorContent.LSC_VIAL.get());
         tag(NL_PHOTODETECTORS).add(DetectorContent.PMT_TUBE.get(), DetectorContent.SIPM_SENSOR.get());
         tag(NL_INERT_GASES).add(DetectorContent.INERT_GAS_CYLINDER.get());
+    }
+
+    private void copyCommon(String path) {
+        copy(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c",path)),cTag(path));
+    }
+    private void form(String path,Item item) {
+        var key=cTag(path);
+        tag(key).add(item);
+        tag(cTag(path.substring(0,path.indexOf('/')))).addTag(key);
     }
 
     static TagKey<Item> cTag(String path) {

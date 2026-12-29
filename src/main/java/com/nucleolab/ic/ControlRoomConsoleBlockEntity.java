@@ -7,6 +7,7 @@ import com.nucleolab.fusionlab.FusionFacilityControllerBlockEntity;
 import com.nucleolab.guide.GuideProgress;
 import com.nucleolab.machine.LabMachine;
 import com.nucleolab.plant.PlantReactorControllerBlockEntity;
+import com.nucleolab.team.Access;
 import com.nucleolab.reactor.PoolReactorControllerBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
@@ -102,7 +103,7 @@ public final class ControlRoomConsoleBlockEntity extends LabMachine implements I
             if (be instanceof PlantReactorControllerBlockEntity
                     || be instanceof PoolReactorControllerBlockEntity
                     || be instanceof FusionFacilityControllerBlockEntity) {
-                if (d < bestFac) {
+                if (d < bestFac && Access.mayConnect(this,pos)) {
                     bestFac = d;
                     linkedFacility = pos.immutable();
                 }
@@ -143,8 +144,10 @@ public final class ControlRoomConsoleBlockEntity extends LabMachine implements I
         return ok;
     }
 
+    public boolean standby() {return level instanceof ServerLevel l && Access.waiting(l,linkedFacility);}
+
     public void pollTelemetry() {
-        if (!(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server) || standby()) return;
         facilityKind = 0;
         facilityPowerMW = 0.0;
         facilityKeffOrQ = 0.0;
@@ -242,10 +245,11 @@ public final class ControlRoomConsoleBlockEntity extends LabMachine implements I
 
     @Override protected boolean press(ServerPlayer player, int button) {
         boolean ok = switch (button) {
-            case 0 -> triggerRemoteScram();
+            case 0 -> linkedFacility!=null && Access.write(player,linkedFacility) && triggerRemoteScram();
             case 1 -> {
                 if (level instanceof ServerLevel server && linkedPid != null && server.isLoaded(linkedPid)
                         && server.getBlockEntity(linkedPid) instanceof AutoCrdmControllerBlockEntity pid) {
+                    if(!Access.write(player,pid))yield false;
                     pid.toggleAutoRemote();
                     pollTelemetry();
                     yield true;

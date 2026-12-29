@@ -1,5 +1,16 @@
 # NucleoLab / 核理视界 — Progress
 
+**26.0.0 · MIT · [WP-232](#wp-232)** · 281 JUnit tests · 388 GameTests · 6,490 bilingual keys · 59 machine processes · 176 optional recipes
+
+<a id="wp-232"></a>
+## WP-232 · 26.0.0 · 共享实验室 / Shared lab operations
+
+- **施工与诊断**　大型图纸分片准备，放置预算由所有维度共享。支持查询、取消、同步施工与六类子系统的滚动计时。HEPS 分帧版与同步方位图逐一核对 120,405 个方块状态。
+- **值班与参观**　科研团队、钥匙卡、面板参观、远程主控与巡迹号统一在服务端判断权限。对已打开的容器和缓存的自动化端口重新检查。
+- **运行连续性**　核能区块锚按实际供电申请 NeoForge 票据。重启后根据登记和在线成员恢复。对教学版和大型版各 42 座装置开展真实区块卸载测试，覆盖双控制台、样品原批次和错误重启。
+- **整合包**　补齐材料形态，开放 14 类机台的工序 JSON、只读图鉴和准星遥测。旧存档默认公开，保留原有实验、成就与建造入口。
+- [服主与整合包指南 / Operator and pack guide](docs/RELEASE-26.0.0.md) · [教学数值与时钟 / Model notes](docs/PHYSICS.md)
+
 **25.2.0 · MIT · [WP-231](#wp-231)** · 273 JUnit tests · 365 GameTests · 533 items · 330 blocks · 6,349 bilingual keys · 176 optional recipes
 
 <a id="wp-231"></a>

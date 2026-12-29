@@ -9,7 +9,7 @@
       "item": "minecraft:iron_block"
     },
     {
-      "item": "nucleolab:borax_ore"
+      "tag": "c:ores/borax"
     },
     {
       "item": "minecraft:comparator"

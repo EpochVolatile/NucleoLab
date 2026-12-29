@@ -99,32 +99,34 @@ public final class EngFrontierHallBuilder {
         com.nucleolab.machine.ScaleReference.install(blocks, at(2,1,7), forward, "sightglass");
         CampusDesign.decorate(CampusDesign.Site.ENGINEERING, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof MedicalCyclotronBlockEntity cyc) {
-            cyc.configure(IsotopeTarget.F18_FDG, true, true, true, 80);
-            cyc.inventory().setStackInSlot(0, new ItemStack(RAD_DOSIMETER_WATCH.get()));
-        }
-        if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof MsrChemistryBlockEntity msr) {
-            msr.configure(true, RedoxMode.BALANCED_BE, true, true);
-            msr.inventory().setStackInSlot(0, new ItemStack(FLIBE_ENRICHED_SALT.get(), 4));
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof DivertorPlasmaBlockEntity div) {
-            div.configure(ImpurityGas.NEON_NE, true, true, true);
-            div.inventory().setStackInSlot(0, new ItemStack(TUNGSTEN_MONOBLOCK_TILE.asItem(), 4));
-        }
-        if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
-            trophy.setHologramMode(23); // Mode #24: Tungsten Monoblock Divertor Radiative Detachment Plume!
-        }
-        if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(RAD_DOSIMETER_WATCH.get()));
-            barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(2, new ItemStack(FLIBE_ENRICHED_SALT.get(), 8));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof MedicalCyclotronBlockEntity cyc) {
+                cyc.configure(IsotopeTarget.F18_FDG, true, true, true, 80);
+                cyc.inventory().setStackInSlot(0, new ItemStack(RAD_DOSIMETER_WATCH.get()));
+            }
+            if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof MsrChemistryBlockEntity msr) {
+                msr.configure(true, RedoxMode.BALANCED_BE, true, true);
+                msr.inventory().setStackInSlot(0, new ItemStack(FLIBE_ENRICHED_SALT.get(), 4));
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof DivertorPlasmaBlockEntity div) {
+                div.configure(ImpurityGas.NEON_NE, true, true, true);
+                div.inventory().setStackInSlot(0, new ItemStack(TUNGSTEN_MONOBLOCK_TILE.asItem(), 4));
+            }
+            if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
+                trophy.setHologramMode(23); // Mode #24: Tungsten Monoblock Divertor Radiative Detachment Plume!
+            }
+            if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(RAD_DOSIMETER_WATCH.get()));
+                barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(2, new ItemStack(FLIBE_ENRICHED_SALT.get(), 8));
+            }
 
-        var c = at(0, 1, 10);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.engineering_frontier_hall",
-                c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, 10);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.engineering_frontier_hall",
+                    c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

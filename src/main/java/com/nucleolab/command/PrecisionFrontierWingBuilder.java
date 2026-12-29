@@ -97,33 +97,35 @@ public final class PrecisionFrontierWingBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.PRECISION, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof NeutronOpticsBlockEntity sans) {
-            sans.configure(SampleTarget.HYDROGEN_ENZYME, 20, true, true);
-            sans.inventory().setStackInSlot(0, new ItemStack(NI58_SUPERMIRROR_WAFER.get()));
-        }
-        if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof UltracoldNeutronBlockEntity ucn) {
-            ucn.configure(MeasurementMethod.MAGNETIC_BOTTLE_UCNTAU, 150, true, true);
-            ucn.inventory().setStackInSlot(0, new ItemStack(Blocks.BLUE_ICE));
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof MuonG2RingBlockEntity g2) {
-            g2.configure(3094, true, true);
-            g2.inventory().setStackInSlot(0, new ItemStack(MUON_STORAGE_MAGNET.asItem()));
-        }
-        if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
-            trophy.setHologramMode(17); // Muon g-2 Magic Ring Hologram!
-        }
-        if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(NEUTRON_SPIN_COMPASS.get()));
-            barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(2, new ItemStack(NI58_SUPERMIRROR_WAFER.get(), 4));
-            barrel.setItem(3, new ItemStack(MUON_STORAGE_MAGNET.asItem(), 4));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof NeutronOpticsBlockEntity sans) {
+                sans.configure(SampleTarget.HYDROGEN_ENZYME, 20, true, true);
+                sans.inventory().setStackInSlot(0, new ItemStack(NI58_SUPERMIRROR_WAFER.get()));
+            }
+            if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof UltracoldNeutronBlockEntity ucn) {
+                ucn.configure(MeasurementMethod.MAGNETIC_BOTTLE_UCNTAU, 150, true, true);
+                ucn.inventory().setStackInSlot(0, new ItemStack(Blocks.BLUE_ICE));
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof MuonG2RingBlockEntity g2) {
+                g2.configure(3094, true, true);
+                g2.inventory().setStackInSlot(0, new ItemStack(MUON_STORAGE_MAGNET.asItem()));
+            }
+            if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
+                trophy.setHologramMode(17); // Muon g-2 Magic Ring Hologram!
+            }
+            if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(NEUTRON_SPIN_COMPASS.get()));
+                barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(2, new ItemStack(NI58_SUPERMIRROR_WAFER.get(), 4));
+                barrel.setItem(3, new ItemStack(MUON_STORAGE_MAGNET.asItem(), 4));
+            }
 
-        var c = at(0, 1, 10);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.precision_frontier_wing",
-                c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, 10);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.precision_frontier_wing",
+                    c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

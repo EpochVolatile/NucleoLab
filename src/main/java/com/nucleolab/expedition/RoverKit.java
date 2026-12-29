@@ -28,6 +28,7 @@ public final class RoverKit extends Item {
             p.displayClientMessage(Expedition.say("clearance"),true);
             return InteractionResult.FAIL;
         }
+        if(p instanceof net.minecraft.server.level.ServerPlayer owner)com.nucleolab.team.Access.placed(car,owner);
         ctx.getItemInHand().consume(1,p);
         p.displayClientMessage(Expedition.say("tip.kit"),true);
         return InteractionResult.CONSUME;

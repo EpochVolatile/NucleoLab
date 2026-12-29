@@ -6,7 +6,7 @@
 <p align="center">Trace a particle. Power a village. Walk the beamline.</p>
 
 <p align="center">
-  <a href="https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar"><strong>↓ 下载 25.2.0 JAR</strong></a>　·　
+  <a href="https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar"><strong>↓ GitHub 公开版 25.2.0</strong></a>　·　
   <a href="docs/ENGLISH.md">English</a>　·　
   <a href="docs/GALLERY.md">实机图册</a>　·　
   <a href="docs/RELEASE-24.4.0.md">生存指南</a>　·　
@@ -27,6 +27,14 @@
 <br clear="left">
 
 你可以在主世界从零起步。跟着手札完成 **128 项实验**，从村庄教室一路走到聚变大厅。喜欢自己摸索？带上寻矿仪，沿着读数升高的方向去找第一条矿脉。
+
+## 26.0.0 · 这里有你的位置
+
+**先旁听，再接班。** 把设施权限钥匙卡对准池堆，潜行右键切到团队参观模式。朋友可以看到功率和温度，按下急停也不会改变堆况。邀请他加入课题组后，把值班台交给他。存档里的旧设备保持公开。
+
+**一边看读数，一边排故。** 准星对准储能架检查还剩多少电，移到区块锚查看它能否撑过无人值守的夜晚。想知道下一箱独居石该送去哪里？按 `]` 搜索机台、原料或产物，检查一批能耗与副产物，再把漏斗接到公开机台。
+
+[**开设一间共享实验室 →**](docs/RELEASE-26.0.0.md)　·　[**给整合包改配方 →**](docs/RELEASE-26.0.0.md#整合包与数据包--pack-authors)
 
 ## 25.2.0 · 巡迹号与长夜值守
 
@@ -65,7 +73,7 @@
 
 ## 第一次进世界
 
-1. **装好模组。** 安装 [NeoForge](https://neoforged.net/)，把 [`nucleolab-25.2.0.jar`](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar) 放进实例的 `mods/`。联机时，客户端与服务端使用相同版本。无需其他前置模组。
+1. **装好模组。** 安装 [NeoForge](https://neoforged.net/)，把所选版本的 JAR 放进实例的 `mods/`。联机时，客户端与服务端使用相同版本。无需其他前置模组。
 2. **找玻璃圆顶。** 新生成的村庄有机会出现科学学校。空手右键青色制服的导师，领取手札和检测仪。[完成第一堂课 →](docs/RELEASE-24.0.0.md)
 3. **没遇见学校也能先找矿。** 铜锭、紫水晶碎片、指南针、红石粉各一份，合成便携 γ 能谱寻矿仪。主手拿稳，沿计数升高的方向走，再用钻机看矿层深度。[从矿脉到电网 →](docs/RELEASE-24.3.0.md)
 

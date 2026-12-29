@@ -9,7 +9,7 @@
       "item": "minecraft:glowstone_dust"
     },
     {
-      "item": "nucleolab:borax_ore"
+      "tag": "c:ores/borax"
     }
   ],
   "result": {

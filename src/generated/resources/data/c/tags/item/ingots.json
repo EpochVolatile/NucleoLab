@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#c:ingots/lead",
+    "#c:ingots/uranium",
+    "#c:ingots/zirconium",
+    "#c:ingots/hafnium",
+    "#c:ingots/thorium",
+    "#c:ingots/depleted_uranium",
+    "#c:ingots/germanium"
+  ]
+}

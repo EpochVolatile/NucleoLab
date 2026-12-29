@@ -12,7 +12,7 @@
       "item": "minecraft:comparator"
     },
     {
-      "item": "nucleolab:uraninite_ore"
+      "tag": "c:ores/uranium"
     }
   ],
   "result": {

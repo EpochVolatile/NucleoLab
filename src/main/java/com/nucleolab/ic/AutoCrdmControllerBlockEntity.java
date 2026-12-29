@@ -7,6 +7,7 @@ import com.nucleolab.physics.ic.NuclearIcControllerSimulator;
 import com.nucleolab.physics.ic.NuclearIcControllerSimulator.ExCoreNisReading;
 import com.nucleolab.physics.ic.NuclearIcControllerSimulator.PidState;
 import com.nucleolab.plant.PlantReactorControllerBlockEntity;
+import com.nucleolab.team.Access;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -98,7 +99,7 @@ public final class AutoCrdmControllerBlockEntity extends LabMachine
             if (!server.isLoaded(pos)) continue;
             if (server.getBlockEntity(pos) instanceof PlantReactorControllerBlockEntity) {
                 double d = pos.distSqr(worldPosition);
-                if (d < bestDist) {
+                if (d < bestDist && Access.mayConnect(this,pos)) {
                     bestDist = d;
                     best = pos.immutable();
                 }
@@ -113,8 +114,10 @@ public final class AutoCrdmControllerBlockEntity extends LabMachine
         return false;
     }
 
+    public boolean standby() {return level instanceof ServerLevel l && Access.waiting(l,linkedReactor);}
+
     public void stepNow(double dtSeconds) {
-        if (!(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server) || standby()) return;
         reactorLinked = false;
         reactorRunning = false;
         if (linkedReactor != null && server.isLoaded(linkedReactor)
@@ -124,7 +127,7 @@ public final class AutoCrdmControllerBlockEntity extends LabMachine
             livePowerMW = plant.liveThermalPowerMW();
             liveKeff = plant.liveKeff();
             liveRodInsertion = plant.rodInsertion();
-            if (autoPidEnabled && reactorRunning && mountedNisArchetype(stack(0)) != null && dtSeconds > 0.0) {
+            if (autoPidEnabled && reactorRunning && Access.mayConnect(this,linkedReactor) && mountedNisArchetype(stack(0)) != null && dtSeconds > 0.0) {
                 if (Math.abs(pidState.rodCommand() - liveRodInsertion) > 0.12) {
                     pidState = PidState.initial(liveRodInsertion);
                 }

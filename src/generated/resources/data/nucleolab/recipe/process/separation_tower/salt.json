@@ -1,0 +1,21 @@
+{
+  "type": "nucleolab:process",
+  "fe": 400,
+  "inputs": [
+    {
+      "item": "nucleolab:nuclide_sample"
+    },
+    {
+      "item": "nucleolab:flibe_enriched_salt"
+    }
+  ],
+  "machine": "nucleolab:separation_tower",
+  "nuclide": "th232",
+  "products": [
+    {
+      "count": 4,
+      "id": "nucleolab:fuel_column_thorium_salt"
+    }
+  ],
+  "ticks": 20
+}

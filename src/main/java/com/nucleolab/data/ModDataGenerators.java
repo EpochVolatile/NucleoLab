@@ -1120,6 +1120,7 @@ public final class ModDataGenerators {
             LightingText.add(this::pair);
             GridText.add(this::pair);
             ExpeditionText.add(this::pair);
+            OperationsText.add(this::pair);
             pair("block.nucleolab.plant_reactor_controller", "Modular Reactor Vessel Controller", "巨型反应堆容器主控台");
             pair("block.nucleolab.vessel_hull", "Reactor Pressure Vessel Hull", "反应堆压力容器外壳");
             pair("block.nucleolab.vessel_window", "Armored Vessel Observation Window", "压力容器装甲观察窗");

@@ -15,6 +15,14 @@ public final class LabClientConfig {
     public static final ModConfigSpec.IntValue DETAIL = BUILDER.comment("1 = low, 2 = normal, 3 = high")
             .defineInRange("effectDetail", 2, 1, 3);
     public static final ModConfigSpec.BooleanValue PARTICLES = BUILDER.define("ambientParticles", true);
+    public enum Dock { TOP, LEFT, RIGHT }
+    public static final ModConfigSpec.BooleanValue TELEMETRY = BUILDER
+            .comment("Show a live instrument card while looking at a NucleoLab device.")
+            .define("lookTelemetry", true);
+    public static final ModConfigSpec.EnumValue<Dock> DOCK = BUILDER.defineEnum("telemetryPosition", Dock.TOP);
+    public static final ModConfigSpec.BooleanValue DEFER = BUILDER
+            .comment("Defer to Jade or WTHIT when present. Turn off to keep the card alongside their HUD.")
+            .define("deferToProbeMods", true);
     public static final ModConfigSpec SPEC = BUILDER.build();
     private LabClientConfig() {}
 }

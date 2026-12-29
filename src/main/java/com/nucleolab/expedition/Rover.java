@@ -1,5 +1,9 @@
 package com.nucleolab.expedition;
 
+import com.nucleolab.team.Access;
+
+import com.nucleolab.server.Performance;
+
 import com.nucleolab.physics.expedition.*;
 import com.nucleolab.physics.radiation.*;
 import com.nucleolab.radiation.RadiationEmitter;
@@ -99,6 +103,11 @@ public final class Rover extends Entity implements RadiationEmitter {
         return cells.emission(level().getGameTime(),new Vec3d(tail.x,tail.y,tail.z));
     }
 
+    /** Wheel, mast and body hits use the same authority and instrument readings. */
+    public static Rover fromHit(net.minecraft.world.entity.Entity entity) {
+        return entity instanceof Rover r?r:entity instanceof RunningGear.Part part?part.getParent():null;
+    }
+
     public static Rover place(ServerLevel world,Vec3 pos,float yaw) {
         var car=ROVER.get().create(world);
         if (car==null) return null;
@@ -141,6 +150,11 @@ public final class Rover extends Entity implements RadiationEmitter {
     @Override public InteractionResult interact(Player p,InteractionHand hand) {
         if (isRemoved() || p.isSpectator()) return InteractionResult.PASS;
         var held=p.getItemInHand(hand);
+        if(held.is(Access.CARD.get())){
+            if(p instanceof ServerPlayer user)Access.key(user,this);
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if(p instanceof ServerPlayer user && !Access.ride(user,this,true))return InteractionResult.FAIL;
         if (held.is(SLATE.get()) && p.getVehicle()==this) return InteractionResult.PASS;
         if (!held.isEmpty() && !Cells.fits(held)) return InteractionResult.PASS;
         if (hand==InteractionHand.MAIN_HAND && held.isEmpty() && Cells.fits(p.getOffhandItem())) return InteractionResult.PASS;
@@ -172,7 +186,7 @@ public final class Rover extends Entity implements RadiationEmitter {
     }
     @Override protected boolean canAddPassenger(Entity e) {
         int count=getPassengers().size();
-        return e instanceof Player && count<2 && stationary() && !isInWater() && !isInLava()
+        return e instanceof Player && (!(e instanceof ServerPlayer p)||Access.ride(p,this,false)) && count<2 && stationary() && !isInWater() && !isInLava()
                 && !level().getBlockCollisions(this,crew(position(),getYRot(),count)).iterator().hasNext();
     }
     @Override protected void removePassenger(Entity rider) {
@@ -255,13 +269,20 @@ public final class Rover extends Entity implements RadiationEmitter {
             interpolate();
             return;
         }
-        long now=level().getGameTime();
-        if (hurt>0) hurt--;
-        if (isVehicle() || tickCount%10==1 || speed!=0 || !onGround()) {
-            cells.advance(now,false);
-            travel(now);
-            if (tickCount%4==1 || entityData.get(STATE)!=mode.ordinal() || entityData.get(STEER)!=steering) instruments();
+        for(var rider:getPassengers())if(rider instanceof ServerPlayer p && !Access.ride(p,this,false)){
+            stop(Status.READY);p.stopRiding();
         }
+        var server=(net.minecraft.server.level.ServerLevel)level();
+        long perfStart=Performance.begin(server,Performance.Part.ROVER,getId());
+        try {
+            long now=level().getGameTime();
+            if (hurt>0) hurt--;
+            if (isVehicle() || tickCount%10==1 || speed!=0 || !onGround()) {
+                cells.advance(now,false);
+                travel(now);
+                if (tickCount%4==1 || entityData.get(STATE)!=mode.ordinal() || entityData.get(STEER)!=steering) instruments();
+            }
+        } finally { Performance.end(server,Performance.Part.ROVER,perfStart); }
     }
     private void travel(long now) {
         if (!loaded(this,position())) { stop(Status.BORDER); return; }
@@ -361,6 +382,7 @@ public final class Rover extends Entity implements RadiationEmitter {
         if (isRemoved() || isInvulnerableTo(src) || damage<=0 || src.getEntity()!=null && hasPassenger(src.getEntity()))
             return false;
         if (level().isClientSide) return true;
+        if(Access.protectedVehicle(this) && (!(src.getEntity() instanceof ServerPlayer p) || !Access.ride(p,this,true)))return false;
         hurt+=Math.max(1,Math.round(10*damage));
         if (src.getEntity() instanceof Player user && user.isCreative()) dismantle(false);
         else if (hurt>40) dismantle(true);

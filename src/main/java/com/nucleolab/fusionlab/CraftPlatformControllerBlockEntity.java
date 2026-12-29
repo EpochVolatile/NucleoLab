@@ -61,6 +61,10 @@ public final class CraftPlatformControllerBlockEntity extends FusionConsole {
     public ScanResult inspect() {
         if (!(level instanceof ServerLevel world)) return scan;
         var site = inspectSite(world, worldPosition);
+        partial=site==null && com.nucleolab.server.LoadedArea.missing(world,
+                worldPosition.relative(front().getClockWise(),7),
+                worldPosition.relative(front().getCounterClockWise(),7).relative(front().getOpposite(),12))!=null;
+        if(standby())return scan;
         if (site != null && !site.ready() && testingActive) {
             testingActive = false;
             setChanged();
@@ -125,7 +129,7 @@ public final class CraftPlatformControllerBlockEntity extends FusionConsole {
             case 5 -> coolantFlowDeci = Math.clamp(coolantFlowDeci + 2, 4, 20);
             case 6 -> {
                 inspect();
-                if (installation() != null && !installation().ready()) return false;
+                if (standby() || installation() != null && !installation().ready()) return false;
                 testingActive = !testingActive;
             }
             default -> { return false; }
@@ -139,6 +143,7 @@ public final class CraftPlatformControllerBlockEntity extends FusionConsole {
     @Override protected void tick(ServerLevel world) {
         if (surveyDue(world)) {
             inspect();
+            if(standby())return;
             syncVisuals(false);
         }
     }

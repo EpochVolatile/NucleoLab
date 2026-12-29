@@ -45,7 +45,16 @@ public final class PlantTopologyScanner {
             List<BlockPos> refuelers
     ) {}
 
-    private PlantTopologyScanner() {}
+    private BlockPos waiting;
+
+    // Per-inspection only. A partial walk is never published as a broken circuit.
+    BlockPos waiting() { return waiting; }
+
+    private boolean available(ServerLevel level, BlockPos pos) {
+        if (level.isLoaded(pos)) return true;
+        if (waiting==null) waiting=pos.immutable();
+        return false;
+    }
 
     public static BlockPos vesselAt(BlockPos controller, Direction front, int width, int x, int y, int z) {
         int half = width / 2;
@@ -55,6 +64,10 @@ public final class PlantTopologyScanner {
     }
 
     public static ScanResult inspect(ServerLevel level, BlockPos controller, Direction front, CoolantType selectedCoolant) {
+        return new PlantTopologyScanner().scan(level,controller,front,selectedCoolant);
+    }
+
+    ScanResult scan(ServerLevel level,BlockPos controller,Direction front,CoolantType selectedCoolant) {
         int width = detectWidth(level, controller, front);
         int height = width > 0 ? detectHeight(level, controller, front, width) : 0;
         if (width < 5 || height < 7) {
@@ -74,7 +87,7 @@ public final class PlantTopologyScanner {
             for (int z = 0; z < width; z++) {
                 for (int x = 0; x < width; x++) {
                     var pos = vesselAt(controller, front, width, x, y, z);
-                    if (!level.isLoaded(pos)) return invalid(controller, selectedCoolant);
+                    if (!available(level,pos)) return invalid(controller, selectedCoolant);
                     var st = level.getBlockState(pos);
                     boolean onWall = x == 0 || x == width - 1 || z == 0 || z == width - 1;
                     boolean onBottom = y == 0;
@@ -117,7 +130,7 @@ public final class PlantTopologyScanner {
         for (int z = 1; z < width - 1; z++) {
             for (int x = 1; x < width - 1; x++) {
                 var roofTop = vesselAt(controller, front, width, x, height, z);
-                if (!level.isLoaded(roofTop)) continue;
+                if (!available(level,roofTop)) continue;
                 var rst = level.getBlockState(roofTop);
                 if (rst.is(CRDM_DRIVE.get())) crdms.add(roofTop);
                 else if (rst.is(ONLINE_REFUEL_MACHINE.get())) refuelers.add(roofTop);
@@ -133,7 +146,7 @@ public final class PlantTopologyScanner {
                 for (int dx = -3; dx <= 3; dx++) {
                     for (int dz = -3; dz <= 3; dz++) {
                         var p = centerPlug.offset(dx, -dy, dz);
-                        if (level.isLoaded(p) && level.getBlockState(p).is(SALT_DRAIN_TANK.get())) tankBlocks++;
+                        if (available(level,p) && level.getBlockState(p).is(SALT_DRAIN_TANK.get())) tankBlocks++;
                     }
                 }
             }
@@ -163,7 +176,7 @@ public final class PlantTopologyScanner {
     }
 
     // Both free-form vessels and named scale models must discover their physical network.
-    static ScanResult loops(ServerLevel level, BlockPos center, int width, int height, boolean sealed,
+    ScanResult loops(ServerLevel level, BlockPos center, int width, int height, boolean sealed,
                             CoolantType selectedCoolant, int fuelCols, int modCols, int blanketCols,
                             ModeratorType modType, FuelRoute fuelRoute, List<BlockPos> ports,
                             List<BlockPos> crdms, List<BlockPos> freezePlugs, List<BlockPos> refuelers,
@@ -193,7 +206,7 @@ public final class PlantTopologyScanner {
             var cur = queue.poll();
             for (var dir : Direction.values()) {
                 var next = cur.relative(dir);
-                if (visitedPrimary.contains(next) || !level.isLoaded(next)) continue;
+                if (visitedPrimary.contains(next) || !available(level,next)) continue;
                 var st = level.getBlockState(next);
                 if (st.is(COOLANT_PIPE.get())) {
                     visitedPrimary.add(next);
@@ -248,7 +261,7 @@ public final class PlantTopologyScanner {
             var cur = secQueue.poll();
             for (var dir : Direction.values()) {
                 var next = cur.relative(dir);
-                if (visitedSec.contains(next) || !level.isLoaded(next)) continue;
+                if (visitedSec.contains(next) || !available(level,next)) continue;
                 var st = level.getBlockState(next);
                 if (st.is(COOLANT_PIPE.get())) {
                     visitedSec.add(next);
@@ -287,7 +300,7 @@ public final class PlantTopologyScanner {
                 var cur = exhaustQueue.poll();
                 for (var dir : Direction.values()) {
                     var next = cur.relative(dir);
-                    if (visitedEx.contains(next) || !level.isLoaded(next)) continue;
+                    if (visitedEx.contains(next) || !available(level,next)) continue;
                     var st = level.getBlockState(next);
                     if (st.is(COOLANT_PIPE.get())) {
                         visitedEx.add(next);
@@ -308,6 +321,11 @@ public final class PlantTopologyScanner {
                 : turbinePos != null ? LoopTopology.DIRECT_SINGLE
                 : LoopTopology.NONE;
 
+        if(!inlineUnits && waiting==null && towerPos!=null)
+            waiting=com.nucleolab.server.LoadedArea.missing(level,towerPos.offset(-9,0,-9),towerPos.offset(9,0,9));
+        if(!inlineUnits && waiting==null && turbinePos!=null
+                && level.getBlockEntity(turbinePos) instanceof GiantTurbineControllerBlockEntity turbine)
+            waiting=GiantTurbineStructure.unavailable(level,turbinePos,turbine.front());
         int turbineStages = turbinePos != null ? turbineStagesAt(level, turbinePos) : 0;
         boolean validTurbine = turbinePos != null && turbineStages > 0;
         boolean validTower = towerPos != null && coolingTowerValidAt(level, towerPos);
@@ -348,14 +366,14 @@ public final class PlantTopologyScanner {
         return route;
     }
 
-    private static void collectUnitPorts(ServerLevel level, BlockPos unitPos,
+    private void collectUnitPorts(ServerLevel level, BlockPos unitPos,
                                          java.util.Collection<BlockPos> out, HashSet<BlockPos> seen) {
         // Scan the local 5x11x5 tower footprint around unitPos for coolant_port blocks
         for (int dy = -2; dy <= 10; dy++) {
             for (int dx = -4; dx <= 4; dx++) {
                 for (int dz = -4; dz <= 4; dz++) {
                     var p = unitPos.offset(dx, dy, dz);
-                    if (!level.isLoaded(p)) continue;
+                    if (!available(level,p)) continue;
                     var st = level.getBlockState(p);
                     if ((st.is(COOLANT_PORT.get()) || st.is(STEAM_GENERATOR.get()) || st.is(INTERMEDIATE_HX.get()))
                             && !seen.contains(p)) {
@@ -389,7 +407,7 @@ public final class PlantTopologyScanner {
         return PlantPowerBridge.coolingTowerValid(level, basinPos);
     }
 
-    private static int detectWidth(ServerLevel level, BlockPos controller, Direction front) {
+    private int detectWidth(ServerLevel level, BlockPos controller, Direction front) {
         var right = front.getCounterClockWise();
         int leftSpan = 0, rightSpan = 0;
         for (int i = 1; i <= 6; i++) {
@@ -405,19 +423,19 @@ public final class PlantTopologyScanner {
         return (width >= 5 && width <= 13) ? width : 0;
     }
 
-    private static int detectHeight(ServerLevel level, BlockPos controller, Direction front, int width) {
+    private int detectHeight(ServerLevel level, BlockPos controller, Direction front, int width) {
         var corner = vesselAt(controller, front, width, 0, 0, 0);
         int h = 0;
         for (int y = 0; y < 17; y++) {
             var p = corner.above(y);
-            if (level.isLoaded(p) && isShell(level.getBlockState(p))) h = y + 1;
+            if (available(level,p) && isShell(level.getBlockState(p))) h = y + 1;
             else break;
         }
         return h;
     }
 
-    private static boolean isWallOrPort(ServerLevel level, BlockPos pos) {
-        if (!level.isLoaded(pos)) return false;
+    private boolean isWallOrPort(ServerLevel level, BlockPos pos) {
+        if (!available(level,pos)) return false;
         var st = level.getBlockState(pos);
         return isShell(st) || st.is(COOLANT_PORT.get()) || st.is(ONLINE_REFUEL_MACHINE.get());
     }

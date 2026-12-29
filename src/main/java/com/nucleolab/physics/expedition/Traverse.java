@@ -46,5 +46,10 @@ public final class Traverse {
     public static double wheelDegrees(double distance) {
         return distance * 360 / (Math.PI * WHEEL);
     }
+    /** Constant-speed level travel on the drawer alone, without charging, slopes or turns. */
+    public static double nominalRange(int fe,int riders) {
+        int cost=command(TOP,1,0,false,Math.max(1,riders),Integer.MAX_VALUE).energy();
+        return TOP*(Math.max(0,fe)/cost);
+    }
     public static double kph(double speed) { return Math.abs(speed) * 20 * 3.6; }
 }

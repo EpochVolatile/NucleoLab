@@ -1,5 +1,7 @@
 package com.nucleolab.plant;
 
+import com.nucleolab.server.Performance;
+
 import com.nucleolab.guide.GuideProgress;
 import com.nucleolab.command.VesselGallery.Exhibit;
 import net.minecraft.network.chat.Component;
@@ -133,6 +135,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
 
         if (!(level instanceof ServerLevel server)) return false;
         inspect();
+        if (standby()) return false;
         if (!reactor.scramLatched() && !reactor.saltDrained()) return true;
         enabled = false;
         rodInsertion = 1.0;
@@ -146,7 +149,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
     public void applyAutoCrdmRod(double nextInsertion) {
         if(remote!=null) {var p=target(); if(p!=null)p.applyAutoCrdmRod(nextInsertion);return;}
         if (!(level instanceof ServerLevel server)) return;
-        if (!enabled || reactor.scramLatched() || reactor.saltDrained()) return;
+        if (standby() || !enabled || reactor.scramLatched() || reactor.saltDrained()) return;
         rodInsertion = Math.clamp(nextInsertion, 0.02, 0.98);
         syncConnectedMachinery(server);
         setChanged();
@@ -186,6 +189,23 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
     private Exhibit reference;
     private WorkingVessel.Fault fault;
 
+    public BlockPos linkedFacility() { return remote; }
+    public void interlocks(java.util.function.Consumer<BlockPos> output) {
+        if (reference!=null) {
+            var vessel=!modern?WorkingVessel.original(reference):longTrain?
+                    WorkingVessel.of(reference):WorkingVessel.shortTrain(reference);
+            vessel.layout().keySet().forEach(local->output.accept(vessel.at(worldPosition,front(),local)));
+        } else if(scan!=null && scan.vesselWidth()>0) {
+            for(int x=0;x<scan.vesselWidth();x++) for(int z=0;z<scan.vesselWidth();z++)
+                for(int y=0;y<scan.vesselHeight();y++)
+                    output.accept(PlantTopologyScanner.vesselAt(worldPosition,front(),scan.vesselWidth(),x,y,z));
+            scan.crdms().forEach(output);scan.pumps().forEach(output);scan.freezePlugs().forEach(output);
+            scan.reformers().forEach(output);scan.refuelers().forEach(output);scan.pressurizers().forEach(output);
+            scan.primaryPipes().keySet().forEach(output);scan.secondaryPipes().keySet().forEach(output);
+            if(scan.turbineController()!=null)output.accept(scan.turbineController());
+            if(scan.coolingTowerBasin()!=null)output.accept(scan.coolingTowerBasin());
+        }
+    }
     public Exhibit reference() { return reference; }
     public WorkingVessel.Fault fault() {
         if(remote!=null) { var p=target(); return p==null?null:p.fault(); }
@@ -225,6 +245,24 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
                 pipe.syncFlow(coolant.colorRgb,0,e.getValue());
     }
 
+    public boolean standby() {
+        if(remote!=null) {
+            if(level==null || !level.isLoaded(remote))return true;
+            var linked=target();
+            return linked!=null && linked.standby();
+        }
+        return fault!=null && fault.unloaded();
+    }
+
+    private PlantTopologyScanner.ScanResult suspend(BlockPos pos) {
+        fault=new WorkingVessel.Fault(pos,null,true);
+        if(scan==null){
+            scan=PlantTopologyScanner.invalid(worldPosition,coolant);
+            classified=ReactorClassifier.classify(scan.spec());
+        }
+        return scan;
+    }
+
     public PlantTopologyScanner.ScanResult inspect() {
         if(remote!=null) {
             var p=target();
@@ -236,14 +274,19 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
                 if(id!=null) bind(id);
             }
             if(reference==null) {
-                scan=PlantTopologyScanner.inspect(server,worldPosition,front(),coolant);
+                var survey=new PlantTopologyScanner();
+                var candidate=survey.scan(server,worldPosition,front(),coolant);
+                if(survey.waiting()!=null)return suspend(survey.waiting());
+                fault=null;
+                scan=candidate;
                 classified=ReactorClassifier.classify(scan.spec());
             } else {
                 var result=(!modern?WorkingVessel.original(reference):longTrain?
                         WorkingVessel.of(reference):WorkingVessel.shortTrain(reference)).inspect(server,worldPosition,front());
+                if(result.fault()!=null && result.fault().unloaded())return suspend(result.fault().pos());
                 var next=ReactorClassifier.classify(result.scan().spec());
                 if(!next.operable()) {
-                    if(fault==null) disconnect();
+                    if(fault==null || fault.unloaded()) disconnect();
                     // A temporarily absent chunk suspends the simulation. A confirmed
                     // missing part requires a deliberate restart even after repair.
                     if(enabled && (result.fault()==null || !result.fault().unloaded())) {
@@ -268,7 +311,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
     public boolean triggerOnlineRefuel() {
         if (!(level instanceof ServerLevel server)) return false;
         inspect();
-        if (classified == null
+        if (standby() || classified == null
                 || (classified.archetype() != ReactorArchetype.PHWR_CANDU
                         && classified.archetype() != ReactorArchetype.MAGNOX_AGR)
                 || !scan.spec().hasOnlineRefueler() || !enabled || reactor.scramLatched()) return false;
@@ -335,7 +378,11 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
     void tickServer() {
         if (!(level instanceof ServerLevel server)) return;
         if (server.getGameTime() % 5 != 0) return;
-        advance(0.25);
+        long perfStart=Performance.begin(server,Performance.Part.REACTOR,worldPosition.asLong());
+        try {
+            advance(0.25);
+        } finally {Performance.end(server,Performance.Part.REACTOR,perfStart);}
+
     }
 
     private void syncConnectedMachinery(ServerLevel server) {
@@ -343,7 +390,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
     }
 
     private void syncConnectedMachinery(ServerLevel server, boolean step) {
-        if (scan == null) return;
+        if (scan == null || standby()) return;
         float rod = (float) rodInsertion;
         boolean scram = reactor.scramLatched();
         for (var pos : scan.crdms()) {
@@ -554,7 +601,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
             case 8 -> fault!=null?0:(int) Math.round(reactor.thermalPowerMW() * 10);
             case 9 -> (int) Math.round(rodInsertion * 100);
             case 10 -> (int) Math.round(island.turbineRpm());
-            case 11 -> (int) Math.round(island.electricalFePerTick());
+            case 11 -> standby()?0:(int) Math.round(island.electricalFePerTick());
             case 12 -> (int) Math.round(reactor.breedingRatio() * 100);
             case 13 -> (int) Math.round(reactor.breedingProgress() * 100);
             case 14 -> (int) Math.round(reactor.voidFraction() * 100);

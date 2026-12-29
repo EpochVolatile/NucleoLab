@@ -123,50 +123,50 @@ public final class AdvancedLabBuilder {
 
         new DetectorFittings(blocks,origin,forward).cleanroom();
         CampusDesign.decorate(CampusDesign.Site.CLEANROOM, blocks, origin, forward);
-        for (var e : blocks.entrySet()) {
-            level.setBlock(e.getKey(), e.getValue(), Block.UPDATE_CLIENTS | Block.UPDATE_NEIGHBORS);
-        }
+        if(!PlannedPlacement.place(source,level,blocks))return 0;
+        return PlannedPlacement.finish(() -> {
 
-        // Populate Left Wing (zero free discoveries!)
-        prepareZge6(at(-8, 1, 6));
-        prepareZfz9(at(-8, 1, 9));
-        prepareOpto12(at(-8, 1, 12));
-        prepareQa15(at(-8, 1, 15));
+            // Populate Left Wing (zero free discoveries!)
+            prepareZge6(at(-8, 1, 6));
+            prepareZfz9(at(-8, 1, 9));
+            prepareOpto12(at(-8, 1, 12));
+            prepareQa15(at(-8, 1, 15));
 
-        // Populate Center Wing (CZT, LaBr3(Ce), SDD XRF)
-        prepareMczt9(at(-2, 1, 9));
-        prepareMlabr9(at(0, 1, 9), false);
-        prepareMsdd9(at(2, 1, 9), false);
+            // Populate Center Wing (CZT, LaBr3(Ce), SDD XRF)
+            prepareMczt9(at(-2, 1, 9));
+            prepareMlabr9(at(0, 1, 9), false);
+            prepareMsdd9(at(2, 1, 9), false);
 
-        // Populate Right Wing (TLD/OSL Reader + 2D Triple-GEM Linked to Cyclotron)
-        if (level.getBlockEntity(at(7, 1, 7)) instanceof DosimetryReaderBlockEntity dos) {
-            var wornTld = TLD_BADGE.toStack();
-            PassiveDosimeterBadgeItem.expose(wornTld, 85.0);
-            dos.inventory().setStackInSlot(0, wornTld);
-            dos.inventory().setStackInSlot(1, DetectorContent.SPECTRUM_DATA_CARD.toStack(4));
-            dos.setAnnealTempC(350);
-        }
-        prepareBeam12(at(7, 1, 12), false);
+            // Populate Right Wing (TLD/OSL Reader + 2D Triple-GEM Linked to Cyclotron)
+            if (level.getBlockEntity(at(7, 1, 7)) instanceof DosimetryReaderBlockEntity dos) {
+                var wornTld = TLD_BADGE.toStack();
+                PassiveDosimeterBadgeItem.expose(wornTld, 85.0);
+                dos.inventory().setStackInSlot(0, wornTld);
+                dos.inventory().setStackInSlot(1, DetectorContent.SPECTRUM_DATA_CARD.toStack(4));
+                dos.setAnnealTempC(350);
+            }
+            prepareBeam12(at(7, 1, 12), false);
 
-        // Supply Barrels & Glowing Signs
-        fillBarrel(at(-5, 1, 10), RAW_GE_6N_INGOT.toStack(4), POLYSILICON_ROD.toStack(4),
-                DYNODE_CHAIN_ASSEMBLY.toStack(4), SPAD_MICROCELL_WAFER.toStack(4),
-                DetectorContent.N_TYPE_SILICON_WAFER.toStack(4), DetectorContent.HPGE_DETECTOR_HEAD.toStack());
-        fillBarrel(at(0, 1, 6), CZT_DETECTOR_PROBE.toStack(), LABR3_DETECTOR_PROBE.toStack(), SDD_XRF_PROBE.toStack(),
-                Items.IRON_INGOT.getDefaultInstance(), Items.COPPER_INGOT.getDefaultInstance(),
-                Items.GOLD_INGOT.getDefaultInstance(), RadiationContent.LEAD.toStack(),
-                SampleContent.sample("cs137"), SampleContent.sample("fe55"), GuideContent.NOTEBOOK.toStack());
-        fillBarrel(at(7, 1, 15), TLD_BADGE.toStack(), OSL_BADGE.toStack(), MWPC_WIRE_PLANE.toStack(),
-                GEM_TRIPLE_FOIL.toStack(), IcContent.IC_SIGNAL_CABLE.toStack());
+            // Supply Barrels & Glowing Signs
+            fillBarrel(at(-5, 1, 10), RAW_GE_6N_INGOT.toStack(4), POLYSILICON_ROD.toStack(4),
+                    DYNODE_CHAIN_ASSEMBLY.toStack(4), SPAD_MICROCELL_WAFER.toStack(4),
+                    DetectorContent.N_TYPE_SILICON_WAFER.toStack(4), DetectorContent.HPGE_DETECTOR_HEAD.toStack());
+            fillBarrel(at(0, 1, 6), CZT_DETECTOR_PROBE.toStack(), LABR3_DETECTOR_PROBE.toStack(), SDD_XRF_PROBE.toStack(),
+                    Items.IRON_INGOT.getDefaultInstance(), Items.COPPER_INGOT.getDefaultInstance(),
+                    Items.GOLD_INGOT.getDefaultInstance(), RadiationContent.LEAD.toStack(),
+                    SampleContent.sample("cs137"), SampleContent.sample("fe55"), GuideContent.NOTEBOOK.toStack());
+            fillBarrel(at(7, 1, 15), TLD_BADGE.toStack(), OSL_BADGE.toStack(), MWPC_WIRE_PLANE.toStack(),
+                    GEM_TRIPLE_FOIL.toStack(), IcContent.IC_SIGNAL_CABLE.toStack());
 
-        writeSign(at(-8, 1, 4), "UPSTREAM & QA", "12N Ge · FZ · C-V", "上游提纯与精密表征", "区熔·浮区·PMT·检漏");
-        writeSign(at(0, 1, 4), "MODERN SPECS", "CZT · LaBr3 · SDD", "现代常温高分辨谱仪", "Frisch·La138·XRF");
-        writeSign(at(7, 1, 4), "TLD/OSL & 2D GEM", "Glow · 70um Beam", "个人剂量与二维束斑", "辉光曲线·退火·GEM");
+            writeSign(at(-8, 1, 4), "UPSTREAM & QA", "12N Ge · FZ · C-V", "上游提纯与精密表征", "区熔·浮区·PMT·检漏");
+            writeSign(at(0, 1, 4), "MODERN SPECS", "CZT · LaBr3 · SDD", "现代常温高分辨谱仪", "Frisch·La138·XRF");
+            writeSign(at(7, 1, 4), "TLD/OSL & 2D GEM", "Glow · 70um Beam", "个人剂量与二维束斑", "辉光曲线·退火·GEM");
 
-        BlockPos center = at(0, 1, 9);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.advanced_lab",
-                center.getX(), center.getY(), center.getZ()), false);
-        return 1;
+            BlockPos center = at(0, 1, 9);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.advanced_lab",
+                    center.getX(), center.getY(), center.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

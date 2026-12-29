@@ -1,5 +1,7 @@
 package com.nucleolab.reactor;
 
+import com.nucleolab.server.Performance;
+
 import com.nucleolab.guide.GuideProgress;
 import com.nucleolab.fuel.FuelContent;
 import com.nucleolab.physics.radiation.PointRadiationSource;
@@ -65,6 +67,7 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
     public ReactorState state() { return state; }
     public double insertion() { return insertion; }
     public boolean interlock() { return interlock; }
+    public boolean standby() {return structure!=null && structure.fault()==PoolStructure.Fault.UNLOADED;}
     public boolean assembled() { return structure != null && structure.valid(); }
     public PoolStructure structure() { return structure; }
     public double fePerTick() { return fePerTick; }
@@ -102,6 +105,8 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
     public PoolStructure inspect() {
         if (!(level instanceof ServerLevel server)) throw new IllegalStateException("Inspection requires a server level");
         var next = PoolStructure.inspect(server, worldPosition, front());
+        if (next.fault()==PoolStructure.Fault.UNLOADED && (assembled()||standby()))
+            next=new PoolStructure(structure.size(),structure.grid(),next.fault(),next.location());
         if (structure == null || !structure.grid().equals(next.grid())) simulator = new ReactorSimulator(next.grid());
         structure = next;
         return structure;
@@ -109,16 +114,25 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
 
     void tickServer() {
         if (level == null || level.getGameTime() % PERIOD != 0) return;
-        advance(PERIOD / 20.0);
-        criticalTicks = state.inTeachingBand() && assembled() ? Math.min(100, criticalTicks + PERIOD) : 0;
-        if (criticalTicks >= 100 || fePerTick > 0) {
-            for (var player : ((ServerLevel) level).players()) GuideProgress.observeReactor(player, this);
-        }
-        if (level.getGameTime() % 10 == 0) synchronize();
+        long perfStart=Performance.begin((ServerLevel)level,Performance.Part.REACTOR,worldPosition.asLong());
+        try {
+            advance(PERIOD / 20.0);
+            if (standby()) {
+                if (level.getGameTime()%10==0) synchronize();
+                return;
+            }
+            criticalTicks = state.inTeachingBand() && assembled() ? Math.min(100, criticalTicks + PERIOD) : 0;
+            if (criticalTicks >= 100 || fePerTick > 0) {
+                for (var player : ((ServerLevel) level).players()) GuideProgress.observeReactor(player, this);
+            }
+            if (level.getGameTime() % 10 == 0) synchronize();
+        } finally {Performance.end((ServerLevel)level,Performance.Part.REACTOR,perfStart);}
+
     }
 
     public void advance(double seconds) {
         inspect();
+        if (standby()) { fePerTick=0; return; }
         if (!assembled() && !state.waterCovered() && !state.scramActive()) return;
         var loop = assembled() ? HeatExchangerBlock.find((ServerLevel) level, worldPosition) : null;
         var previous = state;

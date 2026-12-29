@@ -116,75 +116,77 @@ public final class MetrologyInstituteBuilder {
         CampusDesign.decorate(CampusDesign.Site.METROLOGY, blocks, origin, forward);
         new SurveyGallery(blocks,origin,forward).compactInstitute();
         if(!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        // Preload Wing 1: Dosimetry
-        if (level.getBlockEntity(at(-8, 1, 7)) instanceof DosimetryStandardBlockEntity dos) {
-            dos.configure(PrimaryDosimetryMode.FREE_AIR_CHAMBER, 25, 98, true, true, true, true);
-            dos.inventory().setStackInSlot(0, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
-        }
-        if (level.getBlockEntity(at(-8, 1, 12)) instanceof IsoDosimetryRailBlockEntity rail) {
-            rail.configure(IsoReferenceField.N120_XRAY, 200, true, true);
-            rail.inventory().setStackInSlot(0, new ItemStack(AdvancedContent.TLD_BADGE.get()));
-            rail.inventory().setStackInSlot(1, new ItemStack(ISO_WATER_PHANTOM.get()));
-            rail.inventory().setStackInSlot(2, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
-        }
-        fillBarrel(at(-5, 1, 9),
-                new ItemStack(GuideContent.NOTEBOOK.get()),
-                new ItemStack(CALIBRATION_CERTIFICATE.get(), 16),
-                new ItemStack(ISO_WATER_PHANTOM.get()),
-                new ItemStack(AdvancedContent.TLD_BADGE.get()),
-                new ItemStack(AdvancedContent.OSL_BADGE.get()),
-                new ItemStack(RadiationContent.GEIGER.get()));
+            // Preload Wing 1: Dosimetry
+            if (level.getBlockEntity(at(-8, 1, 7)) instanceof DosimetryStandardBlockEntity dos) {
+                dos.configure(PrimaryDosimetryMode.FREE_AIR_CHAMBER, 25, 98, true, true, true, true);
+                dos.inventory().setStackInSlot(0, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
+            }
+            if (level.getBlockEntity(at(-8, 1, 12)) instanceof IsoDosimetryRailBlockEntity rail) {
+                rail.configure(IsoReferenceField.N120_XRAY, 200, true, true);
+                rail.inventory().setStackInSlot(0, new ItemStack(AdvancedContent.TLD_BADGE.get()));
+                rail.inventory().setStackInSlot(1, new ItemStack(ISO_WATER_PHANTOM.get()));
+                rail.inventory().setStackInSlot(2, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
+            }
+            fillBarrel(at(-5, 1, 9),
+                    new ItemStack(GuideContent.NOTEBOOK.get()),
+                    new ItemStack(CALIBRATION_CERTIFICATE.get(), 16),
+                    new ItemStack(ISO_WATER_PHANTOM.get()),
+                    new ItemStack(AdvancedContent.TLD_BADGE.get()),
+                    new ItemStack(AdvancedContent.OSL_BADGE.get()),
+                    new ItemStack(RadiationContent.GEIGER.get()));
 
-        // Preload Wing 2: Activity
-        if (level.getBlockEntity(at(-2, 1, 9)) instanceof AbsoluteActivityBlockEntity act) {
-            act.configure4Pi(82, 18, true);
-            act.inventory().setStackInSlot(0, SampleContent.sample("co60"));
-            act.inventory().setStackInSlot(1, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
-        }
-        if (level.getBlockEntity(at(2, 1, 9)) instanceof ClinicalCalibratorBlockEntity clin) {
-            clin.configureWell(ClinicalNuclide.TC99M, true, true);
-            clin.inventory().setStackInSlot(0, SampleContent.sample("tc99m"));
-            clin.inventory().setStackInSlot(1, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
-        }
-        fillBarrel(at(0, 1, 6),
-                new ItemStack(CALIBRATION_CERTIFICATE.get(), 16),
-                SampleContent.sample("eu152"),
-                SampleContent.sample("co60"),
-                SampleContent.sample("h3"),
-                SampleContent.sample("tc99m"),
-                SampleContent.sample("f18"));
+            // Preload Wing 2: Activity
+            if (level.getBlockEntity(at(-2, 1, 9)) instanceof AbsoluteActivityBlockEntity act) {
+                act.configure4Pi(82, 18, true);
+                act.inventory().setStackInSlot(0, SampleContent.sample("co60"));
+                act.inventory().setStackInSlot(1, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
+            }
+            if (level.getBlockEntity(at(2, 1, 9)) instanceof ClinicalCalibratorBlockEntity clin) {
+                clin.configureWell(ClinicalNuclide.TC99M, true, true);
+                clin.inventory().setStackInSlot(0, SampleContent.sample("tc99m"));
+                clin.inventory().setStackInSlot(1, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
+            }
+            fillBarrel(at(0, 1, 6),
+                    new ItemStack(CALIBRATION_CERTIFICATE.get(), 16),
+                    SampleContent.sample("eu152"),
+                    SampleContent.sample("co60"),
+                    SampleContent.sample("h3"),
+                    SampleContent.sample("tc99m"),
+                    SampleContent.sample("f18"));
 
-        // Preload Wing 3: Neutron
-        if (level.getBlockEntity(at(8, 1, 7)) instanceof ManganeseBathBlockEntity bath) {
-            bath.configure(true, true, 50);
-            bath.inventory().setStackInSlot(0, SampleContent.sample("cf252"));
-            bath.inventory().setStackInSlot(1, new ItemStack(MNSO4_BATH_SOLUTION.get()));
-            bath.inventory().setStackInSlot(2, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
-        }
-        if (level.getBlockEntity(at(8, 1, 12)) instanceof NeutronCalibrationBlockEntity ncal) {
-            ncal.configureShadowCone(NeutronStandardSource.CF252, 150, true, false);
-            ncal.inventory().setStackInSlot(0, new ItemStack(IcContent.HE3_NEUTRON_TUBE.get()));
-            ncal.inventory().setStackInSlot(1, new ItemStack(SHADOW_CONE_ASSEMBLY.get()));
-            ncal.inventory().setStackInSlot(2, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
-        }
-        fillBarrel(at(5, 1, 9),
-                new ItemStack(CALIBRATION_CERTIFICATE.get(), 16),
-                new ItemStack(MNSO4_BATH_SOLUTION.get()),
-                new ItemStack(AMBE_NEUTRON_SOURCE.get()),
-                SampleContent.sample("cf252"),
-                new ItemStack(SHADOW_CONE_ASSEMBLY.get()),
-                new ItemStack(CADMIUM_FOIL_COVER.get()),
-                new ItemStack(IcContent.GOLD_ACTIVATION_FOIL.get()));
+            // Preload Wing 3: Neutron
+            if (level.getBlockEntity(at(8, 1, 7)) instanceof ManganeseBathBlockEntity bath) {
+                bath.configure(true, true, 50);
+                bath.inventory().setStackInSlot(0, SampleContent.sample("cf252"));
+                bath.inventory().setStackInSlot(1, new ItemStack(MNSO4_BATH_SOLUTION.get()));
+                bath.inventory().setStackInSlot(2, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
+            }
+            if (level.getBlockEntity(at(8, 1, 12)) instanceof NeutronCalibrationBlockEntity ncal) {
+                ncal.configureShadowCone(NeutronStandardSource.CF252, 150, true, false);
+                ncal.inventory().setStackInSlot(0, new ItemStack(IcContent.HE3_NEUTRON_TUBE.get()));
+                ncal.inventory().setStackInSlot(1, new ItemStack(SHADOW_CONE_ASSEMBLY.get()));
+                ncal.inventory().setStackInSlot(2, new ItemStack(CALIBRATION_CERTIFICATE.get(), 4));
+            }
+            fillBarrel(at(5, 1, 9),
+                    new ItemStack(CALIBRATION_CERTIFICATE.get(), 16),
+                    new ItemStack(MNSO4_BATH_SOLUTION.get()),
+                    new ItemStack(AMBE_NEUTRON_SOURCE.get()),
+                    SampleContent.sample("cf252"),
+                    new ItemStack(SHADOW_CONE_ASSEMBLY.get()),
+                    new ItemStack(CADMIUM_FOIL_COVER.get()),
+                    new ItemStack(IcContent.GOLD_ACTIVATION_FOIL.get()));
 
-        writeSign(at(-8, 1, 4), "DOSIMETRY HALL", "FAIC·Cavity·Cal", "剂量原级基准厅", "ISO 4037水体模");
-        writeSign(at(0, 1, 4), "ACTIVITY HALL", "4pi·TDCR·TCS", "活度绝对测量厅", "井型活度计·Eu152");
-        writeSign(at(8, 1, 4), "NEUTRON HALL", "MnSO4·Cone·Cd", "中子计量基准厅", "锰浴池·影锥·镉比");
+            writeSign(at(-8, 1, 4), "DOSIMETRY HALL", "FAIC·Cavity·Cal", "剂量原级基准厅", "ISO 4037水体模");
+            writeSign(at(0, 1, 4), "ACTIVITY HALL", "4pi·TDCR·TCS", "活度绝对测量厅", "井型活度计·Eu152");
+            writeSign(at(8, 1, 4), "NEUTRON HALL", "MnSO4·Cone·Cd", "中子计量基准厅", "锰浴池·影锥·镉比");
 
-        var center = at(0, 1, 9);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.metrology_institute",
-                center.getX(), center.getY(), center.getZ()), false);
-        return 1;
+            var center = at(0, 1, 9);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.metrology_institute",
+                    center.getX(), center.getY(), center.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

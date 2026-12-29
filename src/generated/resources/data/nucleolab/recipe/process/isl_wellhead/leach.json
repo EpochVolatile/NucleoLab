@@ -1,0 +1,15 @@
+{
+  "type": "nucleolab:process",
+  "fe": 2400,
+  "inputs": [],
+  "machine": "nucleolab:isl_wellhead",
+  "mode": "well",
+  "products": [
+    {
+      "count": 3,
+      "id": "nucleolab:yellowcake"
+    }
+  ],
+  "ticks": 20,
+  "water_mb": 1000
+}

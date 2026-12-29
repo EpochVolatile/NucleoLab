@@ -1,5 +1,6 @@
 package com.nucleolab.climate;
 
+import com.nucleolab.team.Access;
 import com.nucleolab.radiation.RadiationContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -30,7 +31,7 @@ public final class SurveyTool extends Item {
         }else if(be instanceof ClimateUnit u && u.kind.consumer()){
             var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
             boolean ok=tag.contains("source") && l.dimension().location().toString().equals(tag.getString("level"))
-                && u.connect(BlockPos.of(tag.getLong("source")));
+                && Access.write(p,BlockPos.of(tag.getLong("source"))) && u.connect(BlockPos.of(tag.getLong("source")));
             say(p,ok?"linked":"power");
         }else{
             if(be instanceof ClimateUnit u && u.kind==Kind.BOILER){learn(p,8);say(p,u.heated()?"district":"boiler");}

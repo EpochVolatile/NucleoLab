@@ -1,5 +1,26 @@
 # NucleoLab / 核理视界 — Engineering plan
 
+## 26.0.0 之后的版本队列 / Work after 26.0.0
+
+26.0.0 单独验收专服、访问权限、区块休眠与自动化。以下任务为规划，尚未随 26.0.0 实装。以每一版的实际测试结果决定何时交付。耗时估计不替代实机验证。
+
+Release 26.0.0 covers server operations, access control, chunk lifecycle and automation. The following milestones are outside that release. Each needs its own implementation, bilingual player guidance, visual review, save upgrade and offline rebuild.
+
+| 阶段 / Phase | 版本与目标 / Proposal | 建议实测 / What to demonstrate |
+| --- | --- | --- |
+| 验收 / Reliability | 26.0.1 八维排雷 / Cross-system regression | 在独立专服、骑缝重载、交互权限、自动化、时钟与维度、客户端重载、16 人压力和双语界面八方面复测。 Reproduce failures in tests before repairs. |
+| 城镇电力 / Regional power | 26.1.0 高压输电与储热 / Transmission and thermal storage | 用桁架塔、垂弧导线、变电站和熔盐罐连接异地负载。比较同功率下不同电压的线路损耗，核对断线、重载和调峰前后能量收支。 Compare losses at equal power and verify energy balance through disconnection, reload and peak demand. |
+| 城镇电力 / Regional power | 26.2.0 零碳科学小镇 / Science towns | 两村分别跟踪供电、供暖、淡水与医疗。验证路灯、交易和蓝图的解锁、服务中断与恢复，避免重复发奖。 Show independent village progression, service interruptions and one-time rewards. |
+| 生存 / Survival | 26.3.0 手札分层投影 / Layered construction previews | 从游戏内同一份图纸生成分层投影、缺料表和错件定位。验证四朝向、边界区块、多人同时查看及纯生存徒手搭建，预览期间不改世界。 Build from the same drawings as the validator in four orientations without preview writes. |
+| 远征 / Expeditions | 26.4.0 巡迹号改装与异维前哨 / Rover modules and outposts | 取样臂、隔热屏蔽、天线和助推器分别验证装拆与双人同步。在下界和末地检查微堆、散热翼、储能与维生，明确哪些环境规则来自模组设定。 Test removable modules, two riders and outpost survival across dimensions. Distinguish game environments from measured conditions. |
+| 远征 / Expeditions | 26.5.0 工程动画与声场 / Motion and sound | 汽轮机、离心机、塔羽流、排风扇和径迹由设备状态驱动。实测转速插值、关机衰减、光影和多人声源上限，独立审核程序声效。 Compare operation with shutdown, including shaders, motion interpolation, spatial sound and client load. |
+| 远征 / Expeditions | 26.6.0 双座破冰科考艇与深海阵列 / Icebreaker and submerged observatory | 船体、声呐、可破冰范围与领地权限联测。布放光学浮标，比较不同水深的探测背景并追踪资源去向。 Check navigation, protected ice, sonar, optical sensors and deep-sea resource use. |
+| 生存 / Survival | 26.7.0 安全演练与荣誉馆 / Drills and exhibit cases | 验证主泵停转、氙毒等教学情境的可重复评分，明确游戏评分与现实认证的区别。检查展柜归属、装裱、拆除返还和旧收藏迁移。 Repeat classroom drills and verify ownership and recovery of mounted collections. |
+| 发布 / Distribution | 26.8.0 生存与整合包平衡 / Modpack balance | 在原生与联动环境分别记录开荒、能量供需、资源瓶颈和可达性。区分实际游玩时长与加速模拟，逐条复核中英文说明。 Compare standalone and modded progression. Report simulated time separately from player hours. |
+| 发布 / Distribution | 27.0.0 大版本整合与商店素材 / Distribution candidate | 验证 25.2.0 经各 26.x 版本迁移、多人长稳、隔离运行和复建。规划中英文商店页、至少 40 张实机图及发布工作流。提交各平台前另核对作者授权、素材来源与平台要求。 Test staged migrations and long-running servers. Prepare store pages, screenshots and a reviewed release workflow before any publication. |
+
+## Historical roadmap
+
 **Status: ALL GRAND ROADMAP MILESTONES COMPLETE (`0.1.0-mvp`–`9.0.0`, `WP-00`–`WP-73`) · Official `9.0.0` Ultimate Edition · MIT License**
 
 Stage 1 (`0.1.0-mvp`), Stage 2 (`0.2.0`), Stage 3 (`1.0.0`), all 13/13 Fission Reactors (`2.1.0`), all 10/10 Grand Fusion Experimental Facilities (`3.0.0`), all 13/13 Three-Generation Detectors (`4.1.0`), Neutron Detection + NIM + Safety-Grade Nuclear I&C (`5.0.0`), Modern Spectrometers / Wearable Dosimetry / 2D Trackers / Upstream Metrology (`5.1.0`), Ionizing Radiation Metrology Primary Standards (`6.0.0`), Realistic Accelerators & Dual-Route Isotopes / Hot Cell / Hadron Clinic (`7.0.0`), Five Non-Fusion Megascience Facilities (`8.0.0`), and Complete Closed Fuel Cycle / Double Containment / Materials PIE / Nuclear Forensics / Dating / Astrophysics / Aerospace SEE & Dual-Beam NDT (`9.0.0` Ultimate Edition) are complete and verified. See [verification results](../PROGRESS.md).

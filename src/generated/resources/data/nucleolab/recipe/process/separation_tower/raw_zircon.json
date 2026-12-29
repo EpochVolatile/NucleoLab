@@ -1,0 +1,21 @@
+{
+  "type": "nucleolab:process",
+  "fe": 400,
+  "inputs": [
+    {
+      "tag": "c:raw_materials/zircon"
+    }
+  ],
+  "machine": "nucleolab:separation_tower",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:zirconium_dust"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:hafnium_dust"
+    }
+  ],
+  "ticks": 20
+}

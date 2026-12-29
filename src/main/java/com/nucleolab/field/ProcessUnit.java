@@ -1,6 +1,10 @@
 package com.nucleolab.field;
 
 import com.nucleolab.advanced.AdvancedContent;
+import com.nucleolab.process.BatchLine;
+import com.nucleolab.process.ProcessRecipe;
+import com.nucleolab.team.Access;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import com.nucleolab.climate.*;
 import com.nucleolab.fuel.FuelContent;
 import com.nucleolab.fusion.FusionContent;
@@ -30,6 +34,8 @@ import static com.nucleolab.physics.field.FieldPhysics.*;
 
 public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
     private final Block kind;
+    private final BatchLine line;
+    private int comparator;
     private int pending,signal,cooldown;
     private boolean loaded;
     private ItemStack source=ItemStack.EMPTY;
@@ -37,13 +43,19 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
     public final class Port extends EnergyStorage {
         Port(boolean generator){super(160000,generator?0:16000,generator?PULSE_FE:0);}
         void add(int fe){energy+=fe;setChanged();}
+        @Override public boolean canReceive(){
+            if(isRemoved() || !super.canReceive())return false;
+            if(kind!=HYDRO.get())return true;
+            if(level!=null)for(var r:ProcessRecipe.at(level,kind))if(r.fe()>0)return true;
+            return false; // The default heat-only recipe must not drain a cable.
+        }
         @Override public int receiveEnergy(int n,boolean sim){
-            int result=super.receiveEnergy(Math.max(n,0),sim);
+            int result=isRemoved()?0:super.receiveEnergy(Math.max(n,0),sim);
             if(!sim && result>0)setChanged();
             return result;
         }
         @Override public int extractEnergy(int n,boolean sim){
-            int result=super.extractEnergy(Math.max(n,0),sim);
+            int result=isRemoved()?0:super.extractEnergy(Math.max(n,0),sim);
             if(!sim && result>0)setChanged();
             return result;
         }
@@ -56,30 +68,37 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
             return !generator() && i==1?super.extractItem(i,n,sim):ItemStack.EMPTY;
         }
     };
-    private final IItemHandler ports=new IItemHandler(){
-        public int getSlots(){return slots.getSlots();}
-        public ItemStack getStackInSlot(int i){return slots.getStackInSlot(i).copy();}
-        public int getSlotLimit(int i){return slots.getSlotLimit(i);}
-        public boolean isItemValid(int i,ItemStack stack){return slots.isItemValid(i,stack);}
-        public ItemStack insertItem(int i,ItemStack stack,boolean simulate){
-            return slots.insertItem(i,stack.copy(),simulate);
-        }
-        public ItemStack extractItem(int i,int count,boolean simulate){
-            return slots.extractItem(i,count,simulate);
-        }
-    };
-    public IItemHandler automation(){return kind==PGNA.get()||generator()?ports:null;}
+    private final IItemHandler ports=new com.nucleolab.machine.AutomationPorts(this,slots,i->true,i->false);
+    public IItemHandler automation(){return line!=null?line.items:generator()?ports:null;}
     public ProcessUnit(BlockPos p,BlockState s){
         super(TYPE.get(),p,s);
         kind=s.getBlock();energy=new Port(generator());
+        line=kind==PGNA.get() ? new BatchLine(this,1,false)
+                : kind==TOWER.get() || kind==NANO.get() || kind==CDI.get() || kind==RADIO.get() ? new BatchLine(this,4,true)
+                : kind==BREED.get() || kind==ISL.get() || kind==HYDRO.get() ? new BatchLine(this,4,false)
+                : null;
     }
     public IEnergyStorage port(){
-        return generator()||kind==TOWER.get()||kind==PGNA.get()||kind==ISL.get()?energy:null;
+        return generator() || line!=null?energy:null;
+    }
+    public IFluidHandler fluid(){
+        return kind==ISL.get() || kind==HYDRO.get()?line.inlet:null;
+    }
+    public int water(){return line==null?0:line.water();}
+    public int comparator(){
+        if(line!=null)return line.signal();
+        if(generator())return Math.ceilDiv(15*energy.getEnergyStored(),energy.getMaxEnergyStored());
+        return signal;
+    }
+    private void refreshSignal(){
+        int value=comparator();
+        if(value!=comparator){comparator=value;level.updateNeighbourForOutputSignal(worldPosition,kind);}
     }
     public boolean generator(){return kind==DEMO.get();}
     public int signal(){return signal;}
     public boolean loaded(){return loaded;}
     public void drop(){
+        if(line!=null)line.drop();
         for(int i=0;i<2;i++)drop(slots.getStackInSlot(i));
         if(loaded)drop(kind==REPO.get()?CAN.toStack():kind==RELAY.get() && source.isEmpty()?BATTERY.toStack():source);
     }
@@ -105,7 +124,7 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
         }
         for(var dir:Direction.values()){
             var p=worldPosition.relative(dir);
-            if(!l.isLoaded(p)||energy.getEnergyStored()==0)continue;
+            if(energy.getEnergyStored()==0 || !Access.maySupply(this,p))continue;
             var receiver=l.getCapability(Capabilities.EnergyStorage.BLOCK,p,dir.getOpposite());
             if(receiver!=null && receiver.canReceive())
                 energy.extractEnergy(receiver.receiveEnergy(Math.min(PULSE_FE,energy.getEnergyStored()),false),false);
@@ -114,9 +133,18 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
     public void tick(){
         if(!(level instanceof ServerLevel l))return;
         if(cooldown>0){cooldown--;if(cooldown==0)setChanged();}
-        if(generator()){dispatch(l);return;}
+        if(generator()){dispatch(l);refreshSignal();return;}
+        if(line!=null) {
+            line.tick(l,energy.getEnergyStored(),cost->{if(cost>0)energy.add(-cost);},r->switch(r.mode()){
+                case WELL -> leach(l,net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(l));
+                case HYDROGEN -> heat(l)!=null;
+                case SELECTION,SOURCE -> loaded && !source.isEmpty();
+                default -> true;
+            });
+            refreshSignal();
+        }
         if((l.getGameTime()+worldPosition.asLong())%20!=0)return;
-        if(kind==TOWER.get()||kind==PGNA.get()||kind==ISL.get()){
+        if(line!=null && energy.canReceive()){
             for(var d:Direction.values()){
                 var pos=worldPosition.relative(d);
                 if(!l.isLoaded(pos))continue;
@@ -130,12 +158,26 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
             if(!source.isEmpty() && !com.nucleolab.isotope.Isotopes.portable(source,l.getGameTime())) update(0);
             else update(RadiationField.at(l,RadiationField.center(worldPosition)).total()>com.nucleolab.physics.radiation.DoseBreakdown.BACKGROUND.total()+.005?15:1);
         }
-        if(kind==PGNA.get() && energy.getEnergyStored()>=600 && !slots.getStackInSlot(0).isEmpty() && slots.getStackInSlot(1).isEmpty()){
-            var input=slots.getStackInSlot(0);
-            var output=sort(input,l.random.nextDouble());
-            slots.setStackInSlot(1,output);
-            input.shrink(1);energy.add(-600);
-        }
+    }
+    private boolean leach(ServerLevel l,ServerPlayer actor){
+        if(!adjacent(INJECT.get()))return false;
+        var ore=Survey.ore(l,worldPosition);
+        if(ore==null || !l.isLoaded(ore) || !Access.write(actor,ore))return false;
+        var state=l.getBlockState(ore);
+        if(state.hasBlockEntity() || !state.is(RadiationContent.URANINITE.get()))return false;
+        var check=new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(l,ore,state,actor);
+        if(net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(check).isCanceled()
+                || isRemoved() || l.getBlockState(ore)!=state)return false;
+        return l.setBlockAndUpdate(ore,Blocks.DEEPSLATE.defaultBlockState());
+    }
+    private PlantReactorControllerBlockEntity heat(ServerLevel l){
+        if(cooldown!=0)return null;
+        for(var be:ClimateEvents.nearby(l,worldPosition,16))
+            if(be instanceof PlantReactorControllerBlockEntity c && c.coolant()==CoolantType.HELIUM_GAS
+                    && c.classified()!=null && c.classified().archetype()==com.nucleolab.physics.plant.ReactorArchetype.HTGR_VHTR
+                    && !c.standby() && c.isRunning() && c.liveThermalPowerMW()>0
+                    && hydrogenEfficiency(c.reactorState().coolantOutletK())>0)return c;
+        return null;
     }
     private boolean feed(ItemStack s){
         return s.is(Items.DEEPSLATE)||s.is(Items.COBBLED_DEEPSLATE)||s.is(TAIL.get());
@@ -179,9 +221,6 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
     }
     private void give(ServerPlayer p,ItemStack s){ItemHandlerHelper.giveItemToPlayer(p,s);}
     private void hint(ServerPlayer p){p.sendSystemMessage(msg("hint."+kind.getDescriptionId()));}
-    private void replace(ServerPlayer p,ItemStack in,ItemLike out){
-        in.shrink(1);give(p,new ItemStack(out));
-    }
     public void use(ServerPlayer p,ItemStack in,ItemStack off){
         var l=(ServerLevel)level;
         if(kind==RIG.get()){LogMenu.open(p,worldPosition);return;}
@@ -201,86 +240,48 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
             }
             p.sendSystemMessage(msg("dose",Math.round(RadiationField.at(l,RadiationField.center(worldPosition)).total()*1000)));return;
         }
-        if(kind==TOWER.get()){
-            var batchSample=in.get(SampleContent.COMPONENT.get());
-            if(batchSample!=null && batchSample.primaryNuclideId().equals("th232") &&
-                    off.is(com.nucleolab.engfrontier.EngFrontierContent.FLIBE_ENRICHED_SALT.get())){
-                if(pay(p,400)){
-                    off.shrink(1);in.shrink(1);give(p,com.nucleolab.plant.PlantContent.FUEL_THORIUM_SALT.toStack(4));
-                }
-                return;
-            }
-            if(!in.is(MONAZITE.asItem())&&!in.is(ZIRCON.asItem())&&!in.is(BRINE.asItem())&&!in.is(FLUOR.asItem())){hint(p);return;}
-            if(!pay(p,400))return;
-            if(in.is(MONAZITE.asItem())){
-                give(p,SampleContent.sample("th232"));give(p,RARE.toStack(2));give(p,YB.toStack());
-            }else if(in.is(ZIRCON.asItem())){
-                var batch=separate(1);give(p,CLAD.toStack(batch.zirconium()));give(p,HAF.toStack(batch.hafnium()));
-            }else if(in.is(BRINE.asItem())){
-                give(p,LI6.toStack());give(p,LI7.toStack(2));
-            }else{
-                give(p,com.nucleolab.quantumbio.QuantumBioContent.TH229_CAF2_CRYSTAL.toStack());
-            }
-            in.shrink(1);give(p,TAIL.toStack());return;
-        }
-        if(kind==PGNA.get()){
-            if(in.isEmpty()){give(p,slots.extractItem(1,64,false));hint(p);return;}
-            if(!feed(in)){hint(p);return;}
-            if(pay(p,600)){var out=sort(in,l.random.nextDouble());in.shrink(1);give(p,out);}
-            return;
-        }
-        if(kind==ISL.get()){
-            var ore=Survey.ore(l,worldPosition);
-            if(!in.is(Items.WATER_BUCKET)||!adjacent(INJECT.get())||ore==null||!l.mayInteract(p,ore)){hint(p);return;}
-            if(!pay(p,2400))return;
-            if(!l.setBlockAndUpdate(ore,Blocks.DEEPSLATE.defaultBlockState())){energy.add(2400);return;}
-            replace(p,in,Items.BUCKET);give(p,CAKE.toStack(3));return;
-        }
-        if(kind==BREED.get()){
-            var sample=in.get(SampleContent.COMPONENT.get());
-            if(!loaded && sample!=null && sample.primaryNuclideId().equals("co60")){
-                source=in.split(1);loaded=true;setChanged();p.sendSystemMessage(msg("source"));return;
-            }
-            if(!loaded){hint(p);return;}
-            if(in.is(Items.BREAD)||in.is(Items.COOKED_BEEF)){replace(p,in,RATION);return;}
-            var seed=in.is(Items.WHEAT_SEEDS)||in.is(Items.WHEAT)?GRAIN:in.is(Items.POTATO)?TUBER:
-                in.is(Items.CARROT)?ROOT:in.is(net.minecraft.tags.ItemTags.SAPLINGS)?TREE:null;
-            if(seed==null){hint(p);return;}
-            double dose=p.isShiftKeyDown()?.5:1;
-            in.shrink(1);
-            if(l.random.nextDouble()<selection(dose))give(p,seed.toStack(2));
-            else p.sendSystemMessage(msg("miss"));
-            return;
-        }
-        if(kind==RADIO.get()||kind==NANO.get()||kind==CDI.get()){
-            boolean neutron=kind==RADIO.get();
-            p.sendSystemMessage(msg(neutron?"neutron":"xray",Math.round(transmission(neutron,2,0)*100),
-                Math.round(transmission(neutron,0,2)*100)));
-            if(!neutron)p.sendSystemMessage(msg("light",Math.round(HEPS.brightnessIndex(100)/SSRF.brightnessIndex(100))));
-            if(in.is(CASE.get()))replace(p,in,OPEN);
-            else if(in.is(OPEN.get())){replace(p,in,CORE);give(p,PLAN.toStack());give(p,new ItemStack(Items.DIAMOND,2));}
-            else if(!neutron && (in.is(DAMAGED.get())||in.is(ReactorContent.FUEL.asItem())))replace(p,in,SCANNED);
-            else if(!neutron && in.is(SCANNED.get()) && off.is(CLAD.get())){off.shrink(1);replace(p,in,REPAIRED);}
-            else if(!neutron && in.is(AdvancedContent.HPGE_12N_INGOT.get()))replace(p,in,com.nucleolab.detector.DetectorContent.HPGE_CRYSTAL_CORE);
-            else if(neutron && in.is(BROKEN.get()))replace(p,in,com.nucleolab.oncology.Clinic.MONITOR);
-            else if(neutron && in.is(Items.PISTON))p.sendSystemMessage(msg("piston"));
-            else hint(p);
-            return;
-        }
         if(generator()){
             if(!fuel(in,off)){hint(p);return;}
             p.sendSystemMessage(msg("power",breedingRatio(1),pending));return;
         }
-        if(kind==HYDRO.get()){
-            if(in.is(Items.WATER_BUCKET)&&cooldown==0)
-                for(var be:ClimateEvents.nearby(l,worldPosition,16))
-                    if(be instanceof PlantReactorControllerBlockEntity c && c.coolant()==CoolantType.HELIUM_GAS
-                        && c.classified().archetype()==com.nucleolab.physics.plant.ReactorArchetype.HTGR_VHTR
-                        && c.isRunning() && c.liveThermalPowerMW()>0 && hydrogenEfficiency(c.reactorState().coolantOutletK())>0){
-                        replace(p,in,H2);cooldown=200;setChanged();
-                        p.sendSystemMessage(msg("thermal",Math.round(hydrogenEfficiency(c.reactorState().coolantOutletK())*100)));return;
-                    }
-            hint(p);return;
+        if(line!=null) {
+            if(in.isEmpty()){line.collect(p,p.isShiftKeyDown());hint(p);return;}
+            if(kind==BREED.get() && !loaded){
+                var sample=in.get(SampleContent.COMPONENT.get());
+                if(sample!=null && sample.primaryNuclideId().equals("co60")){
+                    source=in.split(1);loaded=true;setChanged();p.sendSystemMessage(msg("source"));
+                }else hint(p);
+                return;
+            }
+            if(kind==RADIO.get()||kind==NANO.get()||kind==CDI.get()){
+                boolean neutron=kind==RADIO.get();
+                p.sendSystemMessage(msg(neutron?"neutron":"xray",Math.round(transmission(neutron,2,0)*100),
+                        Math.round(transmission(neutron,0,2)*100)));
+                if(!neutron)p.sendSystemMessage(msg("light",Math.round(HEPS.brightnessIndex(100)/SSRF.brightnessIndex(100))));
+                if(neutron && in.is(Items.PISTON)){p.sendSystemMessage(msg("piston"));return;}
+            }
+            boolean bucket=kind==ISL.get()||kind==HYDRO.get();
+            var recipe=ProcessRecipe.find(l,kind,bucket?new ItemStack(Items.BUCKET):in,off);
+            if(recipe==null || bucket && (!in.is(Items.WATER_BUCKET) || recipe.water()!=1000)){hint(p);return;}
+            if(kind==HYDRO.get()){
+                var c=heat(l);
+                if(c==null){hint(p);return;}
+                if(recipe.fe()>0 && !pay(p,recipe.fe()))return;
+                cooldown=recipe.ticks();setChanged();
+                p.sendSystemMessage(msg("thermal",Math.round(hydrogenEfficiency(c.reactorState().coolantOutletK())*100)));
+            }
+            // Preserve the hand-operated routes. The automated sample stage has its own motor.
+            if(kind==TOWER.get() || kind==PGNA.get() || kind==ISL.get()){
+                if(!pay(p,recipe.fe()))return;
+                if(kind==ISL.get()&&!leach(l,p)){energy.add(recipe.fe());hint(p);return;}
+            }
+            var products=recipe.produce(in,l.random.nextDouble(),p.isShiftKeyDown()?.5:1);
+            if(kind==ISL.get())give(p,new ItemStack(Items.BUCKET));
+            in.shrink(1);
+            if(recipe.inputs().size()==2)off.shrink(1);
+            for(var product:products)give(p,product);
+            if(products.isEmpty())p.sendSystemMessage(msg("miss"));
+            return;
         }
         if(kind==REPO.get()){
             if(!safe()){update(0);hint(p);return;}
@@ -296,13 +297,15 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
     }
     @Override protected void saveAdditional(CompoundTag t,HolderLookup.Provider r){
         super.saveAdditional(t,r);t.put("energy",energy.serializeNBT(r));t.put("slots",slots.serializeNBT(r));
+        if(line!=null)line.save(t,r);
         if(!source.isEmpty())t.put("source",source.save(r));
         t.putBoolean("loaded",loaded);t.putInt("pending",pending);t.putInt("signal",signal);t.putInt("cooldown",cooldown);
     }
     @Override protected void loadAdditional(CompoundTag t,HolderLookup.Provider r){
         super.loadAdditional(t,r);
         if(t.contains("energy"))energy.deserializeNBT(r,t.get("energy"));
-        if(t.contains("slots"))slots.deserializeNBT(r,t.getCompound("slots"));
+        if(line!=null)line.load(t,r,kind==PGNA.get());
+        if(t.contains("slots") && kind!=PGNA.get())slots.deserializeNBT(r,t.getCompound("slots"));
         source=ItemStack.parseOptional(r,t.getCompound("source"));
         loaded=t.getBoolean("loaded");pending=t.getInt("pending");signal=t.getInt("signal");cooldown=t.getInt("cooldown");
     }

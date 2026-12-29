@@ -1,5 +1,6 @@
 package com.nucleolab.fusion;
 
+import com.nucleolab.team.Access;
 import com.nucleolab.LabSounds;
 import com.nucleolab.guide.Experiment;
 import com.nucleolab.guide.GuideProgress;
@@ -57,8 +58,15 @@ public final class TokamakControllerBlockEntity extends LabMachine implements Ra
     public Direction front() { return getBlockState().getValue(TokamakControllerBlock.FACING); }
     public BlockPos center() { return worldPosition.relative(front().getOpposite(), 2); }
 
+    private boolean waiting;
+    public boolean standby() {return waiting;}
+
     public TokamakConfig inspect() {
-        if (level instanceof ServerLevel world) config = TokamakStructure.inspect(world, worldPosition, front());
+        if (level instanceof ServerLevel world) {
+            waiting=com.nucleolab.server.LoadedArea.missing(world,TokamakStructure.at(worldPosition,front(),0,0,0),
+                    TokamakStructure.at(worldPosition,front(),4,0,4))!=null;
+            if(!waiting)config = TokamakStructure.inspect(world, worldPosition, front());
+        }
         return config;
     }
 
@@ -73,6 +81,7 @@ public final class TokamakControllerBlockEntity extends LabMachine implements Ra
 
     @Override protected boolean press(ServerPlayer player, int button) {
         inspect();
+        if (waiting) return false;
         switch (button) {
             case 0 -> {
                 if (enabled || state.disruptionLatched()) return false;
@@ -106,6 +115,7 @@ public final class TokamakControllerBlockEntity extends LabMachine implements Ra
 
     @Override protected void tick(ServerLevel world) {
         if (enabled || world.getGameTime() % 10 == 0) inspect();
+        if (waiting) return;
         var old = state;
         if (enabled && !stocked()) enabled = false;
         var next = TokamakSimulator.step(old, config, controls(enabled), .05);
@@ -207,10 +217,14 @@ public final class TokamakControllerBlockEntity extends LabMachine implements Ra
             for (var dir : Direction.values()) {
                 if (energy >= cost) break;
                 var supply = adjacent(world, dir);
-                if (supply != null && supply.canExtract()) receiveEnergy(supply.extractEnergy(cost - energy, false), false);
+                if (supply != null && supply.canExtract()) {
+                    int request = receiveEnergy(cost - energy, true);
+                    if (request > 0 && receiveEnergy(supply.extractEnergy(request, false), false) > 0) setChanged();
+                }
             }
             if (energy < cost) return false;
-            extractEnergy(cost, false);
+            energy -= cost;
+            setChanged();
             return true;
         }
 
@@ -218,6 +232,7 @@ public final class TokamakControllerBlockEntity extends LabMachine implements Ra
             int remaining = Math.min(surplus, maxExtract);
             for (var dir : Direction.values()) {
                 if (remaining <= 0) break;
+                if(!Access.maySupply(TokamakControllerBlockEntity.this,worldPosition.relative(dir)))continue;
                 var sink = adjacent(world, dir);
                 if (sink != null && sink.canReceive()) remaining -= sink.receiveEnergy(remaining, false);
             }

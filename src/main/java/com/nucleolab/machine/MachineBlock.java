@@ -1,5 +1,7 @@
 package com.nucleolab.machine;
 
+import com.nucleolab.server.Performance;
+
 import com.nucleolab.detector.SampleHandoff;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -34,6 +36,17 @@ public class MachineBlock extends InstrumentBlock implements EntityBlock {
         this.factory = factory;
     }
 
+    @Override protected boolean hasAnalogOutputSignal(BlockState state) {
+        return state.is(com.nucleolab.fuel.FuelContent.CENTRIFUGE.get())
+                || state.is(com.nucleolab.fuel.FuelContent.KILN.get());
+    }
+    @Override protected int getAnalogOutputSignal(BlockState state,Level level,BlockPos pos){
+        if(!(level.getBlockEntity(pos) instanceof LabMachine m))return 0;
+        for(int slot=0;slot<m.layout.ports.size();slot++)
+            if(m.layout.ports.get(slot).canExtract() && !m.stack(slot).isEmpty())return 15;
+        return m.stack(0).isEmpty()?0:1;
+    }
+
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return factory.apply(pos, state);
     }
@@ -42,7 +55,12 @@ public class MachineBlock extends InstrumentBlock implements EntityBlock {
                                                                            BlockEntityType<T> type) {
         if (level.isClientSide) return null;
         return (world, pos, block, entity) -> {
-            if (entity instanceof LabMachine machine) machine.tick((ServerLevel) world);
+            if (entity instanceof com.nucleolab.frontier.HallConsole console) {
+                var server=(ServerLevel)world;
+                long start=Performance.begin(server,Performance.Part.REACTOR,pos.asLong());
+                try { ((LabMachine)console).tick(server); }
+                finally { Performance.end(server,Performance.Part.REACTOR,start); }
+            } else if (entity instanceof LabMachine machine) machine.tick((ServerLevel) world);
         };
     }
 

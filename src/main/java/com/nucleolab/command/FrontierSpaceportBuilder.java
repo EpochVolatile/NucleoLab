@@ -126,46 +126,48 @@ public final class FrontierSpaceportBuilder {
         CampusStations.lunar(blocks,at(0,1,6),forward);
         for(int z=3;z<=17;z++)put(5,0,z,(z%2==0?Blocks.YELLOW_CONCRETE:Blocks.BLACK_CONCRETE).defaultBlockState());
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(-10, 1, 8)) instanceof NuclearRocketBlockEntity ntr) {
-            ntr.configure(PropellantGas.LIQUID_HYDROGEN, 2700, true);
-            ntr.inventory().setStackInSlot(0, new ItemStack(CARBIDE_NTR_FUEL_ROD.get(), 2));
-            ntr.inventory().setStackInSlot(1, new ItemStack(LIQUID_HYDROGEN_TANK.get(), 4));
-        }
-        fillBarrel(at(-6, 1, 8),
-                new ItemStack(GuideContent.NOTEBOOK.get()),
-                new ItemStack(CARBIDE_NTR_FUEL_ROD.get(), 4),
-                new ItemStack(LIQUID_HYDROGEN_TANK.get(), 6),
-                new ItemStack(MINOR_ACTINIDE_TARGET.get(), 4));
-
-        if (level.getBlockEntity(at(0, 1, 10)) instanceof AdsTransmutationBlockEntity ads) {
-            ads.configure(5.0, 0.97, false);
-            ads.inventory().setStackInSlot(0, new ItemStack(MINOR_ACTINIDE_TARGET.get(), 4));
-        }
-        if (level.getBlockEntity(at(0, 1, 6)) instanceof KilopowerBlockEntity kp) {
-            kp.install(forward);
-        }
-        for (int i = 0; i < 6; i++) {
-            if (level.getBlockEntity(at(7 + (i % 3) * 3, 1, 13 + (i / 3) * 3)) instanceof NuclearTrophyBlockEntity tr) {
-                tr.setHologramMode(i);
+            if (level.getBlockEntity(at(-10, 1, 8)) instanceof NuclearRocketBlockEntity ntr) {
+                ntr.configure(PropellantGas.LIQUID_HYDROGEN, 2700, true);
+                ntr.inventory().setStackInSlot(0, new ItemStack(CARBIDE_NTR_FUEL_ROD.get(), 2));
+                ntr.inventory().setStackInSlot(1, new ItemStack(LIQUID_HYDROGEN_TANK.get(), 4));
             }
-        }
-        fillBarrel(at(6, 1, 8),
-                new ItemStack(ISOTOPIC_SURVEY_SCANNER.get()),
-                new ItemStack(EXOSUIT_HELMET.get()),
-                new ItemStack(EXOSUIT_CHESTPLATE.get()),
-                new ItemStack(EXOSUIT_LEGGINGS.get()),
-                new ItemStack(EXOSUIT_BOOTS.get()),
-                new ItemStack(ACADEMICIAN_MEDALLION.get(), 2));
+            fillBarrel(at(-6, 1, 8),
+                    new ItemStack(GuideContent.NOTEBOOK.get()),
+                    new ItemStack(CARBIDE_NTR_FUEL_ROD.get(), 4),
+                    new ItemStack(LIQUID_HYDROGEN_TANK.get(), 6),
+                    new ItemStack(MINOR_ACTINIDE_TARGET.get(), 4));
 
-        writeSign(at(-10, 1, 4), "NERVA 1:1 STAND", "LH2 Isp ~910 s", "1:1 核热推进火箭试车台", "液氢比冲翻倍·直赴火星");
-        writeSign(at(0, 1, 4), "ADS & KILOPOWER", "k<1 · T^4 Lunar", "次临界嬗变与月球核电", "30万年→300年·零失控");
-        writeSign(at(10, 1, 4), "QUIZ & TROPHIES", "130 Qs · Exosuit", "核物理竞答与成就殿堂", "答题赢经验·外骨骼防护");
+            if (level.getBlockEntity(at(0, 1, 10)) instanceof AdsTransmutationBlockEntity ads) {
+                ads.configure(5.0, 0.97, false);
+                ads.inventory().setStackInSlot(0, new ItemStack(MINOR_ACTINIDE_TARGET.get(), 4));
+            }
+            if (level.getBlockEntity(at(0, 1, 6)) instanceof KilopowerBlockEntity kp) {
+                kp.install(forward);
+            }
+            for (int i = 0; i < 6; i++) {
+                if (level.getBlockEntity(at(7 + (i % 3) * 3, 1, 13 + (i / 3) * 3)) instanceof NuclearTrophyBlockEntity tr) {
+                    tr.setHologramMode(i);
+                }
+            }
+            fillBarrel(at(6, 1, 8),
+                    new ItemStack(ISOTOPIC_SURVEY_SCANNER.get()),
+                    new ItemStack(EXOSUIT_HELMET.get()),
+                    new ItemStack(EXOSUIT_CHESTPLATE.get()),
+                    new ItemStack(EXOSUIT_LEGGINGS.get()),
+                    new ItemStack(EXOSUIT_BOOTS.get()),
+                    new ItemStack(ACADEMICIAN_MEDALLION.get(), 2));
 
-        var center = at(0, 1, 10);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.frontier_spaceport",
-                center.getX(), center.getY(), center.getZ()), false);
-        return 1;
+            writeSign(at(-10, 1, 4), "NERVA 1:1 STAND", "LH2 Isp ~910 s", "1:1 核热推进火箭试车台", "液氢比冲翻倍·直赴火星");
+            writeSign(at(0, 1, 4), "ADS & KILOPOWER", "k<1 · T^4 Lunar", "次临界嬗变与月球核电", "30万年→300年·零失控");
+            writeSign(at(10, 1, 4), "QUIZ & TROPHIES", "130 Qs · Exosuit", "核物理竞答与成就殿堂", "答题赢经验·外骨骼防护");
+
+            var center = at(0, 1, 10);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.frontier_spaceport",
+                    center.getX(), center.getY(), center.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

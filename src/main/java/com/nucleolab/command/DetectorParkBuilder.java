@@ -158,107 +158,109 @@ public final class DetectorParkBuilder {
         }
 
         CampusDesign.decorate(CampusDesign.Site.DETECTOR, blocks, origin, forward);
-        blocks.forEach((pos, state) -> level.setBlock(pos, state, Block.UPDATE_ALL));
+        if(!PlannedPlacement.place(source,level,blocks))return 0;
+        return PlannedPlacement.finish(() -> {
 
-        // Populate Wing 1 (Gas Hall)
-        prepareFab8(at(-10, 1, 8));
-        prepareBion8(at(-8, 1, 8));
-        prepareBprop8(at(-6, 1, 8));
-        prepareBgm8(at(-4, 1, 8));
-        if (level.getBlockEntity(at(-7, 1, 6)) instanceof BarrelBlockEntity gasBarrel) {
-            ItemStack[] gasItems = {
-                    GuideContent.NOTEBOOK.toStack(),
-                    RadiationContent.GEIGER.toStack(),
-                    SampleContent.sample("cs137"),
-                    SampleContent.sample("u238"),
-                    SampleContent.sample("sr90"),
-                    SPECTRUM_DATA_CARD.toStack(),
-                    // Faulty comparison tubes: unguarded ion chamber, eccentric proportional, unquenched G-M!
-                    GasDetectorItem.of(new GasDetectorComponent(DetectorArchetype.IONIZATION_CHAMBER.id,
-                            true, 1.0, false, true, true, true, GasFillType.DRY_AIR_ARGON.id, 0, 1.0,
-                            false, 0, WiringScheme.ELECTROMETER_DC.id, 0, 0)),
-                    GasDetectorItem.of(new GasDetectorComponent(DetectorArchetype.PROPORTIONAL_COUNTER.id,
-                            true, 0.55, false, true, true, true, GasFillType.P10_AR_CH4.id, 10.0, 1.0,
-                            false, 0, WiringScheme.SCHEME_A_ANODE_POS_HV.id, 0, 0)),
-                    GasDetectorItem.of(new GasDetectorComponent(DetectorArchetype.GEIGER_MULLER.id,
-                            true, 0.95, false, true, true, true, GasFillType.DRY_AIR_ARGON.id, 0, 1.0,
-                            false, 0, WiringScheme.SCHEME_A_ANODE_POS_HV.id, 0, 0))
-            };
-            for (int i = 0; i < gasItems.length; i++) gasBarrel.setItem(i, gasItems[i]);
-        }
+            // Populate Wing 1 (Gas Hall)
+            prepareFab8(at(-10, 1, 8));
+            prepareBion8(at(-8, 1, 8));
+            prepareBprop8(at(-6, 1, 8));
+            prepareBgm8(at(-4, 1, 8));
+            if (level.getBlockEntity(at(-7, 1, 6)) instanceof BarrelBlockEntity gasBarrel) {
+                ItemStack[] gasItems = {
+                        GuideContent.NOTEBOOK.toStack(),
+                        RadiationContent.GEIGER.toStack(),
+                        SampleContent.sample("cs137"),
+                        SampleContent.sample("u238"),
+                        SampleContent.sample("sr90"),
+                        SPECTRUM_DATA_CARD.toStack(),
+                        // Faulty comparison tubes: unguarded ion chamber, eccentric proportional, unquenched G-M!
+                        GasDetectorItem.of(new GasDetectorComponent(DetectorArchetype.IONIZATION_CHAMBER.id,
+                                true, 1.0, false, true, true, true, GasFillType.DRY_AIR_ARGON.id, 0, 1.0,
+                                false, 0, WiringScheme.ELECTROMETER_DC.id, 0, 0)),
+                        GasDetectorItem.of(new GasDetectorComponent(DetectorArchetype.PROPORTIONAL_COUNTER.id,
+                                true, 0.55, false, true, true, true, GasFillType.P10_AR_CH4.id, 10.0, 1.0,
+                                false, 0, WiringScheme.SCHEME_A_ANODE_POS_HV.id, 0, 0)),
+                        GasDetectorItem.of(new GasDetectorComponent(DetectorArchetype.GEIGER_MULLER.id,
+                                true, 0.95, false, true, true, true, GasFillType.DRY_AIR_ARGON.id, 0, 1.0,
+                                false, 0, WiringScheme.SCHEME_A_ANODE_POS_HV.id, 0, 0))
+                };
+                for (int i = 0; i < gasItems.length; i++) gasBarrel.setItem(i, gasItems[i]);
+            }
 
-        // Populate Wing 3 (NaI MCA vs 77 K HPGe side-by-side resolution showdown!)
-        prepareMca7(at(5, 1, 7));
-        prepareHpge7(at(9, 1, 7));
-        if (level.getBlockEntity(at(7, 1, 6)) instanceof BarrelBlockEntity specBarrel) {
-            ItemStack[] specItems = {
-                    SampleContent.sample("u235"),
-                    SampleContent.sample("ra226"),
-                    SampleContent.sample("cs137"),
-                    SampleContent.sample("co60"),
-                    SampleContent.sample("k40"),
-                    SampleContent.sample("h3"),
-                    LIQUID_NITROGEN_CANISTER.toStack(),
-                    LIQUID_NITROGEN_CANISTER.toStack(),
-                    SPECTRUM_DATA_CARD.toStack(),
-                    DetectorProbeItem.of(DetectorProbeComponent.ideal(DetectorArchetype.PLASTIC_SCINTILLATOR, PhotodetectorType.PMT_BIALKALI, true)),
-                    LscVialItem.of(ScintillatorCrystalComponent.ideal(DetectorArchetype.LIQUID_SCINTILLATOR)),
-                    DetectorProbeItem.of(DetectorProbeComponent.ideal(DetectorArchetype.CSI_TL, PhotodetectorType.SIPM_ARRAY, true)),
-                    DetectorProbeItem.of(DetectorProbeComponent.ideal(DetectorArchetype.BGO, PhotodetectorType.PMT_BIALKALI, true)),
-                    DetectorProbeItem.of(DetectorProbeComponent.ideal(DetectorArchetype.LYSO_CE, PhotodetectorType.SIPM_ARRAY, true)),
-                    HandheldGammaSpectrometerItem.withProbe(DetectorProbeComponent.ideal(DetectorArchetype.CSI_TL, PhotodetectorType.SIPM_ARRAY, true))
-            };
-            for (int i = 0; i < specItems.length; i++) specBarrel.setItem(i, specItems[i]);
-        }
+            // Populate Wing 3 (NaI MCA vs 77 K HPGe side-by-side resolution showdown!)
+            prepareMca7(at(5, 1, 7));
+            prepareHpge7(at(9, 1, 7));
+            if (level.getBlockEntity(at(7, 1, 6)) instanceof BarrelBlockEntity specBarrel) {
+                ItemStack[] specItems = {
+                        SampleContent.sample("u235"),
+                        SampleContent.sample("ra226"),
+                        SampleContent.sample("cs137"),
+                        SampleContent.sample("co60"),
+                        SampleContent.sample("k40"),
+                        SampleContent.sample("h3"),
+                        LIQUID_NITROGEN_CANISTER.toStack(),
+                        LIQUID_NITROGEN_CANISTER.toStack(),
+                        SPECTRUM_DATA_CARD.toStack(),
+                        DetectorProbeItem.of(DetectorProbeComponent.ideal(DetectorArchetype.PLASTIC_SCINTILLATOR, PhotodetectorType.PMT_BIALKALI, true)),
+                        LscVialItem.of(ScintillatorCrystalComponent.ideal(DetectorArchetype.LIQUID_SCINTILLATOR)),
+                        DetectorProbeItem.of(DetectorProbeComponent.ideal(DetectorArchetype.CSI_TL, PhotodetectorType.SIPM_ARRAY, true)),
+                        DetectorProbeItem.of(DetectorProbeComponent.ideal(DetectorArchetype.BGO, PhotodetectorType.PMT_BIALKALI, true)),
+                        DetectorProbeItem.of(DetectorProbeComponent.ideal(DetectorArchetype.LYSO_CE, PhotodetectorType.SIPM_ARRAY, true)),
+                        HandheldGammaSpectrometerItem.withProbe(DetectorProbeComponent.ideal(DetectorArchetype.CSI_TL, PhotodetectorType.SIPM_ARRAY, true))
+                };
+                for (int i = 0; i < specItems.length; i++) specBarrel.setItem(i, specItems[i]);
+            }
 
-        // Populate Wing 2 (Back Scintillation Cleanroom)
-        chargeBuffer(at(-8, 0, 17));
-        chargeBuffer(at(-4, 0, 17));
-        prepareBf17(at(-8, 1, 17));
-        prepareCz17(at(-4, 1, 17));
-        preparePoly18(at(0, 1, 18));
-        prepareOpt18(at(2, 1, 18));
-        prepareGlove18(at(4, 1, 18));
+            // Populate Wing 2 (Back Scintillation Cleanroom)
+            chargeBuffer(at(-8, 0, 17));
+            chargeBuffer(at(-4, 0, 17));
+            prepareBf17(at(-8, 1, 17));
+            prepareCz17(at(-4, 1, 17));
+            preparePoly18(at(0, 1, 18));
+            prepareOpt18(at(2, 1, 18));
+            prepareGlove18(at(4, 1, 18));
 
-        writeSign(at(-8, 1, 5), "Gen 1: GAS", "Ion Chamber 180V", "Guard Ring 4.5fA", "Zero Dead-Time");
-        writeSign(at(-4, 1, 5), "Prop & G-M", "P-10 620V (Sch B)", "Halogen GM 1050V", "See Fault Barrel!");
-        writeSign(at(5, 1, 5), "Gen 2: NaI MCA", "FWHM ~ 6.7%", "U235 vs Ra226?", "UNRESOLVED!");
-        writeSign(at(9, 1, 5), "Gen 3: 77K HPGe", "FWHM ~ 0.19%!", "U235: 185.7 keV", "Ra226: 186.2 keV");
-        writeSign(at(0, 1, 15), "Crystal Foundry", "Bridgman / Czoch", "Poly -> Polish", "-> Glovebox Seal");
+            writeSign(at(-8, 1, 5), "Gen 1: GAS", "Ion Chamber 180V", "Guard Ring 4.5fA", "Zero Dead-Time");
+            writeSign(at(-4, 1, 5), "Prop & G-M", "P-10 620V (Sch B)", "Halogen GM 1050V", "See Fault Barrel!");
+            writeSign(at(5, 1, 5), "Gen 2: NaI MCA", "FWHM ~ 6.7%", "U235 vs Ra226?", "UNRESOLVED!");
+            writeSign(at(9, 1, 5), "Gen 3: 77K HPGe", "FWHM ~ 0.19%!", "U235: 185.7 keV", "Ra226: 186.2 keV");
+            writeSign(at(0, 1, 15), "Crystal Foundry", "Bridgman / Czoch", "Poly -> Polish", "-> Glovebox Seal");
 
-        // Populate Wing 4 (Semiconductor Cleanroom: MPCVD Reactor + Fab + SBD / PIN / CVD Diamond Benches!)
-        chargeBuffer(at(9, 0, 17));
-        prepareCvd17(at(9, 1, 17));
-        prepareFab18(at(6, 1, 18));
-        prepareBsbd13(at(6, 1, 13));
-        prepareBpin13(at(8, 1, 13));
-        prepareBdia13(at(10, 1, 13));
-        if (level.getBlockEntity(at(8, 1, 15)) instanceof BarrelBlockEntity semiBarrel) {
-            ItemStack[] semiItems = {
-                    SampleContent.sample("am241"),
-                    SampleContent.sample("fe55"),
-                    SampleContent.sample("sr90"),
-                    SPECTRUM_DATA_CARD.toStack(),
-                    METHANE_HYDROGEN_GAS.toStack(4),
-                    DIAMOND_SEED_SUBSTRATE.toStack(2),
-                    // Faulty comparison semiconductors: contaminated SBD, 95nm thick-Au SBD, unpassivated PIN, pCVD Diamond!
-                    SemiconductorDetectorItem.of(new SemiconductorDetectorComponent(
-                            DetectorArchetype.SBD_SILICON.id, false, 30, 2, true, false, 0, true, true, true, false, 0, 0, 0, 0)),
-                    SemiconductorDetectorItem.of(new SemiconductorDetectorComponent(
-                            DetectorArchetype.SBD_SILICON.id, true, 95, 2, true, false, 0, true, true, true, false, 0, 0, 0, 0)),
-                    SemiconductorDetectorItem.of(new SemiconductorDetectorComponent(
-                            DetectorArchetype.SI_PIN.id, true, 0, 12, false, false, 0, true, true, true, false, 0, 0, 0, 0)),
-                    SemiconductorDetectorItem.of(new SemiconductorDetectorComponent(
-                            DetectorArchetype.CVD_DIAMOND.id, true, 40, 1e9, true, false, 0.45, true, true, true, false, 0, 0, 0, 0))
-            };
-            for (int i = 0; i < semiItems.length; i++) semiBarrel.setItem(i, semiItems[i]);
-        }
-        writeSign(at(6, 1, 15), "Gen 3: SEMICOND", "SBD -60V Am-241", "PIN -160V Fe-55", "CVD Dia 450K OK!");
+            // Populate Wing 4 (Semiconductor Cleanroom: MPCVD Reactor + Fab + SBD / PIN / CVD Diamond Benches!)
+            chargeBuffer(at(9, 0, 17));
+            prepareCvd17(at(9, 1, 17));
+            prepareFab18(at(6, 1, 18));
+            prepareBsbd13(at(6, 1, 13));
+            prepareBpin13(at(8, 1, 13));
+            prepareBdia13(at(10, 1, 13));
+            if (level.getBlockEntity(at(8, 1, 15)) instanceof BarrelBlockEntity semiBarrel) {
+                ItemStack[] semiItems = {
+                        SampleContent.sample("am241"),
+                        SampleContent.sample("fe55"),
+                        SampleContent.sample("sr90"),
+                        SPECTRUM_DATA_CARD.toStack(),
+                        METHANE_HYDROGEN_GAS.toStack(4),
+                        DIAMOND_SEED_SUBSTRATE.toStack(2),
+                        // Faulty comparison semiconductors: contaminated SBD, 95nm thick-Au SBD, unpassivated PIN, pCVD Diamond!
+                        SemiconductorDetectorItem.of(new SemiconductorDetectorComponent(
+                                DetectorArchetype.SBD_SILICON.id, false, 30, 2, true, false, 0, true, true, true, false, 0, 0, 0, 0)),
+                        SemiconductorDetectorItem.of(new SemiconductorDetectorComponent(
+                                DetectorArchetype.SBD_SILICON.id, true, 95, 2, true, false, 0, true, true, true, false, 0, 0, 0, 0)),
+                        SemiconductorDetectorItem.of(new SemiconductorDetectorComponent(
+                                DetectorArchetype.SI_PIN.id, true, 0, 12, false, false, 0, true, true, true, false, 0, 0, 0, 0)),
+                        SemiconductorDetectorItem.of(new SemiconductorDetectorComponent(
+                                DetectorArchetype.CVD_DIAMOND.id, true, 40, 1e9, true, false, 0.45, true, true, true, false, 0, 0, 0, 0))
+                };
+                for (int i = 0; i < semiItems.length; i++) semiBarrel.setItem(i, semiItems[i]);
+            }
+            writeSign(at(6, 1, 15), "Gen 3: SEMICOND", "SBD -60V Am-241", "PIN -160V Fe-55", "CVD Dia 450K OK!");
 
-        var hpgePos = at(9, 1, 7);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.detector_park",
-                hpgePos.getX(), hpgePos.getY(), hpgePos.getZ()), true);
-        return 1;
+            var hpgePos = at(9, 1, 7);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.detector_park",
+                    hpgePos.getX(), hpgePos.getY(), hpgePos.getZ()), true);
+            return 1;
+        });
     }
 
     private void planFurnace(int cx, int cz, boolean puller) {

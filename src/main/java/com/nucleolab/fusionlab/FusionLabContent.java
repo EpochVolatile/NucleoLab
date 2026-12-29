@@ -1,5 +1,6 @@
 package com.nucleolab.fusionlab;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.nucleolab.fusion.FusionContent;
 import com.nucleolab.machine.MachineMenu;
 import com.nucleolab.machine.MachineMenu.Port;
@@ -112,11 +113,11 @@ public final class FusionLabContent {
 
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), (be, side) -> AutomationPorts.input(be,be.energy()));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, LASER_ICF_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, LASER_ICF_ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, LASER_ICF_ENTITY.get(), (be, side) -> AutomationPorts.input(be,be.energy()));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, Z_PINCH_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, Z_PINCH_ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, Z_PINCH_ENTITY.get(), (be, side) -> AutomationPorts.input(be,be.energy()));
     }
 
     private static DeferredBlock<Block> solid(String name) {

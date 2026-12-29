@@ -69,6 +69,7 @@ final class PoolHall {
         FieldMeshes.draw("bridgecart",d.forward,(p,b)->d.plan(d.local(p.getX(),13+p.getY(),12+p.getZ()),b));
         v.set(0,12,12,CHAIN);
         v.set(0,11,12,END_ROD);
-        return d.place()&&d.warmPool(panel)?d.built("pool",panel):0;
+        if(!d.place())return 0;
+        return PlannedPlacement.finish(()->d.warmPool(panel)?d.built("pool",panel):0);
     }
 }

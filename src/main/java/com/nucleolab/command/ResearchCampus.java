@@ -212,8 +212,8 @@ public final class ResearchCampus {
         player=src.getPlayerOrException();
         level=player.serverLevel();
         source=src.withLevel(level);
-        base=player.blockPosition();
-        f=player.getDirection();
+        base=PlannedPlacement.origin(player);
+        f=PlannedPlacement.forward(player);
     }
     private BlockPos at(int x,int y,int z) { return local(base,f,x,y,z); }
     private static BlockPos local(BlockPos origin,Direction dir,int x,int y,int z) {
@@ -915,8 +915,10 @@ public final class ResearchCampus {
     }
     private boolean install() {
         if(!PlannedPlacement.place(source,level,plan))return false;
-        activate();
-        return true;
+        return PlannedPlacement.finishCheck(() -> {
+            activate();
+            return true;
+        });
     }
 
     private void activate(){

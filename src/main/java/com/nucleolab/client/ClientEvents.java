@@ -50,6 +50,10 @@ public final class ClientEvents {
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             NeoForge.EVENT_BUS.addListener(RadiationHud::tick);
+            NeoForge.EVENT_BUS.addListener(TelemetryHud::tick);
+            NeoForge.EVENT_BUS.addListener(ProcessScreen::bind);
+            NeoForge.EVENT_BUS.addListener(ProcessScreen::notice);
+            NeoForge.EVENT_BUS.addListener(ProcessScreen::hotkey);
             NeoForge.EVENT_BUS.addListener(ExpeditionHud::tick);
             NeoForge.EVENT_BUS.addListener(FacilityEffects::tick);
             NeoForge.EVENT_BUS.addListener(FacilityEffects::volume);
@@ -295,8 +299,14 @@ public final class ClientEvents {
     }
 
     @SubscribeEvent
+    public static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+        event.register(ProcessScreen.LOOKUP);
+    }
+
+    @SubscribeEvent
     public static void layers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(NucleoLab.id("radiation"), RadiationHud::draw);
         event.registerAboveAll(NucleoLab.id("traverse"), ExpeditionHud::draw);
+        event.registerAboveAll(NucleoLab.id("telemetry"), TelemetryHud::draw);
     }
 }

@@ -147,7 +147,7 @@ public final class MonumentalDemoBuilder {
         this.source = source;
         this.player = source.getPlayerOrException();
         this.level = player.serverLevel();
-        this.forward = player.getDirection();
+        this.forward = PlannedPlacement.forward(player);
         this.right = forward.getClockWise();
         this.origin = origin;
     }
@@ -306,30 +306,34 @@ public final class MonumentalDemoBuilder {
         };
         var plate=datum.isEmpty()?null:ScalePlate.plan(blocks,origin,forward,datum,"Eye 1.62 m");
         if (!PlannedPlacement.place(source, level, blocks)) return false;
-        if(plate!=null)plate.write(level);
-        for (var entry : blocks.entrySet()) {
-            if (entry.getValue().hasBlockEntity() && level.getBlockEntity(entry.getKey())
-                    instanceof com.nucleolab.frontier.HallConsole console) {
-                console.commission(forward, physical != null);
+        return PlannedPlacement.finishCheck(() -> {
+            if(plate!=null)plate.write(level);
+            for (var entry : blocks.entrySet()) {
+                if (entry.getValue().hasBlockEntity() && level.getBlockEntity(entry.getKey())
+                        instanceof com.nucleolab.frontier.HallConsole console) {
+                    console.commission(forward, physical != null);
+                }
             }
-        }
-        return true;
+            return true;
+        });
     }
 
     private int buildOnion() {
         var blocked = checkClearance(-6, 6, 0, 12, 2, 15);
         if (blocked != null) return fail(blocked);
         if (!place(ClassroomLayout.of(MonumentalKind.ONION_COLLIDER_1TO1))) return 0;
-        if (level.getBlockEntity(at(0, 1, 3)) instanceof OnionColliderBlockEntity on) {
-            on.configure(PhysicsChannel.HIGGS_DIPHOTON, true, true);
-            on.inventory().setStackInSlot(0, new ItemStack(AdvancedContent.SDD_XRF_PROBE.get()));
-            on.inventory().setStackInSlot(1, new ItemStack(AdvancedContent.GEM_TRIPLE_FOIL.get()));
-            on.inventory().setStackInSlot(2, new ItemStack(AdvancedContent.LABR3_DETECTOR_PROBE.get()));
-            on.inventory().setStackInSlot(3, new ItemStack(MegascienceContent.ONION_SOLENOID_COIL.get()));
-        }
-        var c = at(0, 1, 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_onion_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            if (level.getBlockEntity(at(0, 1, 3)) instanceof OnionColliderBlockEntity on) {
+                on.configure(PhysicsChannel.HIGGS_DIPHOTON, true, true);
+                on.inventory().setStackInSlot(0, new ItemStack(AdvancedContent.SDD_XRF_PROBE.get()));
+                on.inventory().setStackInSlot(1, new ItemStack(AdvancedContent.GEM_TRIPLE_FOIL.get()));
+                on.inventory().setStackInSlot(2, new ItemStack(AdvancedContent.LABR3_DETECTOR_PROBE.get()));
+                on.inventory().setStackInSlot(3, new ItemStack(MegascienceContent.ONION_SOLENOID_COIL.get()));
+            }
+            var c = at(0, 1, 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_onion_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildContainment() {
@@ -337,62 +341,72 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.CONTAINMENT_DOME_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        if (level.getBlockEntity(at(0, 1, cz - 5)) instanceof ContainmentSafetyBlockEntity cs) {
-            cs.configureContainment(true, true, true);
-            cs.inventory().setStackInSlot(0, new ItemStack(AdvancedEngContent.KI_IODIDE_TABLET.get(), 4));
-            cs.inventory().setStackInSlot(1, SampleContent.sample("gd157"));
-        }
-        var c = at(0, 1, cz - 5);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_containment_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            if (level.getBlockEntity(at(0, 1, cz - 5)) instanceof ContainmentSafetyBlockEntity cs) {
+                cs.configureContainment(true, true, true);
+                cs.inventory().setStackInSlot(0, new ItemStack(AdvancedEngContent.KI_IODIDE_TABLET.get(), 4));
+                cs.inventory().setStackInSlot(1, SampleContent.sample("gd157"));
+            }
+            var c = at(0, 1, cz - 5);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_containment_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildGantry() {
         var blocked = checkClearance(-6, 6, 0, 11, 2, 14);
         if (blocked != null) return fail(blocked);
         if (!place(ClassroomLayout.of(MonumentalKind.PROTON_GANTRY_1TO1))) return 0;
-        if (level.getBlockEntity(at(0, 1, 3)) instanceof RadiotherapyBlockEntity rt) {
-            rt.configureBragg(BeamModality.PROTON_BRAGG, 15, 147, true);
-            rt.inventory().setStackInSlot(0, new ItemStack(RadiationContent.BORAX.asItem(), 4));
-        }
-        var c = at(0, 1, 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_gantry_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            if (level.getBlockEntity(at(0, 1, 3)) instanceof RadiotherapyBlockEntity rt) {
+                rt.configureBragg(BeamModality.PROTON_BRAGG, 15, 147, true);
+                rt.inventory().setStackInSlot(0, new ItemStack(RadiationContent.BORAX.asItem(), 4));
+            }
+            var c = at(0, 1, 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_gantry_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildJuno() {
         var blocked = checkClearance(-6, 6, 0, 12, 2, 14);
         if (blocked != null) return fail(blocked);
         if (!place(ClassroomLayout.of(MonumentalKind.JUNO_SPHERE_1TO1))) return 0;
-        if (level.getBlockEntity(at(0, 1, 3)) instanceof DeepUndergroundBlockEntity dl) {
-            dl.configureJuno(2400, 53);
-            dl.inventory().setStackInSlot(0, new ItemStack(DetectorContent.LSC_VIAL.get()));
-            dl.inventory().setStackInSlot(1, SampleContent.sample("gd157"));
-        }
-        var c = at(0, 1, 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_juno_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            if (level.getBlockEntity(at(0, 1, 3)) instanceof DeepUndergroundBlockEntity dl) {
+                dl.configureJuno(2400, 53);
+                dl.inventory().setStackInSlot(0, new ItemStack(DetectorContent.LSC_VIAL.get()));
+                dl.inventory().setStackInSlot(1, SampleContent.sample("gd157"));
+            }
+            var c = at(0, 1, 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_juno_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildNtr() {
         var blocked = checkClearance(-5, 5, 0, 13, 2, 12);
         if (blocked != null) return fail(blocked);
         if (!place(ClassroomLayout.of(MonumentalKind.NTR_ROCKET_STAND_1TO1))) return 0;
-        initNtrAt(0, 7);
-        var c = at(0, 1, 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ntr_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            initNtrAt(0, 7);
+            var c = at(0, 1, 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ntr_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildAds() {
         var blocked = checkClearance(-5, 5, 0, 11, 2, 12);
         if (blocked != null) return fail(blocked);
         if (!place(ClassroomLayout.of(MonumentalKind.ADS_CORE_1TO1))) return 0;
-        initAdsAt(0, 7);
-        var c = at(0, 1, 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ads_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            initAdsAt(0, 7);
+            var c = at(0, 1, 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ads_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildLinacRing() {
@@ -400,18 +414,20 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.LINAC_RING_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        if (level.getBlockEntity(at(0, 1, cz)) instanceof RingAcceleratorBlockEntity ring) {
-            ring.configureSynchrotron(12, 4.23, true, true);
-            ring.inventory().setStackInSlot(0, new ItemStack(AcceleratorContent.FODO_QUADRUPOLE_MAGNET.get()));
-        }
-        if (level.getBlockEntity(at(0, 1, cz - 5)) instanceof TandemLinacBlockEntity linac) {
-            linac.configureLinac(25, true, true);
-            linac.inventory().setStackInSlot(0, new ItemStack(AcceleratorContent.NIOBIUM_SRF_CAVITY.get(), 4));
-        }
-        var c = at(0, 1, cz);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_linac_ring_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            if (level.getBlockEntity(at(0, 1, cz)) instanceof RingAcceleratorBlockEntity ring) {
+                ring.configureSynchrotron(12, 4.23, true, true);
+                ring.inventory().setStackInSlot(0, new ItemStack(AcceleratorContent.FODO_QUADRUPOLE_MAGNET.get()));
+            }
+            if (level.getBlockEntity(at(0, 1, cz - 5)) instanceof TandemLinacBlockEntity linac) {
+                linac.configureLinac(25, true, true);
+                linac.inventory().setStackInSlot(0, new ItemStack(AcceleratorContent.NIOBIUM_SRF_CAVITY.get(), 4));
+            }
+            var c = at(0, 1, cz);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_linac_ring_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildFuelCanyon() {
@@ -419,15 +435,17 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.FUEL_CASCADE_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof FuelCascadePurexBlockEntity fc) {
-            fc.configureCascade(4.5);
-            fc.inventory().setStackInSlot(0, new ItemStack(AdvancedEngContent.UF6_CYLINDER.get()));
-            fc.inventory().setStackInSlot(1, new ItemStack(AdvancedEngContent.TBP_SOLVENT_REAGENT.get()));
-        }
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_fuel_canyon_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof FuelCascadePurexBlockEntity fc) {
+                fc.configureCascade(4.5);
+                fc.inventory().setStackInSlot(0, new ItemStack(AdvancedEngContent.UF6_CYLINDER.get()));
+                fc.inventory().setStackInSlot(1, new ItemStack(AdvancedEngContent.TBP_SOLVENT_REAGENT.get()));
+            }
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_fuel_canyon_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildCsnsHall() {
@@ -435,15 +453,17 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.CSNS_SPALLATION_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof SpallationSourceBlockEntity sp) {
-            sp.configure(1.6, true);
-            sp.inventory().setStackInSlot(0, new ItemStack(MegascienceContent.TUNGSTEN_SPALLATION_TARGET.get()));
-            sp.inventory().setStackInSlot(1, new ItemStack(DetectorContent.LIQUID_NITROGEN_CANISTER.get()));
-        }
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_csns_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof SpallationSourceBlockEntity sp) {
+                sp.configure(1.6, true);
+                sp.inventory().setStackInSlot(0, new ItemStack(MegascienceContent.TUNGSTEN_SPALLATION_TARGET.get()));
+                sp.inventory().setStackInSlot(1, new ItemStack(DetectorContent.LIQUID_NITROGEN_CANISTER.get()));
+            }
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_csns_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildSsrfRing() {
@@ -451,14 +471,16 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.SSRF_UNDULATOR_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        if (level.getBlockEntity(at(0, 1, cz)) instanceof SynchrotronLightBlockEntity sl) {
-            sl.configure(InsertionDevice.UNDULATOR, 12, true);
-            sl.inventory().setStackInSlot(0, new ItemStack(MegascienceContent.UNDULATOR_MAGNET_ARRAY.get()));
-        }
-        var c = at(0, 1, cz);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ssrf_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            if (level.getBlockEntity(at(0, 1, cz)) instanceof SynchrotronLightBlockEntity sl) {
+                sl.configure(InsertionDevice.UNDULATOR, 12, true);
+                sl.inventory().setStackInSlot(0, new ItemStack(MegascienceContent.UNDULATOR_MAGNET_ARRAY.get()));
+            }
+            var c = at(0, 1, cz);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ssrf_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildMetrologyHall() {
@@ -466,31 +488,35 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.METROLOGY_HALL_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        if (level.getBlockEntity(at(0, 3, cz)) instanceof NeutronCalibrationBlockEntity nc) {
-            nc.configureShadowCone(NeutronStandardSource.CF252, 150, true, false);
-            nc.inventory().setStackInSlot(0, new ItemStack(IcContent.HE3_NEUTRON_TUBE.get()));
-            nc.inventory().setStackInSlot(1, new ItemStack(MetrologyContent.SHADOW_CONE_ASSEMBLY.get()));
-            nc.inventory().setStackInSlot(2, new ItemStack(MetrologyContent.CALIBRATION_CERTIFICATE.get()));
-        }
-        if (level.getBlockEntity(at(-4, 1, cz - 3)) instanceof ManganeseBathBlockEntity mb) {
-            mb.inventory().setStackInSlot(0, SampleContent.sample("cf252"));
-            mb.inventory().setStackInSlot(1, new ItemStack(MetrologyContent.MNSO4_BATH_SOLUTION.get()));
-            mb.inventory().setStackInSlot(2, new ItemStack(MetrologyContent.CALIBRATION_CERTIFICATE.get()));
-        }
-        var c = at(0, 3, cz);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_metrology_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            if (level.getBlockEntity(at(0, 3, cz)) instanceof NeutronCalibrationBlockEntity nc) {
+                nc.configureShadowCone(NeutronStandardSource.CF252, 150, true, false);
+                nc.inventory().setStackInSlot(0, new ItemStack(IcContent.HE3_NEUTRON_TUBE.get()));
+                nc.inventory().setStackInSlot(1, new ItemStack(MetrologyContent.SHADOW_CONE_ASSEMBLY.get()));
+                nc.inventory().setStackInSlot(2, new ItemStack(MetrologyContent.CALIBRATION_CERTIFICATE.get()));
+            }
+            if (level.getBlockEntity(at(-4, 1, cz - 3)) instanceof ManganeseBathBlockEntity mb) {
+                mb.inventory().setStackInSlot(0, SampleContent.sample("cf252"));
+                mb.inventory().setStackInSlot(1, new ItemStack(MetrologyContent.MNSO4_BATH_SOLUTION.get()));
+                mb.inventory().setStackInSlot(2, new ItemStack(MetrologyContent.CALIBRATION_CERTIFICATE.get()));
+            }
+            var c = at(0, 3, cz);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_metrology_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildPetCtSuite() {
         var blocked = checkClearance(-4, 4, 0, 5, 2, 11);
         if (blocked != null) return fail(blocked);
         if (!place(ClassroomLayout.of(MonumentalKind.PET_CT_SUITE_1TO1))) return 0;
-        initPetCtAt(0, 6);
-        var c = at(0, 1, 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_pet_ct_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            initPetCtAt(0, 6);
+            var c = at(0, 1, 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_pet_ct_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     void initPetCtAt(int cx, int cz) {
@@ -506,11 +532,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.exhibit(MonumentalKind.BUBBLE_CHAMBER_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
-        var c = at(0, 1, cz - 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_bubble_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
+            var c = at(0, 1, cz - 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_bubble_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildSuperKTank() {
@@ -518,11 +546,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.SUPER_K_TANK_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 5)), false);
-        var c = at(0, 1, cz - 5);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_superk_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 5)), false);
+            var c = at(0, 1, cz - 5);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_superk_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildPoundRebkaTower() {
@@ -530,11 +560,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.POUND_REBKA_TOWER_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 2)), false);
-        var c = at(0, 1, cz - 2);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_pound_rebka_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 2)), false);
+            var c = at(0, 1, cz - 2);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_pound_rebka_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int penningTrap(CommandSourceStack src) throws CommandSyntaxException {
@@ -550,11 +582,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.exhibit(MonumentalKind.PENNING_TRAP_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
-        var c = at(0, 1, cz - 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_penning_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
+            var c = at(0, 1, cz - 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_penning_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildWuCryostat() {
@@ -562,11 +596,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.exhibit(MonumentalKind.WU_CRYOSTAT_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
-        var c = at(0, 1, cz - 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_wu_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
+            var c = at(0, 1, cz - 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_wu_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int gammaBunker(CommandSourceStack src) throws CommandSyntaxException {
@@ -582,11 +618,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.GAMMA_BUNKER_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 6)), false);
-        var c = at(0, 1, cz - 6);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_gamma_bunker_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 6)), false);
+            var c = at(0, 1, cz - 6);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_gamma_bunker_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildMmrtgChamber() {
@@ -594,11 +632,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.MMRTG_CHAMBER_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_mmrtg_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_mmrtg_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int muographyTelescope(CommandSourceStack src) throws CommandSyntaxException {
@@ -614,11 +654,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.MUOGRAPHY_TELESCOPE_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_muography_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_muography_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildTritiumPlant() {
@@ -626,11 +668,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.TRITIUM_TOWER_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
-        var c = at(0, 1, cz - 3);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_tritium_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 3)), false);
+            var c = at(0, 1, cz - 3);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_tritium_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int okloReactor(CommandSourceStack src) throws CommandSyntaxException {
@@ -650,11 +694,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.exhibit(MonumentalKind.OKLO_REACTOR_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_oklo_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_oklo_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildCp1Pile() {
@@ -662,11 +708,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.CP1_PILE_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_cp1_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_cp1_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildAmsFacility() {
@@ -674,11 +722,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.AMS_FACILITY_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ams_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ams_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int neutronSans(CommandSourceStack src) throws CommandSyntaxException {
@@ -698,11 +748,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.NEUTRON_SANS_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_sans_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_sans_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildUcnBottle() {
@@ -710,11 +762,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.UCN_BOTTLE_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ucn_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ucn_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildMuonG2Ring() {
@@ -722,11 +776,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.MUON_G2_RING_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_g2_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_g2_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int alphaGTower(CommandSourceStack src) throws CommandSyntaxException {
@@ -746,11 +802,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.exhibit(MonumentalKind.ALPHA_G_TOWER_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_alpha_g_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_alpha_g_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildLigoKilonova() {
@@ -758,11 +816,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.LIGO_KILONOVA_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ligo_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_ligo_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildSolarCoreLab() {
@@ -770,11 +830,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.SOLAR_CORE_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_solar_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_solar_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int medicalCyclotron(CommandSourceStack src) throws CommandSyntaxException {
@@ -794,14 +856,16 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.MEDICAL_CYCLOTRON_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof MedicalCyclotronBlockEntity cyc) {
-            cyc.configure(IsotopeTarget.F18_FDG, true, true, true, 80);
-            cyc.inventory().setStackInSlot(0, new ItemStack(EngFrontierContent.RAD_DOSIMETER_WATCH.get()));
-        }
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_medical_cyclotron_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof MedicalCyclotronBlockEntity cyc) {
+                cyc.configure(IsotopeTarget.F18_FDG, true, true, true, 80);
+                cyc.inventory().setStackInSlot(0, new ItemStack(EngFrontierContent.RAD_DOSIMETER_WATCH.get()));
+            }
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_medical_cyclotron_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildMsrChemistryLoop() {
@@ -809,11 +873,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.MSR_CHEMISTRY_LOOP_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_msr_chemistry_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_msr_chemistry_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildDivertorTestbed() {
@@ -821,11 +887,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.DIVERTOR_TESTBED_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_divertor_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_divertor_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int legendGe76(CommandSourceStack src) throws CommandSyntaxException {
@@ -845,11 +913,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.LEGEND_GE76_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_legend_ge76_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_legend_ge76_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildNepThrusterBay() {
@@ -857,11 +927,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.NEP_THRUSTER_BAY_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_nep_thruster_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_nep_thruster_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildSpiMitigator() {
@@ -869,11 +941,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.SPI_MITIGATOR_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_spi_mitigator_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_spi_mitigator_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int mri3TSuite(CommandSourceStack src) throws CommandSyntaxException {
@@ -893,14 +967,16 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.MRI_3T_SUITE_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof NuclearMriBlockEntity mriBe) {
-            mriBe.configure(PulseSequence.T1_WEIGHTED, 3.0, true, true, true);
-            mriBe.inventory().setStackInSlot(0, new ItemStack(QuantumBioContent.GAUSS_MAGNETOMETER_WAND.get()));
-        }
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_mri_3t_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            if (level.getBlockEntity(at(0, 1, cz - 4)) instanceof NuclearMriBlockEntity mriBe) {
+                mriBe.configure(PulseSequence.T1_WEIGHTED, 3.0, true, true, true);
+                mriBe.inventory().setStackInSlot(0, new ItemStack(QuantumBioContent.GAUSS_MAGNETOMETER_WAND.get()));
+            }
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_mri_3t_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildRadiobiologyLab() {
@@ -908,11 +984,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.exhibit(MonumentalKind.RADIOBIOLOGY_LAB_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_radiobiology_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_radiobiology_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildTh229NuclearClock() {
@@ -920,11 +998,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.exhibit(MonumentalKind.TH229_NUCLEAR_CLOCK_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_th229_clock_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_th229_clock_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     static int heavyWaterTower(CommandSourceStack src) throws CommandSyntaxException {
@@ -944,11 +1024,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.HEAVY_WATER_TOWER_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_heavy_water_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_heavy_water_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildAneutronicFrc() {
@@ -956,11 +1038,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.ANEUTRONIC_FRC_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_aneutronic_frc_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_aneutronic_frc_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private int buildNuclearDesalination() {
@@ -968,11 +1052,13 @@ public final class MonumentalDemoBuilder {
         if (blocked != null) return fail(blocked);
         var layout = ClassroomLayout.of(MonumentalKind.NUCLEAR_DESALINATION_1TO1);
         if (!place(layout)) return 0;
-        int cz = layout.centerZ();
-        loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_nuclear_desal_1to1", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            int cz = layout.centerZ();
+            loadExhibit(level.getBlockEntity(at(0, 1, cz - 4)), false);
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.demo_nuclear_desal_1to1", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     void initNtrAt(int cx, int cz) {

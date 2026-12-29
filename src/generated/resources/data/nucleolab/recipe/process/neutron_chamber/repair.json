@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 160,
+  "inputs": [
+    {
+      "item": "nucleolab:broken_meter"
+    }
+  ],
+  "machine": "nucleolab:neutron_chamber",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:radon_monitor"
+    }
+  ],
+  "ticks": 20
+}

@@ -156,18 +156,21 @@ final class GridPavilion {
         pen.set(3,2,6,POLISHED_DEEPSLATE);
         site.plan(box,BARREL.defaultBlockState().setValue(BarrelBlock.FACING,front));
         site.signAt(site.local(3,4,6));
-        if (!site.placeCampus() || !site.warmPool(panel)) return 0;
-        if (site.level.getBlockEntity(site.local(-5,3,9)) instanceof Feed feed) feed.receiveFromGrid();
-        if (site.level.getBlockEntity(site.local(6,3,11)) instanceof Feed court) court.receiveFromGrid();
-        if (site.level.getBlockEntity(site.local(1,3,10)) instanceof Frame frame) {
-            frame.insert(Grid.PACK.toStack());
-            frame.insert(Grid.PACK.toStack());
-        }
-        site.label(site.local(3,4,6),Component.literal("5 + 12 + 7"),Component.literal("24 FE/t"));
-        site.fill(box,GuideContent.NOTEBOOK.toStack(),Grid.PACK.toStack(),Grid.PACK.toStack(),
-                Grid.BUS.toStack(16),Grid.TAP.toStack(3),Grid.BANK.toStack(),Lighting.FEED.toStack(),
-                Lighting.WIRE.toStack(16),Lighting.STRIP.toStack(),new ItemStack(Items.LEVER),new ItemStack(Items.COMPARATOR));
-        source.sendSuccess(()->Grid.say("demo",box.getX(),box.getY(),box.getZ()),false);
-        return 1;
+        if (!site.placeCampus()) return 0;
+        return PlannedPlacement.finish(() -> {
+            if(!site.warmPool(panel))return 0;
+            if (site.level.getBlockEntity(site.local(-5,3,9)) instanceof Feed feed) feed.receiveFromGrid();
+            if (site.level.getBlockEntity(site.local(6,3,11)) instanceof Feed court) court.receiveFromGrid();
+            if (site.level.getBlockEntity(site.local(1,3,10)) instanceof Frame frame) {
+                frame.insert(Grid.PACK.toStack());
+                frame.insert(Grid.PACK.toStack());
+            }
+            site.label(site.local(3,4,6),Component.literal("5 + 12 + 7"),Component.literal("24 FE/t"));
+            site.fill(box,GuideContent.NOTEBOOK.toStack(),Grid.PACK.toStack(),Grid.PACK.toStack(),
+                    Grid.BUS.toStack(16),Grid.TAP.toStack(3),Grid.BANK.toStack(),Lighting.FEED.toStack(),
+                    Lighting.WIRE.toStack(16),Lighting.STRIP.toStack(),new ItemStack(Items.LEVER),new ItemStack(Items.COMPARATOR));
+            source.sendSuccess(()->Grid.say("demo",box.getX(),box.getY(),box.getZ()),false);
+            return 1;
+        });
     }
 }

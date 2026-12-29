@@ -1,5 +1,6 @@
 package com.nucleolab.field;
 
+import com.nucleolab.machine.AutomationPorts;
 import java.util.function.Supplier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -81,8 +82,9 @@ public final class Field {
         bus.addListener(Field::capabilities);
     }
     private static void capabilities(RegisterCapabilitiesEvent e){
-        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,TYPE.get(),(unit,side)->unit.port());
+        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,TYPE.get(),(unit,side)->AutomationPorts.energy(unit,unit.port()));
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,TYPE.get(),(unit,side)->unit.automation());
+        e.registerBlockEntity(Capabilities.FluidHandler.BLOCK,TYPE.get(),(unit,side)->unit.fluid());
     }
     public static Component msg(String key,Object...args){return Component.translatable("field.nucleolab."+key,args);}
     public static void award(ServerPlayer p,String key){

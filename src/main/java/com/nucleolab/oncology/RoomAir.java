@@ -1,5 +1,7 @@
 package com.nucleolab.oncology;
 
+import com.nucleolab.server.Performance;
+
 import com.nucleolab.physics.oncology.Exposure;
 import com.nucleolab.radiation.RadiationContent;
 import java.util.*;
@@ -15,8 +17,12 @@ public final class RoomAir extends SavedData {
     private record Cell(long time,double value) {}
     private final Map<Long,Cell> pockets=new LinkedHashMap<>();
     public static Reading read(ServerLevel level,BlockPos p) {
-        return level.getDataStorage().computeIfAbsent(new Factory<>(RoomAir::new,RoomAir::load),
-                "nucleolab_radon").sample(level,p,level.getGameTime());
+        long perfStart=Performance.begin(level,Performance.Part.CLIMATE,p.asLong());
+        try {
+            return level.getDataStorage().computeIfAbsent(new Factory<>(RoomAir::new,RoomAir::load),
+                    "nucleolab_radon").sample(level,p,level.getGameTime());
+        } finally {Performance.end(level,Performance.Part.CLIMATE,perfStart);}
+
     }
 
     private static boolean outdoor(ServerLevel level,BlockPos p){

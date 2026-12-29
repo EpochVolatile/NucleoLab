@@ -110,61 +110,63 @@ public final class MegascienceParkBuilder {
         put(10, 1, 4, signState());
 
         CampusDesign.decorate(CampusDesign.Site.BIG_SCIENCE, blocks, origin, forward);
-        for (var e : blocks.entrySet()) level.setBlock(e.getKey(), e.getValue(), Block.UPDATE_ALL);
+        if(!PlannedPlacement.place(source,level,blocks))return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(-10, 1, 8)) instanceof SpallationSourceBlockEntity sp) {
-            sp.configure(1.6, true);
-            sp.inventory().setStackInSlot(0, new ItemStack(TUNGSTEN_SPALLATION_TARGET.get()));
-            sp.inventory().setStackInSlot(1, new ItemStack(DetectorContent.LIQUID_NITROGEN_CANISTER.get(), 4));
-        }
-        if (level.getBlockEntity(at(-10, 1, 14)) instanceof SynchrotronLightBlockEntity ls) {
-            ls.configure(InsertionDevice.UNDULATOR, 12, true);
-            ls.inventory().setStackInSlot(0, new ItemStack(UNDULATOR_MAGNET_ARRAY.get()));
-            ls.inventory().setStackInSlot(1, new ItemStack(Items.DIAMOND));
-        }
-        fillBarrel(at(-6, 1, 11),
-                new ItemStack(GuideContent.NOTEBOOK.get()),
-                new ItemStack(TUNGSTEN_SPALLATION_TARGET.get()),
-                new ItemStack(UNDULATOR_MAGNET_ARRAY.get()),
-                new ItemStack(DetectorContent.LIQUID_NITROGEN_CANISTER.get(), 4));
+            if (level.getBlockEntity(at(-10, 1, 8)) instanceof SpallationSourceBlockEntity sp) {
+                sp.configure(1.6, true);
+                sp.inventory().setStackInSlot(0, new ItemStack(TUNGSTEN_SPALLATION_TARGET.get()));
+                sp.inventory().setStackInSlot(1, new ItemStack(DetectorContent.LIQUID_NITROGEN_CANISTER.get(), 4));
+            }
+            if (level.getBlockEntity(at(-10, 1, 14)) instanceof SynchrotronLightBlockEntity ls) {
+                ls.configure(InsertionDevice.UNDULATOR, 12, true);
+                ls.inventory().setStackInSlot(0, new ItemStack(UNDULATOR_MAGNET_ARRAY.get()));
+                ls.inventory().setStackInSlot(1, new ItemStack(Items.DIAMOND));
+            }
+            fillBarrel(at(-6, 1, 11),
+                    new ItemStack(GuideContent.NOTEBOOK.get()),
+                    new ItemStack(TUNGSTEN_SPALLATION_TARGET.get()),
+                    new ItemStack(UNDULATOR_MAGNET_ARRAY.get()),
+                    new ItemStack(DetectorContent.LIQUID_NITROGEN_CANISTER.get(), 4));
 
-        if (level.getBlockEntity(at(0, 1, 11)) instanceof OnionColliderBlockEntity on) {
-            on.configure(PhysicsChannel.HIGGS_DIPHOTON, true, true);
-            on.inventory().setStackInSlot(0, new ItemStack(AdvancedContent.SDD_XRF_PROBE.get()));
-            on.inventory().setStackInSlot(1, new ItemStack(AdvancedContent.GEM_TRIPLE_FOIL.get()));
-            on.inventory().setStackInSlot(2, new ItemStack(AdvancedContent.LABR3_DETECTOR_PROBE.get()));
-            on.inventory().setStackInSlot(3, new ItemStack(ONION_SOLENOID_COIL.get()));
-        }
-        fillBarrel(at(0, 1, 7),
-                new ItemStack(AdvancedContent.SDD_XRF_PROBE.get()),
-                new ItemStack(AdvancedContent.GEM_TRIPLE_FOIL.get()),
-                new ItemStack(AdvancedContent.LABR3_DETECTOR_PROBE.get()),
-                new ItemStack(ONION_SOLENOID_COIL.get()));
+            if (level.getBlockEntity(at(0, 1, 11)) instanceof OnionColliderBlockEntity on) {
+                on.configure(PhysicsChannel.HIGGS_DIPHOTON, true, true);
+                on.inventory().setStackInSlot(0, new ItemStack(AdvancedContent.SDD_XRF_PROBE.get()));
+                on.inventory().setStackInSlot(1, new ItemStack(AdvancedContent.GEM_TRIPLE_FOIL.get()));
+                on.inventory().setStackInSlot(2, new ItemStack(AdvancedContent.LABR3_DETECTOR_PROBE.get()));
+                on.inventory().setStackInSlot(3, new ItemStack(ONION_SOLENOID_COIL.get()));
+            }
+            fillBarrel(at(0, 1, 7),
+                    new ItemStack(AdvancedContent.SDD_XRF_PROBE.get()),
+                    new ItemStack(AdvancedContent.GEM_TRIPLE_FOIL.get()),
+                    new ItemStack(AdvancedContent.LABR3_DETECTOR_PROBE.get()),
+                    new ItemStack(ONION_SOLENOID_COIL.get()));
 
-        if (level.getBlockEntity(at(10, 1, 8)) instanceof DeepUndergroundBlockEntity dl) {
-            dl.configureJuno(2400, 53);
-            dl.inventory().setStackInSlot(0, new ItemStack(DetectorContent.LSC_VIAL.get()));
-            dl.inventory().setStackInSlot(1, SampleContent.sample("gd157"));
-        }
-        if (level.getBlockEntity(at(10, 1, 14)) instanceof CosmicRibBlockEntity cr) {
-            cr.configureLhaaso(true, true);
-            cr.inventory().setStackInSlot(0, new ItemStack(LHAASO_SCINTILLATOR_TILE.get(), 4));
-        }
-        fillBarrel(at(6, 1, 11),
-                new ItemStack(DetectorContent.LSC_VIAL.get()),
-                SampleContent.sample("gd157"),
-                new ItemStack(LIQUID_XENON_BOTTLE.get()),
-                new ItemStack(LHAASO_SCINTILLATOR_TILE.get(), 8),
-                new ItemStack(CALCIUM48_ION_CAPSULE.get(), 4));
+            if (level.getBlockEntity(at(10, 1, 8)) instanceof DeepUndergroundBlockEntity dl) {
+                dl.configureJuno(2400, 53);
+                dl.inventory().setStackInSlot(0, new ItemStack(DetectorContent.LSC_VIAL.get()));
+                dl.inventory().setStackInSlot(1, SampleContent.sample("gd157"));
+            }
+            if (level.getBlockEntity(at(10, 1, 14)) instanceof CosmicRibBlockEntity cr) {
+                cr.configureLhaaso(true, true);
+                cr.inventory().setStackInSlot(0, new ItemStack(LHAASO_SCINTILLATOR_TILE.get(), 4));
+            }
+            fillBarrel(at(6, 1, 11),
+                    new ItemStack(DetectorContent.LSC_VIAL.get()),
+                    SampleContent.sample("gd157"),
+                    new ItemStack(LIQUID_XENON_BOTTLE.get()),
+                    new ItemStack(LHAASO_SCINTILLATOR_TILE.get(), 8),
+                    new ItemStack(CALCIUM48_ION_CAPSULE.get(), 4));
 
-        writeSign(at(-10, 1, 4), "CSNS & SSRF/XFEL", "Spallation·Bragg", "散裂中子源与同步光源", "无裂变散裂·波荡器");
-        writeSign(at(0, 1, 4), "ONION COLLIDER", "BEPC-II·LHC·6L", "六层洋葱大型谱仪大厅", "硅像素·GEM·ECAL·4T");
-        writeSign(at(10, 1, 4), "JUNO·PandaX·RIB", "CJPL·LHAASO·HIAF", "深地中微子暗物质拉索", "2400m岩层·Sn132/Og294");
+            writeSign(at(-10, 1, 4), "CSNS & SSRF/XFEL", "Spallation·Bragg", "散裂中子源与同步光源", "无裂变散裂·波荡器");
+            writeSign(at(0, 1, 4), "ONION COLLIDER", "BEPC-II·LHC·6L", "六层洋葱大型谱仪大厅", "硅像素·GEM·ECAL·4T");
+            writeSign(at(10, 1, 4), "JUNO·PandaX·RIB", "CJPL·LHAASO·HIAF", "深地中微子暗物质拉索", "2400m岩层·Sn132/Og294");
 
-        var center = at(0, 1, 11);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.megascience_park",
-                center.getX(), center.getY(), center.getZ()), false);
-        return 1;
+            var center = at(0, 1, 11);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.megascience_park",
+                    center.getX(), center.getY(), center.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

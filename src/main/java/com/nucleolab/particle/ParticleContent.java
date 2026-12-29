@@ -1,5 +1,6 @@
 package com.nucleolab.particle;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.nucleolab.machine.LabMachine;
 import com.nucleolab.machine.FloorInstrumentBlock;
 import com.nucleolab.machine.MachineBlock;
@@ -59,7 +60,7 @@ public final class ParticleContent {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CHAMBER_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BENCH_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CYCLOTRON_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, CYCLOTRON_ENTITY.get(), (be, side) -> be.input());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, CYCLOTRON_ENTITY.get(), (be, side) -> AutomationPorts.input(be,be.input()));
     }
 
     private static void payloads(RegisterPayloadHandlersEvent event) {

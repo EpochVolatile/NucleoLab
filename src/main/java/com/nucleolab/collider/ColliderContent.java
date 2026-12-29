@@ -1,5 +1,6 @@
 package com.nucleolab.collider;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.nucleolab.machine.MachineMenu;
 import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
@@ -30,6 +31,6 @@ public final class ColliderContent {
     public static void register(IEventBus bus) { bus.addListener(ColliderContent::capabilities); }
 
     private static void capabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), (be, side) -> be.input());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), (be, side) -> AutomationPorts.input(be,be.input()));
     }
 }

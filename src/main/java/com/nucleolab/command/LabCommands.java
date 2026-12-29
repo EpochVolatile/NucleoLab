@@ -20,7 +20,10 @@ public final class LabCommands {
     private LabCommands() {}
 
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(literal("nucleolab")
+        var root=event.getDispatcher().register(literal("nucleolab")
+                .then(com.nucleolab.server.Performance.command())
+                .then(com.nucleolab.team.TeamCommands.commands())
+                .then(com.nucleolab.grid.AnchorBook.commands())
                 .then(ScaleSites.commands())
                 .then(com.nucleolab.oncology.OncologyCommands.commands())
                 .then(literal("village_school").requires(s->s.hasPermission(2)).executes(c->VillageSchool.build(c.getSource(),false,false))
@@ -181,6 +184,7 @@ public final class LabCommands {
                 .then(literal("discovery").requires(s -> s.hasPermission(2))
                         .then(literal("unlock_all").executes(ctx -> discovery(ctx.getSource(), true)))
                         .then(literal("reset").executes(ctx -> discovery(ctx.getSource(), false)))));
+        PlannedPlacement.commands(root);
     }
 
     private static int status(CommandSourceStack source) throws CommandSyntaxException {

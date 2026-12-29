@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:gems/fluorite"
+    },
+    {
+      "item": "nucleolab:yellowcake"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:uf6_feed"
+  }
+}

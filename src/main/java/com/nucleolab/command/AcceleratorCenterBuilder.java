@@ -112,54 +112,56 @@ public final class AcceleratorCenterBuilder {
         put(9, 1, 4, signState());
 
         CampusDesign.decorate(CampusDesign.Site.ACCELERATOR, blocks, origin, forward);
-        for (var e : blocks.entrySet()) level.setBlock(e.getKey(), e.getValue(), Block.UPDATE_ALL);
+        if(!PlannedPlacement.place(source,level,blocks))return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(-9, 1, 7)) instanceof TandemLinacBlockEntity lin) {
-            lin.configureTandem(10, 4, true);
-            lin.inventory().setStackInSlot(0, new ItemStack(CARBON_STRIPPER_FOIL.get()));
-            lin.inventory().setStackInSlot(1, new ItemStack(DetectorContent.INERT_GAS_CYLINDER.get()));
-        }
-        if (level.getBlockEntity(at(-9, 1, 12)) instanceof RingAcceleratorBlockEntity ring) {
-            ring.configureIsochronous(120, true, true);
-            ring.inventory().setStackInSlot(0, new ItemStack(FODO_QUADRUPOLE_MAGNET.get(), 4));
-        }
-        fillBarrel(at(-6, 1, 9),
-                new ItemStack(GuideContent.NOTEBOOK.get()),
-                new ItemStack(CARBON_STRIPPER_FOIL.get(), 4),
-                new ItemStack(NIOBIUM_SRF_CAVITY.get(), 4),
-                new ItemStack(FODO_QUADRUPOLE_MAGNET.get(), 4),
-                new ItemStack(BEAM_DUMP_SHIELD.asItem(), 2));
+            if (level.getBlockEntity(at(-9, 1, 7)) instanceof TandemLinacBlockEntity lin) {
+                lin.configureTandem(10, 4, true);
+                lin.inventory().setStackInSlot(0, new ItemStack(CARBON_STRIPPER_FOIL.get()));
+                lin.inventory().setStackInSlot(1, new ItemStack(DetectorContent.INERT_GAS_CYLINDER.get()));
+            }
+            if (level.getBlockEntity(at(-9, 1, 12)) instanceof RingAcceleratorBlockEntity ring) {
+                ring.configureIsochronous(120, true, true);
+                ring.inventory().setStackInSlot(0, new ItemStack(FODO_QUADRUPOLE_MAGNET.get(), 4));
+            }
+            fillBarrel(at(-6, 1, 9),
+                    new ItemStack(GuideContent.NOTEBOOK.get()),
+                    new ItemStack(CARBON_STRIPPER_FOIL.get(), 4),
+                    new ItemStack(NIOBIUM_SRF_CAVITY.get(), 4),
+                    new ItemStack(FODO_QUADRUPOLE_MAGNET.get(), 4),
+                    new ItemStack(BEAM_DUMP_SHIELD.asItem(), 2));
 
-        if (level.getBlockEntity(at(-2, 1, 9)) instanceof IsotopeTargetBlockEntity tgt) {
-            tgt.configure(TargetRecipe.F18_O18, 18, 50, true);
-            tgt.inventory().setStackInSlot(0, new ItemStack(IRRADIATED_TARGET_CAPSULE.get(), 8));
-            tgt.inventory().setStackInSlot(1, new ItemStack(Items.WATER_BUCKET));
-        }
-        if (level.getBlockEntity(at(2, 1, 9)) instanceof HotCellBlockEntity hc) {
-            hc.configure(true, true, true);
-            hc.inventory().setStackInSlot(1, new ItemStack(HEPA_FILTER_CARTRIDGE.get()));
-            hc.inventory().setStackInSlot(2, CalibrationCertificateItem.of(new CalibrationCertificateComponent(
-                    "activity", "well_4pi_gamma", "radiopharm_qc", 1.0, 2.0, level.getGameTime())));
-        }
-        fillBarrel(at(0, 1, 6),
-                new ItemStack(IRRADIATED_TARGET_CAPSULE.get(), 16),
-                new ItemStack(HEPA_FILTER_CARTRIDGE.get(), 4),
-                new ItemStack(Items.WATER_BUCKET));
+            if (level.getBlockEntity(at(-2, 1, 9)) instanceof IsotopeTargetBlockEntity tgt) {
+                tgt.configure(TargetRecipe.F18_O18, 18, 50, true);
+                tgt.inventory().setStackInSlot(0, new ItemStack(IRRADIATED_TARGET_CAPSULE.get(), 8));
+                tgt.inventory().setStackInSlot(1, new ItemStack(Items.WATER_BUCKET));
+            }
+            if (level.getBlockEntity(at(2, 1, 9)) instanceof HotCellBlockEntity hc) {
+                hc.configure(true, true, true);
+                hc.inventory().setStackInSlot(1, new ItemStack(HEPA_FILTER_CARTRIDGE.get()));
+                hc.inventory().setStackInSlot(2, CalibrationCertificateItem.of(new CalibrationCertificateComponent(
+                        "activity", "well_4pi_gamma", "radiopharm_qc", 1.0, 2.0, level.getGameTime())));
+            }
+            fillBarrel(at(0, 1, 6),
+                    new ItemStack(IRRADIATED_TARGET_CAPSULE.get(), 16),
+                    new ItemStack(HEPA_FILTER_CARTRIDGE.get(), 4),
+                    new ItemStack(Items.WATER_BUCKET));
 
-        if (level.getBlockEntity(at(9, 1, 9)) instanceof RadiotherapyBlockEntity rad) {
-            rad.configureBragg(BeamModality.PROTON_BRAGG, 15, 147, false);
-            rad.inventory().setStackInSlot(0, new ItemStack(RadiationContent.BORAX.asItem(), 8));
-        }
-        fillBarrel(at(6, 1, 9), new ItemStack(RadiationContent.BORAX.asItem(), 16));
+            if (level.getBlockEntity(at(9, 1, 9)) instanceof RadiotherapyBlockEntity rad) {
+                rad.configureBragg(BeamModality.PROTON_BRAGG, 15, 147, false);
+                rad.inventory().setStackInSlot(0, new ItemStack(RadiationContent.BORAX.asItem(), 8));
+            }
+            fillBarrel(at(6, 1, 9), new ItemStack(RadiationContent.BORAX.asItem(), 16));
 
-        writeSign(at(-9, 1, 4), "ACCELERATOR HALL", "Tandem·SRF·Ring", "大型加速器工程厅", "串列·超导直线·同步环");
-        writeSign(at(0, 1, 4), "ISOTOPE & HOTCELL", "Rabbit·Target·QC", "同位素与铅屏蔽热室", "双路线打靶·HEPA分离");
-        writeSign(at(9, 1, 4), "HADRON CLINIC", "Bragg Peak·BNCT", "质子重离子与BNCT厅", "布拉格峰零出射剂量");
+            writeSign(at(-9, 1, 4), "ACCELERATOR HALL", "Tandem·SRF·Ring", "大型加速器工程厅", "串列·超导直线·同步环");
+            writeSign(at(0, 1, 4), "ISOTOPE & HOTCELL", "Rabbit·Target·QC", "同位素与铅屏蔽热室", "双路线打靶·HEPA分离");
+            writeSign(at(9, 1, 4), "HADRON CLINIC", "Bragg Peak·BNCT", "质子重离子与BNCT厅", "布拉格峰零出射剂量");
 
-        var center = at(0, 1, 9);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.accelerator_isotope_center",
-                center.getX(), center.getY(), center.getZ()), false);
-        return 1;
+            var center = at(0, 1, 9);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.accelerator_isotope_center",
+                    center.getX(), center.getY(), center.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

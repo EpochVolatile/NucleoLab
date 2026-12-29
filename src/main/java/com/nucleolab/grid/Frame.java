@@ -1,5 +1,7 @@
 package com.nucleolab.grid;
 
+import com.nucleolab.team.Access;
+
 import com.nucleolab.physics.climate.Dispatch;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
@@ -18,6 +20,28 @@ import static com.nucleolab.grid.Grid.say;
 public final class Frame extends BlockEntity {
     private final ItemStackHandler drawers = new ItemStackHandler(Dispatch.SLOTS);
     private int carry;
+
+    /** Standalone rack charging. With a matching board all transfers must pass
+     * through it so that a cable cannot bypass the breaker or reserve setting. */
+    final net.neoforged.neoforge.energy.IEnergyStorage charger=new net.neoforged.neoforge.energy.IEnergyStorage(){
+        @Override public boolean canReceive(){
+            if(isRemoved() || !(level instanceof ServerLevel l) || !Access.exposed(Frame.this))return false;
+            var front=getBlockState().getValue(GridBlock.FACE);
+            var neighbor=worldPosition.relative(front.getClockWise());
+            return l.isLoaded(neighbor) && !(l.getBlockEntity(neighbor) instanceof Inverter) && capacity()>0;
+        }
+        @Override public int receiveEnergy(int max,boolean simulate){
+            if(max<=0 || !canReceive())return 0;
+            var transfer=Dispatch.charge(max,capacity()-stored(),carry);
+            if(!simulate && transfer.input()>0)apply(transfer.saved(),transfer.carry());
+            return transfer.input();
+        }
+        @Override public int extractEnergy(int amount,boolean simulate){return 0;}
+        @Override public boolean canExtract(){return false;}
+        @Override public int getEnergyStored(){return stored();}
+        @Override public int getMaxEnergyStored(){return capacity();}
+    };
+    public int comparator(){return capacity()==0?0:Math.ceilDiv(15*stored(),capacity());}
 
     Frame(BlockPos p, BlockState s) { super(Grid.STORAGE.get(), p, s); }
     public int count() {
@@ -59,7 +83,8 @@ public final class Frame extends BlockEntity {
         }
         return false;
     }
-    void use(ServerPlayer user, ItemStack held, boolean remove) {
+    public void use(ServerPlayer user, ItemStack held, boolean remove) {
+        if ((remove || !held.isEmpty()) && !Access.write(user,this))return;
         if (remove) {
             for (int i=Dispatch.SLOTS-1;i>=0;i--) {
                 var taken=drawers.extractItem(i,1,false);

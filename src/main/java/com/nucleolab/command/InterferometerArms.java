@@ -88,7 +88,9 @@ final class InterferometerArms {
             return 0;
         }
         if (!PlannedPlacement.place(source,level,plan)) return 0;
-        source.sendSuccess(() -> Component.translatable("nucleolab.scale.section",section,end),false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            source.sendSuccess(() -> Component.translatable("nucleolab.scale.section",section,end),false);
+            return 1;
+        });
     }
 }

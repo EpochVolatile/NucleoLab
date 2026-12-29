@@ -206,41 +206,43 @@ final class FusionDemoBuilder {
                     || !level.getEntitiesOfClass(LivingEntity.class, new AABB(pos)).isEmpty()) return blocked(pos);
         }
         if (!PlannedPlacement.place(source,level,blocks)) return 0;
-        if (level.getBlockEntity(barrel) instanceof BarrelBlockEntity box) {
-            box.setItem(0, GuideContent.NOTEBOOK.toStack());
-            box.setItem(1, RadiationContent.GEIGER.toStack());
-            box.setItem(2, new ItemStack(FusionContent.DEUTERIUM.get(), 16));
-            box.setItem(3, new ItemStack(FusionContent.TRITIUM.get(), 16));
-            box.setItem(4, new ItemStack(FusionContent.HELIUM3.get(), 16));
-        }
-        for (var sign : signs) {
-            if (level.getBlockEntity(sign.position) instanceof SignBlockEntity board) {
-                var text = new SignText().setMessage(0, Component.literal(sign.name))
-                        .setMessage(1, Component.literal(sign.chinese))
-                        .setMessage(2, Component.literal(sign.size))
-                        .setMessage(3, Component.literal(sign.chinese.equals("原型 / Ref.")?"Steve 1.8 m":"W/D/H 宽深高"))
-                        .setColor(DyeColor.WHITE).setHasGlowingText(true);
-                board.setText(text,true);
-                board.setText(text,false);
-                board.setChanged();
+        return PlannedPlacement.finish(() -> {
+            if (level.getBlockEntity(barrel) instanceof BarrelBlockEntity box) {
+                box.setItem(0, GuideContent.NOTEBOOK.toStack());
+                box.setItem(1, RadiationContent.GEIGER.toStack());
+                box.setItem(2, new ItemStack(FusionContent.DEUTERIUM.get(), 16));
+                box.setItem(3, new ItemStack(FusionContent.TRITIUM.get(), 16));
+                box.setItem(4, new ItemStack(FusionContent.HELIUM3.get(), 16));
             }
-        }
-        for (var station : stations) start(station);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab." + id,
-                marker.getX(), marker.getY(), marker.getZ()), false);
-        if(id.equals("fusion_park")||id.equals("laser_icf_nif")||id.equals("craft_platform")){
-            for(var d:new FusionDesign[]{FusionDesign.NIF,FusionDesign.CRAFT}){
-                if(!id.equals("fusion_park")&&!id.equals(d.id))continue;
-                var command="/nucleolab scale "+d.id+" size";
-                var link=Component.literal(command).withStyle(style->style
-                        .withColor(net.minecraft.ChatFormatting.AQUA)
-                        .withUnderlined(true)
-                        .withClickEvent(new net.minecraft.network.chat.ClickEvent(
-                                net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND,command)));
-                source.sendSuccess(()->Component.translatable("nucleolab.heat.visit."+d.id,link),false);
+            for (var sign : signs) {
+                if (level.getBlockEntity(sign.position) instanceof SignBlockEntity board) {
+                    var text = new SignText().setMessage(0, Component.literal(sign.name))
+                            .setMessage(1, Component.literal(sign.chinese))
+                            .setMessage(2, Component.literal(sign.size))
+                            .setMessage(3, Component.literal(sign.chinese.equals("原型 / Ref.")?"Steve 1.8 m":"W/D/H 宽深高"))
+                            .setColor(DyeColor.WHITE).setHasGlowingText(true);
+                    board.setText(text,true);
+                    board.setText(text,false);
+                    board.setChanged();
+                }
             }
-        }
-        return 1;
+            for (var station : stations) start(station);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab." + id,
+                    marker.getX(), marker.getY(), marker.getZ()), false);
+            if(id.equals("fusion_park")||id.equals("laser_icf_nif")||id.equals("craft_platform")){
+                for(var d:new FusionDesign[]{FusionDesign.NIF,FusionDesign.CRAFT}){
+                    if(!id.equals("fusion_park")&&!id.equals(d.id))continue;
+                    var command="/nucleolab scale "+d.id+" size";
+                    var link=Component.literal(command).withStyle(style->style
+                            .withColor(net.minecraft.ChatFormatting.AQUA)
+                            .withUnderlined(true)
+                            .withClickEvent(new net.minecraft.network.chat.ClickEvent(
+                                    net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND,command)));
+                    source.sendSuccess(()->Component.translatable("nucleolab.heat.visit."+d.id,link),false);
+                }
+            }
+            return 1;
+        });
     }
 
     private int blocked(BlockPos pos) {

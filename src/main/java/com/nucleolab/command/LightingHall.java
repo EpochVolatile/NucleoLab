@@ -132,13 +132,16 @@ final class LightingHall {
         site.signAt(site.local(-7,4,7));
         site.signAt(site.local(7,3,6));
         pen.set(7,2,6,WAXED_CUT_COPPER);
-        if(!site.placeCampus() || !site.warmPool(panel)) return 0;
-        site.label(site.local(-7,4,7),Component.literal("12 000 t"),Component.literal("14 > 10 > 5 > 0"));
-        site.label(site.local(7,3,6),Component.literal("1 + 2 + 3"),Component.literal("6 FE/t"));
-        site.fill(box,GuideContent.NOTEBOOK.toStack(),WICK.toStack(8),new ItemStack(Items.TORCH,4),
-                WIRE.toStack(28),STRIP.toStack(2),BAY.toStack(),FLOOD.toStack(),FEED.toStack(),
-                new ItemStack(Items.LEVER),new ItemStack(Items.COMPARATOR), ClimateContent.SCANNER.toStack());
-        source.sendSuccess(() -> say("demo",box.getX(),box.getY(),box.getZ()),false);
-        return 1;
+        if(!site.placeCampus()) return 0;
+        return PlannedPlacement.finish(() -> {
+            if(!site.warmPool(panel))return 0;
+            site.label(site.local(-7,4,7),Component.literal("12 000 t"),Component.literal("14 > 10 > 5 > 0"));
+            site.label(site.local(7,3,6),Component.literal("1 + 2 + 3"),Component.literal("6 FE/t"));
+            site.fill(box,GuideContent.NOTEBOOK.toStack(),WICK.toStack(8),new ItemStack(Items.TORCH,4),
+                    WIRE.toStack(28),STRIP.toStack(2),BAY.toStack(),FLOOD.toStack(),FEED.toStack(),
+                    new ItemStack(Items.LEVER),new ItemStack(Items.COMPARATOR), ClimateContent.SCANNER.toStack());
+            source.sendSuccess(() -> say("demo",box.getX(),box.getY(),box.getZ()),false);
+            return 1;
+        });
     }
 }

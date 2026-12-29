@@ -55,12 +55,12 @@ public final class Clinic {
             .networkSynchronized(net.minecraft.core.UUIDUtil.STREAM_CODEC).build());
 
     public static final DeferredBlock<Station> DESK=block("consultation_desk",Station.Desk::new);
-    public static final DeferredBlock<Station> BENCH=block("radiopharmacy_qc",Station::new);
+    public static final DeferredBlock<Station> BENCH=block("radiopharmacy_qc",Station.Pharmacy::new);
     public static final DeferredBlock<Station.Mounted> FAN=block("radon_exhaust",Station.Fan::new);
     public static final DeferredBlock<Station.Mounted> PENNANT=block("healer_pennant",Station.Mounted::new);
     public static final DeferredBlock<FlashSuite> FLASH=block("flash_suite",FlashSuite::new);
     public static final Supplier<BlockEntityType<Station.Unit>> UNIT=ENTITIES.register("clinic",
-        ()->BlockEntityType.Builder.of(Station.Unit::new,DESK.get(),FAN.get()).build(null));
+        ()->BlockEntityType.Builder.of(Station.Unit::new,DESK.get(),FAN.get(),BENCH.get()).build(null));
     public static final DeferredItem<ClinicalItem> MONITOR=tool("radon_monitor"), REPORT=tool("diagnosis_report"),
         FOLLOWUP=tool("recovery_certificate"), IODINE=tool("iodine_capsule"), LUTETIUM=tool("lutetium_rlt"),
         ACTINIUM=tool("actinium_rlt"), BPA=tool("boron_bpa");

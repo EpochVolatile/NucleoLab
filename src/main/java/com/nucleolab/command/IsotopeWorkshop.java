@@ -132,18 +132,21 @@ final class IsotopeWorkshop {
                 var pos = site.local(x,y,z);
                 if (!site.accessible(pos) || !site.level.isEmptyBlock(pos)) return site.blocked(pos);
             }
-        if (!site.placeCampus() || !site.warmPool(panel)) return 0;
-        site.label(sign1, Component.literal("Ni / Co → QC"), Component.literal("01   →   02   →   03"));
-        site.label(sign2, Component.literal("I / I₀"), Component.literal("Co-60 · Cs-137"));
-        site.fill(supplies,
-                Field.NI62.toStack(4), ParticleContent.CO59.toStack(3), JACKET.toStack(16),
-                JUNCTION.toStack(6), COUPLE.toStack(5),
-                reference("c14"), reference("h3"), reference("pu238"), reference("sr90"),
-                reference("am241"), reference("cs137"), Field.NI63.toStack(), Field.PROBE.toStack(),
-                new ItemStack(Items.GLASS,2), new ItemStack(Items.OAK_PLANKS,2),
-                new ItemStack(Items.IRON_BLOCK,2), new ItemStack(Items.STONE,2),
-                new ItemStack(Items.COMPARATOR), new ItemStack(Items.REDSTONE,16), new ItemStack(Items.PAPER,12));
-        source.sendSuccess(() -> Isotopes.text("demo", supplies.getX(), supplies.getY(), supplies.getZ()), false);
-        return 1;
+        if (!site.placeCampus()) return 0;
+        return PlannedPlacement.finish(() -> {
+            if(!site.warmPool(panel))return 0;
+            site.label(sign1, Component.literal("Ni / Co → QC"), Component.literal("01   →   02   →   03"));
+            site.label(sign2, Component.literal("I / I₀"), Component.literal("Co-60 · Cs-137"));
+            site.fill(supplies,
+                    Field.NI62.toStack(4), ParticleContent.CO59.toStack(3), JACKET.toStack(16),
+                    JUNCTION.toStack(6), COUPLE.toStack(5),
+                    reference("c14"), reference("h3"), reference("pu238"), reference("sr90"),
+                    reference("am241"), reference("cs137"), Field.NI63.toStack(), Field.PROBE.toStack(),
+                    new ItemStack(Items.GLASS,2), new ItemStack(Items.OAK_PLANKS,2),
+                    new ItemStack(Items.IRON_BLOCK,2), new ItemStack(Items.STONE,2),
+                    new ItemStack(Items.COMPARATOR), new ItemStack(Items.REDSTONE,16), new ItemStack(Items.PAPER,12));
+            source.sendSuccess(() -> Isotopes.text("demo", supplies.getX(), supplies.getY(), supplies.getZ()), false);
+            return 1;
+        });
     }
 }

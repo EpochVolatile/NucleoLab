@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 64000,
+  "inputs": [
+    {
+      "item": "minecraft:coal_block"
+    }
+  ],
+  "machine": "nucleolab:graphite_kiln",
+  "products": [
+    {
+      "count": 10,
+      "id": "nucleolab:nuclear_graphite"
+    }
+  ],
+  "ticks": 800
+}

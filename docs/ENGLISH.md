@@ -17,6 +17,14 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 26.0.0 · The shared lab
+
+**Let a visitor shadow your shift.** Sneak-use a facility card on the pool reactor. Visitors can watch temperature and power, even as the server blocks changes to the controls. Invite a friend to the team and hand over the next shift. Existing equipment starts in public mode.
+
+**Follow a shipment from ore to product.** Press `]` to look up monazite. Check the batch cost and every output, then feed a public separation tower with a hopper. Aim at a storage rack to see how much energy remains, or at the grid anchor to check whether the lab can keep running.
+
+[**Run a shared lab, configure anchors or edit a recipe →**](RELEASE-26.0.0.md)
+
 ## 25.2.0 · Traverse and the night shift
 
 ![A driver aboard Traverse with the arched entrance and two-storey dome behind the rover](images/traverse-rover.png)
@@ -39,7 +47,7 @@ For a survival build, open blueprint pages 20–23 in the notebook. Fit a sealed
 
 ## Install
 
-Use Minecraft Java **1.21.1**, [NeoForge **21.1.215**](https://neoforged.net/) and **Java 21**. Put `nucleolab-25.2.0.jar` in your instance’s `mods/` folder. Use the same version on clients and servers. Create, AE2 and Tinkers’ Construct are optional. Both English and Simplified Chinese are built in.
+Use Minecraft Java **1.21.1**, [NeoForge **21.1.215**](https://neoforged.net/) and **Java 21**. Put the JAR for your chosen release in your instance’s `mods/` folder. Use the same version on clients and servers. Create, AE2 and Tinkers’ Construct are optional. Both English and Simplified Chinese are built in.
 
 Back up existing worlds before replacing the old JAR. Existing builds keep their layouts. Use a new site for the redesigned halls. **New ordinary torches placed in survival** burn for 12,000 ticks by default (about 10 minutes at normal speed) and count towards simulated emissions. Torches already in place are unaffected. Server owners can set [`finiteTorches = false`](RELEASE-25.0.0.md) to leave future placements unchanged.
 

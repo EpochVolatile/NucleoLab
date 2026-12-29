@@ -7,6 +7,7 @@ import com.nucleolab.physics.ic.NuclearIcControllerSimulator;
 import com.nucleolab.physics.ic.NuclearIcControllerSimulator.ChannelState;
 import com.nucleolab.physics.ic.NuclearIcControllerSimulator.RpsVoteResult;
 import com.nucleolab.plant.PlantReactorControllerBlockEntity;
+import com.nucleolab.team.Access;
 import com.nucleolab.reactor.PoolReactorControllerBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -99,7 +100,7 @@ public final class RpsVotingCabinetBlockEntity extends LabMachine
                     || be instanceof PoolReactorControllerBlockEntity
                     || be instanceof FusionFacilityControllerBlockEntity) {
                 double d = pos.distSqr(worldPosition);
-                if (d < bestDist) {
+                if (d < bestDist && Access.mayConnect(this,pos)) {
                     bestDist = d;
                     best = pos.immutable();
                 }
@@ -131,8 +132,10 @@ public final class RpsVotingCabinetBlockEntity extends LabMachine
         return NuclearIcControllerSimulator.evaluateRps2of3(c1, c2, c3);
     }
 
+    public boolean standby() {return level instanceof ServerLevel l && Access.waiting(l,linkedFacility);}
+
     public void pollAndActuate() {
-        if (!(level instanceof ServerLevel server)) return;
+        if (!(level instanceof ServerLevel server) || standby()) return;
         facilityFound = false;
         facilityScrammed = false;
         lastLivePowerMW = 0.0;
@@ -143,7 +146,7 @@ public final class RpsVotingCabinetBlockEntity extends LabMachine
                 lastLivePowerMW = plant.liveThermalPowerMW();
                 facilityScrammed = plant.isScramLatched();
                 var vote = evaluateNow();
-                if (vote.scramCommanded() && !plant.isScramLatched()) {
+                if (vote.scramCommanded() && Access.mayConnect(this,linkedFacility) && !plant.isScramLatched()) {
                     plant.triggerExternalScram();
                     facilityScrammed = plant.isScramLatched();
                 }
@@ -152,7 +155,7 @@ public final class RpsVotingCabinetBlockEntity extends LabMachine
                 lastLivePowerMW = pool.state().thermalPowerMW();
                 facilityScrammed = pool.state().scramActive();
                 var vote = evaluateNow();
-                if (vote.scramCommanded() && !pool.state().scramActive()) {
+                if (vote.scramCommanded() && Access.mayConnect(this,linkedFacility) && !pool.state().scramActive()) {
                     pool.triggerExternalScram();
                     facilityScrammed = pool.state().scramActive();
                 }
@@ -161,7 +164,7 @@ public final class RpsVotingCabinetBlockEntity extends LabMachine
                 lastLivePowerMW = fusion.state().fusionPowerMW();
                 facilityScrammed = fusion.state().disruptionLatched();
                 var vote = evaluateNow();
-                if (vote.scramCommanded() && fusion.isRunning()) {
+                if (vote.scramCommanded() && Access.mayConnect(this,linkedFacility) && fusion.isRunning()) {
                     fusion.triggerExternalTrip();
                     facilityScrammed = true;
                 }

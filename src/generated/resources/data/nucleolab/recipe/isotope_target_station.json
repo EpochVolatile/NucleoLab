@@ -9,7 +9,7 @@
       "item": "minecraft:water_bucket"
     },
     {
-      "item": "nucleolab:lead_block"
+      "tag": "c:storage_blocks/lead"
     },
     {
       "item": "minecraft:hopper"

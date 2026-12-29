@@ -52,9 +52,9 @@ final class GifParkBuilder {
         this.source = source;
         this.player = source.getPlayerOrException();
         this.level = player.serverLevel();
-        this.forward = player.getDirection();
+        this.forward = PlannedPlacement.forward(player);
         this.right = forward.getClockWise();
-        this.origin = player.blockPosition();
+        this.origin = PlannedPlacement.origin(player);
     }
 
     private PlantCampus plants;
@@ -120,37 +120,39 @@ final class GifParkBuilder {
         if(plants==null)CampusDesign.decorate(CampusDesign.Site.GIF,blocks,origin,forward);
         else DispatchRoom.draw(true,blocks,origin,forward);
         if (!place()) return 0;
+        if(plants!=null && !plants.place(source))return 0;
+        return PlannedPlacement.finish(() -> {
 
-        fillStarterChest(chestPos);
-        label(welcomeSign, Component.literal("GIF Gen-IV Park"), Component.literal("第四代六大堆展园"));
-        label(s1, Component.literal("01 · VHTR (He)"), Component.literal("超高温气冷制氢"));
-        label(s2, Component.literal("02 · MSR (Salt)"), Component.literal("钍基熔盐冷冻塞"));
-        label(s3, Component.literal("03 · SFR (Na)"), Component.literal("钠冷快堆三回路"));
-        label(s4, Component.literal("04 · LFR (Pb-Bi)"), Component.literal("铅冷快堆两回路"));
-        label(s5, Component.literal("05 · GFR (He)"), Component.literal("气冷快堆增殖"));
-        label(s6, Component.literal("06 · SCWR 25MPa"), Component.literal("超临界水零相变"));
+            fillStarterChest(chestPos);
+            label(welcomeSign, Component.literal("GIF Gen-IV Park"), Component.literal("第四代六大堆展园"));
+            label(s1, Component.literal("01 · VHTR (He)"), Component.literal("超高温气冷制氢"));
+            label(s2, Component.literal("02 · MSR (Salt)"), Component.literal("钍基熔盐冷冻塞"));
+            label(s3, Component.literal("03 · SFR (Na)"), Component.literal("钠冷快堆三回路"));
+            label(s4, Component.literal("04 · LFR (Pb-Bi)"), Component.literal("铅冷快堆两回路"));
+            label(s5, Component.literal("05 · GFR (He)"), Component.literal("气冷快堆增殖"));
+            label(s6, Component.literal("06 · SCWR 25MPa"), Component.literal("超临界水零相变"));
 
-        if(plants!=null) {
-            if(!plants.place(source))return 0;
-            link(vhtrCtrl,VesselGallery.Exhibit.VHTR);
-            link(msrCtrl,VesselGallery.Exhibit.MSR);
-            link(sfrCtrl,VesselGallery.Exhibit.SFR);
-            link(lfrCtrl,VesselGallery.Exhibit.LFR);
-            link(gfrCtrl,VesselGallery.Exhibit.GFR);
-            link(scwrCtrl,VesselGallery.Exhibit.SCWR);
-        } else {
-            warm(vhtrCtrl, CoolantType.HELIUM_GAS, 0.16, 160);
-            warm(msrCtrl, CoolantType.MOLTEN_SALT, 0.18, 80);
-            warm(sfrCtrl, CoolantType.LIQUID_SODIUM, 0.16, 100);
-            warm(lfrCtrl, CoolantType.LEAD_BISMUTH, 0.16, 100);
-            warm(gfrCtrl, CoolantType.HELIUM_GAS, 0.16, 160);
-            warm(scwrCtrl, CoolantType.SUPERCRITICAL_WATER, 0.16, 120);
+            if(plants!=null) {
+                link(vhtrCtrl,VesselGallery.Exhibit.VHTR);
+                link(msrCtrl,VesselGallery.Exhibit.MSR);
+                link(sfrCtrl,VesselGallery.Exhibit.SFR);
+                link(lfrCtrl,VesselGallery.Exhibit.LFR);
+                link(gfrCtrl,VesselGallery.Exhibit.GFR);
+                link(scwrCtrl,VesselGallery.Exhibit.SCWR);
+            } else {
+                warm(vhtrCtrl, CoolantType.HELIUM_GAS, 0.16, 160);
+                warm(msrCtrl, CoolantType.MOLTEN_SALT, 0.18, 80);
+                warm(sfrCtrl, CoolantType.LIQUID_SODIUM, 0.16, 100);
+                warm(lfrCtrl, CoolantType.LEAD_BISMUTH, 0.16, 100);
+                warm(gfrCtrl, CoolantType.HELIUM_GAS, 0.16, 160);
+                warm(scwrCtrl, CoolantType.SUPERCRITICAL_WATER, 0.16, 120);
 
-        }
+            }
 
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.gif_park",
-                chestPos.getX(), chestPos.getY(), chestPos.getZ()), false);
-        return 1;
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.gif_park",
+                    chestPos.getX(), chestPos.getY(), chestPos.getZ()), false);
+            return 1;
+        });
     }
 
     private void link(BlockPos pos,VesselGallery.Exhibit type) {
@@ -320,8 +322,7 @@ final class GifParkBuilder {
             }
         }
         if(plants!=null)return PlannedPlacement.place(source,level,blocks);
-        blocks.forEach(level::setBlockAndUpdate);
-        return true;
+        return PlannedPlacement.replaceable(source,level,blocks);
     }
 
     private boolean validEmpty(BlockPos pos) {

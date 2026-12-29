@@ -6,7 +6,7 @@
       "item": "nucleolab:lead_glass"
     },
     {
-      "item": "nucleolab:lead_block"
+      "tag": "c:storage_blocks/lead"
     },
     {
       "item": "nucleolab:hepa_filter_cartridge"

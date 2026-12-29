@@ -74,7 +74,9 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
 
     public LaserIcfScanner.ScanResult inspect() {
         if (level instanceof ServerLevel world) {
-            scan = LaserIcfScanner.scan(world, worldPosition, front());
+            var next=LaserIcfScanner.scan(world, worldPosition, front());
+            partial="unloaded".equals(next.diagnostic());
+            if(!standby())scan=next;
         }
         return scan;
     }
@@ -90,6 +92,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
     /** Fires a shot programmatically (for demos & GameTests) after verifying structure, charge & fuel. */
     public boolean triggerShot(LaserDriveMode mode, FusionPlasmaFuel plasmaFuel, double energyMJ, boolean chargeForDemo) {
         inspect();
+        if(standby())return false;
         this.driveMode = mode;
         this.fuel = plasmaFuel;
         this.laserEnergyCentiMJ = Math.clamp((int) Math.round(energyMJ * 100.0), 50, 350);
@@ -105,8 +108,8 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
     }
 
     private boolean fireInternal() {
-        if (!scan.valid() || bank.getEnergyStored() < SHOT_FE_COST || !hasTargetFuel()) return false;
-        bank.extractEnergy(SHOT_FE_COST, false);
+        if (standby() || !scan.valid() || bank.getEnergyStored() < SHOT_FE_COST || !hasTargetFuel()) return false;
+        bank.fire();
         items.extractItem(0, 1, false);
         items.extractItem(1, 1, false);
         lastShot = IcfPulseSimulator.fireLaserShot(laserEnergyCentiMJ / 100.0, scan.beamlineCount(), driveMode, fuel);
@@ -119,6 +122,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
 
     @Override protected boolean press(ServerPlayer player, int button) {
         inspect();
+        if(standby())return false;
         switch (button) {
             case 0 -> driveMode = driveMode == LaserDriveMode.INDIRECT_HOHLRAUM
                     ? LaserDriveMode.DIRECT_DRIVE : LaserDriveMode.INDIRECT_HOHLRAUM;
@@ -138,6 +142,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
 
     @Override protected void tick(ServerLevel world) {
         if (surveyDue(world)) inspect();
+        if(standby())return;
         bank.chargeFromGrid(world, 2000);
         if (flashTicks > 0) {
             flashTicks--;
@@ -163,6 +168,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
     }
 
     @Override public Optional<PointRadiationSource> emission() {
+        if(standby())return Optional.empty();
         if (flashTicks <= 0 || lastShot.fusionYieldMJ() <= 0.05) return Optional.empty();
         var center = scan.center().equals(BlockPos.ZERO) ? LaserIcfScanner.chamberCenter(worldPosition, front()) : scan.center();
         double pulseStrength = lastShot.fusionYieldMJ() * 18.0 * fuel.neutronFraction * (flashTicks / 40.0);
@@ -171,6 +177,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
     }
 
     private String effectiveStatus() {
+        if(standby())return "unloaded";
         if (!scan.valid()) return scan.diagnostic();
         if (flashTicks > 0) return lastShot.targetIgnitionAchieved() ? "fired_ignition" : "fired_subignition";
         if (!hasTargetFuel()) return "fuel";
@@ -200,7 +207,9 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
     }
 
     private final class ChargeBank extends EnergyStorage {
-        ChargeBank() { super(SHOT_FE_COST * 2, 4096, 4096); }
+        ChargeBank() { super(SHOT_FE_COST * 2, 4096, 0); }
+        // This is the internal pulse, not one rate-limited cable transfer.
+        void fire() { energy -= SHOT_FE_COST; setChanged(); }
 
         void fillFull() { energy = capacity; }
 

@@ -34,6 +34,11 @@ final class PlantCampus {
             new Plot(Exhibit.LFR,-14,false),new Plot(Exhibit.GFR,50,false),
             new Plot(Exhibit.SFR,-50,true),new Plot(Exhibit.MSR,14,true),new Plot(Exhibit.SCWR,78,true));
 
+    /** Generate demanding immutable templates on demand, one drawing at a time. */
+    static void templates(boolean gif,List<Runnable> steps) {
+        if(gif)for(var p:GIF)steps.add(()->WorkingVessel.of(p.type));
+        else steps.add(()->WorkingVessel.of(Exhibit.PWR));
+    }
     static int galleryHeight() {
         return 1+GIF.stream().flatMap(p->WorkingVessel.of(p.type).construction().keySet().stream())
                 .mapToInt(BlockPos::getY).max().orElseThrow();
@@ -42,8 +47,8 @@ final class PlantCampus {
     PlantCampus(ServerPlayer player,boolean gif,List<ScaleSites.Hall> wings) {
         this.player=player;
         this.gif=gif;
-        base=player.blockPosition();
-        forward=player.getDirection();
+        base=PlannedPlacement.origin(player);
+        forward=PlannedPlacement.forward(player);
         if(!gif) {
             reserve(Exhibit.PWR,14,15,forward);
             return;
@@ -100,13 +105,26 @@ final class PlantCampus {
     boolean place(CommandSourceStack source) {
         var level=player.serverLevel();
         if(!PlannedPlacement.place(source,level,blocks))return false;
-        plates.forEach(p->p.write(level));
+        PlannedPlacement.finish(()->{plates.forEach(p->p.write(level));return 1;});
+        // Yield between commissioning steps on a live server. Keep the original
+        // 48 quarter-second steps, the plate order and the synchronous demo path.
         for(var e:panels.entrySet()) {
-            if(!(level.getBlockEntity(e.getValue()) instanceof PlantReactorControllerBlockEntity core))return false;
-            core.bind(e.getKey());
-            core.configure(WorkingVessel.of(e.getKey()).coolant,e.getKey()==Exhibit.MSR?.32:.22,true);
-            for(int i=0;i<48 && core.isRunning();i++) core.advance(.25);
-            core.reportFault(player);
+            var console=e.getValue();
+            if(!PlannedPlacement.finishCheck(()->{
+                if(!(level.getBlockEntity(console) instanceof PlantReactorControllerBlockEntity core))return false;
+                core.bind(e.getKey());
+                core.configure(WorkingVessel.of(e.getKey()).coolant,e.getKey()==Exhibit.MSR?.32:.22,true);
+                return true;
+            }))return false;
+            for(int batch=0;batch<12;batch++){
+                boolean report=batch==11;
+                if(!PlannedPlacement.finishCheck(()->{
+                    if(!(level.getBlockEntity(console) instanceof PlantReactorControllerBlockEntity core))return false;
+                    for(int i=0;i<4 && core.isRunning();i++)core.advance(.25);
+                    if(report)core.reportFault(player);
+                    return true;
+                }))return false;
+            }
         }
         return true;
     }

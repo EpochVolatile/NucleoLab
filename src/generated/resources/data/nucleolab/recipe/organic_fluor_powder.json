@@ -9,7 +9,7 @@
       "item": "minecraft:sugar"
     },
     {
-      "item": "nucleolab:borax_ore"
+      "tag": "c:ores/borax"
     }
   ],
   "result": {

@@ -28,6 +28,17 @@ public final class GiantTurbineStructure {
                 .relative(front.getOpposite(), z);
     }
 
+    static BlockPos unavailable(ServerLevel level,BlockPos panel,Direction front) {
+        var span=front.getClockWise();
+        var missing=com.nucleolab.server.LoadedArea.missing(level,panel.relative(span,-3),panel.relative(span,3));
+        if(missing!=null)return missing;
+        int width=detectWidth(level,panel,front);
+        if(width<5)return null;
+        int length=detectLength(level,panel,front,width);
+        return com.nucleolab.server.LoadedArea.missing(level,at(panel,front,width,0,0,0),
+                at(panel,front,width,width-1,0,Math.min(20,length)));
+    }
+
     public static Layout inspect(ServerLevel level, BlockPos controller, Direction front) {
         var island=IslandWorks.turbine(level,controller,front);
         if(island!=null)return island;

@@ -1,5 +1,8 @@
 package com.nucleolab.machine;
 
+import com.nucleolab.team.FacilityMenu;
+import com.nucleolab.team.Access;
+
 import com.nucleolab.NucleoLab;
 import java.util.List;
 import java.util.function.Predicate;
@@ -8,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.SimpleContainerData;
@@ -18,7 +20,7 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
-public final class MachineMenu extends AbstractContainerMenu {
+public final class MachineMenu extends FacilityMenu {
     public record Port(int x, int y, Predicate<ItemStack> accepts, boolean canExtract) {
         public Port(int x, int y, Predicate<ItemStack> accepts) { this(x, y, accepts, false); }
         public static Port output(int x, int y) { return new Port(x, y, stack -> false, true); }
@@ -84,6 +86,12 @@ public final class MachineMenu extends AbstractContainerMenu {
         var slots = machine != null ? machine.inventory() : new ItemStackHandler(ports) {
             @Override public int getSlotLimit(int slot) { return 1; }
             @Override public boolean isItemValid(int slot, ItemStack stack) {
+                var level=inv.player.level();
+                if(level.isLoaded(pos)){
+                    var station=level.getBlockState(pos).getBlock();
+                    if(station==com.nucleolab.fuel.FuelContent.CENTRIFUGE.get() || station==com.nucleolab.fuel.FuelContent.KILN.get())
+                        return com.nucleolab.process.ProcessRecipe.allowed(level,station,slot,stack);
+                }
                 return layout.ports.get(slot).accepts.test(stack);
             }
         };
@@ -113,6 +121,7 @@ public final class MachineMenu extends AbstractContainerMenu {
             @Override public void set(int i, int value) {}
         };
         addDataSlots(data);
+        watch(viewer,pos);
     }
 
     public int value(int index) { return (data.get(index * 2) & 65535) | data.get(index * 2 + 1) << 16; }
@@ -122,7 +131,8 @@ public final class MachineMenu extends AbstractContainerMenu {
 
     @Override public boolean stillValid(Player player) {
         return machine == null ? player.level().isClientSide :
-                player == viewer && !machine.isRemoved() && machine.getLevel() == player.level()
+                player == viewer && Access.view(player,machine) && (!(player instanceof ServerPlayer s)
+                        || Access.right(s,pos)!=com.nucleolab.team.AccessPolicy.Right.HIDDEN) && !machine.isRemoved() && machine.getLevel() == player.level()
                         && player.level().isLoaded(pos) && (player.level().getBlockEntity(pos) == machine
                         || player.level().getBlockEntity(pos) instanceof com.nucleolab.frontier.HallConsole desk
                         && desk.remoteMachine(player)==machine)
@@ -132,7 +142,8 @@ public final class MachineMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player, int button) {
         if (!(player instanceof ServerPlayer server) || machine == null || player.containerMenu != this
                 || !stillValid(player) || !player.mayBuild() || player.isSpectator()
-                || !player.level().mayInteract(player, pos) || !machine.press(server, button)) return false;
+                || !player.level().mayInteract(player, pos) || !Access.write(server,pos) || !Access.write(server,machine)
+                || !machine.press(server, button)) return false;
         machine.setChanged();
         broadcastChanges();
         return true;
@@ -140,11 +151,23 @@ public final class MachineMenu extends AbstractContainerMenu {
 
     @Override public void broadcastChanges() {
         if (machine != null && viewer instanceof ServerPlayer server && viewer.containerMenu == this
-                && !viewer.isSpectator() && stillValid(viewer)) machine.observe(server);
+                && !viewer.isSpectator() && stillValid(viewer) && Access.right(server,pos)==com.nucleolab.team.AccessPolicy.Right.WRITE
+                && Access.right(server,machine.getBlockPos())==com.nucleolab.team.AccessPolicy.Right.WRITE) machine.observe(server);
         super.broadcastChanges();
     }
 
+    private boolean writable(Player p) {
+        if(!(p instanceof ServerPlayer user))return true;
+        return p==viewer && !p.isSpectator() && stillValid(p) && Access.write(user,machine) && Access.write(user,pos);
+    }
+
+    @Override public void clicked(int index,int button,net.minecraft.world.inventory.ClickType kind,Player p) {
+        if(writable(p))super.clicked(index,button,kind,p);
+        else sendAllDataToRemote();
+    }
+
     @Override public ItemStack quickMoveStack(Player player, int index) {
+        if(!writable(player))return ItemStack.EMPTY;
         if (index < 0 || index >= slots.size() || !stillValid(player)) return ItemStack.EMPTY;
         Slot slot = slots.get(index);
         if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY;

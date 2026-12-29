@@ -1,5 +1,7 @@
 package com.nucleolab.expedition;
 
+import com.nucleolab.team.Access;
+
 import com.nucleolab.NucleoLab;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -17,7 +19,7 @@ public record DriveInput(int vehicle, int forward, int left, boolean brake) impl
     public boolean apply(ServerPlayer user) {
         if (!(user.getVehicle() instanceof Rover car) || car.getId()!=vehicle || car.isRemoved()
                 || car.getFirstPassenger()!=user || !user.isAlive() || user.isSpectator()
-                || user.level()!=car.level() || user.containerMenu!=user.inventoryMenu
+                || !Access.ride(user,car,true) || user.level()!=car.level() || user.containerMenu!=user.inventoryMenu
                 || forward < -1 || forward > 1 || left < -1 || left > 1) return false;
         car.drive(user,this);
         return true;

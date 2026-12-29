@@ -61,11 +61,17 @@ public final class FieldPhysics {
         return com.nucleolab.physics.Quantities.nonnegative(Math.max(0,before) + Math.max(0,increment)*(clad?.55:1));
     }
     public enum Product { RARE_EARTH, GERMANIUM, URANIUM, GOLD, GANGUE }
+    // Cumulative game yields shared by the sorter and the in-game recipe viewer.
+    private static final int[] SORT_END={10,13,21,25,100};
+    public static int pgnaPercent(int lane,boolean tailings){
+        int factor=tailings?2:1;
+        return Math.min(100,SORT_END[lane]*factor)-(lane==0?0:SORT_END[lane-1]*factor);
+    }
     public static Product pgna(double roll,boolean tailings){
         if(!(roll>=0 && roll<1))throw new IllegalArgumentException();
         double r=roll/(tailings?2:1);
-        return r<.10?Product.RARE_EARTH:r<.13?Product.GERMANIUM:r<.21?Product.URANIUM:
-                r<.25?Product.GOLD:Product.GANGUE;
+        for(int i=0;i<SORT_END.length;i++)if(r<SORT_END[i]/100.)return Product.values()[i];
+        throw new IllegalStateException();
     }
     public static double selection(double relativeDose){
         requireFinite(relativeDose);

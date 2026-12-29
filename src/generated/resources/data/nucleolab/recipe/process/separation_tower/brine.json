@@ -1,0 +1,25 @@
+{
+  "type": "nucleolab:process",
+  "fe": 400,
+  "inputs": [
+    {
+      "tag": "c:ores/lithium"
+    }
+  ],
+  "machine": "nucleolab:separation_tower",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:lithium6_blanket"
+    },
+    {
+      "count": 2,
+      "id": "nucleolab:lithium7_salt"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:mineral_tailings"
+    }
+  ],
+  "ticks": 20
+}

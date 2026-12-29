@@ -182,10 +182,12 @@ public final class VillageSchool {
         if(bad!=null){source.sendFailure(Component.translatable("command.nucleolab.blocked",bad.getX(),bad.getY(),bad.getZ()));return 0;}
         if(preview)return 1;
         if(!PlannedPlacement.place(source,p.serverLevel(),plan))return 0;
-        if(!campus && p.serverLevel().getBlockEntity(origin.relative(dir,10).relative(dir.getClockWise(),4).above())
-                instanceof com.nucleolab.oncology.Station.Unit clinic)clinic.invite();
-        if(!campus && p.serverLevel().getBlockEntity(origin.relative(dir,10).above()) instanceof ClimateUnit u)u.invite();
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            if(!campus && p.serverLevel().getBlockEntity(origin.relative(dir,10).relative(dir.getClockWise(),4).above())
+                    instanceof com.nucleolab.oncology.Station.Unit clinic)clinic.invite();
+            if(!campus && p.serverLevel().getBlockEntity(origin.relative(dir,10).above()) instanceof ClimateUnit u)u.invite();
+            return 1;
+        });
     }
     private static ListTag xyz(int x,int y,int z){
         ListTag t=new ListTag();for(int n:new int[]{x,y,z})t.add(IntTag.valueOf(n));return t;

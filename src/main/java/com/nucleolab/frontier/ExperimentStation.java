@@ -214,6 +214,7 @@ final class ExperimentStation {
     }
     HallAssembly.Fault inspect(HallAssembly.Fault fault) {
         if(type==SANS&&fault==null)fault=carriageFault(4+4*selection);
+        if (fault!=null && fault.unloaded()) return fault;
         unsafe=fault!=null;
         alarm=material()?0:type;
         var rec=record();
@@ -244,8 +245,8 @@ final class ExperimentStation {
                 b=(int)Math.round(1e5*SpecimenReadings.q(wavelength,a,.035));
                 c=(int)Math.round(1e5*SpecimenReadings.q(wavelength,a,.495));
             }
-            case GAMMA -> {a=mode();b=prior; if(prior>0&&!owner.running())alarm=34;}
-            case TILE -> {a=rec.getInt("Before");b=prior;if(b>=100&&!owner.running())alarm=35;}
+            case GAMMA -> {a=mode();b=prior; if(prior>0&&!owner.displayingResult())alarm=34;}
+            case TILE -> {a=rec.getInt("Before");b=prior;if(b>=100&&!owner.displayingResult())alarm=35;}
             case SALT -> {
                 var sample=((MsrChemistryBlockEntity)owner).evaluate();
                 a=(int)Math.round(sample.uf4Uf3Ratio());b=(int)Math.round(sample.xe135PoisonPcm());

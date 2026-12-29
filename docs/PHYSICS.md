@@ -1,5 +1,13 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 26.0.0 · 时间与能量的账本 / Time and energy accounting
+
+FE、工序时间和区块锚功率是游戏平衡参数。批次总耗能 E 在 T 刻内分摊，第 k 刻扣除 ⌊(k+1)E/T⌋ − ⌊kE/T⌋，从 k=0 开始，合计恰为 E。地浸和制氢的水以 mB 结算。供电记录与清洁能源归因分开，外部输入 FE 本身不能证明零碳来源。邻接区块缺失时保留已完成结果，恢复显示不会重复曝光或重算批次。
+
+辐射场沿用各分量的屏蔽模型。每次测量按近邻限制参与计算的辐射源数量，默认上限 256。超限场景可能低估剂量，尤其是远处有强源时。该限制仅控制游戏负载。设备以游戏刻运行，科研团队离线宽限按现实时间，修改昼夜不会替代这两套时钟。
+
+FE prices, process durations and chunk upkeep are game parameters. Integer differences of cumulative costs avoid rounding drift. Imported FE carries no evidence of its origin. Suspending a partial structure preserves its results without replay. The configurable nearest-source cap may undercount a dense field, especially when distant sources are stronger. It is a gameplay approximation. Offline grace uses wall-clock time and is independent of the daylight cycle.
+
 ### 24.29.0 · 中子测距与几何参照 / Neutron range and geometric references
 
 影锥台以厘米存储距离，换算为米调用内核。把源强记作 Q（每秒），当 r 用米表示时，直达注量率为 Q / [4π(100r)²]，单位 cm⁻² s⁻¹。从 1.50 m 推到 3.00 m，直达分量降至四分之一。含房间散射的总读数不遵循这个简单比例。房间散射系数、扣除判定和 25 cm 步进为教学值。改变距离、源或地面条件后须重新比对。

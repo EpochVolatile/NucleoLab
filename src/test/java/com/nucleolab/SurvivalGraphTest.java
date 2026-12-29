@@ -1,6 +1,7 @@
 package com.nucleolab;
 
 import com.google.gson.JsonObject;
+import com.nucleolab.process.ProcessSpec;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -45,6 +46,63 @@ class SurvivalGraphTest {
         for (String id : products.split(" ")) edges.add(new Edge(id, List.of(inputs.split(" ")), "process"));
     }
 
+    private void addProcess(Path path,JsonObject recipe,Set<String> items,Set<String> goals) {
+        String machine=recipe.get("machine").getAsString().replace("nucleolab:","");
+        assertTrue(items.contains(machine),path.toString());
+        var inputs=recipe.getAsJsonArray("inputs");
+        var outputs=recipe.getAsJsonArray("products");
+        String nuclide=recipe.has("nuclide")?recipe.get("nuclide").getAsString():"";
+        var mode=recipe.has("mode")?ProcessSpec.Mode.valueOf(recipe.get("mode").getAsString().toUpperCase(Locale.ROOT)):
+                ProcessSpec.Mode.DIRECT;
+        var spec=new ProcessSpec(machine,mode,inputs.size(),outputs.size(),recipe.get("fe").getAsInt(),
+                recipe.get("ticks").getAsInt(),recipe.has("water_mb")?recipe.get("water_mb").getAsInt():0,nuclide);
+        assertNull(spec.error(),path.toString());
+        var needs=new ArrayList<>(List.of(machine));
+        if(spec.fe()>0)needs.add("@power");
+        if(spec.water()>0)needs.add("minecraft:water_bucket");
+        if(!nuclide.isEmpty())needs.add("@"+nuclide);
+        switch(mode){
+            case WELL -> needs.addAll(List.of("uraninite_ore","injection_well"));
+            case HYDROGEN -> needs.add("@helium");
+            case COOLED -> needs.addAll(List.of("spent_fuel_rack","minecraft:water_bucket"));
+            case CHECKED -> needs.addAll(List.of("@hot","reference_well","clinical_calibrator_tcs_bench"));
+            default -> {}
+        }
+        for(var in:inputs) {
+            var ingredient=in.getAsJsonObject();
+            assertEquals(1,ingredient.size());
+            if(ingredient.has("tag"))needs.add("#"+ingredient.get("tag").getAsString());
+            else needs.add(ingredient.get("item").getAsString().replace("nucleolab:",""));
+        }
+        // Every individual process must close, even when its product has an easier alternative.
+        String route="@"+path.toString().replace((char)92,'/');
+        edges.add(new Edge(route,needs,route));
+        goals.add(route);
+        for(var output:outputs) {
+            var o=output.getAsJsonObject();
+            int count=o.has("count")?o.get("count").getAsInt():1;
+            assertTrue(count>0 && count<=64,path.toString());
+            String id=o.get("id").getAsString().replace("nucleolab:","");
+            assertTrue(items.contains(id)||id.startsWith("minecraft:"),id);
+            edges.add(new Edge(id,List.of(route),route));
+        }
+    }
+
+    private void commonTags(Set<String> items) throws IOException {
+        var folder=GENERATED.resolve("data/c/tags/item");
+        for(var path:files(folder)){
+            String key="#c:"+folder.relativize(path).toString().replace((char)92,'/').replace(".json","");
+            var values=read(path).getAsJsonArray("values");
+            assertFalse(values.isEmpty(),key);
+            for(var member:values){
+                var id=member.getAsString().replace("nucleolab:","");
+                assertTrue(items.contains(id)||id.startsWith("#c:")||id.startsWith("minecraft:"),member.toString());
+                edges.add(new Edge(key,List.of(id),key));
+            }
+        }
+        processes("#minecraft:saplings","minecraft:oak_sapling");
+    }
+
     private void machines() {
         // @ nodes distinguish installed facilities, samples, batches and energy provenance.
         processes("minecraft:comparator minecraft:observer", "minecraft:quartz minecraft:redstone");
@@ -52,6 +110,7 @@ class SurvivalGraphTest {
         processes("@clean", "@pool heat_exchanger steam_turbine minecraft:water_bucket");
         processes("@power", "coal_generator minecraft:coal");
         processes("@power", "@clean");
+        processes("minecraft:cobbled_deepslate", "minecraft:deepslate minecraft:iron_pickaxe");
         processes("minecraft:stick", "minecraft:oak_planks");
         processes("minecraft:torch", "minecraft:stick minecraft:charcoal");
         processes("field_torch", "minecraft:torch");
@@ -154,6 +213,8 @@ class SurvivalGraphTest {
         // DiscoveryFeature -> FieldSites.stock, including the underground cache.
         known.addAll(List.of("ancient_case","cracked_assembly","broken_meter","field_journal","muon_record","oklo_seam"));
         machines();
+        commonTags(items);
+        known.addAll(List.of("minecraft:wheat","minecraft:cooked_beef"));
         var optional = new TreeMap<String,Integer>();
         var shapeless = new HashMap<List<String>,Path>();
         Path root = DATA.resolve("recipe");
@@ -170,6 +231,12 @@ class SurvivalGraphTest {
                 assertEquals("neoforge:mod_loaded",test.get("type").getAsString());
                 assertEquals(mod,test.get("modid").getAsString());
                 optional.merge(mod,1,Integer::sum);
+            }
+            if(json.get("type").getAsString().equals("nucleolab:process")){
+                assertFalse(compat);
+                assertTrue(relative.startsWith("process"));
+                addProcess(relative,json,items,goals);
+                continue;
             }
             var parts = new ArrayList<JsonObject>();
             switch (json.get("type").getAsString()) {
@@ -193,7 +260,9 @@ class SurvivalGraphTest {
                 assertEquals(1,part.size());
                 if (part.has("tag")) {
                     String tag = part.get("tag").getAsString();
-                    assertTrue(compat && TAGS.get(mod).contains(tag), path + " " + tag);
+                    if(compat)assertTrue(TAGS.get(mod).contains(tag),path+" "+tag);
+                    else assertTrue(tag.startsWith("c:") && edges.stream().anyMatch(edge->edge.product.equals("#"+tag)),
+                            "Missing compulsory local tag "+tag);
                     needs.add("#" + tag);
                 } else {
                     String id = part.get("item").getAsString();

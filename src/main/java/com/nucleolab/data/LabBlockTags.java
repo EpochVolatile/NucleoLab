@@ -1,6 +1,8 @@
 package com.nucleolab.data;
 
 import com.nucleolab.NucleoLab;
+import com.nucleolab.process.Materials;
+import net.minecraft.resources.ResourceLocation;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -28,8 +30,16 @@ final class LabBlockTags extends BlockTagsProvider {
         tag(BlockTags.NEEDS_IRON_TOOL).add(URANINITE.get(), com.nucleolab.field.Field.ZIRCON.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(com.nucleolab.field.Field.MONAZITE.get(),
                 com.nucleolab.field.Field.FLUOR.get(), com.nucleolab.field.Field.BRINE.get());
-        tag(Tags.Blocks.ORES).add(com.nucleolab.field.Field.MONAZITE.get(),com.nucleolab.field.Field.ZIRCON.get(),
-                com.nucleolab.field.Field.FLUOR.get(),com.nucleolab.field.Field.BRINE.get(),GALENA.get(), BORAX.get(), URANINITE.get());
+        for(var mineral:Materials.MINERALS) {
+            var key=BlockTags.create(ResourceLocation.fromNamespaceAndPath("c","ores/"+mineral));
+            tag(key).add(Materials.ore(mineral));
+            tag(Tags.Blocks.ORES).addTag(key);
+        }
+        for(var name:java.util.List.of("lead","depleted_uranium")){
+            var key=BlockTags.create(ResourceLocation.fromNamespaceAndPath("c","storage_blocks/"+name));
+            tag(key).add(name.equals("lead")?LEAD.get():com.nucleolab.fuel.FuelContent.SHIELD.get());
+            tag(Tags.Blocks.STORAGE_BLOCKS).addTag(key);
+        }
         tag(Tags.Blocks.GLASS_BLOCKS).add(LEAD_GLASS.get());
     }
 }

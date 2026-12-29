@@ -1,0 +1,25 @@
+{
+  "type": "nucleolab:process",
+  "fe": 400,
+  "inputs": [
+    {
+      "tag": "c:ores/zircon"
+    }
+  ],
+  "machine": "nucleolab:separation_tower",
+  "products": [
+    {
+      "count": 3,
+      "id": "nucleolab:zircon_cladding"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:hafnium_rod"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:mineral_tailings"
+    }
+  ],
+  "ticks": 20
+}

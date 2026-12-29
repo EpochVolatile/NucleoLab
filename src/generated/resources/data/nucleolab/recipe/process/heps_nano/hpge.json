@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 160,
+  "inputs": [
+    {
+      "item": "nucleolab:hpge_12n_ingot"
+    }
+  ],
+  "machine": "nucleolab:heps_nano",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:hpge_crystal_core"
+    }
+  ],
+  "ticks": 20
+}

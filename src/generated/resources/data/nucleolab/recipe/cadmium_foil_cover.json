@@ -9,7 +9,7 @@
       "item": "minecraft:gold_nugget"
     },
     {
-      "item": "nucleolab:borax_ore"
+      "tag": "c:ores/borax"
     }
   ],
   "result": {

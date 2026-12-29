@@ -1,5 +1,6 @@
 package com.nucleolab.apps;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.mojang.serialization.Codec;
 import com.nucleolab.machine.LabMachine;
 import com.nucleolab.machine.FloorInstrumentBlock;
@@ -82,6 +83,6 @@ public final class AppsContent {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MEDICAL_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, IRRADIATOR_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, RTG_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, RTG_ENTITY.get(), (be, side) -> be.output());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, RTG_ENTITY.get(), (be, side) -> AutomationPorts.energy(be,be.output()));
     }
 }

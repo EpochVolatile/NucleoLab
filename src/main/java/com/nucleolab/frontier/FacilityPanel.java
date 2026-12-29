@@ -246,13 +246,23 @@ final class FacilityPanel {
     }
 
     HallAssembly.Fault inspect() {
-        alarm=0;
+        var dependency=switch(type) {
+            case DOME -> reactor;
+            case GANTRY -> at(-4,0,1);
+            case MRI -> at(-5,0,3);
+            case RING -> at(0,0,-5);
+            default -> null;
+        };
+        if(dependency!=null && !level.isLoaded(dependency)) return missing(dependency,AIR);
+        if(type==DOME && reactor!=null && level.getBlockEntity(reactor) instanceof PlantReactorControllerBlockEntity plant
+                && plant.standby())return new HallAssembly.Fault(new HallAssembly.Member(reactor,AIR),true);
         if(home!=null) {
             var fault=check(setting==0?home:engaged);
             if(fault!=null)return fault;
         } else if(type==PET||type==CAMERA||type==CASK)for(var e:head(setting).entrySet())
             if(!level.isLoaded(e.getKey())||!level.getBlockState(e.getKey()).is(e.getValue()))
                 return missing(e.getKey(),e.getValue());
+        alarm=0;
         switch(type) {
             case TOF -> { return paths(); }
             case CAMERA,PET -> {

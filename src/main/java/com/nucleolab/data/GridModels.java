@@ -16,7 +16,7 @@ final class GridModels {
     private final BlockModelProvider models;
     private final HashMap<String,BlockModelBuilder> made=new HashMap<>();
     GridModels(BlockModelProvider models) { this.models=models; }
-    static boolean has(Block b) { return b instanceof Bus || b instanceof GridBlock || b instanceof OutpostBlock; }
+    static boolean has(Block b) { return b instanceof com.nucleolab.grid.AnchorBlock || b instanceof Bus || b instanceof GridBlock || b instanceof OutpostBlock; }
     private String surface(String face,boolean lit) {
         return switch (face) {
             case "white" -> "lab_ceramic";
@@ -57,6 +57,11 @@ final class GridModels {
             boolean card=s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OCCUPIED);
             return made.computeIfAbsent(key+"_"+fit+(card?"_data":"")+(active?"_on":"_off"),n->
                     bake(n,TerminalMesh.get(fit,card,Direction.NORTH),active));
+        }
+        if(s.getBlock() instanceof com.nucleolab.grid.AnchorBlock){
+            boolean lit=s.getValue(LIT);
+            return made.computeIfAbsent(key+(lit?"_on":"_off"),n->
+                    bake(n,com.nucleolab.grid.AnchorBlock.mesh(Direction.NORTH),lit));
         }
         var b=(GridBlock)s.getBlock();
         int mode=s.getValue(GridBlock.MODE);

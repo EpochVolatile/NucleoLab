@@ -117,17 +117,19 @@ final class PlantDemoBuilder {
         if(!upgrade) {
             if(!PlannedPlacement.place(source,level,blocks))return 0;
         } else blocks.forEach((p,s)->{if(!s.equals(old.get(p)))level.setBlockAndUpdate(p,s);});
-        if(plate!=null)plate.write(level);
-        if(shaft!=null)shaft.write(level);
-        var panel=local(0,1,4);
-        if(!(level.getBlockEntity(panel) instanceof PlantReactorControllerBlockEntity core))return 0;
-        core.bind(exhibit);
-        core.configure(unit.coolant,exhibit==VesselGallery.Exhibit.MSR?.32:.22,true);
-        for(int i=0;i<48 && core.isRunning();i++) core.advance(.25);
-        source.sendSuccess(()->Component.translatable("nucleolab.scale.reactor",
-                exhibit.displayName(),panel.getX(),panel.getY(),panel.getZ()),false);
-        core.reportFault(player);
-        return 1;
+        return PlannedPlacement.finish(()->{
+            if(plate!=null)plate.write(level);
+            if(shaft!=null)shaft.write(level);
+            var panel=local(0,1,4);
+            if(!(level.getBlockEntity(panel) instanceof PlantReactorControllerBlockEntity core))return 0;
+            core.bind(exhibit);
+            core.configure(unit.coolant,exhibit==VesselGallery.Exhibit.MSR?.32:.22,true);
+            for(int i=0;i<48 && core.isRunning();i++) core.advance(.25);
+            source.sendSuccess(()->Component.translatable("nucleolab.scale.reactor",
+                    exhibit.displayName(),panel.getX(),panel.getY(),panel.getZ()),false);
+            core.reportFault(player);
+            return 1;
+        });
     }
 
     private int obstruction(BlockPos p) {
@@ -600,12 +602,14 @@ final class PlantDemoBuilder {
         teachingIsland(Exhibit.PWR);
         architecture(Exhibit.PWR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("PWR · 15.5 MPa"), Component.literal("压水堆 · 双回路"));
-        label(sign2, Component.literal("5x5x15 Turbine"), Component.literal("洁净二回路 · 0 γ"));
-        fillBarrel(barrel, VESSEL_WINDOW.toStack(8), COOLANT_PIPE.toStack(16), PRESSURIZER.toStack(), STEAM_GENERATOR.toStack());
-        warmReactor(local(0, 1, 4), CoolantType.PRESSURIZED_WATER, 0.20, 80);
-        return built("pwr_plant", local(0, 1, 4));
+            label(sign1, Component.literal("PWR · 15.5 MPa"), Component.literal("压水堆 · 双回路"));
+            label(sign2, Component.literal("5x5x15 Turbine"), Component.literal("洁净二回路 · 0 γ"));
+            fillBarrel(barrel, VESSEL_WINDOW.toStack(8), COOLANT_PIPE.toStack(16), PRESSURIZER.toStack(), STEAM_GENERATOR.toStack());
+            warmReactor(local(0, 1, 4), CoolantType.PRESSURIZED_WATER, 0.20, 80);
+            return built("pwr_plant", local(0, 1, 4));
+        });
     }
 
     private int buildBwr() {
@@ -628,12 +632,14 @@ final class PlantDemoBuilder {
         teachingIsland(Exhibit.BWR);
         architecture(Exhibit.BWR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("BWR · 7.0 MPa"), Component.literal("沸水堆 · 直接循环"));
-        label(sign2, Component.literal("N-16 γ · 7.1s"), Component.literal("测汽轮机 γ 辐射"));
-        fillBarrel(barrel, RadiationContent.LEAD_GLASS.toStack(16), COOLANT_PIPE.toStack(16), TURBINE_BLADE.toStack(4));
-        warmReactor(local(0, 1, 4), CoolantType.BOILING_WATER, 0.20, 80);
-        return built("bwr_plant", local(0, 1, 4));
+            label(sign1, Component.literal("BWR · 7.0 MPa"), Component.literal("沸水堆 · 直接循环"));
+            label(sign2, Component.literal("N-16 γ · 7.1s"), Component.literal("测汽轮机 γ 辐射"));
+            fillBarrel(barrel, RadiationContent.LEAD_GLASS.toStack(16), COOLANT_PIPE.toStack(16), TURBINE_BLADE.toStack(4));
+            warmReactor(local(0, 1, 4), CoolantType.BOILING_WATER, 0.20, 80);
+            return built("bwr_plant", local(0, 1, 4));
+        });
     }
 
     private int buildMsr() {
@@ -661,12 +667,14 @@ final class PlantDemoBuilder {
         headRing(7,17,5,2,Blocks.POLISHED_ANDESITE);
         architecture(Exhibit.MSR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("7x4x7 Drain Hall"), Component.literal("地下应急排盐池"));
-        label(sign2, Component.literal("TMSR · 0.1 MPa"), Component.literal("钍基熔盐 · 冷冻塞"));
-        fillBarrel(barrel, MOD_GRAPHITE.toStack(16), FUEL_THORIUM_SALT.toStack(8), FREEZE_PLUG.toStack(4));
-        warmReactor(local(0, baseY + 1, 4), CoolantType.MOLTEN_SALT, 0.16, 80);
-        return built("msr_plant", local(0, baseY + 1, 4));
+            label(sign1, Component.literal("7x4x7 Drain Hall"), Component.literal("地下应急排盐池"));
+            label(sign2, Component.literal("TMSR · 0.1 MPa"), Component.literal("钍基熔盐 · 冷冻塞"));
+            fillBarrel(barrel, MOD_GRAPHITE.toStack(16), FUEL_THORIUM_SALT.toStack(8), FREEZE_PLUG.toStack(4));
+            warmReactor(local(0, baseY + 1, 4), CoolantType.MOLTEN_SALT, 0.16, 80);
+            return built("msr_plant", local(0, baseY + 1, 4));
+        });
     }
 
     private int buildSfr() {
@@ -696,12 +704,14 @@ final class PlantDemoBuilder {
         headRing(7,13,5,0,Blocks.POLISHED_ANDESITE);
         architecture(Exhibit.SFR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("SFR · Fast BR>1"), Component.literal("钠冷快堆 · 增殖钚"));
-        label(sign2, Component.literal("3-Loop Na IHX"), Component.literal("中间钠换热器隔离"));
-        fillBarrel(barrel, FUEL_MOX.toStack(8), FERTILE_BLANKET.toStack(8), INTERMEDIATE_HX.toStack());
-        warmReactor(local(0, 1, 4), CoolantType.LIQUID_SODIUM, 0.20, 80);
-        return built("sfr_plant", local(0, 1, 4));
+            label(sign1, Component.literal("SFR · Fast BR>1"), Component.literal("钠冷快堆 · 增殖钚"));
+            label(sign2, Component.literal("3-Loop Na IHX"), Component.literal("中间钠换热器隔离"));
+            fillBarrel(barrel, FUEL_MOX.toStack(8), FERTILE_BLANKET.toStack(8), INTERMEDIATE_HX.toStack());
+            warmReactor(local(0, 1, 4), CoolantType.LIQUID_SODIUM, 0.20, 80);
+            return built("sfr_plant", local(0, 1, 4));
+        });
     }
 
     private int buildPhwr() {
@@ -729,12 +739,14 @@ final class PlantDemoBuilder {
         teachingIsland(Exhibit.PHWR);
         architecture(Exhibit.PHWR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("PHWR · CANDU D₂O"), Component.literal("重水堆 · 天然铀"));
-        label(sign2, Component.literal("Online Refueler"), Component.literal("满功率在线换料"));
-        fillBarrel(barrel, FUEL_NATURAL_U.toStack(8), MOD_HEAVY_WATER.toStack(8), ONLINE_REFUEL_MACHINE.toStack());
-        warmReactor(local(0, 1, 4), CoolantType.HEAVY_WATER, 0.22, 100);
-        return built("phwr_plant", local(0, 1, 4));
+            label(sign1, Component.literal("PHWR · CANDU D₂O"), Component.literal("重水堆 · 天然铀"));
+            label(sign2, Component.literal("Online Refueler"), Component.literal("满功率在线换料"));
+            fillBarrel(barrel, FUEL_NATURAL_U.toStack(8), MOD_HEAVY_WATER.toStack(8), ONLINE_REFUEL_MACHINE.toStack());
+            warmReactor(local(0, 1, 4), CoolantType.HEAVY_WATER, 0.22, 100);
+            return built("phwr_plant", local(0, 1, 4));
+        });
     }
 
     private int buildVhtr() {
@@ -764,12 +776,14 @@ final class PlantDemoBuilder {
         addGasVesselHead(24,Blocks.LIGHT_GRAY_CONCRETE);
         architecture(Exhibit.VHTR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("VHTR · TRISO He"), Component.literal("超高温气冷堆"));
-        label(sign2, Component.literal("Process Heat H₂"), Component.literal("高温制氢重整塔"));
-        fillBarrel(barrel, FUEL_TRISO.toStack(8), MOD_GRAPHITE.toStack(8), PROCESS_HEAT_REFORMER.toStack());
-        warmReactor(local(0, 1, 4), CoolantType.HELIUM_GAS, 0.18, 160);
-        return built("vhtr_plant", local(0, 1, 4));
+            label(sign1, Component.literal("VHTR · TRISO He"), Component.literal("超高温气冷堆"));
+            label(sign2, Component.literal("Process Heat H₂"), Component.literal("高温制氢重整塔"));
+            fillBarrel(barrel, FUEL_TRISO.toStack(8), MOD_GRAPHITE.toStack(8), PROCESS_HEAT_REFORMER.toStack());
+            warmReactor(local(0, 1, 4), CoolantType.HELIUM_GAS, 0.18, 160);
+            return built("vhtr_plant", local(0, 1, 4));
+        });
     }
 
     private int buildRbmk() {
@@ -792,12 +806,14 @@ final class PlantDemoBuilder {
         teachingIsland(Exhibit.RBMK);
         architecture(Exhibit.RBMK);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("RBMK · +Void Lab"), Component.literal("石墨水冷 · 正空泡"));
-        label(sign2, Component.literal("Cut Pump → SCRAM"), Component.literal("降流触发安全联锁"));
-        fillBarrel(barrel, MOD_GRAPHITE.toStack(8), FUEL_LEU.toStack(8), RadiationContent.LEAD_GLASS.toStack(8));
-        warmReactor(local(0, 1, 4), CoolantType.BOILING_WATER, 0.24, 50);
-        return built("rbmk_plant", local(0, 1, 4));
+            label(sign1, Component.literal("RBMK · +Void Lab"), Component.literal("石墨水冷 · 正空泡"));
+            label(sign2, Component.literal("Cut Pump → SCRAM"), Component.literal("降流触发安全联锁"));
+            fillBarrel(barrel, MOD_GRAPHITE.toStack(8), FUEL_LEU.toStack(8), RadiationContent.LEAD_GLASS.toStack(8));
+            warmReactor(local(0, 1, 4), CoolantType.BOILING_WATER, 0.24, 50);
+            return built("rbmk_plant", local(0, 1, 4));
+        });
     }
 
     private int buildLfr() {
@@ -831,12 +847,14 @@ final class PlantDemoBuilder {
         teachingIsland(Exhibit.LFR);
         architecture(Exhibit.LFR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("LFR · Lead-Bi"), Component.literal("铅冷快堆 · 两回路"));
-        label(sign2, Component.literal("Freeze Heater"), Component.literal("铅铋防凝固伴热"));
-        fillBarrel(barrel, FUEL_MOX.toStack(8), FERTILE_BLANKET.toStack(8), COOLANT_HEATER.toStack());
-        warmReactor(local(0, 1, 4), CoolantType.LEAD_BISMUTH, 0.20, 80);
-        return built("lfr_plant", local(0, 1, 4));
+            label(sign1, Component.literal("LFR · Lead-Bi"), Component.literal("铅冷快堆 · 两回路"));
+            label(sign2, Component.literal("Freeze Heater"), Component.literal("铅铋防凝固伴热"));
+            fillBarrel(barrel, FUEL_MOX.toStack(8), FERTILE_BLANKET.toStack(8), COOLANT_HEATER.toStack());
+            warmReactor(local(0, 1, 4), CoolantType.LEAD_BISMUTH, 0.20, 80);
+            return built("lfr_plant", local(0, 1, 4));
+        });
     }
 
     private int buildGfr() {
@@ -867,12 +885,14 @@ final class PlantDemoBuilder {
         teachingIsland(Exhibit.GFR);
         architecture(Exhibit.GFR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("GFR · Fast He"), Component.literal("气冷快堆 · 增殖"));
-        label(sign2, Component.literal("Fast He + H₂"), Component.literal("高温氦气重整制氢"));
-        fillBarrel(barrel, FUEL_MOX.toStack(8), FERTILE_BLANKET.toStack(8), PROCESS_HEAT_REFORMER.toStack());
-        warmReactor(local(0, 1, 4), CoolantType.HELIUM_GAS, 0.20, 160);
-        return built("gfr_plant", local(0, 1, 4));
+            label(sign1, Component.literal("GFR · Fast He"), Component.literal("气冷快堆 · 增殖"));
+            label(sign2, Component.literal("Fast He + H₂"), Component.literal("高温氦气重整制氢"));
+            fillBarrel(barrel, FUEL_MOX.toStack(8), FERTILE_BLANKET.toStack(8), PROCESS_HEAT_REFORMER.toStack());
+            warmReactor(local(0, 1, 4), CoolantType.HELIUM_GAS, 0.20, 160);
+            return built("gfr_plant", local(0, 1, 4));
+        });
     }
 
     private int buildScwr() {
@@ -900,12 +920,14 @@ final class PlantDemoBuilder {
         teachingIsland(Exhibit.SCWR);
         architecture(Exhibit.SCWR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("SCWR · 25 MPa"), Component.literal("超临界水 · 零相变"));
-        label(sign2, Component.literal("Direct >44% Eff"), Component.literal("超临界直驱汽轮机"));
-        fillBarrel(barrel, PRESSURIZER.toStack(), FUEL_LEU.toStack(8), MOD_WATER.toStack(8));
-        warmReactor(local(0, 1, 4), CoolantType.SUPERCRITICAL_WATER, 0.20, 100);
-        return built("scwr_plant", local(0, 1, 4));
+            label(sign1, Component.literal("SCWR · 25 MPa"), Component.literal("超临界水 · 零相变"));
+            label(sign2, Component.literal("Direct >44% Eff"), Component.literal("超临界直驱汽轮机"));
+            fillBarrel(barrel, PRESSURIZER.toStack(), FUEL_LEU.toStack(8), MOD_WATER.toStack(8));
+            warmReactor(local(0, 1, 4), CoolantType.SUPERCRITICAL_WATER, 0.20, 100);
+            return built("scwr_plant", local(0, 1, 4));
+        });
     }
 
     private int buildNaval() {
@@ -989,11 +1011,13 @@ final class PlantDemoBuilder {
         headRing(6,8,1,0,Blocks.SMOOTH_STONE_SLAB);
         architecture(Exhibit.NAVAL);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("5x7x5 Naval PWR"), Component.literal("紧凑型舰船核动力"));
-        fillBarrel(barrel, FUEL_NAVAL_COMPACT.toStack(8), VESSEL_HULL.toStack(16), PRESSURIZER.toStack());
-        warmReactor(ctrl, CoolantType.PRESSURIZED_WATER, 0.20, 80);
-        return built("naval_reactor", ctrl);
+            label(sign1, Component.literal("5x7x5 Naval PWR"), Component.literal("紧凑型舰船核动力"));
+            fillBarrel(barrel, FUEL_NAVAL_COMPACT.toStack(8), VESSEL_HULL.toStack(16), PRESSURIZER.toStack());
+            warmReactor(ctrl, CoolantType.PRESSURIZED_WATER, 0.20, 80);
+            return built("naval_reactor", ctrl);
+        });
     }
 
     private int buildMagnox() {
@@ -1056,12 +1080,14 @@ final class PlantDemoBuilder {
         addServiceBridge(8,13,4);
         architecture(Exhibit.MAGNOX);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("9x13x9 Magnox"), Component.literal("CO₂ 气冷石墨堆"));
-        label(sign2, Component.literal("Online Refueler"), Component.literal("天然铀在线换料"));
-        fillBarrel(barrel, FUEL_NATURAL_U.toStack(8), FUEL_LEU.toStack(8), MOD_GRAPHITE.toStack(16), ONLINE_REFUEL_MACHINE.toStack());
-        warmReactor(ctrl, CoolantType.CARBON_DIOXIDE, 0.22, 100);
-        return built("magnox_plant", ctrl);
+            label(sign1, Component.literal("9x13x9 Magnox"), Component.literal("CO₂ 气冷石墨堆"));
+            label(sign2, Component.literal("Online Refueler"), Component.literal("天然铀在线换料"));
+            fillBarrel(barrel, FUEL_NATURAL_U.toStack(8), FUEL_LEU.toStack(8), MOD_GRAPHITE.toStack(16), ONLINE_REFUEL_MACHINE.toStack());
+            warmReactor(ctrl, CoolantType.CARBON_DIOXIDE, 0.22, 100);
+            return built("magnox_plant", ctrl);
+        });
     }
 
     private int buildSmr() {
@@ -1120,12 +1146,14 @@ final class PlantDemoBuilder {
         headRing(6,15,1,0,Blocks.POLISHED_ANDESITE);
         architecture(Exhibit.SMR);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("5x13x5 SMR"), Component.literal("一体化小堆 · 玲龙"));
-        label(sign2, Component.literal("Zero Primary Pipe"), Component.literal("内置 SG · 自然循环"));
-        fillBarrel(barrel, STEAM_GENERATOR.toStack(), PRESSURIZER.toStack(), VESSEL_WINDOW.toStack(8));
-        warmReactor(ctrl, CoolantType.PRESSURIZED_WATER, 0.16, 100);
-        return built("smr_plant", ctrl);
+            label(sign1, Component.literal("5x13x5 SMR"), Component.literal("一体化小堆 · 玲龙"));
+            label(sign2, Component.literal("Zero Primary Pipe"), Component.literal("内置 SG · 自然循环"));
+            fillBarrel(barrel, STEAM_GENERATOR.toStack(), PRESSURIZER.toStack(), VESSEL_WINDOW.toStack(8));
+            warmReactor(ctrl, CoolantType.PRESSURIZED_WATER, 0.16, 100);
+            return built("smr_plant", ctrl);
+        });
     }
 
     private int buildProduction() {
@@ -1196,12 +1224,14 @@ final class PlantDemoBuilder {
         addServiceBridge(8,11,3);
         architecture(Exhibit.PRODUCTION);
         if (!place()) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        label(sign1, Component.literal("9x11x9 Breeder"), Component.literal("专用 Pu-239 生产堆"));
-        label(sign2, Component.literal("No Turbine · Heat Sink"), Component.literal("余热直排冷却塔"));
-        fillBarrel(barrel, FUEL_MOX.toStack(8), FERTILE_BLANKET.toStack(16), INTERMEDIATE_HX.toStack());
-        warmReactor(ctrl, CoolantType.LIQUID_SODIUM, 0.24, 160);
-        return built("production_reactor", ctrl);
+            label(sign1, Component.literal("9x11x9 Breeder"), Component.literal("专用 Pu-239 生产堆"));
+            label(sign2, Component.literal("No Turbine · Heat Sink"), Component.literal("余热直排冷却塔"));
+            fillBarrel(barrel, FUEL_MOX.toStack(8), FERTILE_BLANKET.toStack(16), INTERMEDIATE_HX.toStack());
+            warmReactor(ctrl, CoolantType.LIQUID_SODIUM, 0.24, 160);
+            return built("production_reactor", ctrl);
+        });
     }
 
     private void warmReactor(BlockPos ctrlPos, CoolantType coolant, double rodInsertion, int steps) {
@@ -1250,8 +1280,7 @@ final class PlantDemoBuilder {
                 return false;
             }
         }
-        blocks.forEach(level::setBlockAndUpdate);
-        return true;
+        return PlannedPlacement.replaceable(source,level,blocks);
     }
 
     private boolean clear(BlockPos pos) {

@@ -43,10 +43,15 @@ public record PoolStructure(int size, ReactorGrid grid, Fault fault, BlockPos lo
         var right = front.getClockWise();
         int leftSpan = span(level, controller, right.getOpposite());
         int rightSpan = span(level, controller, right);
+        // A truncated rim must not masquerade as a smaller dry reactor.
+        if (leftSpan < 0 || rightSpan < 0)
+            return fault(3,Fault.UNLOADED,controller.relative(right,leftSpan<0?leftSpan:-rightSpan));
         int n = leftSpan + rightSpan + 1;
         if (n < 3 || n > 5 || leftSpan != (n - 1) / 2) return fault(3, Fault.FRONT, controller);
 
-        // Never force-load neighboring chunks to operate a partial multiblock.
+        var missing=com.nucleolab.server.LoadedArea.missing(level,at(controller,front,n,0,0,0),
+                at(controller,front,n,n-1,0,n-1));
+        if (missing!=null) return fault(n,Fault.UNLOADED,missing);
         for (int x = 0; x < n; x++) for (int z = 0; z < n; z++) {
             var base = at(controller, front, n, x, 0, z);
             if (!level.isLoaded(base)) return fault(n, Fault.UNLOADED, base);
@@ -80,7 +85,8 @@ public record PoolStructure(int size, ReactorGrid grid, Fault fault, BlockPos lo
         int length = 0;
         for (int i = 1; i <= 2; i++) {
             BlockPos pos = origin.relative(direction, i);
-            if (!level.isLoaded(pos) || !level.getBlockState(pos).is(WALL.get())) break;
+            if (!level.isLoaded(pos)) return -i;
+            if (!level.getBlockState(pos).is(WALL.get())) break;
             length++;
         }
         return length;

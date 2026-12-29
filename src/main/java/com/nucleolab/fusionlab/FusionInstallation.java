@@ -293,8 +293,9 @@ public final class FusionInstallation {
         return null;
     }
     private void problem(BlockPos at,Block block,int code){
-        if(fault==null){fault=at;expected=block;reason=code;}
+        if(fault==null || code==4 && reason!=4){fault=at;expected=block;reason=code;}
     }
+    public boolean standby(){return reason==4;}
     public boolean ready(){return reason==0;}
     public int count(Part part){return present[part.ordinal()];}
     public void inspect(ServerLevel level) {

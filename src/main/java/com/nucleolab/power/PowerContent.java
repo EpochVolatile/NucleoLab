@@ -1,5 +1,6 @@
 package com.nucleolab.power;
 
+import com.nucleolab.machine.AutomationPorts;
 import java.util.function.Supplier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -27,8 +28,8 @@ public final class PowerContent {
     }
 
     private static void capabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HEAT_ENTITY.get(), (be, side) -> be.tank());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TURBINE_ENTITY.get(), (be, side) -> be.output());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BUFFER_ENTITY.get(), (be, side) -> be.storage());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HEAT_ENTITY.get(), (be, side) -> AutomationPorts.fluid(be,be.tank(),true));
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TURBINE_ENTITY.get(), (be, side) -> AutomationPorts.energy(be,be.output()));
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BUFFER_ENTITY.get(), (be, side) -> AutomationPorts.energy(be,be.storage()));
     }
 }

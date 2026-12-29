@@ -29,6 +29,10 @@ public class ProcessBlock extends Station implements EntityBlock {
         }
         return ItemInteractionResult.sidedSuccess(l.isClientSide);
     }
+    @Override protected boolean hasAnalogOutputSignal(BlockState state){return true;}
+    @Override protected int getAnalogOutputSignal(BlockState state,Level level,BlockPos pos){
+        return level.getBlockEntity(pos) instanceof ProcessUnit u?u.comparator():0;
+    }
     @Override protected boolean isSignalSource(BlockState s){return this==RELAY.get()||this==REPO.get();}
     @Override protected int getSignal(BlockState s,BlockGetter l,BlockPos p,Direction dir){
         return l.getBlockEntity(p) instanceof ProcessUnit u?u.signal():0;

@@ -1,5 +1,6 @@
 package com.nucleolab.detector;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.nucleolab.NucleoLab;
 import com.nucleolab.machine.FloorInstrumentBlock;
 import com.nucleolab.machine.MachineBlock;
@@ -300,21 +301,21 @@ public final class DetectorContent {
 
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FURNACE_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, FURNACE_ENTITY.get(), (be, side) -> be.energy());
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FURNACE_ENTITY.get(), (be, side) -> be.gasTank());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, FURNACE_ENTITY.get(), (be, side) -> AutomationPorts.input(be,be.energy()));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FURNACE_ENTITY.get(), (be, side) -> AutomationPorts.fluid(be,be.gasTank(),false));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POLYMER_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, POLYMER_ENTITY.get(), (be, side) -> be.gasTank());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, POLYMER_ENTITY.get(), (be, side) -> AutomationPorts.fluid(be,be.gasTank(),false));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, OPTICAL_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GLOVEBOX_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MCA_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GAS_FABRICATOR_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GAS_FABRICATOR_ENTITY.get(), (be, side) -> be.gasTank());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GAS_FABRICATOR_ENTITY.get(), (be, side) -> AutomationPorts.fluid(be,be.gasTank(),false));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GAS_BENCH_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HPGE_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HPGE_ENTITY.get(), (be, side) -> be.ln2Tank());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HPGE_ENTITY.get(), (be, side) -> AutomationPorts.fluid(be,be.ln2Tank(),false));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CVD_REACTOR_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, CVD_REACTOR_ENTITY.get(), (be, side) -> be.energy());
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CVD_REACTOR_ENTITY.get(), (be, side) -> be.gasTank());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, CVD_REACTOR_ENTITY.get(), (be, side) -> AutomationPorts.input(be,be.energy()));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CVD_REACTOR_ENTITY.get(), (be, side) -> AutomationPorts.fluid(be,be.gasTank(),false));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SEMI_FAB_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SEMI_BENCH_ENTITY.get(), (be, side) -> be.automation());
     }

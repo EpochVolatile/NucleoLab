@@ -1,0 +1,19 @@
+{
+  "type": "nucleolab:process",
+  "fe": 80,
+  "inputs": [
+    {
+      "item": "minecraft:cooked_beef"
+    }
+  ],
+  "machine": "nucleolab:breeding_chamber",
+  "mode": "source",
+  "nuclide": "co60",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:sterile_ration"
+    }
+  ],
+  "ticks": 20
+}

@@ -73,9 +73,9 @@ public final class IcCampusBuilder {
         this.source = source;
         this.player = source.getPlayerOrException();
         this.level = player.serverLevel();
-        this.forward = player.getDirection();
+        this.forward = PlannedPlacement.forward(player);
         this.right = forward.getClockWise();
-        this.origin = player.blockPosition();
+        this.origin = PlannedPlacement.origin(player);
     }
 
     private PlantCampus plants;
@@ -201,113 +201,111 @@ public final class IcCampusBuilder {
             blocks.keySet().removeIf(p->p.subtract(origin).get(forward.getAxis())*forward.getAxisDirection().getStep()>14);
             if(!plants.place(source))return 0;
         }
-        if(plants!=null) {
-            if(!PlannedPlacement.place(source,level,blocks))return 0;
-        }else for (var e : blocks.entrySet()) {
-            level.setBlock(e.getKey(), e.getValue(), Block.UPDATE_CLIENTS | Block.UPDATE_NEIGHBORS);
-        }
+        if(!PlannedPlacement.place(source,level,blocks))return 0;
+        return PlannedPlacement.finish(() -> {
 
-        // 6. Initialize Live Operating PWR (clean warmed state, zero free discoveries!)
-        if (plants==null && level.getBlockEntity(ctrlPos) instanceof PlantReactorControllerBlockEntity pwr) {
-            pwr.configure(CoolantType.PRESSURIZED_WATER, 0.25, true);
-            for (int i = 0; i < 60; i++) pwr.advance(0.25);
-        }
+            // 6. Initialize Live Operating PWR (clean warmed state, zero free discoveries!)
+            if (plants==null && level.getBlockEntity(ctrlPos) instanceof PlantReactorControllerBlockEntity pwr) {
+                pwr.configure(CoolantType.PRESSURIZED_WATER, 0.25, true);
+                for (int i = 0; i < 60; i++) pwr.advance(0.25);
+            }
 
-        // 7. Wire Control Room RPS 2-of-3, Auto-CRDM PID, ARMs, and SCADA Console directly to the live PWR!
-        if (level.getBlockEntity(at(-2, 1, 7)) instanceof RpsVotingCabinetBlockEntity rps) {
-            rps.inventory().setStackInSlot(0, FISSION_CHAMBER_PROBE.toStack());
-            rps.inventory().setStackInSlot(1, FISSION_CHAMBER_PROBE.toStack());
-            rps.inventory().setStackInSlot(2, FISSION_CHAMBER_PROBE.toStack());
-            rps.bindIcSource(ctrlPos, "reactor");
-            rps.setTripSetpointMW(500);
-        }
-        if (level.getBlockEntity(at(0, 1, 7)) instanceof AutoCrdmControllerBlockEntity pid) {
-            pid.inventory().setStackInSlot(0, FISSION_CHAMBER_PROBE.toStack());
-            pid.bindIcSource(ctrlPos, "reactor");
-            pid.configure(true, 160);
-        }
-        if (level.getBlockEntity(at(-2, 1, 10)) instanceof AreaRadiationMonitorBlockEntity armDia) {
-            armDia.inventory().setStackInSlot(0, SemiconductorDetectorItem.of(
-                    SemiconductorDetectorComponent.ideal(DetectorArchetype.CVD_DIAMOND, true)));
-            armDia.configure(25, plants==null);
-        }
-        if (level.getBlockEntity(at(2, 1, 10)) instanceof AreaRadiationMonitorBlockEntity armSi) {
-            armSi.inventory().setStackInSlot(0, SemiconductorDetectorItem.of(
-                    SemiconductorDetectorComponent.ideal(DetectorArchetype.SI_PIN, true)));
-            armSi.configure(25, plants==null);
-        }
-        if (level.getBlockEntity(at(2, 1, 7)) instanceof ControlRoomConsoleBlockEntity scada) {
-            scada.autoWireRoom();
-            scada.bindIcSource(ctrlPos,"reactor");
-            scada.inventory().setStackInSlot(0, SPECTRUM_DATA_CARD.toStack(4));
-        }
+            // 7. Wire Control Room RPS 2-of-3, Auto-CRDM PID, ARMs, and SCADA Console directly to the live PWR!
+            if (level.getBlockEntity(at(-2, 1, 7)) instanceof RpsVotingCabinetBlockEntity rps) {
+                rps.inventory().setStackInSlot(0, FISSION_CHAMBER_PROBE.toStack());
+                rps.inventory().setStackInSlot(1, FISSION_CHAMBER_PROBE.toStack());
+                rps.inventory().setStackInSlot(2, FISSION_CHAMBER_PROBE.toStack());
+                rps.bindIcSource(ctrlPos, "reactor");
+                rps.setTripSetpointMW(500);
+            }
+            if (level.getBlockEntity(at(0, 1, 7)) instanceof AutoCrdmControllerBlockEntity pid) {
+                pid.inventory().setStackInSlot(0, FISSION_CHAMBER_PROBE.toStack());
+                pid.bindIcSource(ctrlPos, "reactor");
+                pid.configure(true, 160);
+            }
+            if (level.getBlockEntity(at(-2, 1, 10)) instanceof AreaRadiationMonitorBlockEntity armDia) {
+                armDia.inventory().setStackInSlot(0, SemiconductorDetectorItem.of(
+                        SemiconductorDetectorComponent.ideal(DetectorArchetype.CVD_DIAMOND, true)));
+                armDia.configure(25, plants==null);
+            }
+            if (level.getBlockEntity(at(2, 1, 10)) instanceof AreaRadiationMonitorBlockEntity armSi) {
+                armSi.inventory().setStackInSlot(0, SemiconductorDetectorItem.of(
+                        SemiconductorDetectorComponent.ideal(DetectorArchetype.SI_PIN, true)));
+                armSi.configure(25, plants==null);
+            }
+            if (level.getBlockEntity(at(2, 1, 7)) instanceof ControlRoomConsoleBlockEntity scada) {
+                scada.autoWireRoom();
+                scada.bindIcSource(ctrlPos,"reactor");
+                scada.inventory().setStackInSlot(0, SPECTRUM_DATA_CARD.toStack(4));
+            }
 
-        // 8. Initialize Left Wing: Neutron Benches & 77 K HPGe Cryostat
-        if (level.getBlockEntity(at(-9, 1, 6)) instanceof NeutronDetectorBenchBlockEntity nb1) {
-            nb1.inventory().setStackInSlot(0, HE3_NEUTRON_TUBE.toStack());
-            nb1.inventory().setStackInSlot(1, BONNER_SPHERE_PE.toStack());
-            nb1.inventory().setStackInSlot(2, SPECTRUM_DATA_CARD.toStack(4));
-            nb1.configure(2, BonnerSphereSize.PE_5IN, 6);
-        }
-        if (level.getBlockEntity(at(-7, 1, 6)) instanceof NeutronDetectorBenchBlockEntity nb2) {
-            nb2.inventory().setStackInSlot(0, GOLD_ACTIVATION_FOIL.toStack(4));
-            nb2.configure(1, BonnerSphereSize.BARE_0IN, 6);
-        }
-        if (level.getBlockEntity(at(-9, 1, 10)) instanceof HpgeCryostatBlockEntity hpge) {
-            hpge.inspect();
-            hpge.primeCryo77K(3000, true);
-            hpge.inventory().setStackInSlot(2, SPECTRUM_DATA_CARD.toStack(4));
-        }
+            // 8. Initialize Left Wing: Neutron Benches & 77 K HPGe Cryostat
+            if (level.getBlockEntity(at(-9, 1, 6)) instanceof NeutronDetectorBenchBlockEntity nb1) {
+                nb1.inventory().setStackInSlot(0, HE3_NEUTRON_TUBE.toStack());
+                nb1.inventory().setStackInSlot(1, BONNER_SPHERE_PE.toStack());
+                nb1.inventory().setStackInSlot(2, SPECTRUM_DATA_CARD.toStack(4));
+                nb1.configure(2, BonnerSphereSize.PE_5IN, 6);
+            }
+            if (level.getBlockEntity(at(-7, 1, 6)) instanceof NeutronDetectorBenchBlockEntity nb2) {
+                nb2.inventory().setStackInSlot(0, GOLD_ACTIVATION_FOIL.toStack(4));
+                nb2.configure(1, BonnerSphereSize.BARE_0IN, 6);
+            }
+            if (level.getBlockEntity(at(-9, 1, 10)) instanceof HpgeCryostatBlockEntity hpge) {
+                hpge.inspect();
+                hpge.primeCryo77K(3000, true);
+                hpge.inventory().setStackInSlot(2, SPECTRUM_DATA_CARD.toStack(4));
+            }
 
-        // 9. Initialize Right Wing: 3 NIM Nuclear Electronics Stations
-        if (level.getBlockEntity(at(7, 1, 6)) instanceof NimCrateBlockEntity nim1) {
-            nim1.inventory().setStackInSlot(0, NIM_HV_MODULE.toStack());
-            nim1.inventory().setStackInSlot(1, NIM_SHAPING_AMP_MODULE.toStack());
-            nim1.inventory().setStackInSlot(3, DetectorProbeItem.of(DetectorProbeComponent.ideal(
-                    DetectorArchetype.NAI_TL, PhotodetectorType.PMT_BIALKALI, true)));
-            nim1.configure(NimMode.SHAPING_SINGLE, 900, 3.0, 6, false);
-        }
-        if (level.getBlockEntity(at(7, 1, 9)) instanceof NimCrateBlockEntity nim2) {
-            nim2.inventory().setStackInSlot(0, NIM_HV_MODULE.toStack());
-            nim2.inventory().setStackInSlot(1, NIM_SHAPING_AMP_MODULE.toStack());
-            nim2.inventory().setStackInSlot(2, NIM_COINCIDENCE_MODULE.toStack());
-            nim2.inventory().setStackInSlot(3, DetectorProbeItem.of(DetectorProbeComponent.ideal(
-                    DetectorArchetype.LYSO_CE, PhotodetectorType.SIPM_ARRAY, true)));
-            nim2.inventory().setStackInSlot(4, DetectorProbeItem.of(DetectorProbeComponent.ideal(
-                    DetectorArchetype.LYSO_CE, PhotodetectorType.SIPM_ARRAY, true)));
-            nim2.inventory().setStackInSlot(5, SampleContent.sample("f18"));
-            nim2.configure(NimMode.PET_COINCIDENCE, 900, 2.0, 4, true);
-        }
-        if (level.getBlockEntity(at(7, 1, 12)) instanceof NimCrateBlockEntity nim3) {
-            nim3.inventory().setStackInSlot(0, NIM_HV_MODULE.toStack());
-            nim3.inventory().setStackInSlot(1, NIM_SHAPING_AMP_MODULE.toStack());
-            nim3.inventory().setStackInSlot(2, NIM_COINCIDENCE_MODULE.toStack());
-            nim3.inventory().setStackInSlot(3, HPGE_CRYSTAL_CORE.toStack());
-            nim3.inventory().setStackInSlot(4, DetectorProbeItem.of(DetectorProbeComponent.ideal(
-                    DetectorArchetype.PLASTIC_SCINTILLATOR, PhotodetectorType.PMT_BIALKALI, true)));
-            nim3.configure(NimMode.COSMIC_VETO, 900, 3.0, 20, false);
-        }
+            // 9. Initialize Right Wing: 3 NIM Nuclear Electronics Stations
+            if (level.getBlockEntity(at(7, 1, 6)) instanceof NimCrateBlockEntity nim1) {
+                nim1.inventory().setStackInSlot(0, NIM_HV_MODULE.toStack());
+                nim1.inventory().setStackInSlot(1, NIM_SHAPING_AMP_MODULE.toStack());
+                nim1.inventory().setStackInSlot(3, DetectorProbeItem.of(DetectorProbeComponent.ideal(
+                        DetectorArchetype.NAI_TL, PhotodetectorType.PMT_BIALKALI, true)));
+                nim1.configure(NimMode.SHAPING_SINGLE, 900, 3.0, 6, false);
+            }
+            if (level.getBlockEntity(at(7, 1, 9)) instanceof NimCrateBlockEntity nim2) {
+                nim2.inventory().setStackInSlot(0, NIM_HV_MODULE.toStack());
+                nim2.inventory().setStackInSlot(1, NIM_SHAPING_AMP_MODULE.toStack());
+                nim2.inventory().setStackInSlot(2, NIM_COINCIDENCE_MODULE.toStack());
+                nim2.inventory().setStackInSlot(3, DetectorProbeItem.of(DetectorProbeComponent.ideal(
+                        DetectorArchetype.LYSO_CE, PhotodetectorType.SIPM_ARRAY, true)));
+                nim2.inventory().setStackInSlot(4, DetectorProbeItem.of(DetectorProbeComponent.ideal(
+                        DetectorArchetype.LYSO_CE, PhotodetectorType.SIPM_ARRAY, true)));
+                nim2.inventory().setStackInSlot(5, SampleContent.sample("f18"));
+                nim2.configure(NimMode.PET_COINCIDENCE, 900, 2.0, 4, true);
+            }
+            if (level.getBlockEntity(at(7, 1, 12)) instanceof NimCrateBlockEntity nim3) {
+                nim3.inventory().setStackInSlot(0, NIM_HV_MODULE.toStack());
+                nim3.inventory().setStackInSlot(1, NIM_SHAPING_AMP_MODULE.toStack());
+                nim3.inventory().setStackInSlot(2, NIM_COINCIDENCE_MODULE.toStack());
+                nim3.inventory().setStackInSlot(3, HPGE_CRYSTAL_CORE.toStack());
+                nim3.inventory().setStackInSlot(4, DetectorProbeItem.of(DetectorProbeComponent.ideal(
+                        DetectorArchetype.PLASTIC_SCINTILLATOR, PhotodetectorType.PMT_BIALKALI, true)));
+                nim3.configure(NimMode.COSMIC_VETO, 900, 3.0, 20, false);
+            }
 
-        // 10. Stock Supply Barrels & Glowing Bilingual Signs
-        fillBarrel(at(0, 1, 5), IC_SIGNAL_CABLE.toStack(), IC_SIGNAL_CABLE.toStack(), SPECTRUM_DATA_CARD.toStack(8),
-                FISSION_CHAMBER_PROBE.toStack(2), GuideContent.NOTEBOOK.toStack());
-        fillBarrel(at(-5, 1, 6), HE3_NEUTRON_TUBE.toStack(), BF3_NEUTRON_TUBE.toStack(),
-                FISSION_CHAMBER_PROBE.toStack(), CLYC_PSD_PROBE.toStack(),
-                GOLD_ACTIVATION_FOIL.toStack(8), BONNER_SPHERE_PE.toStack(2));
-        fillBarrel(at(9, 1, 9), NIM_HV_MODULE.toStack(), NIM_SHAPING_AMP_MODULE.toStack(),
-                NIM_COINCIDENCE_MODULE.toStack(), SampleContent.sample("f18"), SampleContent.sample("na22"),
-                DetectorProbeItem.of(DetectorProbeComponent.ideal(
-                        DetectorArchetype.CSI_TL, PhotodetectorType.SIPM_ARRAY, true)));
+            // 10. Stock Supply Barrels & Glowing Bilingual Signs
+            fillBarrel(at(0, 1, 5), IC_SIGNAL_CABLE.toStack(), IC_SIGNAL_CABLE.toStack(), SPECTRUM_DATA_CARD.toStack(8),
+                    FISSION_CHAMBER_PROBE.toStack(2), GuideContent.NOTEBOOK.toStack());
+            fillBarrel(at(-5, 1, 6), HE3_NEUTRON_TUBE.toStack(), BF3_NEUTRON_TUBE.toStack(),
+                    FISSION_CHAMBER_PROBE.toStack(), CLYC_PSD_PROBE.toStack(),
+                    GOLD_ACTIVATION_FOIL.toStack(8), BONNER_SPHERE_PE.toStack(2));
+            fillBarrel(at(9, 1, 9), NIM_HV_MODULE.toStack(), NIM_SHAPING_AMP_MODULE.toStack(),
+                    NIM_COINCIDENCE_MODULE.toStack(), SampleContent.sample("f18"), SampleContent.sample("na22"),
+                    DetectorProbeItem.of(DetectorProbeComponent.ideal(
+                            DetectorArchetype.CSI_TL, PhotodetectorType.SIPM_ARRAY, true)));
 
-        writeSign(at(-2, 1, 5), plants==null?"Control room":"PWR control", "RPS 2/3 + PID", "主控室安全仪控",
-                plants==null?"三取二与闭环棒控":"后方汽轮机厅");
-        writeSign(at(2, 1, 5), "SCADA + ARM", plants==null?"CVD vs Si":"Live field", "集成大屏与报警站", plants==null?"金刚石抗辐照对比":"现场实时剂量率");
-        writeSign(at(-8, 1, 4), "Neutron + HPGe", plants==null?"Bonner · Au":"Hall feed", "中子探测与金活化", plants==null?"送至低温高纯锗":"先在中子厅测量");
-        writeSign(at(7, 1, 4), "NIM ELECTRONICS", "Shaping·PET·Veto", "NIM 核电子学实验", "成形·511符合·反符合");
+            writeSign(at(-2, 1, 5), plants==null?"Control room":"PWR control", "RPS 2/3 + PID", "主控室安全仪控",
+                    plants==null?"三取二与闭环棒控":"后方汽轮机厅");
+            writeSign(at(2, 1, 5), "SCADA + ARM", plants==null?"CVD vs Si":"Live field", "集成大屏与报警站", plants==null?"金刚石抗辐照对比":"现场实时剂量率");
+            writeSign(at(-8, 1, 4), "Neutron + HPGe", plants==null?"Bonner · Au":"Hall feed", "中子探测与金活化", plants==null?"送至低温高纯锗":"先在中子厅测量");
+            writeSign(at(7, 1, 4), "NIM ELECTRONICS", "Shaping·PET·Veto", "NIM 核电子学实验", "成形·511符合·反符合");
 
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.ic_campus",
-                ctrlPos.getX(), ctrlPos.getY(), ctrlPos.getZ()), false);
-        return 1;
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.ic_campus",
+                    ctrlPos.getX(), ctrlPos.getY(), ctrlPos.getZ()), false);
+            return 1;
+        });
     }
 
     private void planHpgeCryostat(int cx, int cz, Direction front) {

@@ -171,29 +171,32 @@ final class ExpeditionCamp {
         structure.forEach(site::plan);
         site.signAt(p(-4,2,5));
         if (!site.placeCampus()) return 0;
-        var crate=p(-4,1,5);
-        site.label(p(-4,2,5),Component.literal("A → B → C"),Component.literal("2 × 16 m"));
-        long now=site.level.getGameTime();
-        var buffer=Grid.PACK.toStack();
-        Pack.set(buffer,16400);
-        var recorder=(Outpost)site.level.getBlockEntity(p(-9,2,12));
-        recorder.insert(buffer);
-        recorder.insert(Isotopes.cell(SourceLot.create(Isotope.STRONTIUM,now,1)));
-        var drawer=Grid.PACK.toStack();
-        Pack.set(drawer,12000);
-        var power=Isotopes.cell(SourceLot.create(Isotope.PLUTONIUM,now,1));
-        var car=Rover.place(site.level,p(0,1,6).getBottomCenter(),site.forward.toYRot());
-        if (car!=null) {
-            car.install(drawer);
-            car.install(power);
-        }
-        site.fill(crate,Expedition.SLATE.toStack(),Expedition.SLATE.toStack(),Grid.PACK.toStack(),
-                new ItemStack(Items.PAPER,8),new ItemStack(Items.COMPARATOR),Lighting.FEED.toStack(),
-                Lighting.WIRE.toStack(12),Lighting.STRIP.toStack(),
-                Isotopes.cell(SourceLot.create(Isotope.CARBON,now,1)),
-                car==null?Expedition.KIT.toStack():ItemStack.EMPTY,
-                drawer,power);
-        source.sendSuccess(()->Expedition.say("demo",crate.getX(),crate.getY(),crate.getZ()),false);
-        return 1;
+        return PlannedPlacement.finish(() -> {
+            var crate=p(-4,1,5);
+            site.label(p(-4,2,5),Component.literal("A → B → C"),Component.literal("2 × 16 m"));
+            long now=site.level.getGameTime();
+            var buffer=Grid.PACK.toStack();
+            Pack.set(buffer,16400);
+            var recorder=(Outpost)site.level.getBlockEntity(p(-9,2,12));
+            recorder.insert(buffer);
+            recorder.insert(Isotopes.cell(SourceLot.create(Isotope.STRONTIUM,now,1)));
+            var drawer=Grid.PACK.toStack();
+            Pack.set(drawer,12000);
+            var power=Isotopes.cell(SourceLot.create(Isotope.PLUTONIUM,now,1));
+            var car=Rover.place(site.level,p(0,1,6).getBottomCenter(),site.forward.toYRot());
+            if (car!=null) {
+                if(source.getEntity() instanceof net.minecraft.server.level.ServerPlayer who)com.nucleolab.team.Access.placed(car,who);
+                car.install(drawer);
+                car.install(power);
+            }
+            site.fill(crate,Expedition.SLATE.toStack(),Expedition.SLATE.toStack(),Grid.PACK.toStack(),
+                    new ItemStack(Items.PAPER,8),new ItemStack(Items.COMPARATOR),Lighting.FEED.toStack(),
+                    Lighting.WIRE.toStack(12),Lighting.STRIP.toStack(),
+                    Isotopes.cell(SourceLot.create(Isotope.CARBON,now,1)),
+                    car==null?Expedition.KIT.toStack():ItemStack.EMPTY,
+                    drawer,power);
+            source.sendSuccess(()->Expedition.say("demo",crate.getX(),crate.getY(),crate.getZ()),false);
+            return 1;
+        });
     }
 }

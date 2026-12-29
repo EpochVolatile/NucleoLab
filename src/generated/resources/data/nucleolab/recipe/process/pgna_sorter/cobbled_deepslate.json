@@ -1,0 +1,34 @@
+{
+  "type": "nucleolab:process",
+  "fe": 600,
+  "inputs": [
+    {
+      "item": "minecraft:cobbled_deepslate"
+    }
+  ],
+  "machine": "nucleolab:pgna_sorter",
+  "mode": "pgna",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:rare_earth"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:hpge_12n_ingot"
+    },
+    {
+      "count": 2,
+      "id": "nucleolab:uranium_grain"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:gold_ingot"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:gravel"
+    }
+  ],
+  "ticks": 20
+}

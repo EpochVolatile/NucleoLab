@@ -96,32 +96,34 @@ public final class Grand20SanctuaryBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.SANCTUARY, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof DoubleBetaBlockEntity bb) {
-            bb.configure(true, true, true, true);
-            bb.inventory().setStackInSlot(0, new ItemStack(ENRICHED_GE76_BOULE.get(), 2));
-        }
-        if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof NepThrusterBlockEntity nep) {
-            nep.configure(ThrusterType.GRIDDED_ION_XE, 900, true, true);
-            nep.inventory().setStackInSlot(0, new ItemStack(Blocks.BLUE_ICE, 4));
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof DisruptionSpiBlockEntity spi) {
-            spi.configure(InjectionMethod.SHATTERED_PELLET_SPI, true, true, true);
-            spi.inventory().setStackInSlot(0, new ItemStack(Blocks.BLUE_ICE, 4));
-        }
-        if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
-            trophy.setHologramMode(26); // Mode #27: ITER Shattered-Pellet Disruption Shield Hologram!
-        }
-        if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(RADIATION_SURVEY_TABLET.get()));
-            barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(2, new ItemStack(ENRICHED_GE76_BOULE.get(), 4));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof DoubleBetaBlockEntity bb) {
+                bb.configure(true, true, true, true);
+                bb.inventory().setStackInSlot(0, new ItemStack(ENRICHED_GE76_BOULE.get(), 2));
+            }
+            if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof NepThrusterBlockEntity nep) {
+                nep.configure(ThrusterType.GRIDDED_ION_XE, 900, true, true);
+                nep.inventory().setStackInSlot(0, new ItemStack(Blocks.BLUE_ICE, 4));
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof DisruptionSpiBlockEntity spi) {
+                spi.configure(InjectionMethod.SHATTERED_PELLET_SPI, true, true, true);
+                spi.inventory().setStackInSlot(0, new ItemStack(Blocks.BLUE_ICE, 4));
+            }
+            if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
+                trophy.setHologramMode(26); // Mode #27: ITER Shattered-Pellet Disruption Shield Hologram!
+            }
+            if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(RADIATION_SURVEY_TABLET.get()));
+                barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(2, new ItemStack(ENRICHED_GE76_BOULE.get(), 4));
+            }
 
-        var c = at(0, 1, cz - 4);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.grand_20_sanctuary",
-                c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, cz - 4);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.grand_20_sanctuary",
+                    c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

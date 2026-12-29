@@ -20,6 +20,8 @@ public abstract class FusionConsole extends LabMachine {
         super(type, pos, state, layout);
     }
     public abstract Direction front();
+    protected boolean partial;
+    public final boolean standby() {return partial || rig!=null && rig.standby();}
     public final FusionInstallation installation() { return rig; }
 
     static FusionInstallation inspectSite(ServerLevel level, BlockPos pos) {

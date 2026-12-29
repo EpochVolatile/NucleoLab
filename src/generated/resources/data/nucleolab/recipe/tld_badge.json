@@ -6,7 +6,7 @@
       "item": "minecraft:quartz"
     },
     {
-      "item": "nucleolab:borax_ore"
+      "tag": "c:ores/borax"
     },
     {
       "item": "minecraft:paper"

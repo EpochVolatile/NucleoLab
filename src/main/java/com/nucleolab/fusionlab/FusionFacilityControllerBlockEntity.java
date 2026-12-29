@@ -79,7 +79,7 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
     public McfFacilitySpec spec() { return scan.spec(); }
     public McfFacilityState state() { return state; }
     public FusionPlasmaFuel fuel() { return fuel; }
-    public boolean isRunning() { return enabled; }
+    public boolean isRunning() { return enabled && !standby(); }
     public int steadyTicks() { return steadyTicks; }
 
     /** Hardwired Safety-Grade RPS / Control-Room Fast Plasma Shutdown hook. */
@@ -111,7 +111,10 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
 
     public McfFacilitySpec inspect() {
         if (level instanceof ServerLevel world) {
-            scan = FusionFacilityScanner.scan(world, worldPosition, front());
+            var next = FusionFacilityScanner.scan(world, worldPosition, front());
+            partial=next.standby();
+            if(standby())return scan.spec();
+            scan=next;
             if (enabled && installation() != null && !installation().ready()) {
                 enabled = false;
                 steadyTicks = 0;
@@ -164,6 +167,7 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
 
     @Override protected boolean press(ServerPlayer player, int button) {
         inspect();
+        if(standby())return false;
         int maxDeci = Math.max(5, (int) Math.round(scan.spec().magnetTech().maxFieldTesla * 10.0));
         switch (button) {
             case 0 -> {
@@ -219,6 +223,7 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
 
     @Override protected void tick(ServerLevel world) {
         if (enabled || surveyDue(world)) inspect();
+        if(standby())return;
         var old = state;
         if (enabled && !hasFuel()) enabled = false;
         var next = McfFacilitySimulator.step(old, scan.spec(), controls(enabled), 0.05);
@@ -350,7 +355,7 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
     }
 
     private final class PowerBus extends EnergyStorage {
-        PowerBus() { super(256_000, 4096, 4096); }
+        PowerBus() { super(256_000, 4096, 0); }
 
         void fillFull() { energy = capacity; }
 
@@ -363,7 +368,8 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
             if (energy < cost) pullFrom(world, worldPosition.relative(front()).below(), Direction.UP, cost);
             if (energy < cost) pullFrom(world, worldPosition.below(2), Direction.UP, cost);
             if (energy < cost) return false;
-            extractEnergy(cost, false);
+            energy -= cost;
+            setChanged();
             return true;
         }
 
@@ -371,7 +377,8 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
             if (!world.isLoaded(pos)) return;
             var src = world.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side);
             if (src != null && src.canExtract()) {
-                receiveEnergy(src.extractEnergy(target - energy, false), false);
+                int request = receiveEnergy(target - energy, true);
+                if (request > 0 && receiveEnergy(src.extractEnergy(request, false), false) > 0) setChanged();
             }
         }
     }

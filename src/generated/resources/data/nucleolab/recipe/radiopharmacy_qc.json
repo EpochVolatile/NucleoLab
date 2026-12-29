@@ -15,7 +15,7 @@
       "item": "minecraft:comparator"
     },
     {
-      "item": "nucleolab:lead_block"
+      "tag": "c:storage_blocks/lead"
     }
   ],
   "result": {

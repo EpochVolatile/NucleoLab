@@ -3,10 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "nucleolab:uraninite_ore"
+      "tag": "c:ores/uranium"
     },
     {
-      "item": "nucleolab:lead_block"
+      "tag": "c:storage_blocks/lead"
     },
     {
       "item": "minecraft:blaze_powder"

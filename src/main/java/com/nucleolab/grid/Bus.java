@@ -53,6 +53,14 @@ public final class Bus extends Block {
         }
         return state;
     }
+    @Override protected void onPlace(BlockState s,net.minecraft.world.level.Level l,BlockPos p,BlockState old,boolean moving) {
+        if(!old.is(this) || mask(old)!=mask(s))GridTopology.dirty(l);
+        super.onPlace(s,l,p,old,moving);
+    }
+    @Override protected void onRemove(BlockState s,net.minecraft.world.level.Level l,BlockPos p,BlockState next,boolean moving) {
+        if(!next.is(this))GridTopology.dirty(l);
+        super.onRemove(s,l,p,next,moving);
+    }
     @Override protected BlockState updateShape(BlockState s, Direction d, BlockState next, LevelAccessor world,
                                                 BlockPos p, BlockPos q) {
         return s.setValue(ARMS[d.ordinal()], joins(next,d));

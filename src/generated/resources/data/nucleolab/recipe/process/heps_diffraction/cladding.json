@@ -1,0 +1,20 @@
+{
+  "type": "nucleolab:process",
+  "fe": 160,
+  "inputs": [
+    {
+      "item": "nucleolab:mapped_fuel"
+    },
+    {
+      "item": "nucleolab:zircon_cladding"
+    }
+  ],
+  "machine": "nucleolab:heps_diffraction",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:long_life_fuel"
+    }
+  ],
+  "ticks": 20
+}

@@ -47,7 +47,7 @@ public abstract class LabMachine extends BlockEntity implements MenuProvider {
         items = new ItemStackHandler(layout.ports.size()) {
             @Override public int getSlotLimit(int slot) { return 1; }
             @Override public boolean isItemValid(int slot, ItemStack stack) {
-                return accessible(slot) && layout.ports.get(slot).accepts().test(stack) && acceptsInput(slot,stack);
+                return accessible(slot) && acceptsPort(slot,stack);
             }
             @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
                 return accessible(slot) ? super.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
@@ -60,7 +60,9 @@ public abstract class LabMachine extends BlockEntity implements MenuProvider {
                 }
             }
         };
-        automation = new AutomationPorts(this, items, i -> true, i -> layout.ports.get(i).canExtract());
+        automation = new AutomationPorts(this, items, i -> true, i -> layout.ports.get(i).canExtract()
+                && (!(this instanceof com.nucleolab.fuel.SpentFuelRackBlockEntity)
+                || com.nucleolab.fuel.SpentFuelAssemblyItem.cooled(stack(i))));
     }
 
     @Override public void onLoad() {
@@ -92,6 +94,9 @@ public abstract class LabMachine extends BlockEntity implements MenuProvider {
 
     protected void slotChanged(int slot) {}
     /** Dedicated stations may narrow a shared bench port without blocking retrieval. */
+    protected boolean acceptsPort(int slot,ItemStack stack){
+        return layout.ports.get(slot).accepts().test(stack) && acceptsInput(slot,stack);
+    }
     protected boolean acceptsInput(int slot,ItemStack stack){return true;}
     protected boolean accessible(int slot) { return true; }
     protected void tick(ServerLevel level) {}

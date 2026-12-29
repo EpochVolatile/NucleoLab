@@ -1,12 +1,15 @@
 package com.nucleolab.grid;
 
+import com.nucleolab.team.FacilityMenu;
+import com.nucleolab.team.Access;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 
 /** Observations belong to the present viewer, not to the installation. */
-public final class GridMenu extends AbstractContainerMenu {
+public final class GridMenu extends FacilityMenu {
     private final Inverter origin;
     private final Player viewer;
     private final SimpleContainerData data=new SimpleContainerData(30);
@@ -18,6 +21,7 @@ public final class GridMenu extends AbstractContainerMenu {
         viewer=inv.player;
         sample();
         addDataSlots(data);
+        watch(viewer,origin==null?null:origin.getBlockPos());
     }
     public int v(int index) { return data.get(index); }
     public int stored() { return (v(2)&65535) | (v(3)<<16); }
@@ -33,7 +37,7 @@ public final class GridMenu extends AbstractContainerMenu {
     @Override public void broadcastChanges() {
         if (origin!=null && stillValid(viewer)) {
             sample();
-            if (viewer instanceof ServerPlayer user && !user.isSpectator()) {
+            if (viewer instanceof ServerPlayer user && !user.isSpectator() && !readOnly() && !waiting()) {
                 if (!sawBackup && v(17)>0 && v(13)>0 && v(18)==0) {
                     Grid.award(user,"island");
                     sawBackup=true;
@@ -47,12 +51,12 @@ public final class GridMenu extends AbstractContainerMenu {
         super.broadcastChanges();
     }
     @Override public boolean clickMenuButton(Player p, int id) {
-        if (origin==null || !stillValid(p) || !p.mayBuild() || p.isSpectator() || !origin.change(id)) return false;
+        if (origin==null || !stillValid(p) || !p.mayBuild() || p.isSpectator() || !Access.write(p,origin) || !origin.change(id)) return false;
         sample();
         return true;
     }
     @Override public boolean stillValid(Player p) {
-        return p==viewer && (origin==null || !origin.isRemoved() && origin.getLevel()==p.level()
+        return p==viewer && (origin==null || Access.view(p,origin) && !origin.isRemoved() && origin.getLevel()==p.level()
                 && p.level().isLoaded(origin.getBlockPos()) && p.level().getBlockEntity(origin.getBlockPos())==origin
                 && p.canInteractWithBlock(origin.getBlockPos(),1.0));
     }

@@ -404,6 +404,7 @@ public final class WorkingVessel {
                     && !e.getValue().is(COOLANT_PIPE.get()) && !e.getValue().is(CONDENSER_BASIN.get())
                     && !e.getValue().is(marker(type))) continue;
             var at=at(panel,front,key);
+            if(!level.isLoaded(at))return fault(panel,at,null,true);
             var expected=e.getValue().getBlock();
             var state=level.getBlockState(at);
             if (!state.is(expected) || (state.hasBlockEntity() && level.getBlockEntity(at)==null)
@@ -440,10 +441,12 @@ public final class WorkingVessel {
         int h=type==Exhibit.NAVAL?7:type==Exhibit.SMR||type==Exhibit.MAGNOX?13:11;
         int groups=small||moderator==ModeratorType.NONE||type==Exhibit.MSR?5:type==Exhibit.MAGNOX?25:13;
         var center=at(panel,front,new BlockPos(0,Math.max(2,vesselHeight/3),z));
-        var result=PlantTopologyScanner.loops(level,center,w,h,true,coolant,groups,
+        var survey=new PlantTopologyScanner();
+        var result=survey.loops(level,center,w,h,true,coolant,groups,
                 moderator==ModeratorType.NONE?0:groups-1,moderator==ModeratorType.NONE?16:0,
                 moderator,route,positions(ports,panel,front),positions(drives,panel,front),
                 positions(plugs,panel,front),positions(loaders,panel,front),!plugs.isEmpty(),type==Exhibit.SMR,true);
+        if(survey.waiting()!=null)return fault(panel,survey.waiting(),null,true);
         if (!heatOnly() && !turbine.equals(result.turbineController()))
             return fault(panel,turbine,TURBINE_CONTROLLER.get(),false);
         if (!sink.equals(result.coolingTowerBasin())) return fault(panel,sink,CONDENSER_BASIN.get(),false);

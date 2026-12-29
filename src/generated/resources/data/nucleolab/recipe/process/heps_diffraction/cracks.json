@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 160,
+  "inputs": [
+    {
+      "item": "nucleolab:cracked_assembly"
+    }
+  ],
+  "machine": "nucleolab:heps_diffraction",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:mapped_fuel"
+    }
+  ],
+  "ticks": 20
+}

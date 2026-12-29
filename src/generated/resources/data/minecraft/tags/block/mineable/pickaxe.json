@@ -58,6 +58,7 @@
     "nucleolab:isotope_power_dock",
     "nucleolab:transmission_gauge",
     "nucleolab:transmission_receiver",
+    "nucleolab:grid_anchor",
     "nucleolab:island_inverter",
     "nucleolab:storage_frame",
     "nucleolab:priority_tap",

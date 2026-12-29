@@ -114,6 +114,26 @@ final class ComprehensiveIntegrityTest {
         try (var walk = Files.walk(GEN.resolve("data/nucleolab/recipe"))) {
             for (Path p : walk.filter(f -> f.toString().endsWith(".json")).toList()) {
                 JsonObject obj = JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject();
+                if ("nucleolab:process".equals(obj.get("type").getAsString())) {
+                    assertFalse(obj.has("neoforge:conditions"));
+                    Set<String> inputs=new HashSet<>();
+                    inputs.add(obj.get("machine").getAsString().replace("nucleolab:",""));
+                    for(var in:obj.getAsJsonArray("inputs")){
+                        ingredient(in,inputs);
+                        var tag=in.getAsJsonObject().get("tag");
+                        if(tag!=null && tag.getAsString().startsWith("c:")){
+                            var file=GEN.resolve("data/c/tags/item/"+tag.getAsString().substring(2)+".json");
+                            var members=JsonParser.parseString(Files.readString(file)).getAsJsonObject().getAsJsonArray("values");
+                            assertFalse(members.isEmpty(),file.toString());
+                            for(var member:members)inputs.add(member.getAsString().replace("nucleolab:",""));
+                        }
+                    }
+                    for(var output:obj.getAsJsonArray("products")){
+                        String id=output.getAsJsonObject().get("id").getAsString().replace("nucleolab:","");
+                        dependencies.computeIfAbsent(id,k->new ArrayList<>()).add(inputs);
+                    }
+                    continue;
+                }
                 JsonElement res = obj.get("result");
                 if (res != null && res.isJsonObject() && res.getAsJsonObject().has("id")) {
                     if (obj.has("neoforge:conditions")) continue;

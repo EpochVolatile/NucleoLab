@@ -87,11 +87,16 @@ public final class NucleoLab {
         com.nucleolab.climate.ClimateContent.register(bus);
         com.nucleolab.oncology.Clinic.register(bus);
         com.nucleolab.field.Field.register(bus);
+        com.nucleolab.process.Materials.register();
+        com.nucleolab.process.ProcessRecipe.register(bus);
         com.nucleolab.isotope.Isotopes.register(bus);
         com.nucleolab.light.Lighting.register(bus);
         com.nucleolab.grid.Grid.register(bus);
         com.nucleolab.expedition.Expedition.register(bus);
         LabSounds.register(bus);
+        com.nucleolab.server.Telemetry.register(bus);
+        com.nucleolab.command.PlannedPlacement.register();
+        com.nucleolab.team.Access.register();
         RadiationContent.register(bus);
         SampleContent.register(bus);
         ReactorContent.register(bus);

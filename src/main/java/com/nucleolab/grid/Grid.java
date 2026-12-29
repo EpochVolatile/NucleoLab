@@ -19,6 +19,9 @@ import static com.nucleolab.NucleoLab.*;
 public final class Grid {
     private Grid() {}
     public enum Kind { HUB, RACK, TAP, BANK }
+    public static final DeferredBlock<AnchorBlock> ANCHOR=block("grid_anchor",AnchorBlock::new);
+    public static final Supplier<BlockEntityType<AnchorEntity>> ANCHOR_ENTITY=ENTITIES.register("grid_anchor",()->
+            BlockEntityType.Builder.of(AnchorEntity::new,ANCHOR.get()).build(null));
     public static final DeferredBlock<GridBlock> HUB = block("island_inverter", () -> new GridBlock(Kind.HUB));
     public static final DeferredBlock<GridBlock> RACK = block("storage_frame", () -> new GridBlock(Kind.RACK));
     public static final DeferredBlock<GridBlock> TAP = block("priority_tap", () -> new GridBlock(Kind.TAP));
@@ -38,10 +41,13 @@ public final class Grid {
             () -> new MenuType<>(GridMenu::new,net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
 
     public static void register(IEventBus bus) {
+        AnchorBook.register(bus);
         bus.addListener(Grid::ports);
     }
     private static void ports(RegisterCapabilitiesEvent e) {
+        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ANCHOR_ENTITY.get(), AnchorEntity::input);
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BOARD.get(), Inverter::input);
+        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, STORAGE.get(), (frame,side)->frame.charger);
     }
     public static MutableComponent say(String key, Object... args) {
         return Component.translatable("grid.nucleolab." + key, args);

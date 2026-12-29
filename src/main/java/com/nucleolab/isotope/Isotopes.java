@@ -1,5 +1,6 @@
 package com.nucleolab.isotope;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.nucleolab.field.Field;
 import com.nucleolab.machine.MachineMenu;
 import com.nucleolab.machine.MachineMenu.Port;
@@ -121,7 +122,7 @@ public final class Isotopes {
         bus.addListener(Isotopes::capabilities);
     }
     private static void capabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TYPE.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TYPE.get(), (be, side) -> AutomationPorts.energy(be,be.energy()));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TYPE.get(), (be, side) -> be.automation());
     }
 

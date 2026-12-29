@@ -112,58 +112,60 @@ public final class NuclearCityBuilder {
         var rooms=new SurveyGallery(blocks,origin,forward);
         for(int mode=0;mode<4;mode++)rooms.department(mode<2?0:10,mode%2==0?8:14,mode,true);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(-10, 1, 8)) instanceof FuelCascadePurexBlockEntity fc) {
-            fc.configureCascade(4.5);
-            fc.inventory().setStackInSlot(0, new ItemStack(UF6_CYLINDER.get(), 4));
-            fc.inventory().setStackInSlot(1, new ItemStack(TBP_SOLVENT_REAGENT.get(), 4));
-        }
-        if (level.getBlockEntity(at(-10, 1, 14)) instanceof ContainmentSafetyBlockEntity cs) {
-            cs.configureContainment(true, true, true);
-            cs.inventory().setStackInSlot(0, new ItemStack(KI_IODIDE_TABLET.get(), 4));
-            cs.inventory().setStackInSlot(1, SampleContent.sample("gd157"));
-        }
-        fillBarrel(at(-6, 1, 11),
-                new ItemStack(GuideContent.NOTEBOOK.get()),
-                new ItemStack(UF6_CYLINDER.get(), 4),
-                new ItemStack(FuelContent.SPENT.get(), 2),
-                new ItemStack(TBP_SOLVENT_REAGENT.get(), 4),
-                new ItemStack(KI_IODIDE_TABLET.get(), 4),
-                SampleContent.sample("gd157"));
+            if (level.getBlockEntity(at(-10, 1, 8)) instanceof FuelCascadePurexBlockEntity fc) {
+                fc.configureCascade(4.5);
+                fc.inventory().setStackInSlot(0, new ItemStack(UF6_CYLINDER.get(), 4));
+                fc.inventory().setStackInSlot(1, new ItemStack(TBP_SOLVENT_REAGENT.get(), 4));
+            }
+            if (level.getBlockEntity(at(-10, 1, 14)) instanceof ContainmentSafetyBlockEntity cs) {
+                cs.configureContainment(true, true, true);
+                cs.inventory().setStackInSlot(0, new ItemStack(KI_IODIDE_TABLET.get(), 4));
+                cs.inventory().setStackInSlot(1, SampleContent.sample("gd157"));
+            }
+            fillBarrel(at(-6, 1, 11),
+                    new ItemStack(GuideContent.NOTEBOOK.get()),
+                    new ItemStack(UF6_CYLINDER.get(), 4),
+                    new ItemStack(FuelContent.SPENT.get(), 2),
+                    new ItemStack(TBP_SOLVENT_REAGENT.get(), 4),
+                    new ItemStack(KI_IODIDE_TABLET.get(), 4),
+                    SampleContent.sample("gd157"));
 
-        if (level.getBlockEntity(at(0, 1, 8)) instanceof MaterialsPieBlockEntity pie) {
-            pie.configure(NuclearAlloy.ODS_STEEL, 95, 750);
-            pie.inventory().setStackInSlot(0, new ItemStack(IRRADIATED_ALLOY_COUPON.get(), 4));
-        }
-        if (level.getBlockEntity(at(0, 1, 14)) instanceof NuclearForensicsBlockEntity nf) {
-            nf.configure(ForensicCase.REACTOR_GRADE_PU, ForensicCase.REACTOR_GRADE_PU, true, true, true);
-            nf.inventory().setStackInSlot(0, new ItemStack(FORENSIC_SEIZED_SAMPLE.get(), 4));
-        }
-        fillBarrel(at(0, 1, 11),
-                new ItemStack(IRRADIATED_ALLOY_COUPON.get(), 4),
-                new ItemStack(FORENSIC_SEIZED_SAMPLE.get(), 4),
-                new ItemStack(RECYCLED_MOX_PELLET.get(), 4));
+            if (level.getBlockEntity(at(0, 1, 8)) instanceof MaterialsPieBlockEntity pie) {
+                pie.configure(NuclearAlloy.ODS_STEEL, 95, 750);
+                pie.inventory().setStackInSlot(0, new ItemStack(IRRADIATED_ALLOY_COUPON.get(), 4));
+            }
+            if (level.getBlockEntity(at(0, 1, 14)) instanceof NuclearForensicsBlockEntity nf) {
+                nf.configure(ForensicCase.REACTOR_GRADE_PU, ForensicCase.REACTOR_GRADE_PU, true, true, true);
+                nf.inventory().setStackInSlot(0, new ItemStack(FORENSIC_SEIZED_SAMPLE.get(), 4));
+            }
+            fillBarrel(at(0, 1, 11),
+                    new ItemStack(IRRADIATED_ALLOY_COUPON.get(), 4),
+                    new ItemStack(FORENSIC_SEIZED_SAMPLE.get(), 4),
+                    new ItemStack(RECYCLED_MOX_PELLET.get(), 4));
 
-        if (level.getBlockEntity(at(10, 1, 8)) instanceof DatingAstrophysicsBlockEntity da) {
-            da.configureDating(DatingClock.U238_PB206_ZIRCON);
-            da.inventory().setStackInSlot(0, new ItemStack(ANCIENT_FOSSIL_SPECIMEN.get(), 4));
-        }
-        if (level.getBlockEntity(at(10, 1, 14)) instanceof AerospaceNdtBlockEntity an) {
-            an.configureSee(45);
-            an.inventory().setStackInSlot(0, new ItemStack(TMR_RADHARD_CHIP.get(), 2));
-        }
-        fillBarrel(at(6, 1, 11),
-                new ItemStack(ANCIENT_FOSSIL_SPECIMEN.get(), 4),
-                new ItemStack(TMR_RADHARD_CHIP.get(), 4));
+            if (level.getBlockEntity(at(10, 1, 8)) instanceof DatingAstrophysicsBlockEntity da) {
+                da.configureDating(DatingClock.U238_PB206_ZIRCON);
+                da.inventory().setStackInSlot(0, new ItemStack(ANCIENT_FOSSIL_SPECIMEN.get(), 4));
+            }
+            if (level.getBlockEntity(at(10, 1, 14)) instanceof AerospaceNdtBlockEntity an) {
+                an.configureSee(45);
+                an.inventory().setStackInSlot(0, new ItemStack(TMR_RADHARD_CHIP.get(), 2));
+            }
+            fillBarrel(at(6, 1, 11),
+                    new ItemStack(ANCIENT_FOSSIL_SPECIMEN.get(), 4),
+                    new ItemStack(TMR_RADHARD_CHIP.get(), 4));
 
-        writeSign(at(-10, 1, 4), "FUEL & SAFETY", "PUREX·PAR·Fq", "闭合循环与纵深防御", "UF6级联·MOX·消氢");
-        writeSign(at(0, 1, 4), "PIE & IAEA LAB", "dpa·Forensics", "抗辐照材料与核取证", "ODS百dpa·核保障");
-        writeSign(at(10, 1, 4), "INTERDISCIPLINARY", "Age·Astro·NDT", "测年天体航天无损检测", "U-Pb·Ni56·TMR·中子照相");
+            writeSign(at(-10, 1, 4), "FUEL & SAFETY", "PUREX·PAR·Fq", "闭合循环与纵深防御", "UF6级联·MOX·消氢");
+            writeSign(at(0, 1, 4), "PIE & IAEA LAB", "dpa·Forensics", "抗辐照材料与核取证", "ODS百dpa·核保障");
+            writeSign(at(10, 1, 4), "INTERDISCIPLINARY", "Age·Astro·NDT", "测年天体航天无损检测", "U-Pb·Ni56·TMR·中子照相");
 
-        var center = at(0, 1, 11);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.nuclear_city",
-                center.getX(), center.getY(), center.getZ()), false);
-        return 1;
+            var center = at(0, 1, 11);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.nuclear_city",
+                    center.getX(), center.getY(), center.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

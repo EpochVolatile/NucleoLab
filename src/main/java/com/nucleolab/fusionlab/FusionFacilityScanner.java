@@ -29,8 +29,16 @@ public final class FusionFacilityScanner {
             McfFacilitySpec spec,
             BlockPos minCorner,
             BlockPos center,
-            int baseYOffset
-    ) {}
+            int baseYOffset,
+            boolean standby
+    ) {
+        public ScanResult(McfFacilitySpec spec,BlockPos minCorner,BlockPos center,int baseYOffset){
+            this(spec,minCorner,center,baseYOffset,false);
+        }
+        static ScanResult waiting(BlockPos controller,int down){
+            return new ScanResult(invalid(controller,down).spec(),controller,controller,down,true);
+        }
+    }
 
     public static BlockPos chamberAt(BlockPos controller, Direction front, int width, int baseYOffset,
                                      int lx, int ly, int lz) {
@@ -85,6 +93,9 @@ public final class FusionFacilityScanner {
         while (rightSpan < 10 && isLoadedShell(level, controller.relative(right, rightSpan + 1))) {
             rightSpan++;
         }
+        if (leftSpan<10 && !level.isLoaded(controller.relative(left,leftSpan+1))
+                || rightSpan<10 && !level.isLoaded(controller.relative(right,rightSpan+1)))
+            return ScanResult.waiting(controller,down);
         int width = leftSpan + 1 + rightSpan;
         if (leftSpan != rightSpan || width < 5 || width > 19 || (width & 1) == 0 || height < 5 || height > 15) {
             return invalid(controller, down);
@@ -96,6 +107,7 @@ public final class FusionFacilityScanner {
         while (depth < 21 && isLoadedShell(level, frontFloor.relative(back, depth))) {
             depth++;
         }
+        if (depth<21 && !level.isLoaded(frontFloor.relative(back,depth)))return ScanResult.waiting(controller,down);
         if (depth < 5 || depth > 21 || (depth & 1) == 0) {
             return invalid(controller, down);
         }
@@ -112,7 +124,7 @@ public final class FusionFacilityScanner {
             for (int lz = 0; lz < depth; lz++) {
                 for (int lx = 0; lx < width; lx++) {
                     BlockPos pos = chamberAt(controller, front, width, down, lx, ly, lz);
-                    if (!level.isLoaded(pos)) return invalid(controller, down);
+                    if (!level.isLoaded(pos)) return ScanResult.waiting(controller, down);
                     BlockState st = level.getBlockState(pos);
                     boolean onBoundary = lx == 0 || lx == width - 1 || lz == 0 || lz == depth - 1
                             || ly == 0 || ly == height - 1;
@@ -157,7 +169,7 @@ public final class FusionFacilityScanner {
                     // Only inspect rim halo (within 2 blocks of footprint)
                     if ((lx < 0 || lx >= width) && (lz < 0 || lz >= depth)) continue;
                     BlockPos pos = chamberAt(controller, front, width, down, lx, ly, lz);
-                    if (!level.isLoaded(pos)) continue;
+                    if (!level.isLoaded(pos)) return ScanResult.waiting(controller,down);
                     BlockState st = level.getBlockState(pos);
                     if (st.is(CRYO_PLANT.get())) cryoUnits++;
                     else if (st.is(NBI_INJECTOR.get())) injectors++;

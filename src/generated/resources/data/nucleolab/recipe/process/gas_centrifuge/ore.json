@@ -1,0 +1,21 @@
+{
+  "type": "nucleolab:process",
+  "fe": 1920,
+  "inputs": [
+    {
+      "tag": "c:ores/uranium"
+    }
+  ],
+  "machine": "nucleolab:gas_centrifuge",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:enriched_uranium_pellet"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:depleted_uranium_ingot"
+    }
+  ],
+  "ticks": 80
+}

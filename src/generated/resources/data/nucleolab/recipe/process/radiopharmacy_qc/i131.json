@@ -1,0 +1,19 @@
+{
+  "type": "nucleolab:process",
+  "fe": 200,
+  "inputs": [
+    {
+      "item": "nucleolab:nuclide_sample"
+    }
+  ],
+  "machine": "nucleolab:radiopharmacy_qc",
+  "mode": "checked",
+  "nuclide": "i131",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:iodine_capsule"
+    }
+  ],
+  "ticks": 20
+}

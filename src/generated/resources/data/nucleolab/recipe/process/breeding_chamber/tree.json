@@ -1,0 +1,19 @@
+{
+  "type": "nucleolab:process",
+  "fe": 80,
+  "inputs": [
+    {
+      "tag": "minecraft:saplings"
+    }
+  ],
+  "machine": "nucleolab:breeding_chamber",
+  "mode": "selection",
+  "nuclide": "co60",
+  "products": [
+    {
+      "count": 2,
+      "id": "nucleolab:hardy_oak"
+    }
+  ],
+  "ticks": 20
+}

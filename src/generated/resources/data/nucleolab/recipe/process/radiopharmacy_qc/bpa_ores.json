@@ -1,0 +1,20 @@
+{
+  "type": "nucleolab:process",
+  "fe": 200,
+  "inputs": [
+    {
+      "tag": "c:ores/borax"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "machine": "nucleolab:radiopharmacy_qc",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:boron_bpa"
+    }
+  ],
+  "ticks": 20
+}

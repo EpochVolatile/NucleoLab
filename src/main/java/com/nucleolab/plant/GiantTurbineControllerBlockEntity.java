@@ -1,5 +1,6 @@
 package com.nucleolab.plant;
 
+import com.nucleolab.team.Access;
 import com.nucleolab.guide.GuideProgress;
 import com.nucleolab.machine.LabMachine;
 import com.nucleolab.physics.plant.CoolantType;
@@ -165,7 +166,7 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
             for (var dir : Direction.values()) {
                 if (rem <= 0) break;
                 var pos = origin.relative(dir);
-                if (!server.isLoaded(pos)) continue;
+                if (!Access.maySupply(GiantTurbineControllerBlockEntity.this,pos)) continue;
                 var sink = server.getCapability(Capabilities.EnergyStorage.BLOCK, pos, dir.getOpposite());
                 if (sink != null && sink.canReceive()) rem -= sink.receiveEnergy(rem, false);
             }

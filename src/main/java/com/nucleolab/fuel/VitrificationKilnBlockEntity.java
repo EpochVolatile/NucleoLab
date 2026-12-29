@@ -9,11 +9,7 @@ public final class VitrificationKilnBlockEntity extends FuelProcessor {
     public static final int TICKS = 100, COST = 32;
 
     VitrificationKilnBlockEntity(BlockPos pos, BlockState state) {
-        super(FuelContent.KILN_ENTITY.get(), pos, state, FuelContent.KILN_MENU, 3, TICKS, COST);
-    }
-
-    @Override protected void produce() {
-        items.setStackInSlot(3, FuelContent.WASTE.toStack());
+        super(FuelContent.KILN_ENTITY.get(), pos, state, FuelContent.KILN_MENU, 3);
     }
 
     @Override protected void observe(ServerPlayer player) {

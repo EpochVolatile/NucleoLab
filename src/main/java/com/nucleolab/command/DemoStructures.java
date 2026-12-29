@@ -162,7 +162,9 @@ final class DemoStructures {
             if (!level.isLoaded(rim) || level.getBlockState(rim).is(ReactorContent.WALL.get())) return blocked(rim);
         }
         if (!place()) return 0;
-        return warmPool(panel) ? built("pool", panel) : 0;
+        return PlannedPlacement.finish(() -> {
+            return warmPool(panel) ? built("pool", panel) : 0;
+        });
     }
 
     boolean warmPool(BlockPos panel) {
@@ -199,17 +201,19 @@ final class DemoStructures {
         blocks.put(tools, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, facing));
         blocks.put(tools.above(), SampleContent.ANALYZER.get().defaultBlockState());
         if (!place()) return 0;
-        for (int i = 0; i < 3; i++) {
-            var pos = local(4 * (i - 1), 2, 4);
-            label(pos, Component.literal(List.of("α", "β", "γ").get(i)), materials.get(i).getName());
-        }
-        var barrel = (BarrelBlockEntity) level.getBlockEntity(tools);
-        barrel.setItem(0, GEIGER.toStack());
-        barrel.setItem(1, DOSIMETER.toStack());
-        barrel.setItem(2, GuideContent.NOTEBOOK.toStack());
-        barrel.setItem(3, SampleContent.sample("k40"));
-        barrel.setItem(4, SampleContent.sample("tc99m"));
-        return built("shielding", tools);
+        return PlannedPlacement.finish(() -> {
+            for (int i = 0; i < 3; i++) {
+                var pos = local(4 * (i - 1), 2, 4);
+                label(pos, Component.literal(List.of("α", "β", "γ").get(i)), materials.get(i).getName());
+            }
+            var barrel = (BarrelBlockEntity) level.getBlockEntity(tools);
+            barrel.setItem(0, GEIGER.toStack());
+            barrel.setItem(1, DOSIMETER.toStack());
+            barrel.setItem(2, GuideContent.NOTEBOOK.toStack());
+            barrel.setItem(3, SampleContent.sample("k40"));
+            barrel.setItem(4, SampleContent.sample("tc99m"));
+            return built("shielding", tools);
+        });
     }
 
     private int buildApplications(boolean hall) {
@@ -245,17 +249,19 @@ final class DemoStructures {
             mesh("exgenerator",4,1,7);
         }
         if (!place()) return 0;
-        if(hall)label(local(-2,2,6),Component.literal("Mo-99"),Component.literal("→ Tc-99m"));
-        source.sendSuccess(()->Component.translatable("command.nucleolab.transfer"),false);
-        label(generator.above(), Component.literal("Mo-99"), Component.literal("→ Tc-99m"));
-        label(irradiator.above(), Component.literal("Co-60"), Component.literal("γ"));
-        label(pu.above(), Component.literal("Pu-238"), Component.literal("α  ·  RTG"));
-        label(sr.above(), Component.literal("Sr-90"), Component.literal("β⁻  ·  RTG"));
-        loadApplications(generator, irradiator, pu, sr);
-        fill(barrel, reference("mo99"), reference("co60"), new ItemStack(Items.APPLE, 4),
-                new ItemStack(Items.WHEAT_SEEDS, 4), new ItemStack(Items.CARROT), new ItemStack(Items.POTATO),
-                new ItemStack(Items.BEETROOT_SEEDS), AppsContent.PU_CORE.toStack(), AppsContent.SR_CORE.toStack());
-        return built("nuclear_apps", barrel);
+        return PlannedPlacement.finish(() -> {
+            if(hall)label(local(-2,2,6),Component.literal("Mo-99"),Component.literal("→ Tc-99m"));
+            source.sendSuccess(()->Component.translatable("command.nucleolab.transfer"),false);
+            label(generator.above(), Component.literal("Mo-99"), Component.literal("→ Tc-99m"));
+            label(irradiator.above(), Component.literal("Co-60"), Component.literal("γ"));
+            label(pu.above(), Component.literal("Pu-238"), Component.literal("α  ·  RTG"));
+            label(sr.above(), Component.literal("Sr-90"), Component.literal("β⁻  ·  RTG"));
+            loadApplications(generator, irradiator, pu, sr);
+            fill(barrel, reference("mo99"), reference("co60"), new ItemStack(Items.APPLE, 4),
+                    new ItemStack(Items.WHEAT_SEEDS, 4), new ItemStack(Items.CARROT), new ItemStack(Items.POTATO),
+                    new ItemStack(Items.BEETROOT_SEEDS), AppsContent.PU_CORE.toStack(), AppsContent.SR_CORE.toStack());
+            return built("nuclear_apps", barrel);
+        });
     }
 
     private int buildChamber() {
@@ -272,12 +278,14 @@ final class DemoStructures {
         var alpha = exhibit(-4, ALPHA.get(), Blocks.YELLOW_TERRACOTTA);
         var beta = exhibit(4, BETA.get(), Blocks.LIGHT_BLUE_TERRACOTTA);
         if (!place()) return 0;
-        label(alpha.above(), Component.literal("α"), Component.literal("+2 e"));
-        label(beta.above(), Component.literal("β⁻"), Component.literal("−1 e"));
-        fill(barrel, reference("u238"), reference("sr90"), reference("na22"), reference("f18"),
-                reference("ra226"), reference("cs137"));
-        insert(chamber, 0, reference("na22"));
-        return built("cloud_chamber", barrel);
+        return PlannedPlacement.finish(() -> {
+            label(alpha.above(), Component.literal("α"), Component.literal("+2 e"));
+            label(beta.above(), Component.literal("β⁻"), Component.literal("−1 e"));
+            fill(barrel, reference("u238"), reference("sr90"), reference("na22"), reference("f18"),
+                    reference("ra226"), reference("cs137"));
+            insert(chamber, 0, reference("na22"));
+            return built("cloud_chamber", barrel);
+        });
     }
 
     private int buildParticleLab() {
@@ -285,15 +293,17 @@ final class DemoStructures {
         var cyclotron = exhibit(-1, ParticleContent.CYCLOTRON.get(), PowerContent.BUFFER.get());
         var bench = exhibit(2, ParticleContent.BENCH.get(), Blocks.POLISHED_DEEPSLATE);
         if (!place()) return 0;
-        label(cyclotron.above(), Component.literal("Desk · 桌面模型"), Component.literal("O-18 → F-18"));
-        source.sendSuccess(()->Component.translatable("beam.nucleolab.particle"),false);
-        label(bench.above(), Component.literal("α → Au"), Component.literal("θ > 90°"));
-        loadParticleLab(cyclotron, bench);
-        fill(barrel, ParticleContent.O18.toStack(), ParticleContent.NE22.toStack(), ParticleContent.MO98.toStack(),
-                ParticleContent.CO59.toStack(), new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.IRON_INGOT),
-                new ItemStack(Items.COPPER_INGOT), reference("ra226"), AppsContent.MEDICAL.toStack(),
-                AppsContent.IRRADIATOR.toStack());
-        return built("particle_lab", barrel);
+        return PlannedPlacement.finish(() -> {
+            label(cyclotron.above(), Component.literal("Desk · 桌面模型"), Component.literal("O-18 → F-18"));
+            source.sendSuccess(()->Component.translatable("beam.nucleolab.particle"),false);
+            label(bench.above(), Component.literal("α → Au"), Component.literal("θ > 90°"));
+            loadParticleLab(cyclotron, bench);
+            fill(barrel, ParticleContent.O18.toStack(), ParticleContent.NE22.toStack(), ParticleContent.MO98.toStack(),
+                    ParticleContent.CO59.toStack(), new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.IRON_INGOT),
+                    new ItemStack(Items.COPPER_INGOT), reference("ra226"), AppsContent.MEDICAL.toStack(),
+                    AppsContent.IRRADIATOR.toStack());
+            return built("particle_lab", barrel);
+        });
     }
 
     private int buildFuelCycle() {
@@ -345,17 +355,19 @@ final class DemoStructures {
             if (!level.isLoaded(rim) || level.getBlockState(rim).is(ReactorContent.WALL.get())) return blocked(rim);
         }
         if (!place()) return 0;
-        label(centrifuge.above(), Component.literal("U-235"), Component.literal("0.72 → 4.5 %"));
-        label(rackSign, Component.literal("H₂O"), Component.literal("γ ↓   Q ↓"));
-        label(kiln.above(), Component.literal("SiO₂ + B₂O₃"), Component.literal("14  /  III"));
-        label(panel.above(), Component.literal("I-135 → Xe-135"), Component.literal("14  /  SCRAM"));
-        loadFuelCycle(centrifuge, rack, kiln);
-        fill(barrel, URANINITE.toStack(4), new ItemStack(Items.IRON_BARS, 4), ReactorContent.FUEL.toStack(),
-                FuelContent.SPENT.toStack(), FuelContent.SPENT.toStack(), new ItemStack(Items.GLASS, 4),
-                BORAX.toStack(4), new ItemStack(Items.BUCKET), new ItemStack(Items.WATER_BUCKET));
-        var core = (PoolReactorControllerBlockEntity) level.getBlockEntity(panel);
-        if (core.setInsertion(.05)) core.advance(260);
-        return built("fuel_cycle", barrel);
+        return PlannedPlacement.finish(() -> {
+            label(centrifuge.above(), Component.literal("U-235"), Component.literal("0.72 → 4.5 %"));
+            label(rackSign, Component.literal("H₂O"), Component.literal("γ ↓   Q ↓"));
+            label(kiln.above(), Component.literal("SiO₂ + B₂O₃"), Component.literal("14  /  III"));
+            label(panel.above(), Component.literal("I-135 → Xe-135"), Component.literal("14  /  SCRAM"));
+            loadFuelCycle(centrifuge, rack, kiln);
+            fill(barrel, URANINITE.toStack(4), new ItemStack(Items.IRON_BARS, 4), ReactorContent.FUEL.toStack(),
+                    FuelContent.SPENT.toStack(), FuelContent.SPENT.toStack(), new ItemStack(Items.GLASS, 4),
+                    BORAX.toStack(4), new ItemStack(Items.BUCKET), new ItemStack(Items.WATER_BUCKET));
+            var core = (PoolReactorControllerBlockEntity) level.getBlockEntity(panel);
+            if (core.setInsertion(.05)) core.advance(260);
+            return built("fuel_cycle", barrel);
+        });
     }
 
     void addCollider(BlockPos panel) {
@@ -382,12 +394,14 @@ final class DemoStructures {
         if (!level.isLoaded(center) || !level.getBlockState(center).isAir() || !clear(center)) return blocked(center);
         signAt(barrel.above());
         if (!place()) return 0;
-        chargeBuffer(panel.below());
-        fill(barrel, ColliderContent.PIPE.toStack(6), ColliderContent.DETECTOR.toStack(),
-                ColliderContent.CONTROLLER.toStack(), ColliderContent.DISPLAY.toStack(), PowerContent.BUFFER.toStack());
-        label(barrel.above(), Component.literal("16  /  17"), Component.literal("250+ GeV"));
-        label(display.above(), Component.literal("Standard Model"), Component.literal("标准模型"));
-        return built("collider_lab", panel);
+        return PlannedPlacement.finish(() -> {
+            chargeBuffer(panel.below());
+            fill(barrel, ColliderContent.PIPE.toStack(6), ColliderContent.DETECTOR.toStack(),
+                    ColliderContent.CONTROLLER.toStack(), ColliderContent.DISPLAY.toStack(), PowerContent.BUFFER.toStack());
+            label(barrel.above(), Component.literal("16  /  17"), Component.literal("250+ GeV"));
+            label(display.above(), Component.literal("Standard Model"), Component.literal("标准模型"));
+            return built("collider_lab", panel);
+        });
     }
 
     void addTokamak(BlockPos panel) {
@@ -417,14 +431,16 @@ final class DemoStructures {
         blocks.put(sign.below(), PARAFFIN.get().defaultBlockState());
         signAt(sign);
         if (!place()) return 0;
-        chargeBuffer(panel.below());
-        label(barrel.above(), Component.literal("D + T"), Component.literal("D + ³He"));
-        label(sign, Component.literal("15  /  Fusion"), Component.literal("Q ≥ 1  ·  5 s"));
-        loadFusion(panel);
-        fill(barrel, FusionContent.DEUTERIUM.toStack(8), FusionContent.TRITIUM.toStack(4),
-                FusionContent.HELIUM3.toStack(4), FusionContent.WINDOW.toStack(4), new ItemStack(Items.BLUE_ICE, 5),
-                PARAFFIN.toStack(12), new ItemStack(Items.WATER_BUCKET));
-        return built("tokamak", panel);
+        return PlannedPlacement.finish(() -> {
+            chargeBuffer(panel.below());
+            label(barrel.above(), Component.literal("D + T"), Component.literal("D + ³He"));
+            label(sign, Component.literal("15  /  Fusion"), Component.literal("Q ≥ 1  ·  5 s"));
+            loadFusion(panel);
+            fill(barrel, FusionContent.DEUTERIUM.toStack(8), FusionContent.TRITIUM.toStack(4),
+                    FusionContent.HELIUM3.toStack(4), FusionContent.WINDOW.toStack(4), new ItemStack(Items.BLUE_ICE, 5),
+                    PARAFFIN.toStack(12), new ItemStack(Items.WATER_BUCKET));
+            return built("tokamak", panel);
+        });
     }
 
     void loadApplications(BlockPos generator, BlockPos irradiator, BlockPos pu, BlockPos sr) {
@@ -542,8 +558,7 @@ final class DemoStructures {
                 return false;
             }
         }
-        blocks.forEach(level::setBlockAndUpdate);
-        return true;
+        return PlannedPlacement.replaceable(source,level,blocks);
     }
 
     private boolean clear(BlockPos pos) {

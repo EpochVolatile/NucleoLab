@@ -62,6 +62,8 @@ public final class GalleryPool {
     }
 
     static PoolStructure inspect(ServerLevel level,BlockPos panel,Direction front){
+        var missing=com.nucleolab.server.LoadedArea.missing(level,at(panel,front,-2,0,0),at(panel,front,3,0,10));
+        if(missing!=null)return PoolStructure.fault(3,Fault.UNLOADED,missing);
         for(var p:parts()){
             var pos=at(panel,front,p.x,p.y,p.z);
             if(!level.isLoaded(pos))return PoolStructure.fault(3,Fault.UNLOADED,pos);

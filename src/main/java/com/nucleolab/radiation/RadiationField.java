@@ -1,5 +1,7 @@
 package com.nucleolab.radiation;
 
+import com.nucleolab.server.Performance;
+
 import com.nucleolab.accelerator.AcceleratorContent;
 import com.nucleolab.applied.AppliedContent;
 import com.nucleolab.centennial.CentennialContent;
@@ -90,14 +92,22 @@ public final class RadiationField {
 
     public static DoseBreakdown measure(ServerPlayer player, Vec3d detector) {
         var level = player.serverLevel();
-        var emitters = sources(level, detector);
-        var rate = DoseCalculator.total(emitters, detector, (x, y, z) -> material(level, x, y, z));
-        GuideProgress.measure(player, detector, emitters, rate);
-        return rate;
+        long perfStart=Performance.begin(level,Performance.Part.FIELD,player.getUUID().getLeastSignificantBits());
+        try {
+            var emitters = sources(level, detector);
+            var rate = DoseCalculator.total(emitters, detector, (x, y, z) -> material(level, x, y, z));
+            GuideProgress.measure(player, detector, emitters, rate);
+            return rate;
+        } finally {Performance.end(level,Performance.Part.FIELD,perfStart);}
+
     }
 
     public static DoseBreakdown at(ServerLevel level, Vec3d detector) {
-        return DoseCalculator.total(sources(level, detector), detector, (x, y, z) -> material(level, x, y, z));
+        long perfStart=Performance.begin(level,Performance.Part.FIELD,BlockPos.containing(detector.x(),detector.y(),detector.z()).asLong());
+        try {
+            return DoseCalculator.total(sources(level, detector), detector, (x, y, z) -> material(level, x, y, z));
+        } finally {Performance.end(level,Performance.Part.FIELD,perfStart);}
+
     }
 
     public static List<PointRadiationSource> sources(ServerLevel level, Vec3d detector) {
@@ -108,14 +118,16 @@ public final class RadiationField {
         if (range < 0 || range > RANGE) throw new IllegalArgumentException("Source radius");
         int x = (int) Math.floor(detector.x()), z = (int) Math.floor(detector.z());
         var nearby = new ArrayList<PointRadiationSource>();
+        int limit=com.nucleolab.server.Operations.sources.getAsInt();
+        var candidates=new java.util.PriorityQueue<Candidate>(Math.min(32,limit),CLOSEST.reversed());
         for (int cx = (x - range) >> 4; cx <= (x + range) >> 4; cx++) {
             for (int cz = (z - range) >> 4; cz <= (z + range) >> 4; cz++) {
                 var chunk = level.getChunkSource().getChunkNow(cx, cz);
                 if (chunk == null) continue;
                 for (var entity : chunk.getBlockEntities().values()) {
                     if (!entity.isRemoved() && entity instanceof RadiationEmitter emitter) {
-                        emitter.emission().filter(s -> s.position().distanceSquared(detector) <= range * range)
-                                .ifPresent(nearby::add);
+                        var p=entity.getBlockPos();
+                        consider(candidates,limit,emitter,detector,p.getX()+.5,p.getY()+.5,p.getZ()+.5,p.asLong());
                     }
                 }
             }
@@ -125,10 +137,26 @@ public final class RadiationField {
         var around=new net.minecraft.world.phys.AABB(detector.x()-edge, detector.y()-edge, detector.z()-edge,
                 detector.x()+edge, detector.y()+edge, detector.z()+edge);
         for (var car:level.getEntitiesOfClass(com.nucleolab.expedition.Rover.class,around))
-            car.emission().filter(s->s.position().distanceSquared(detector)<=range*range).ifPresent(nearby::add);
+            consider(candidates,limit,car,detector,car.getX(),car.getY(),car.getZ(),car.getUUID().getLeastSignificantBits());
+        for(var candidate:candidates)
+            candidate.emitter.emission().filter(s->s.position().distanceSquared(detector)<=range*range).ifPresent(nearby::add);
         nearby.sort(Comparator.comparingDouble((PointRadiationSource s) -> s.position().x())
                 .thenComparingDouble(s -> s.position().y()).thenComparingDouble(s -> s.position().z()));
         return nearby;
+    }
+
+    private record Candidate(RadiationEmitter emitter,double distance,long key) {}
+    private static final Comparator<Candidate> CLOSEST=Comparator.comparingDouble(Candidate::distance)
+            .thenComparingLong(Candidate::key);
+    // Bound expensive source updates and DDA rays without introducing chunk-order bias.
+    private static void consider(java.util.PriorityQueue<Candidate> queue,int max,RadiationEmitter emitter,
+                                 Vec3d at,double x,double y,double z,long key){
+        var entry=new Candidate(emitter,new Vec3d(x,y,z).distanceSquared(at),key);
+        if(queue.size()==max) {
+            if(CLOSEST.compare(entry,queue.peek())>=0)return;
+            queue.remove();
+        }
+        queue.add(entry);
     }
 
     public static ShieldingProfile material(ServerLevel level, int x, int y, int z) {

@@ -103,9 +103,12 @@ final class ClassroomCampus {
         site.exhibitScale(-1,1,37,"routes");
         if(wings)activityBench();
         if(full)rotunda();else site.decorateClassroom();
-        if (!(full?site.placeCampus():site.place()) || !site.warmPool(pool)) return 0;
-        setup.forEach(Runnable::run);
-        return site.built("classroom", chest);
+        if (!(full?site.placeCampus():site.place())) return 0;
+        return PlannedPlacement.finish(() -> {
+            if(!site.warmPool(pool))return 0;
+            setup.forEach(Runnable::run);
+            return site.built("classroom", chest);
+        });
     }
 
     private BlockPos at(int x, int y, int z) {

@@ -96,32 +96,34 @@ public final class CosmosAntimatterDomeBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.COSMOS, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof AntimatterTrapBlockEntity anti) {
-            anti.configure(ExperimentMode.ALPHA_G_GRAVITY_DROP, true, true, true);
-            anti.inventory().setStackInSlot(0, new ItemStack(ANTIMATTER_CONTAINMENT_FLASK.get()));
-        }
-        if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof GwKilonovaBlockEntity gw) {
-            gw.configure(CosmicEvent.GW170817_KILONOVA, true, true, true);
-            gw.inventory().setStackInSlot(0, new ItemStack(RPROCESS_KILONOVA_INGOT.get()));
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof SolarCoreBlockEntity sol) {
-            sol.configure(16, true, true);
-            sol.inventory().setStackInSlot(0, new ItemStack(Blocks.GLOWSTONE));
-        }
-        if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
-            trophy.setHologramMode(20); // Borexino Solar Core Golden Sphere Hologram!
-        }
-        if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(ANTIMATTER_CONTAINMENT_FLASK.get()));
-            barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(2, new ItemStack(RPROCESS_KILONOVA_INGOT.get(), 4));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof AntimatterTrapBlockEntity anti) {
+                anti.configure(ExperimentMode.ALPHA_G_GRAVITY_DROP, true, true, true);
+                anti.inventory().setStackInSlot(0, new ItemStack(ANTIMATTER_CONTAINMENT_FLASK.get()));
+            }
+            if (level.getBlockEntity(at(cx, 1, cz - 4)) instanceof GwKilonovaBlockEntity gw) {
+                gw.configure(CosmicEvent.GW170817_KILONOVA, true, true, true);
+                gw.inventory().setStackInSlot(0, new ItemStack(RPROCESS_KILONOVA_INGOT.get()));
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 4)) instanceof SolarCoreBlockEntity sol) {
+                sol.configure(16, true, true);
+                sol.inventory().setStackInSlot(0, new ItemStack(Blocks.GLOWSTONE));
+            }
+            if (level.getBlockEntity(at(cx + 2, 2, 5)) instanceof NuclearTrophyBlockEntity trophy) {
+                trophy.setHologramMode(20); // Borexino Solar Core Golden Sphere Hologram!
+            }
+            if (level.getBlockEntity(at(cx - 2, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(ANTIMATTER_CONTAINMENT_FLASK.get()));
+                barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(2, new ItemStack(RPROCESS_KILONOVA_INGOT.get(), 4));
+            }
 
-        var c = at(0, 1, 10);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.cosmos_antimatter_dome",
-                c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, 10);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.cosmos_antimatter_dome",
+                    c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

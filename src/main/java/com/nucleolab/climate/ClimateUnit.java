@@ -1,5 +1,9 @@
 package com.nucleolab.climate;
 
+import com.nucleolab.team.Access;
+import com.nucleolab.server.Performance;
+import com.nucleolab.process.ProcessRecipe;
+
 import com.nucleolab.climate.ClimateContent.Kind;
 import com.nucleolab.physics.climate.Atmosphere;
 import com.nucleolab.plant.GiantTurbineControllerBlockEntity;
@@ -23,29 +27,34 @@ import static com.nucleolab.climate.ClimateContent.Kind.*;
 import static com.nucleolab.climate.School.say;
 
 public final class ClimateUnit extends BlockEntity {
+    public static final int SMELT_FE=1600,SMELT_TICKS=40;
     public final Kind kind;
     private final ItemStackHandler slots=new ItemStackHandler(2){
-        @Override protected void onContentsChanged(int index){setChanged();}
+        @Override public boolean isItemValid(int index,ItemStack stack){
+            return index==1 || index==0 && valid(stack);
+        }
+        @Override protected void onContentsChanged(int index){
+            if(index==0 && getStackInSlot(0).isEmpty())progress=0;
+            setChanged();
+        }
     };
-    private final IItemHandler io=new IItemHandler(){
-        public int getSlots(){return 2;}
-        public ItemStack getStackInSlot(int i){return slots.getStackInSlot(i);}
-        public int getSlotLimit(int i){return 64;}
-        public boolean isItemValid(int i,ItemStack s){return i==0 && valid(s);}
-        public ItemStack insertItem(int i,ItemStack s,boolean test){return isItemValid(i,s)?slots.insertItem(i,s,test):s;}
-        public ItemStack extractItem(int i,int count,boolean test){return i==1?slots.extractItem(i,count,test):ItemStack.EMPTY;}
-    };
+    private final IItemHandler io=new com.nucleolab.machine.AutomationPorts(this,slots,i->i==0,i->i==1);
+    private int unverified;
     private final Battery battery;
     private final class Battery extends EnergyStorage {
         Battery(boolean input,boolean generator){super(64000,input?2048:0,generator?200:0);}
         void add(int n){energy+=n;setChanged();}
         @Override public int receiveEnergy(int n,boolean simulate){
+            if(isRemoved() || standby() || (kind==KILN||kind==DAC) && cable!=null)return 0;
             int accepted=super.receiveEnergy(Math.max(0,n),simulate);
-            if(!simulate && accepted>0)setChanged();
+            if(!simulate && accepted>0){
+                if(kind==DAC)unverified+=accepted;
+                setChanged();
+            }
             return accepted;
         }
         @Override public int extractEnergy(int n,boolean simulate){
-            int taken=super.extractEnergy(Math.max(0,n),simulate);
+            int taken=isRemoved()?0:super.extractEnergy(Math.max(0,n),simulate);
             if(!simulate && taken>0)setChanged();
             return taken;
         }
@@ -58,10 +67,18 @@ public final class ClimateUnit extends BlockEntity {
     public ClimateUnit(BlockPos p,BlockState state){
         super(ClimateContent.TYPE.get(),p,state);
         kind=((ScienceBlock)state.getBlock()).kind;
-        battery=new Battery(kind==FURNACE,kind==GENERATOR);
+        battery=new Battery(kind==FURNACE || kind==KILN || kind==DAC,kind==GENERATOR);
     }
     public IItemHandler automation(){return kind==GENERATOR||kind==DAC||kind==FURNACE||kind==KILN?io:null;}
+    // Anonymous FE can drive the machinery. Only a metered clean feed earns restoration credit.
+    public IEnergyStorage automationEnergy(){return kind==KILN||kind==DAC?battery:port();}
     public IEnergyStorage port(){return kind==GENERATOR||kind==FURNACE?battery:null;}
+    public int comparator(){
+        if(standby())return 0;
+        if(!slots.getStackInSlot(1).isEmpty())return 15;
+        if(progress>0)return 8;
+        return kind==GENERATOR || kind==GRID?Math.ceilDiv(15*energy(),64000):slots.getStackInSlot(0).isEmpty()?0:1;
+    }
     public boolean heated(){return level!=null && supplied>level.getGameTime();}
     public boolean burning(){return !hydrogen && burn>0 && energy()<64000;}
     public int energy(){return battery.getEnergyStored();}
@@ -72,14 +89,14 @@ public final class ClimateUnit extends BlockEntity {
         return null;
     }
     public boolean connect(BlockPos p){
-        if(!kind.consumer() || !worldPosition.closerThan(p,129)||!level.isLoaded(p)||turbine(level.getBlockEntity(p))==null)return false;
+        if(!kind.consumer() || !worldPosition.closerThan(p,129)||!Access.mayConnect(this,p)||turbine(level.getBlockEntity(p))==null)return false;
         if(cable!=null)level.getData(CleanGrid.INDEX).remove(cable,this);
         cable=p.immutable();
         level.getData(CleanGrid.INDEX).add(cable,this);
         setChanged();return true;
     }
     private int draw(BlockPos p,int limit){
-        if(!level.isLoaded(p))return 0;
+        if(!Access.mayConnect(this,p))return 0;
         var supply=turbine(level.getBlockEntity(p));
         if(supply==null)return 0;
         int n=supply.extractEnergy(limit,false);
@@ -100,14 +117,22 @@ public final class ClimateUnit extends BlockEntity {
         if(n>0)battery.add(n);
         return n;
     }
+    public boolean standby(){
+        return level!=null && (cable!=null && !level.isLoaded(cable)
+                || kind==GRID && boiler!=null && !level.isLoaded(boiler));
+    }
     int demand(){
-        if(isRemoved() || !kind.consumer())return 0;
+        if(isRemoved() || !kind.consumer() || standby() || cable!=null && !Access.mayConnect(this,cable))return 0;
         int target=switch(kind){
             case GRID -> 1200;
             case FURNACE -> 3200;
             case DAC -> Atmosphere.DAC_FE;
             default -> fuel(slots.getStackInSlot(0))==10?64000:6400;
         };
+        if(kind!=GRID && (kind==DAC || !slots.getStackInSlot(0).isEmpty())){
+            var current=ProcessRecipe.find(level,kind.get(),slots.getStackInSlot(0));
+            if(current!=null)target=Math.max(target,current.fe());
+        }
         return Math.max(0,target-energy());
     }
     private void charge(){
@@ -128,8 +153,8 @@ public final class ClimateUnit extends BlockEntity {
     private boolean valid(ItemStack s){
         return switch(kind){
             case GENERATOR->fuel(s)>0 || s.is(com.nucleolab.field.Field.H2.get());
-            case KILN->fuel(s)>0;
-            case FURNACE->!smelt(s).isEmpty();
+            case KILN->ProcessRecipe.allowed(level,kind.get(),0,s);
+            case FURNACE->ProcessRecipe.allowed(level,kind.get(),0,s) || !smelt(s).isEmpty();
             default->false;
         };
     }
@@ -155,7 +180,7 @@ public final class ClimateUnit extends BlockEntity {
         if(kind==BOILER){say(p,heated()?"district":"scan");return;}
         if(automation()==null){School.lesson(p,this);return;}
         if(!hand.isEmpty() && valid(hand)){
-            var rest=io.insertItem(0,hand.copy(),false);
+            var rest=slots.insertItem(0,hand.copy(),false);
             hand.setCount(rest.getCount());
         }else if(hand.isEmpty()){
             int i=p.isShiftKeyDown()?0:1;
@@ -202,7 +227,7 @@ public final class ClimateUnit extends BlockEntity {
         for(var dir:Direction.values()){
             if(energy()==0)break;
             BlockPos p=worldPosition.relative(dir);
-            if(!l.isLoaded(p))continue;
+            if(!Access.maySupply(this,p))continue;
             var receiver=l.getCapability(Capabilities.EnergyStorage.BLOCK,p,dir.getOpposite());
             if(receiver!=null && receiver.canReceive())
                 battery.extractEnergy(receiver.receiveEnergy(Math.min(200,energy()),false),false);
@@ -212,26 +237,30 @@ public final class ClimateUnit extends BlockEntity {
         for(Direction dir:Direction.values()){
             var p=worldPosition.relative(dir);
             if(level.isLoaded(p) && level.getBlockEntity(p) instanceof PlantReactorControllerBlockEntity c
-                    && c.isRunning() && c.liveThermalPowerMW()>0 && c.liveCoreTempK()>=750)return true;
+                    && !c.standby() && c.isRunning() && c.liveThermalPowerMW()>0 && c.liveCoreTempK()>=750)return true;
         }
         return false;
     }
     private void process(ServerLevel l){
         ItemStack in=slots.getStackInSlot(0);
         boolean capture=kind==DAC;
-        int count=fuel(in);
-        int cost=capture?Atmosphere.DAC_FE:kind==KILN?6400*count:1600;
+        var r=ProcessRecipe.find(l,kind.get(),in);
+        if(r==null && kind!=FURNACE)return;
+        int cost=r==null?SMELT_FE:r.fe();
         if(energy()<cost || (capture && (!ClimateData.enabled()||ClimateData.get(l).ppm()<=Atmosphere.MIN)))return;
-        if(!capture && !valid(in))return;
-        int duration=capture?160:kind==KILN?80*count:40;
-        ItemStack result=capture?ClimateContent.STONE.toStack():kind==KILN?ClimateContent.GRAPHITE.toStack(count):smelt(in);
+        if(!capture && in.isEmpty())return;
+        int duration=r==null?SMELT_TICKS:r.ticks();
+        ItemStack result=r==null?smelt(in):r.products().getFirst().copy();
         boolean ore=kind==FURNACE && in.is(net.neoforged.neoforge.common.Tags.Items.RAW_MATERIALS)
                 && result.is(net.neoforged.neoforge.common.Tags.Items.INGOTS) && result.getCount()==1;
         if(ore && cycles==9)result.grow(1);
         if(result.isEmpty() || !slots.insertItem(1,result,true).isEmpty())return;
         progress+=capture && wasteHeat()?10:5;setChanged();
         if(progress<duration)return;
-        if(capture && !ClimateData.get(l).remove(Atmosphere.netCapture(cost,true),true))return;
+        if(capture){
+            if(unverified>0)unverified-=Math.min(cost,unverified);
+            else if(!ClimateData.get(l).remove(Atmosphere.netCapture(cost,true),true))return;
+        }
         battery.add(-cost);
         if(!capture)slots.extractItem(0,1,false);
         slots.insertItem(1,result,false);progress=0;
@@ -310,26 +339,31 @@ public final class ClimateUnit extends BlockEntity {
         if(!(level instanceof ServerLevel l))return;
         long step=l.getGameTime()+worldPosition.asLong();
         if(Math.floorMod(step,5)!=0)return;
-        if(kind==BOARD && Math.floorMod(step,100)==0)updateBoard(l);
-        if(kind==PODIUM && !hired && Math.floorMod(step,40)==0){
-            hired=School.hire(l,worldPosition);if(hired)setChanged();
-        }
-        if(kind==BOILER){
-            var state=getBlockState();
-            if(state.getValue(ScienceBlock.Boiler.CLEAN)!=heated())
-                l.setBlockAndUpdate(worldPosition,state.setValue(ScienceBlock.Boiler.CLEAN,heated()));
-            if(!heated() && Math.floorMod(step,20)==0){ClimateData.get(l).emit(l,worldPosition,Atmosphere.boiler());smoke(l);}
-            if(heated() && Math.floorMod(step,40)==0)l.sendParticles(ParticleTypes.HAPPY_VILLAGER,worldPosition.getX()+.5,worldPosition.getY()+1.2,worldPosition.getZ()+.5,3,.35,.2,.35,0);
-        }else if(kind==GENERATOR)generate(l);
-        else if(kind.consumer()){
-            charge();
-            if(kind==GRID){if(boiler!=null && Math.floorMod(step,20)==0)supply(l);}
-            else process(l);
-        }
+        long perfStart=Performance.begin(l,Performance.Part.CLIMATE,worldPosition.asLong());
+        try {
+            if(kind==BOARD && Math.floorMod(step,100)==0)updateBoard(l);
+            if(kind==PODIUM && !hired && Math.floorMod(step,40)==0){
+                hired=School.hire(l,worldPosition);if(hired)setChanged();
+            }
+            if(kind==BOILER){
+                var state=getBlockState();
+                if(state.getValue(ScienceBlock.Boiler.CLEAN)!=heated())
+                    l.setBlockAndUpdate(worldPosition,state.setValue(ScienceBlock.Boiler.CLEAN,heated()));
+                if(!heated() && Math.floorMod(step,20)==0){ClimateData.get(l).emit(l,worldPosition,Atmosphere.boiler());smoke(l);}
+                if(heated() && Math.floorMod(step,40)==0)l.sendParticles(ParticleTypes.HAPPY_VILLAGER,worldPosition.getX()+.5,worldPosition.getY()+1.2,worldPosition.getZ()+.5,3,.35,.2,.35,0);
+            }else if(kind==GENERATOR)generate(l);
+            else if(kind.consumer() && !standby()){
+                charge();
+                if(kind==GRID){if(boiler!=null && Math.floorMod(step,20)==0)supply(l);}
+                else process(l);
+            }
+        } finally {Performance.end(l,Performance.Part.CLIMATE,perfStart);}
+
     }
     @Override protected void saveAdditional(CompoundTag t,HolderLookup.Provider lookup){
         super.saveAdditional(t,lookup);t.put("cargo",slots.serializeNBT(lookup));t.put("energy",battery.serializeNBT(lookup));
         t.putInt("progress",progress);t.putInt("cycles",cycles);t.putInt("burn",burn);t.putBoolean("invite",!hired);
+        if(unverified>0)t.putInt("unverifiedFE",unverified);
         if(hydrogen)t.putBoolean("cleanFuel",true);
         t.putLong("supplied",supplied);
         if(boiler!=null)t.putLong("boiler",boiler.asLong());
@@ -341,6 +375,7 @@ public final class ClimateUnit extends BlockEntity {
         if(t.contains("cargo"))slots.deserializeNBT(lookup,t.getCompound("cargo"));
         if(t.contains("energy"))battery.deserializeNBT(lookup,t.get("energy"));
         progress=t.getInt("progress");cycles=t.getInt("cycles");burn=t.getInt("burn");
+        unverified=Math.clamp(t.getInt("unverifiedFE"),0,energy());
         hydrogen=t.getBoolean("cleanFuel");
         hired=!t.getBoolean("invite");supplied=t.getLong("supplied");
         boiler=t.contains("boiler")?BlockPos.of(t.getLong("boiler")):null;

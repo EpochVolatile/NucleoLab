@@ -1,13 +1,15 @@
 package com.nucleolab.light;
 
+import com.nucleolab.team.FacilityMenu;
+import com.nucleolab.team.Access;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 
-public final class FeedMenu extends AbstractContainerMenu {
+public final class FeedMenu extends FacilityMenu {
     private final Feed origin;
     private final Player viewer;
     private boolean firstRead = true;
@@ -20,6 +22,7 @@ public final class FeedMenu extends AbstractContainerMenu {
         origin = source;
         sample();
         addDataSlots(data);
+        watch(viewer,origin==null?null:origin.getBlockPos());
     }
     private void sample() {
         if (origin != null) for (int i=0;i<data.getCount();i++) data.set(i, origin.read(i));
@@ -33,7 +36,7 @@ public final class FeedMenu extends AbstractContainerMenu {
     @Override public void broadcastChanges() {
         if (origin != null && stillValid(viewer)) {
             sample();
-            if (viewer instanceof ServerPlayer user && (firstRead || user.level().getGameTime() % 20 == 0)) {
+            if (viewer instanceof ServerPlayer user && !readOnly() && !waiting() && (firstRead || user.level().getGameTime() % 20 == 0)) {
                 origin.reward(user);
                 firstRead = false;
             }
@@ -41,12 +44,12 @@ public final class FeedMenu extends AbstractContainerMenu {
         super.broadcastChanges();
     }
     @Override public boolean clickMenuButton(Player p, int id) {
-        if (origin == null || !stillValid(p) || !p.mayBuild() || p.isSpectator() || !origin.change(id)) return false;
+        if (origin == null || !stillValid(p) || !p.mayBuild() || p.isSpectator() || !Access.write(p,origin) || !origin.change(id)) return false;
         sample();
         return true;
     }
     @Override public boolean stillValid(Player p) {
-        return p == viewer && (origin == null || !origin.isRemoved() && origin.getLevel() == p.level()
+        return p == viewer && (origin == null || Access.view(p,origin) && !origin.isRemoved() && origin.getLevel() == p.level()
                 && p.level().isLoaded(origin.getBlockPos()) && p.level().getBlockEntity(origin.getBlockPos()) == origin
                 && p.canInteractWithBlock(origin.getBlockPos(), 1.0));
     }

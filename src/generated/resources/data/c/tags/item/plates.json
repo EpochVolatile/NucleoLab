@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:plates/lead",
+    "#c:plates/uranium",
+    "#c:plates/zirconium",
+    "#c:plates/hafnium",
+    "#c:plates/thorium"
+  ]
+}

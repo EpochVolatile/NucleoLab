@@ -118,9 +118,22 @@ public abstract class HallConsole extends LabMachine {
         this.action = action;
     }
 
+    public final BlockPos linkedFacility() { return remote; }
+    public final void interlocks(java.util.function.Consumer<BlockPos> output) {
+        if(facing!=null)assembly().interlocks(output);
+    }
+
     public final boolean monumentalScale() { return monumentalScale; }
     public final boolean halted() { return state == MISSING || state == WAITING || state == STOPPED; }
+    public final boolean standby() {
+        return remote==null ? state==WAITING : level!=null && (!level.isLoaded(remote)
+                || level.getBlockEntity(remote) instanceof HallConsole h && h.remote==null && h.state==WAITING);
+    }
     public final boolean running() { return state == LIVE; }
+
+    // At load time the interlocks have yet to confirm LIVE. A persisted
+    // one-shot result is still on display, distinct from a newly inserted sample.
+    final boolean displayingResult() { return powered && !latched; }
     public final int hallReading(int index) {
         var part = fault == null ? null : fault.member();
         return switch (index) {
@@ -212,8 +225,9 @@ public abstract class HallConsole extends LabMachine {
     }
 
     private void inspect(ServerLevel server) {
-        attach(server);
         fault = assembly().inspect(server);
+        if (fault!=null && fault.unloaded()) { status(WAITING); return; }
+        attach(server);
         if(station!=null)fault=station.inspect(fault);
         if(fault==null && panel!=null)fault=panel.inspect();
         if (fault != null) {
@@ -241,9 +255,13 @@ public abstract class HallConsole extends LabMachine {
         if(station!=null)station.signal(next==LIVE);
         if (state == next && monumentalScale == (next == LIVE)) return;
         state = next;
-        powered = next == LIVE;
-        monumentalScale = powered;
-        if (!powered) clearOperation();
+        monumentalScale = next == LIVE;
+        // Keep the last command and completed batch across chunk boundaries.
+        // Restoration rechecks interlocks without re-running experiment().
+        if (next != WAITING) {
+            powered = monumentalScale;
+            if (!powered) clearOperation();
+        }
         setChanged();
         if (level instanceof ServerLevel server)
             server.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);
@@ -306,9 +324,12 @@ public abstract class HallConsole extends LabMachine {
                 if(halted()||!adjust(player,0))return false;
             }
             operate(player);
-            return true;
+            // An incomplete experiment is a handled action. A suspended
+            // structure never accepted the start command.
+            return !standby();
         }
         if (button != RESTART && button != STOP) {
+            if (facing!=null && level instanceof ServerLevel server) inspect(server);
             if (halted() || !adjust(player,button)) return false;
             if (panel!=null)panel.reset();
             if (running() || panel!=null || station!=null) status(READY);

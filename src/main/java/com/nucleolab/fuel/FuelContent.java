@@ -1,5 +1,6 @@
 package com.nucleolab.fuel;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.mojang.serialization.Codec;
 import com.nucleolab.machine.FloorInstrumentBlock;
 import com.nucleolab.machine.MachineBlock;
@@ -68,7 +69,7 @@ public final class FuelContent {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CENTRIFUGE_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, RACK_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, KILN_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, CENTRIFUGE_ENTITY.get(), (be, side) -> be.input());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, KILN_ENTITY.get(), (be, side) -> be.input());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, CENTRIFUGE_ENTITY.get(), (be, side) -> AutomationPorts.input(be,be.input()));
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, KILN_ENTITY.get(), (be, side) -> AutomationPorts.input(be,be.input()));
     }
 }

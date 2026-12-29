@@ -97,33 +97,35 @@ public final class NobelHallBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.NOBEL, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 3)) instanceof BubbleChamberBlockEntity bc) {
-            bc.configure(BubbleEventKind.PAIR_PRODUCTION_EE, 27, true, 2.5);
-            bc.inventory().setStackInSlot(0, new ItemStack(FrontierContent.LIQUID_HYDROGEN_TANK.get()));
-        }
-        if (level.getBlockEntity(at(0, 1, cz - 5)) instanceof SolarNeutrinoBlockEntity sn) {
-            sn.configure(ObservatoryMode.SUPER_KAMIOKANDE_H2O, RingChannel.MUON_SHARP_RING, true, 180);
-            sn.inventory().setStackInSlot(0, new ItemStack(HEAVY_WATER_D2O_DRUM.get()));
-            sn.inventory().setStackInSlot(1, new ItemStack(HEAVY_WATER_D2O_DRUM.get()));
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 2)) instanceof MossbauerTowerBlockEntity mt) {
-            mt.configure(true, 19, 0.62, false);
-            mt.inventory().setStackInSlot(0, new ItemStack(CO57_MOSSBAUER_FOIL.get()));
-        }
-        if (level.getBlockEntity(at(5, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(1, new ItemStack(FrontierContent.LIQUID_HYDROGEN_TANK.get(), 4));
-            barrel.setItem(2, new ItemStack(HEAVY_WATER_D2O_DRUM.get(), 4));
-            barrel.setItem(3, new ItemStack(CO57_MOSSBAUER_FOIL.get(), 4));
-            barrel.setItem(4, SampleContent.sample("co57"));
-            barrel.setItem(5, SampleContent.sample("bi209"));
-            barrel.setItem(6, SampleContent.sample("ar39"));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 3)) instanceof BubbleChamberBlockEntity bc) {
+                bc.configure(BubbleEventKind.PAIR_PRODUCTION_EE, 27, true, 2.5);
+                bc.inventory().setStackInSlot(0, new ItemStack(FrontierContent.LIQUID_HYDROGEN_TANK.get()));
+            }
+            if (level.getBlockEntity(at(0, 1, cz - 5)) instanceof SolarNeutrinoBlockEntity sn) {
+                sn.configure(ObservatoryMode.SUPER_KAMIOKANDE_H2O, RingChannel.MUON_SHARP_RING, true, 180);
+                sn.inventory().setStackInSlot(0, new ItemStack(HEAVY_WATER_D2O_DRUM.get()));
+                sn.inventory().setStackInSlot(1, new ItemStack(HEAVY_WATER_D2O_DRUM.get()));
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 2)) instanceof MossbauerTowerBlockEntity mt) {
+                mt.configure(true, 19, 0.62, false);
+                mt.inventory().setStackInSlot(0, new ItemStack(CO57_MOSSBAUER_FOIL.get()));
+            }
+            if (level.getBlockEntity(at(5, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(1, new ItemStack(FrontierContent.LIQUID_HYDROGEN_TANK.get(), 4));
+                barrel.setItem(2, new ItemStack(HEAVY_WATER_D2O_DRUM.get(), 4));
+                barrel.setItem(3, new ItemStack(CO57_MOSSBAUER_FOIL.get(), 4));
+                barrel.setItem(4, SampleContent.sample("co57"));
+                barrel.setItem(5, SampleContent.sample("bi209"));
+                barrel.setItem(6, SampleContent.sample("ar39"));
+            }
 
-        var c = at(0, 1, 6);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.nobel_hall", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, 6);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.nobel_hall", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

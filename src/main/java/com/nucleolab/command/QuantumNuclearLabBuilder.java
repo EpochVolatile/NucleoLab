@@ -97,32 +97,34 @@ public final class QuantumNuclearLabBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.QUANTUM, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(-9, 1, 7)) instanceof BindingEnergyBlockEntity be) {
-            be.configure(ReactionChannel.DT_FUSION);
-            be.inventory().setStackInSlot(0, SampleContent.sample("fe56"));
-        }
-        if (level.getBlockEntity(at(0, 1, 6)) instanceof PenningTrapBlockEntity pt) {
-            pt.configure(TrappedIon.LI11_HALO, 7.0, true, true, 0);
-            pt.inventory().setStackInSlot(0, SampleContent.sample("li11"));
-        }
-        if (level.getBlockEntity(at(9, 1, 6)) instanceof WuParityBlockEntity wu) {
-            wu.configure(10, 1);
-            wu.inventory().setStackInSlot(0, SampleContent.sample("co60"));
-            wu.inventory().setStackInSlot(1, new ItemStack(CMN_CRYO_CRYSTAL.get()));
-        }
-        if (level.getBlockEntity(at(-5, 1, 5)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(NUCLEAR_EMERGENCY_KIT.get(), 4));
-            barrel.setItem(1, new ItemStack(CMN_CRYO_CRYSTAL.get(), 4));
-            barrel.setItem(2, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(3, SampleContent.sample("co60"));
-            barrel.setItem(4, SampleContent.sample("li11"));
-            barrel.setItem(5, SampleContent.sample("fe56"));
-        }
+            if (level.getBlockEntity(at(-9, 1, 7)) instanceof BindingEnergyBlockEntity be) {
+                be.configure(ReactionChannel.DT_FUSION);
+                be.inventory().setStackInSlot(0, SampleContent.sample("fe56"));
+            }
+            if (level.getBlockEntity(at(0, 1, 6)) instanceof PenningTrapBlockEntity pt) {
+                pt.configure(TrappedIon.LI11_HALO, 7.0, true, true, 0);
+                pt.inventory().setStackInSlot(0, SampleContent.sample("li11"));
+            }
+            if (level.getBlockEntity(at(9, 1, 6)) instanceof WuParityBlockEntity wu) {
+                wu.configure(10, 1);
+                wu.inventory().setStackInSlot(0, SampleContent.sample("co60"));
+                wu.inventory().setStackInSlot(1, new ItemStack(CMN_CRYO_CRYSTAL.get()));
+            }
+            if (level.getBlockEntity(at(-5, 1, 5)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(NUCLEAR_EMERGENCY_KIT.get(), 4));
+                barrel.setItem(1, new ItemStack(CMN_CRYO_CRYSTAL.get(), 4));
+                barrel.setItem(2, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(3, SampleContent.sample("co60"));
+                barrel.setItem(4, SampleContent.sample("li11"));
+                barrel.setItem(5, SampleContent.sample("fe56"));
+            }
 
-        var c = at(0, 1, 6);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.quantum_nuclear_lab", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, 6);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.quantum_nuclear_lab", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

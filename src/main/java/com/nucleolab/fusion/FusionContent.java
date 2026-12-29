@@ -1,5 +1,6 @@
 package com.nucleolab.fusion;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.nucleolab.machine.MachineMenu;
 import com.nucleolab.machine.MachineMenu.Port;
 import java.util.function.Supplier;
@@ -39,6 +40,6 @@ public final class FusionContent {
 
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), (be, side) -> AutomationPorts.energy(be,be.energy()));
     }
 }

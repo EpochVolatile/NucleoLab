@@ -1,5 +1,6 @@
 package com.nucleolab.plant;
 
+import com.nucleolab.machine.AutomationPorts;
 import com.nucleolab.machine.MachineMenu;
 import com.nucleolab.machine.MachineMenu.Port;
 import java.util.function.Supplier;
@@ -176,7 +177,7 @@ public final class PlantContent {
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR_ENTITY.get(), (be, side) -> be.automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REFORMER_ENTITY.get(), (be, side) -> be.automation());
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TURBINE_ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TURBINE_ENTITY.get(), (be, side) -> AutomationPorts.energy(be,be.energy()));
     }
 
     private static DeferredBlock<Block> solid(String id) {

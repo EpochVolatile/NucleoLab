@@ -1,5 +1,6 @@
 package com.nucleolab.apps;
 
+import com.nucleolab.team.Access;
 import com.nucleolab.guide.Experiment;
 import com.nucleolab.guide.GuideProgress;
 import com.nucleolab.machine.LabMachine;
@@ -53,7 +54,7 @@ public final class RtgBlockEntity extends LabMachine implements RadiationEmitter
         for (Direction dir : Direction.values()) {
             if (budget == 0) return;
             var next = worldPosition.relative(dir);
-            if (!level.isLoaded(next)) continue;
+            if (!Access.maySupply(this,next)) continue;
             var receiver = level.getCapability(Capabilities.EnergyStorage.BLOCK, next, dir.getOpposite());
             if (receiver != null && receiver.canReceive()) {
                 budget -= energy.extractEnergy(receiver.receiveEnergy(budget, false), false);

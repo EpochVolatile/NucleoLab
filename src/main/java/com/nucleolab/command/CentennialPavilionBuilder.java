@@ -100,30 +100,32 @@ public final class CentennialPavilionBuilder {
 
         CampusDesign.decorate(CampusDesign.Site.CENTENNIAL, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
+        return PlannedPlacement.finish(() -> {
 
-        if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof MuographyScannerBlockEntity mu) {
-            mu.configure(ScanTarget.KHUFU_PYRAMID_VOID, true, 30);
-            mu.inventory().setStackInSlot(0, new ItemStack(Blocks.SANDSTONE));
-        }
-        if (level.getBlockEntity(at(0, 2, 9)) instanceof NuclearTrophyBlockEntity trophy) {
-            trophy.setHologramMode(11); // Centennial 100-Experiment Golden Crown Atom!
-        }
-        if (level.getBlockEntity(at(rx0, 1, rz0 - 3)) instanceof TritiumFuelPlantBlockEntity tp) {
-            tp.configure(80, true, 24, true);
-            tp.inventory().setStackInSlot(0, new ItemStack(LI6_BREEDER_PEBBLE.get(), 4));
-        }
-        if (level.getBlockEntity(at(0, 1, 6)) instanceof BarrelBlockEntity barrel) {
-            barrel.setItem(0, new ItemStack(MUON_POCKET_SCANNER.get()));
-            barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
-            barrel.setItem(2, new ItemStack(LI6_BREEDER_PEBBLE.get(), 8));
-            barrel.setItem(3, SampleContent.sample("li6"));
-            barrel.setItem(4, SampleContent.sample("he4"));
-            barrel.setItem(5, SampleContent.sample("h3"));
-        }
+            if (level.getBlockEntity(at(lx, 1, lz - 4)) instanceof MuographyScannerBlockEntity mu) {
+                mu.configure(ScanTarget.KHUFU_PYRAMID_VOID, true, 30);
+                mu.inventory().setStackInSlot(0, new ItemStack(Blocks.SANDSTONE));
+            }
+            if (level.getBlockEntity(at(0, 2, 9)) instanceof NuclearTrophyBlockEntity trophy) {
+                trophy.setHologramMode(11); // Centennial 100-Experiment Golden Crown Atom!
+            }
+            if (level.getBlockEntity(at(rx0, 1, rz0 - 3)) instanceof TritiumFuelPlantBlockEntity tp) {
+                tp.configure(80, true, 24, true);
+                tp.inventory().setStackInSlot(0, new ItemStack(LI6_BREEDER_PEBBLE.get(), 4));
+            }
+            if (level.getBlockEntity(at(0, 1, 6)) instanceof BarrelBlockEntity barrel) {
+                barrel.setItem(0, new ItemStack(MUON_POCKET_SCANNER.get()));
+                barrel.setItem(1, new ItemStack(NobelContent.BLUEPRINT_SCALE_INSPECTOR.get()));
+                barrel.setItem(2, new ItemStack(LI6_BREEDER_PEBBLE.get(), 8));
+                barrel.setItem(3, SampleContent.sample("li6"));
+                barrel.setItem(4, SampleContent.sample("he4"));
+                barrel.setItem(5, SampleContent.sample("h3"));
+            }
 
-        var c = at(0, 1, 7);
-        source.sendSuccess(() -> Component.translatable("command.nucleolab.centennial_pavilion", c.getX(), c.getY(), c.getZ()), false);
-        return 1;
+            var c = at(0, 1, 7);
+            source.sendSuccess(() -> Component.translatable("command.nucleolab.centennial_pavilion", c.getX(), c.getY(), c.getZ()), false);
+            return 1;
+        });
     }
 
     private BlockPos checkClearance(int minX, int maxX, int minY, int maxY, int minZ, int maxZ) {

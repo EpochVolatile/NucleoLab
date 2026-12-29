@@ -68,6 +68,7 @@ public final class LabNotebookScreen extends Screen {
         bw = w - 16;
         bh = h - 59;
         listWidth = Math.min(136, bw / 3);
+        addRenderableWidget(ProcessScreen.button(left+w/2-31, top+3, 62, null));
         for (int i = 0; i < TABS.length; i++) {
             int t = i;
             int start = (bw + 3) * i / TABS.length;
@@ -177,10 +178,10 @@ public final class LabNotebookScreen extends Screen {
         panel(g, left, top, w, h);
         var data = records.data();
         g.renderItem(GuideContent.NOTEBOOK.toStack(), left + 6, top + 4);
-        fit(g, font, title, left + 26, top + 8, w / 2 - 28, PAPER);
+        fit(g, font, title, left + 26, top + 8, w / 2 - 61, PAPER);
         var progress = text("progress", data.completedExperiments().size(), LESSONS.length,
                 data.discoveredNuclides().size(), NuclideRegistry.core().size());
-        int width = Math.min(w / 2 - 8, font.width(progress));
+        int width = Math.min(w / 2 - 43, font.width(progress));
         fit(g, font, progress, left + w - 8 - width, top + 8, width, CYAN);
         if (tab == 1) chart.draw(g, font, data, mouseX, mouseY);
         else if (tab == 3) plans.draw(g, font, mouseX, mouseY);

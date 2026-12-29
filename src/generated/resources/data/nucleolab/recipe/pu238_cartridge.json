@@ -6,7 +6,7 @@
       "item": "nucleolab:calibration_source_alpha"
     },
     {
-      "item": "nucleolab:lead_block"
+      "tag": "c:storage_blocks/lead"
     },
     {
       "item": "minecraft:amethyst_shard"
