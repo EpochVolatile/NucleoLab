@@ -1,5 +1,16 @@
 # NucleoLab / 核理视界 — Progress
 
+**26.2.0 · MIT · [WP-235](#wp-235)** · 295 JUnit tests · 417 GameTests · 6,606 bilingual keys · 59 machine processes · 176 optional recipes
+
+<a id="wp-235"></a>
+## WP-235 · 26.2.0 · 等村口那盏灯亮起来 / When the lamps come on
+
+- 接回旧村校、区域供热、可信照明支路、校医与排氡。讲台逐校保存分数。离线暂停，服务中断暂停福利，恢复后重新核验。
+- 产业园海水淡化厂成功送水可覆盖多所村校。双语五页施工图册、井盖、路灯、两段式纪念碑和四个成就均支持纯生存。
+- 隔离科研交易与原有村民报价。核验商贩占用、权限、距离、双人交易及扣款。常规照明保留对第三方 FE 的支持。
+- Regressions cover four orientations, non-sneaking survival assembly and empty-hand inspection, a real chunk boundary, payment provenance and prepayment timing, independent services, renovation without replacement, merchant slots, harvest and municipal delivery.
+- [玩法与升级 / Release notes](docs/RELEASE-26.2.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
+
 **26.1.0 · MIT · [WP-234](#wp-234)** · 292 JUnit tests · 409 GameTests · 6,538 bilingual keys · 59 machine processes · 176 optional recipes
 
 <a id="wp-234"></a>

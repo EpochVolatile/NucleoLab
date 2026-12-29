@@ -18,19 +18,39 @@ public final class LightPoint extends BlockEntity {
     public final Fixture fixture;
     private long paidThrough;
     private boolean off;
+    // Re-establish provenance at the next prepayment after a cold start.
+    private long verifiedFrom=Long.MAX_VALUE,verifiedThrough;
+    public boolean street(){return getBlockState().getBlock() instanceof LightBlock b && b.street;}
+    public boolean certified(long now){
+        return !off&&!isRemoved()&&now>=verifiedFrom&&now<verifiedThrough&&paidThrough>now&&getBlockState().getValue(LIT);
+    }
 
     LightPoint(BlockPos p, BlockState state) {
         super(Lighting.LOAD.get(), p, state);
         fixture = ((LightBlock)state.getBlock()).fixture;
     }
-    public boolean requested() { return !off && !isRemoved(); }
+    public boolean requested() {
+        if(off||isRemoved())return false;
+        if(!street())return true;
+        if(!(level instanceof ServerLevel l))return false;
+        var book=com.nucleolab.town.TownBook.get(l);
+        var center=book.center(l,worldPosition);
+        return center!=null&&book.reading(l,center).active()!=com.nucleolab.physics.climate.TownEvolution.Grade.VILLAGE
+                &&com.nucleolab.team.Access.mayConnect(this,center);
+    }
     public long remaining(long now) { return Math.max(0, paidThrough - now); }
     boolean due(long now) { return requested() && LightCycle.due(now, paidThrough); }
 
-    int power(ServerLevel world, int budget) {
+    int power(ServerLevel world, int budget, boolean clean) {
         long now = world.getGameTime();
-        if (!due(now) || budget < fixture.pulse() || world.getBlockEntity(worldPosition) != this) return 0;
+        if (!clean && street() || !due(now) || budget < fixture.pulse() || world.getBlockEntity(worldPosition) != this) return 0;
+        // A prepayment starts after the current service, even when its origin differs.
+        long start=Math.max(now,paidThrough);
         paidThrough = LightCycle.renew(now, paidThrough);
+        if(clean){
+            if(verifiedThrough<start||verifiedFrom==Long.MAX_VALUE)verifiedFrom=start;
+            verifiedThrough=paidThrough;
+        }
         setChanged();
         expire(world);
         return fixture.pulse();
@@ -59,6 +79,7 @@ public final class LightPoint extends BlockEntity {
     @Override protected void loadAdditional(CompoundTag t, HolderLookup.Provider lookup) {
         super.loadAdditional(t, lookup);
         off = t.getBoolean("off");
+        verifiedFrom=Long.MAX_VALUE;verifiedThrough=0;
         paidThrough = Math.max(0L, t.getLong("paidThrough"));
     }
     @Override protected void saveAdditional(CompoundTag t, HolderLookup.Provider lookup) {

@@ -165,7 +165,11 @@ public class ScienceBlock extends Block implements EntityBlock {
         return l.getBlockEntity(p) instanceof ClimateUnit u?u.comparator():0;
     }
     @Override protected void onRemove(BlockState s,Level l,BlockPos pos,BlockState next,boolean moving){
-        if(!s.is(next.getBlock()) && l.getBlockEntity(pos) instanceof ClimateUnit unit)unit.drop();
+        if(!s.is(next.getBlock()) && l.getBlockEntity(pos) instanceof ClimateUnit unit){
+            if(kind==Kind.PODIUM&&l instanceof net.minecraft.server.level.ServerLevel world&&!l.restoringBlockSnapshots)
+                com.nucleolab.town.TownBook.get(world).remove(pos,true);
+            unit.drop();
+        }
         super.onRemove(s,l,pos,next,moving);
     }
 }

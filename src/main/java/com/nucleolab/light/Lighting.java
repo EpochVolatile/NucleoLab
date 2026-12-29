@@ -28,15 +28,17 @@ public final class Lighting {
 
     public static final DeferredItem<Item> WICK = ITEMS.registerSimpleItem("charcoal_wick");
     public static final DeferredBlock<HandTorch> TORCH = block("field_torch", HandTorch::new);
+    public static final DeferredBlock<Walkover> COVER = block("lamp_access_cover", Walkover::new);
     public static final DeferredBlock<Wire> WIRE = block("light_conduit", Wire::new);
     public static final DeferredBlock<LightBlock> FEED = block("light_feeder", LightBlock::new);
     public static final DeferredBlock<LightBlock> STRIP = block("work_strip", () -> new LightBlock(Fixture.STRIP));
     public static final DeferredBlock<LightBlock> BAY = block("high_bay", () -> new LightBlock(Fixture.BAY));
+    public static final DeferredBlock<LightBlock> LANTERN = block("community_lantern", () -> new LightBlock(Fixture.STRIP,true));
     public static final DeferredBlock<LightBlock> FLOOD = block("yard_flood", () -> new LightBlock(Fixture.FLOOD));
     public static final Supplier<BlockEntityType<HandTorch.Clock>> FLAME = ENTITIES.register("torch_clock", () ->
             BlockEntityType.Builder.of(HandTorch.Clock::new, TORCH.get()).build(null));
     public static final Supplier<BlockEntityType<LightPoint>> LOAD = ENTITIES.register("light_point", () ->
-            BlockEntityType.Builder.of(LightPoint::new, STRIP.get(), BAY.get(), FLOOD.get()).build(null));
+            BlockEntityType.Builder.of(LightPoint::new, STRIP.get(), BAY.get(), FLOOD.get(), LANTERN.get()).build(null));
     public static final Supplier<BlockEntityType<Feed>> PANEL = ENTITIES.register("lighting_panel", () ->
             BlockEntityType.Builder.of(Feed::new, FEED.get()).build(null));
     public static final Supplier<net.minecraft.world.inventory.MenuType<FeedMenu>> MENU =

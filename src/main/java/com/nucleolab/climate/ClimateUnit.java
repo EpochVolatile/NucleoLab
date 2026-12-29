@@ -63,7 +63,16 @@ public final class ClimateUnit extends BlockEntity {
     private boolean hired=true,hydrogen;
     public void invite(){hired=false;setChanged();}
     private int progress,burn,cycles;
-    private long supplied;
+    private long supplied,waterUntil;
+    public long irrigation(){
+        if(kind!=PODIUM||level==null)return 0;
+        return Math.clamp(waterUntil-level.getGameTime(),0L,(long)com.nucleolab.physics.climate.TownEvolution.IRRIGATION_TICKS);
+    }
+    public void receiveWater(){
+        if(kind!=PODIUM||!(level instanceof ServerLevel))return;
+        long until=level.getGameTime()+com.nucleolab.physics.climate.TownEvolution.IRRIGATION_TICKS;
+        if(waterUntil!=until){waterUntil=until;setChanged();}
+    }
     public ClimateUnit(BlockPos p,BlockState state){
         super(ClimateContent.TYPE.get(),p,state);
         kind=((ScienceBlock)state.getBlock()).kind;
@@ -111,7 +120,10 @@ public final class ClimateUnit extends BlockEntity {
     private void unplug(){
         if(cable!=null && level instanceof ServerLevel l && l.hasData(CleanGrid.INDEX))l.getData(CleanGrid.INDEX).remove(cable,this);
     }
-    @Override public void onChunkUnloaded(){unplug();super.onChunkUnloaded();}
+    @Override public void onChunkUnloaded(){
+        if(kind==PODIUM&&level instanceof ServerLevel l)com.nucleolab.town.TownBook.get(l).remove(worldPosition,false);
+        unplug();super.onChunkUnloaded();
+    }
     @Override public void setRemoved(){unplug();super.setRemoved();}
     int accept(int offer){
         int n=Math.min(offer,demand());
@@ -179,6 +191,10 @@ public final class ClimateUnit extends BlockEntity {
             return;
         }
         if(kind==BOILER){say(p,heated()?"district":"scan");return;}
+        if(kind==PODIUM) {
+            com.nucleolab.town.Town.desk(p,this,hand);
+            if(hand.is(com.nucleolab.town.Town.PLAN.get()))return;
+        }
         if(automation()==null){School.lesson(p,this);return;}
         if(!hand.isEmpty() && valid(hand)){
             var rest=slots.insertItem(0,hand.copy(),false);
@@ -309,6 +325,8 @@ public final class ClimateUnit extends BlockEntity {
     }
     // Current referrals are recomputed locally. Do not add them to the saved school inventory.
     private String referral="",scan="";
+    private int village;
+    public int village(){return village;}
     public String referral(){return referral;}
     public String requestedScan(){return scan;}
     public void updateBoard(ServerLevel l){
@@ -330,11 +348,12 @@ public final class ClimateUnit extends BlockEntity {
     }
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider r){
         var t=super.getUpdateTag(r);
+        if(kind==PODIUM)t.putInt("townDisplay",village);
         if(kind==BOARD){t.putString("referral",referral);t.putString("scan",scan);}
         return t;
     }
     @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket(){
-        return kind==BOARD?net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this):null;
+        return kind==BOARD||kind==PODIUM?net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this):null;
     }
     public void tick(){
         if(!(level instanceof ServerLevel l))return;
@@ -343,6 +362,14 @@ public final class ClimateUnit extends BlockEntity {
         long perfStart=Performance.begin(l,Performance.Part.CLIMATE,worldPosition.asLong());
         try {
             if(kind==BOARD && Math.floorMod(step,100)==0)updateBoard(l);
+            if(kind==PODIUM && l.dimension()==net.minecraft.world.level.Level.OVERWORLD
+                    &&Math.floorMod(step,com.nucleolab.physics.climate.TownEvolution.INTERVAL)==0){
+                int grade=com.nucleolab.town.TownBook.get(l).inspect(l,this).active().ordinal();
+                if(grade!=village){
+                    village=grade;
+                    l.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
+                }
+            }
             if(kind==PODIUM && !hired && Math.floorMod(step,40)==0){
                 hired=School.hire(l,worldPosition);if(hired)setChanged();
             }
@@ -367,17 +394,20 @@ public final class ClimateUnit extends BlockEntity {
         if(unverified>0)t.putInt("unverifiedFE",unverified);
         if(hydrogen)t.putBoolean("cleanFuel",true);
         t.putLong("supplied",supplied);
+        if(kind==PODIUM&&waterUntil>0)t.putLong("irrigationUntil",waterUntil);
         if(boiler!=null)t.putLong("boiler",boiler.asLong());
         if(cable!=null)t.putLong("cable",cable.asLong());
     }
     @Override protected void loadAdditional(CompoundTag t,HolderLookup.Provider lookup){
         super.loadAdditional(t,lookup);
+        if(t.contains("townDisplay")){village=Math.clamp(t.getInt("townDisplay"),0,2);return;}
         if(t.contains("referral")){referral=t.getString("referral");scan=t.getString("scan");return;}
         if(t.contains("cargo"))slots.deserializeNBT(lookup,t.getCompound("cargo"));
         if(t.contains("energy"))battery.deserializeNBT(lookup,t.get("energy"));
         progress=t.getInt("progress");cycles=t.getInt("cycles");burn=t.getInt("burn");
         unverified=Math.clamp(t.getInt("unverifiedFE"),0,energy());
         hydrogen=t.getBoolean("cleanFuel");
+        waterUntil=Math.max(0,t.getLong("irrigationUntil"));
         hired=!t.getBoolean("invite");supplied=t.getLong("supplied");
         boiler=t.contains("boiler")?BlockPos.of(t.getLong("boiler")):null;
         cable=t.contains("cable")?BlockPos.of(t.getLong("cable")):null;

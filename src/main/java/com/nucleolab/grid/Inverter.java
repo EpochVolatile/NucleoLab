@@ -26,6 +26,8 @@ public final class Inverter extends BlockEntity {
     public enum State { IDLE, LINE, BATTERY, SHORT, CONFLICT, LIMIT, BORDER, FEEDBACK }
     private static final Priority[] TIERS=Priority.values();
     private boolean isolated, paused, pushed, busy, locked;
+    // A cold buffer of unknown origin, pushed FE and removable cells never earn town credit.
+    private int unverified;
     private int stored, reserve=25, cursor, signal;
     private long delivered, spent, loss, imported;
     private State state=State.IDLE;
@@ -41,7 +43,7 @@ public final class Inverter extends BlockEntity {
         @Override public int receiveEnergy(int max, boolean test) {
             if (max<=0 || !canReceive()) return 0;
             int n=Math.min(LINK-stored,max);
-            if (!test && n>0) accept(n);
+            if (!test && n>0) accept(n,false);
             return n;
         }
         @Override public int extractEnergy(int n, boolean test) { return 0; }
@@ -83,7 +85,8 @@ public final class Inverter extends BlockEntity {
         }
         return false;
     }
-    private void accept(int amount) {
+    private void accept(int amount,boolean nuclear) {
+        if(!nuclear)unverified=stored+amount;
         stored+=amount;
         imported+=amount;
         setChanged();
@@ -100,7 +103,7 @@ public final class Inverter extends BlockEntity {
             if (source==null || !source.canExtract()) continue;
             int n=target-stored;
             int got=Math.clamp(source.extractEnergy(n,false),0,n);
-            if (got>0) accept(got);
+            if (got>0) accept(got,turbine!=null);
             if (stored>=target || isRemoved()) return;
         }
     }
@@ -168,14 +171,17 @@ public final class Inverter extends BlockEntity {
     }
 
     private record Load(Branch tap, Priority tier, int need, IEnergyStorage input, Branch bank) {
-        int deliver(ServerLevel world,int available) {
+        int deliver(ServerLevel world,int available,boolean clean) {
             if (available<=0 || tap.isRemoved()) return 0;
             int got;
             if (bank!=null) {
                 if (bank.isRemoved()) return 0;
                 bank.record(world,available);
                 got=available;
-            } else got=Math.clamp(input.receiveEnergy(available,false),0,available);
+            } else if(clean && world.isLoaded(tap.getBlockPos().below()) && world.getBlockEntity(tap.getBlockPos().below()) instanceof Feed feed
+                    &&feed.input(Direction.UP)==input) {
+                got=feed.metered(available);
+           } else got=Math.clamp(input.receiveEnergy(available,false),0,available);
             tap.record(world,got);
             return got;
         }
@@ -260,7 +266,8 @@ public final class Inverter extends BlockEntity {
                     for (var load:loads) if (load.tier==tier) row.add(load);
                     for (int i=0;i<row.size();i++) {
                         var load=row.get((cursor+i)%row.size());
-                        int paidNow=load.deliver(world,window.quote(tier,load.need));
+                        int quote=window.quote(tier,load.need);
+                        int paidNow=load.deliver(world,quote,line>=unverified&&!isolated&&!locked&&quote<=stored-line);
                         var receipt=window.settle(tier,paidNow);
                         line+=receipt.line();
                         paid[tier.ordinal()]+=paidNow;
@@ -276,6 +283,7 @@ public final class Inverter extends BlockEntity {
                 charge+=added-drained;
                 line+=extra.input();
                 stored-=line;
+                unverified=Math.max(0,unverified-line);
                 delivered+=total;
                 spent+=drained;
                 loss+=extra.dissipated();
@@ -375,6 +383,7 @@ public final class Inverter extends BlockEntity {
         pushed=t.getBoolean("pushed");
         reserve=t.contains("reserve") ? Math.clamp(t.getInt("reserve")/25,0,3)*25 : 25;
         stored=Math.clamp(t.getInt("stored"),0,LINK);
+        unverified=stored;
         cursor=Math.clamp(t.getInt("cursor"),0,720719);
         delivered=Math.max(0,t.getLong("delivered"));
         spent=Math.max(0,t.getLong("spent"));

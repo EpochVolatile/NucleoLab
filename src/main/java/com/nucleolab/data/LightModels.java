@@ -17,9 +17,11 @@ final class LightModels {
     private final HashMap<String,BlockModelBuilder> made = new HashMap<>();
     LightModels(BlockModelProvider models) { this.models = models; }
 
-    static boolean has(Block b) { return b instanceof HandTorch || b instanceof Wire || b instanceof LightBlock; }
+    static boolean has(Block b) { return b instanceof Walkover || b instanceof com.nucleolab.town.Memorial || b instanceof HandTorch || b instanceof Wire || b instanceof LightBlock; }
     private String surface(String k, String face, int glow, boolean torch) {
         return switch (face) {
+            case "patina" -> "civic_patina";
+            case "pearl" -> glow>0?"civic_opal":"lab_ceramic";
             case "stem" -> "wick_stem";
             case "strap" -> "lab_brass";
             case "metal" -> "lab_alloy";
@@ -30,6 +32,7 @@ final class LightModels {
             case "handle" -> "lab_oxide";
             case "lens" -> torch ? "wick_"+glow :
                     glow == 0 ? "lens_idle" : switch (k) {
+                        case "community_lantern" -> "civic_opal";
                         case "high_bay" -> "lens_round";
                         case "work_strip" -> "lens_strip";
                         case "yard_flood" -> "lens_array";
@@ -45,18 +48,19 @@ final class LightModels {
             String face=p.material();
             m.texture(face,NucleoLab.id("block/"+surface(key,face,glow,torch)));
             var e=m.element().from(p.x(),p.y(),p.z()).to(p.x2(),p.y2(),p.z2());
-            if (glow>0 && (face.equals("lens") || face.equals("readout"))) e.shade(false).emissivity(glow,glow);
+            if (glow>0 && (face.equals("lens") || face.equals("readout") || face.equals("pearl"))) e.shade(false).emissivity(glow,glow);
             e.allFaces((d,b)->b.texture("#"+face).uvs(0,0,16,16)).end();
         }
         return m;
     }
 
     int rotation(BlockState s) {
-        if (s.getBlock() instanceof Wire) return 0;
+        if (s.getBlock() instanceof Walkover || s.getBlock() instanceof Wire) return 0;
         return LightMesh.orientation(s.getBlock() instanceof HandTorch
                 ? s.getValue(HandTorch.OUT) : s.getValue(LightBlock.FACE))*90;
     }
     BlockModelBuilder model(String key, BlockState s) {
+        if(s.getBlock() instanceof Walkover)return made.computeIfAbsent(key,n->bake(key,n,Walkover.MESH,0,false));
         if (s.getBlock() instanceof Wire) {
             int mask=Wire.mask(s);
             return made.computeIfAbsent(key+"_"+mask,n->bake(key,n,LightMesh.cable(mask),0,false));
@@ -67,9 +71,13 @@ final class LightModels {
             return made.computeIfAbsent(key+(upright?"_up_":"_wall_")+power,n->
                     bake(key,n,LightMesh.torch(upright ? Direction.UP : Direction.NORTH),power,true));
         }
+        if(s.getBlock() instanceof com.nucleolab.town.Memorial trophy) {
+            int rank=s.getValue(com.nucleolab.town.Memorial.RANK);
+            return made.computeIfAbsent(key+"_"+rank,n->bake(key,n,trophy.mesh(Direction.NORTH),rank*5,false));
+        }
         var b=(LightBlock)s.getBlock();
         boolean active=s.getValue(LIT);
         return made.computeIfAbsent(key+(active?"_on":"_off"),n->
-                bake(key,n,LightMesh.unit(b.fixture,Direction.NORTH),active?(b.fixture==null?7:b.fixture.light):0,false));
+                bake(key,n,b.mesh(Direction.NORTH),active?(b.fixture==null?7:b.fixture.light):0,false));
     }
 }

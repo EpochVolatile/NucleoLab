@@ -18,7 +18,7 @@ public record LightMesh(List<Part> parts, VoxelShape shape) {
         public void box(double x, double y, double z, double x2, double y2, double z2, String material) {
             parts.add(new Part((float)x, (float)y, (float)z, (float)x2, (float)y2, (float)z2, material));
         }
-        void disc(double y, double height, double r, String material) {
+        public void disc(double y, double height, double r, String material) {
             double edge = r * .5;
             box(8-r, y, 8-edge, 8+r, y+height, 8+edge, material);
             box(8-edge, y, 8-r, 8+edge, y+height, 8-edge, material);

@@ -101,7 +101,10 @@ public final class ClimateEvents {
                 || e.getState().getBlock() instanceof com.nucleolab.field.HardyCrop
                 || !ClimateData.effects() || !open(l,e.getPos()) || e.getResult()!=CropGrowEvent.Pre.Result.DEFAULT)return;
         var d=ClimateData.get(l);
-        if(d.harvest() && l.random.nextFloat()<.22)e.setResult(CropGrowEvent.Pre.Result.GROW);
+        double bonus=d.harvest()?.22:0;
+        if(d.stage()==Atmosphere.Stage.CLEAR&&l.dimension()==net.minecraft.world.level.Level.OVERWORLD)
+            bonus=Math.max(bonus,com.nucleolab.town.TownBook.get(l).farmBonus(l,e.getPos()));
+        if(bonus>0&&l.random.nextFloat()<bonus)e.setResult(CropGrowEvent.Pre.Result.GROW);
         else if(l.random.nextFloat()<Atmosphere.growthPenalty(d.stage()))e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
     }
     @SubscribeEvent public static void outdoors(PlayerTickEvent.Post e){

@@ -25,20 +25,26 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 public final class LightBlock extends Block implements EntityBlock {
     public static final DirectionProperty FACE = BlockStateProperties.HORIZONTAL_FACING;
     public final Fixture fixture;
+    public final boolean street;
 
     LightBlock() { this(null); }
-    LightBlock(Fixture fixture) {
+    LightBlock(Fixture fixture) { this(fixture,false); }
+    LightBlock(Fixture fixture,boolean street) {
         super(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().forceSolidOn().strength(1.25f)
                 .lightLevel(s -> s.getValue(LIT) ? (fixture == null ? 3 : fixture.light) : 0));
         this.fixture = fixture;
+        this.street=street;
         registerDefaultState(defaultBlockState().setValue(FACE, Direction.NORTH).setValue(LIT, false));
     }
+    public LightMesh mesh(Direction front) {
+        return street?com.nucleolab.town.Memorial.lantern(front):LightMesh.unit(fixture,front);
+    }
     boolean socket(BlockState s, Direction d) {
-        return fixture == null ? d != s.getValue(FACE) : d == (fixture == Fixture.FLOOD ? Direction.DOWN : Direction.UP);
+        return fixture == null ? d != s.getValue(FACE) : d == (fixture == Fixture.FLOOD || street ? Direction.DOWN : Direction.UP);
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACE, LIT); }
     @Override protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos p, CollisionContext ctx) {
-        return LightMesh.unit(fixture, s.getValue(FACE)).shape();
+        return mesh(s.getValue(FACE)).shape();
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(FACE, context.getHorizontalDirection().getOpposite());

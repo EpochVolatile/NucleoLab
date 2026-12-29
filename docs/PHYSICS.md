@@ -1,5 +1,13 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 26.2.0 · 等村口那盏灯亮起来 / When the lamps come on
+
+每座主世界村校以讲台为球心，服务半径 16 格。每 40 个游戏刻检查一次居民、已接管的全部锅炉与本地煤电、讲台和居民及锅炉所在区块的颗粒物指标、世界气候、供电的排氡风机或有会诊记录的校医站、已经付费且可追溯的照明。启用气候模拟时要求世界浓度小于 380 游戏 ppm、局地颗粒物游戏指标不超过 5。停炉后按现有 `PM(t)=PM(0) exp(−t/2400)` 消散。称号与指数均为游戏机制，不代表真实零排放认证或空气质量标准。
+
+一次完整巡查通过记 1 分，未通过扣 2 分。范围 0–30。晋级阈值为 6、30，降级条件为低于 20、归零。缺服务立即停发福利。区块不全暂停，重载后最多留 80 刻核对服务。以游戏刻为准，睡觉跳日不补积分。路灯每次预付 40 FE 供 40 刻，只有已核验的连续服务段有效。混入来源不明的电时，对已有余额保守处理，之后核验的新电按实际扣款恢复，匿名 FE 可继续供普通灯。
+
+`TownEvolution` is a classroom scoring rule. A working demonstration village or science town grants a 12% or 25% chance to approve an eligible open-air crop event. A successful full-scale MED delivery to a school within 64 blocks refreshes 24,000 game ticks of irrigation and adds 5 percentage points. Use the greater of the local and global recovery effects. Neighbouring schools never stack. These probabilities describe event decisions, not measured yield gains.
+
 ### 26.1.0 · 跨过山谷的电 / Across the valley
 
 **电能账 / Electrical balance**　`Transmission` 取功率因数为 1 的等效回路。每 10 个游戏刻结算一次，1 FE 在本模块按 1 kJ 计，1 刻代表 1 模型秒。P 是线侧功率，I = P/V，电阻损失为 I²R，线路等效电阻 R = 0.005 Ω/m × 弧长。10 kV 模式在送、受两端各乘 0.995。400 V 旁路不计变压损耗。显示的百分数包含变压损耗和电阻损耗，不包含 FE 整数舍入。原有池堆的热功率与 FE 换算仍由 `HeatCycle` 定义。[OpenStax 的变压器说明](https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers)给出了提高电压降低电流和线路损耗的基本关系。

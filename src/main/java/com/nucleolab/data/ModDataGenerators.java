@@ -656,6 +656,19 @@ public final class ModDataGenerators {
                         .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                         .save(save,NucleoLab.id("expedition/"+key),files);
             }
+            for(String key:List.of("village","science","monument","exchange")){
+                var icon=switch(key){
+                    case "village"->com.nucleolab.light.Lighting.LANTERN.toStack();
+                    case "science"->com.nucleolab.town.Town.PLINTH.toStack();
+                    case "monument"->com.nucleolab.town.Town.ORBIT.toStack();
+                    default->com.nucleolab.town.Town.PLAN.toStack();
+                };
+                new Advancement.Builder().parent(notebook)
+                        .display(icon,com.nucleolab.town.Town.text("ach."+key),
+                                com.nucleolab.town.Town.text("goal."+key),null,AdvancementType.GOAL,true,false,false)
+                        .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                        .save(save,NucleoLab.id("town/"+key),files);
+            }
             for(String key:List.of("span","power","backup")){
                 var icon=switch(key){
                     case "span"->com.nucleolab.hv.HighVoltage.SPOOL.toStack();
@@ -1136,6 +1149,7 @@ public final class ModDataGenerators {
             ExpeditionText.add(this::pair);
             OperationsText.add(this::pair);
             LineText.add(this::pair);
+            TownText.add(this::pair);
             pair("block.nucleolab.plant_reactor_controller", "Modular Reactor Vessel Controller", "巨型反应堆容器主控台");
             pair("block.nucleolab.vessel_hull", "Reactor Pressure Vessel Hull", "反应堆压力容器外壳");
             pair("block.nucleolab.vessel_window", "Armored Vessel Observation Window", "压力容器装甲观察窗");
@@ -2790,7 +2804,7 @@ public final class ModDataGenerators {
             pair("climate.nucleolab.wired", "Turbine selected at %s. Use the analyzer on a consumer.", "已选汽轮机 %s，用检测仪点击用电设备。");
             pair("climate.nucleolab.linked", "Linked. The turbine supplies spare FE while loaded.", "接线成功。汽轮机加载时向此设备输送余电。");
             pair("climate.nucleolab.unit", "%s FE · In %s · Out %s · %s ticks. Empty hand collects. Sneak to return inputs.", "%s FE · 输入 %s · 输出 %s · 已加工 %s 刻。空手取成品，潜行空手退料。");
-            pair("climate.nucleolab.district", "Zero-carbon village · district heating active. Keep power on and visit your mentor.", "零碳示范村 · 核能供热已启动。保持供电，回访导师领奖。");
+            pair("climate.nucleolab.district", "District heat is on. Visit the mentor for your reward and check the lectern for village services.", "核能供热已启动。回访导师领奖，到讲台查看村庄其他服务。");
             pair("climate.nucleolab.no_boiler", "No loaded village boiler within 32 blocks.", "32 格内没有已加载的村庄锅炉。");
             pair("climate.nucleolab.select", "Seeking %s. Right-click to scan.", "切换至 %s，右键扫描矿脉。");
             pair("climate.nucleolab.missing", "No %s found in loaded chunks. Move underground or change the target by sneaking.", "附近已加载区块未找到 %s。可下矿探索，潜行右键切换矿种。");
@@ -2808,7 +2822,7 @@ public final class ModDataGenerators {
             pair("climate.nucleolab.metric0", "Atmospheric CO₂", "大气 CO₂");
             pair("climate.nucleolab.metric1", "Warming", "教学温升");
             pair("climate.nucleolab.metric2", "PM2.5 index", "PM2.5 指数");
-            pair("climate.nucleolab.plaque","CLEAN DISTRICT HEAT","零碳示范村");
+            pair("climate.nucleolab.plaque","CLEAN DISTRICT HEAT","核能区域供热");
             pair("climate.nucleolab.idle","No generation recorded yet","尚未记录发电量");
             pair("climate.nucleolab.mix", "Electricity generated · Nuclear %s%%   Coal %s%%", "累计发电占比 · 核电 %s%%   煤电 %s%%");
             pair("climate.nucleolab.action0", "FIELD NOTES   /   classroom climate model", "减碳行动指南   /   教学气候模型");
@@ -2832,7 +2846,7 @@ public final class ModDataGenerators {
             pair("climate.nucleolab.goal.smelt", "Collect a batch from the electric furnace.", "取出一批感应炉产物。");
             pair("climate.nucleolab.ach.graphite", "A New Life for Coal", "煤的新生");
             pair("climate.nucleolab.goal.graphite", "Collect nuclear-grade graphite from the kiln.", "从石墨化炉取出核级超纯石墨。");
-            pair("climate.nucleolab.ach.district", "A Warmer Village", "零碳示范村");
+            pair("climate.nucleolab.ach.district", "A Warmer Village", "暖意进村");
             pair("climate.nucleolab.goal.district", "Replace a coal boiler with nuclear district heat.", "以核能供热替代村庄旧锅炉。");
             pair("climate.nucleolab.ach.capture", "Carbon in Stone", "化碳为石");
             pair("climate.nucleolab.goal.capture", "Collect a solid carbonate block from DAC.", "取出一块 DAC 碳酸盐封存块。");

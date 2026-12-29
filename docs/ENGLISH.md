@@ -17,6 +17,15 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 26.2.0 · When the lamps come on
+
+Start at the boiler outside the school. Bring power down from the transmission line, switch on district heat, wire a work light and arrange a clinic visit or a powered exhaust. Give the smoke time to clear. Craft **Community plans** with a book, paper, copper and cyan dye. Get the plans endorsed at the science lectern to reveal street wiring and the memorial assembly.
+
+- **Zero-carbon village** powers opal street lights. Lay the lines below the path and use a flush cover at each riser.
+- **Science Town** opens research trades with the teacher and physician. Build a three-ring memorial, then dispatch water from a full desalination plant to irrigate the farms. Old villages upgrade in place. The school evaluates what you have built.
+
+[Play guide and upgrade notes](RELEASE-26.2.0.md)
+
 ## 26.1.0 · Across the valley
 
 Build your power station outside town. Connect two masts with a conductor reel and feed a microgrid or a district heat substation. Surplus electricity heats the salt. Open the breaker and watch the amber tank run down while the lamps stay on.

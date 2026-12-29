@@ -35,6 +35,16 @@ public final class Feed extends BlockEntity {
     public void receiveFromGrid() {
         if (!external) { external=true; setChanged(); }
     }
+    // Charge the unknown part of the buffer first. A fresh anonymous deposit
+    // taints everything already in the box, never a later metered payment.
+    private int unverified;
+    // Called within a real inverter settlement after the same capability simulation.
+    // This is not an exposed energy capability. An anonymous deposit can only clear trust.
+    public int metered(int amount) {
+        int accepted=input.receiveEnergy(amount,true);
+        if(accepted>0)accept(accepted,Supply.GRID,true);
+        return accepted;
+    }
     private Supply bank = Supply.NONE, last = Supply.NONE;
     private Status status = Status.UNWIRED;
     private long spent, lastDelivery = -1;
@@ -73,6 +83,10 @@ public final class Feed extends BlockEntity {
         return a == Supply.NONE || a == b ? b : Supply.MIXED;
     }
     private void accept(int received, Supply origin) {
+        accept(received,origin,origin==Supply.TURBINE||origin==Supply.FUSION);
+    }
+    private void accept(int received,Supply origin,boolean verified) {
+        if(!verified)unverified=stored+received;
         stored += received;
         bank = mix(bank, origin);
         setChanged();
@@ -135,13 +149,15 @@ public final class Feed extends BlockEntity {
         int length = 0;
         while (!work.isEmpty()) {
             var at = work.removeFirst();
+            boolean vertical=world.getBlockState(at).getBlock() instanceof Walkover;
             for (var d : Direction.values()) {
+                if(vertical&&d.getAxis().isHorizontal())continue;
                 if (at.equals(worldPosition) && !((LightBlock)panel.getBlock()).socket(panel,d)) continue;
                 var near = at.relative(d);
                 if (seen.contains(near)) continue;
                 if (!world.isLoaded(near)) return null;
                 var state = world.getBlockState(near);
-                if (state.getBlock() instanceof Wire) {
+                if (state.getBlock() instanceof Wire || state.getBlock() instanceof Walkover && d.getAxis().isVertical()) {
                     if (++length > WIRE_LIMIT) return new Circuit(length, fixtures, true);
                     seen.add(near);
                     work.addLast(near);
@@ -196,7 +212,7 @@ public final class Feed extends BlockEntity {
             for (int j=0;j<lamps;j++) {
                 var point = points.get((start+j) % lamps);
                 if (!point.due(now)) continue;
-                int cost = point.power(world, stored);
+                int cost = point.power(world, stored, unverified==0);
                 if (cost == 0) {
                     waiting++;
                     continue;
@@ -204,6 +220,7 @@ public final class Feed extends BlockEntity {
                 last = lastDelivery == now ? mix(last, bank) : bank;
                 lastDelivery = now;
                 stored -= cost;
+                unverified=Math.max(0,unverified-cost);
                 requested -= cost;
                 spent += cost;
                 if (stored == 0) bank = Supply.NONE;
@@ -281,6 +298,7 @@ public final class Feed extends BlockEntity {
         external = t.getBoolean("external");
         stored = Math.clamp(t.getInt("stored"), 0, CAPACITY);
         bank = stored > 0 ? supply(t.getString("bank")) : Supply.NONE;
+        unverified=bank==Supply.TURBINE||bank==Supply.FUSION?0:stored;
         cursor = Math.clamp(t.getInt("cursor"), 0, LIGHT_LIMIT);
         spent = Math.max(0L, t.getLong("spent"));
         last = spent > 0 ? supply(t.getString("last")) : Supply.NONE;

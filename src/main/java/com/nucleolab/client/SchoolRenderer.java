@@ -30,6 +30,18 @@ public final class SchoolRenderer implements BlockEntityRenderer<ClimateUnit> {
     }
     @Override public AABB getRenderBoundingBox(ClimateUnit unit){return new AABB(unit.getBlockPos()).inflate(3);}
     @Override public void render(ClimateUnit unit,float delta,PoseStack pose,MultiBufferSource out,int light,int overlay){
+        if(unit.kind==ClimateContent.Kind.PODIUM&&unit.village()>0){
+            pose.pushPose();
+            pose.translate(.5,1.43,.5);
+            pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+            pose.scale(-.012f,-.012f,.012f);
+            var font=Minecraft.getInstance().font;
+            var msg=com.nucleolab.town.Town.text("grade."+unit.village()).getString();
+            font.drawInBatch(msg,-font.width(msg)/2f,0,unit.village()==1?0xffb9fff1:0xffffdc88,false,
+                    pose.last().pose(),out,Font.DisplayMode.NORMAL,0xe9143441,0xf000f0);
+            pose.popPose();
+            return;
+        }
         if(unit.kind==ClimateContent.Kind.BOILER && unit.getBlockState().getValue(ScienceBlock.Boiler.CLEAN)){
             pose.pushPose();
             pose.translate(.5,1.93,.5);

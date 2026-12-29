@@ -34,6 +34,7 @@ public final class Wire extends Block {
         return LightMesh.cable(mask(s)).shape();
     }
     public static boolean joins(BlockState neighbor, Direction toNeighbor) {
+        if(neighbor.getBlock() instanceof Walkover)return toNeighbor.getAxis().isVertical();
         return neighbor.getBlock() instanceof Wire || neighbor.getBlock() instanceof LightBlock b
                 && b.socket(neighbor, toNeighbor.getOpposite());
     }

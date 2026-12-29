@@ -1831,6 +1831,14 @@ final class LabRecipes extends RecipeProvider {
         mix(out, com.nucleolab.team.Access.CARD, 1, Items.PAPER, Items.GOLD_NUGGET, Items.COPPER_INGOT, Items.REDSTONE);
         mix(out, Grid.ANCHOR, 1, Grid.BUS, Items.COMPASS, Items.COMPARATOR, Items.AMETHYST_SHARD,
                 Items.COPPER_INGOT, Items.COPPER_INGOT, Items.IRON_BARS, Items.IRON_BARS, Items.ENDER_PEARL);
+        mix(out, com.nucleolab.town.Town.PLAN, 1, Items.BOOK, Items.PAPER, Items.COPPER_INGOT, Items.CYAN_DYE);
+        mix(out, Lighting.COVER, 1, Lighting.WIRE, Items.IRON_BARS, Items.COPPER_INGOT);
+        mix(out, Lighting.LANTERN, 2, Lighting.STRIP, Lighting.WIRE, Items.GLASS, Items.GLASS,
+                Items.COPPER_INGOT, Items.GOLD_NUGGET);
+        mix(out, com.nucleolab.town.Town.PLINTH, 1, Items.DEEPSLATE_BRICKS, Items.WHITE_CONCRETE,
+                Items.COPPER_INGOT, Items.GOLD_NUGGET, Items.REDSTONE);
+        mix(out, com.nucleolab.town.Town.ORBIT, 1, Items.AMETHYST_SHARD, Items.GOLD_NUGGET,
+                Items.IRON_BARS, Items.COPPER_INGOT, Items.COPPER_INGOT, Items.GLASS, Items.REDSTONE);
         mix(out, HighVoltage.PYLON, 1, Items.IRON_BLOCK, Items.IRON_BARS, Items.IRON_BARS, Items.IRON_BARS,
                 Items.BRICK, Items.BRICK, Items.COPPER_INGOT, Grid.BUS, Items.REDSTONE);
         mix(out, HighVoltage.SPOOL, 2, Items.STICK, Items.IRON_INGOT, Items.IRON_INGOT,

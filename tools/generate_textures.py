@@ -5577,6 +5577,39 @@ def microgrid():
         "................"
     ], {"d":"101b32","b":"245574","s":"477495","w":"dbf4f8",
         "t":"3cbdc4","x":"8dfff4","g":"ffbd58"})
+    # Verdigris castings and opal diffusers shared by the village night school.
+    for name, tones in [("patina", ["163e45", "22615d", "307971", "409182", "68a897"]),
+                        ("opal", ["a27041", "dcac6c", "f4cf87", "ffe6ac", "fff4cc"])]:
+        face = []
+        for y in range(16):
+            row = ""
+            for x in range(16):
+                k = (x*11 + y*19 + x*y*3) % 43
+                n = 0 if x == 15 or y == 15 else 4 if x == 0 or y == 0 else 1 if k < 5 else 3 if k > 25 else 2
+                if name == "opal" and 2 <= x <= 13 and 2 <= y <= 13:
+                    n = 4 if x < 6 or (x+2*y)%13 < 3 else 3
+                row += str(n)
+            face.append(row)
+        sprite("block/civic_"+name, face, {str(i):c for i,c in enumerate(tones)})
+    sprite("item/community_plan", [
+        "................",
+        "...dddddddddd...",
+        "..dggggggggghd..",
+        ".dhhhhhhhhhggd..",
+        ".dfttttttttbd...",
+        ".dfaaatwattbd...",
+        ".dfatwwwwatbd...",
+        ".dfawtwwtwtbd...",
+        ".dfaawggwatbd...",
+        ".dfatwggtwtbd...",
+        ".dfawwwwwwabd...",
+        ".dfaaaaaaaaad...",
+        "..dggggggggghd..",
+        ".dhhhhhhhhhggd..",
+        "..ddddddddddd...",
+        "................",
+    ], {"d":"102939","g":"d49046","h":"f4d289","a":"327880","b":"164954",
+        "t":"28586d","f":"69c9bb","w":"bcf4ec"})
     sprite("item/conductor_spool", [
         "................",
         "........ddddd...",

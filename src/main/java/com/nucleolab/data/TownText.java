@@ -1,0 +1,75 @@
+package com.nucleolab.data;
+
+final class TownText {
+    private TownText(){}
+    static void add(ClinicText.Pair t){
+        t.accept("block.nucleolab.community_lantern","Opal street lantern","社区路灯");
+        t.accept("block.nucleolab.town_plinth","Night school plinth","夜校纪念碑座");
+        t.accept("block.nucleolab.science_memorial","Science Town memorial · Orbital sphere","零碳科学小镇纪念碑 · 轨道仪");
+        t.accept("item.nucleolab.community_plan","Community plans","社区施工图册");
+        t.accept("town.nucleolab.grade.0","Old village","旧燃煤村");
+        t.accept("town.nucleolab.grade.1","Zero-carbon village","零碳示范村");
+        t.accept("town.nucleolab.grade.2","Science Town","核理科学小镇");
+        t.accept("town.nucleolab.status","%s · Prosperity %s%%","%s · 繁荣度 %s%%");
+        t.accept("town.nucleolab.score","Heat %s   Air %s   Care %s   Lighting %s","供暖 %s　空气 %s　健康 %s　照明 %s");
+        t.accept("town.nucleolab.need.0","Bring an adult villager within 16 m.","讲台 16 格内缺成年村民");
+        t.accept("town.nucleolab.need.1","Heat all boilers · stop coal power","接管全部锅炉并停用煤电");
+        t.accept("town.nucleolab.need.2","Clear sky and local PM ≤ 5 needed","需晴净气候和本地 PM ≤ 5");
+        t.accept("town.nucleolab.need.3","Power an exhaust or staff a clinic","启用排氡风机或安排校医会诊");
+        t.accept("town.nucleolab.need.4","Run a regular lamp on verified power","用核电点亮一盏普通电灯");
+        t.accept("town.nucleolab.need.5","All four services active","四项服务正常");
+        t.accept("town.nucleolab.recheck","Rechecking services · progress held","重验供能与服务 · 进度保留");
+        t.accept("town.nucleolab.need.6","Survey pending · load nearby chunks","等待巡查 · 加载周围区块");
+        t.accept("town.nucleolab.ready","%s adults · PM2.5 %s","成年居民 %s 人 · PM2.5 %s");
+        t.accept("town.nucleolab.dispatch","Fresh water delivered to %s village schools for one game day.","淡水已送达 %s 所村校，可灌溉一个游戏日。");
+        t.accept("town.nucleolab.water","Irrigation · %s s left · active farms gain 5 percentage points","灌溉还剩 %s 秒 · 达标农田生长加成提高 5 个百分点");
+        t.accept("town.nucleolab.water.tip","Optional irrigation · dispatch from an assembled desalination plant within 64 blocks.","可选灌溉 · 在 64 格内建成海水淡化厂并执行送水。");
+        t.accept("town.nucleolab.hint","Use Community Plans on this lectern to record your village grade.","用社区施工图册点讲台，记录当前等级。");
+        t.accept("town.nucleolab.promote","The school has earned the title “%s”. Inspect its lectern with Community Plans.","村校获评「%s」。手持社区施工图册点讲台登记。");
+        t.accept("town.nucleolab.signed","Plans updated · %s. Use the book in open air to read it.","施工图册已登记 · %s。对空使用图册阅读。");
+        t.accept("town.nucleolab.overworld","Town services are assessed in the Overworld.","村庄服务在主世界评估。");
+        t.accept("town.nucleolab.folio","Endorsement · %s","图册签注 · %s");
+        t.accept("town.nucleolab.plan.use","Read in open air. Use on a lectern to update.","对空阅读，点村校讲台更新签注。");
+        t.accept("town.nucleolab.locked","For research trades, get a Science Town endorsement and meet a local teacher or doctor while all four services run.","四项服务正常时，在科学小镇讲台登记图册，再持图册找当地导师或校医交易。");
+        t.accept("town.nucleolab.research","Mentor · science supplies","导师 · 科研器材");
+        t.accept("town.nucleolab.clinic","Physician · local care","校医 · 社区守护");
+        t.accept("town.nucleolab.assemble","Place the sphere on its plinth within 16 m of an operating school.","在达标村校讲台 16 格内将轨道仪置于纪念碑座上。");
+        t.accept("town.nucleolab.verified","Verified nuclear lighting","核能照明 · 本期已核验");
+        t.accept("town.nucleolab.ordinary","No verified lighting payment","本期暂无核电照明凭据");
+        t.accept("town.nucleolab.wait","Check town service and local switch","检查村级服务和本地开关");
+        t.accept("town.nucleolab.credit","Light prepaid · %s ticks","剩余照明 · %s 刻");
+        t.accept("town.nucleolab.ach.village","No smoke from the school","校舍不再冒黑烟");
+        t.accept("town.nucleolab.goal.village","Maintain district heat, clear air, care and nuclear lighting near the school for six observations.","在村校附近连续六次巡查保持集中供暖、空气清洁、健康守护和核能照明。");
+        t.accept("town.nucleolab.ach.science","The night school stays open","夜校长明");
+        t.accept("town.nucleolab.goal.science","Reach full prosperity at a working village school.","在正常运转的村校达到满繁荣度。");
+        t.accept("town.nucleolab.ach.monument","Orbits over the square","广场上的轨道");
+        t.accept("town.nucleolab.goal.monument","Inspect the assembled memorial in a Science Town.","在科学小镇查看组装好的轨道仪纪念碑。");
+        t.accept("town.nucleolab.ach.exchange","A laboratory next door","家门口的实验室");
+        t.accept("town.nucleolab.goal.exchange","Buy research equipment from a Science Town mentor or physician using endorsed plans.","持有签注的施工图册，与科学小镇导师或校医完成科研交易。");
+        t.accept("town.nucleolab.prev","Previous","上一页");
+        t.accept("town.nucleolab.next","Next","下一页");
+        t.accept("town.nucleolab.more","Endorse at the school lectern to unlock.","请在村校讲台更新签注解锁");
+        t.accept("town.nucleolab.page.0","Retrofit a village","旧村改造");
+        t.accept("town.nucleolab.page.1","A lamp on the high line","高压入户");
+        t.accept("town.nucleolab.page.2","Wire a street lantern","社区路灯施工图");
+        t.accept("town.nucleolab.page.3","The memorial square","纪念碑广场");
+        t.accept("town.nucleolab.page.4","Research market","科研集市");
+        t.accept("town.nucleolab.steps.0","Place a science lectern near an adult. Keep all services within 16 blocks. Use a powered district grid near each village boiler. Add a powered radon fan or let a doctor hold rounds at a desk.","在成年村民附近放村校讲台，服务设施建在讲台 16 格内。每台村庄锅炉旁使用已供电的区域配电站。启用排氡风机，或由校医在会诊桌旁巡诊。");
+        t.accept("town.nucleolab.note.0","An inspection takes place every 40 ticks. Six points open the street lights, 30 open the market. A failed check suspends services and costs two points. Missing chunks pause scoring.","每 40 刻巡查一次。6 分启用路灯，30 分开放科研集市。缺项会暂停福利并扣 2 分，区块不全时暂停计分。");
+        t.accept("town.nucleolab.steps.1","Put a feeder beside a nuclear step-down terminal. Attach a work strip below the panel. Power from a verified inverter branch also counts. Select the step-down terminal and then the district grid with the analyzer.","将照明馈电箱紧贴核电降压端，在箱底接工作灯。也可用已核验的逆变器分路供电。检测仪先点降压站，再点区域配电站。");
+        t.accept("town.nucleolab.note.1","Keep the world below 380 game ppm and local PM at 5 or less. Stop nearby coal generators. Use DAC if needed. These thresholds are game scores.","保持世界游戏浓度低于 380 ppm、本地颗粒物指标不超过 5。关停附近煤电，必要时启用 DAC。以上为游戏评分。");
+        t.accept("block.nucleolab.lamp_access_cover","Flush conduit cover","平嵌式线管井盖");
+        t.accept("town.nucleolab.cover","Vertical feed-through · place flush with the path. Wire the bend below.","仅上下贯通 · 与路面齐平，转弯线管放在井盖下方。");
+        t.accept("town.nucleolab.steps.2","Keep the work strip. Run conduit below the road. Turn up into a flush cover made with conduit, iron bars and copper. Add a riser and lantern. Each lantern needs 40 FE per 40 ticks.","保留工作灯，照明线管走地下。转弯处上放与路面齐平的井盖（线管、铁栏杆、铜锭合成）。向上接线管，顶装路灯。每灯每 40 刻预付 40 FE。");
+        t.accept("town.nucleolab.note.2","To craft two, combine one work strip, one conduit, two glass blocks, one copper ingot and a gold nugget. Clean payment and an operating demonstration village are required.","工作灯、照明线管、两块玻璃、铜锭、金粒合成两盏。须有可核验的核电，且至少达到示范村等级。");
+        t.accept("town.nucleolab.steps.3","Place the plinth first. Put the orbital sphere directly on top and leave its front clear. Touch the finished memorial to read the survey. A fully active Science Town lights both tiers.","先放纪念碑座，轨道仪正放在上方，正面留通道。空手点击查看村情。正常运行的科学小镇能点亮两层。");
+        t.accept("town.nucleolab.note.3","Use white concrete, deepslate bricks, a copper ingot, a gold nugget and redstone below. Above use an amethyst shard, two copper ingots, a gold nugget, iron bars, glass and redstone.","碑座用白色混凝土、深板岩砖、铜锭、金粒、红石。上部用紫水晶碎片、两枚铜锭、金粒、铁栏杆、玻璃和红石。");
+        t.accept("town.nucleolab.steps.4","Hold this signed book in the main hand and visit a local mentor or doctor. The mentor offers anchors, lighting and PGNA sorting. The physician offers ventilation, monitors and a quality bench.","主手持签注图册拜访本地导师或校医。导师提供区块锚、照明和 PGNA 分选机。校医提供排氡风机、监测仪和质控台。");
+        t.accept("town.nucleolab.note.4","Bring emeralds and materials. Both stalls accept two brine ore blocks plus emeralds for their largest machine. Standard lessons and consultations still work empty-handed.","带上绿宝石和材料。两处最大的设备都需要两份盐湖锂矿和绿宝石。空手交谈仍可上课或会诊。");
+        t.accept("town.nucleolab.key.0","School · 16 block radius","村校 · 半径 16 格");
+        t.accept("town.nucleolab.key.1","Feed the regular light first","先接普通工作灯");
+        t.accept("town.nucleolab.key.2","Opal head · bottom socket","乳白灯罩 · 下方接线");
+        t.accept("town.nucleolab.key.3","Two separate blocks","两个方块独立放置");
+        t.accept("town.nucleolab.key.4","Bring the endorsed plan","主手持小镇签注图册");
+    }
+}

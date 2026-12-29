@@ -144,6 +144,15 @@ public final class Telemetry {
         var block=level.getBlockState(pos);
         var standby=Component.translatable("ops.nucleolab.standby");
         var dose=msg("dose",format("%.2f",player.getData(RadiationContent.RADIATION).rate().total()));
+        if(be instanceof ClimateUnit unit&&unit.kind==com.nucleolab.climate.ClimateContent.Kind.PODIUM){
+            var observation=com.nucleolab.town.TownBook.get(level).reading(level,pos);
+            return new Lines(observation.first(),observation.second());
+        }
+        if(be instanceof com.nucleolab.light.LightPoint lamp){
+            var now=level.getGameTime();
+            return new Lines(com.nucleolab.town.Town.text(lamp.certified(now)?"verified":"ordinary"),
+                    com.nucleolab.town.Town.text(lamp.street()&&!lamp.requested()?"wait":"credit",lamp.remaining(now)));
+        }
         if(be instanceof com.nucleolab.hv.LineEntity line)return new Lines(line.first(),line.second());
         if(be instanceof PoolReactorControllerBlockEntity core){
             var s=core.state();

@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "town.nucleolab.goal.monument"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:science_memorial"
+    },
+    "title": {
+      "translate": "town.nucleolab.ach.monument"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

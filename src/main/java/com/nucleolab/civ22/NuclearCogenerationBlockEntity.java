@@ -57,6 +57,7 @@ public final class NuclearCogenerationBlockEntity extends HallConsole {
         setChanged();
         if (!res.safeZeroBqDelivery()) return false;
         if (player != null) {
+            if(monumentalScale&&res.freshwaterM3PerDay()>0)com.nucleolab.town.TownBook.irrigate(player,this);
             GuideProgress.observeCiv22(player, mode() == CogenMode.DISTRICT_HEAT_AND_DESAL ? 5 : 4);
         }
         return true;
