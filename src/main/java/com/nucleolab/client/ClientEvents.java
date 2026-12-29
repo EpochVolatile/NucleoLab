@@ -53,6 +53,10 @@ public final class ClientEvents {
             NeoForge.EVENT_BUS.addListener(ToastSpace::added);
             NeoForge.EVENT_BUS.addListener(ToastSpace::tick);
             NeoForge.EVENT_BUS.addListener(TelemetryHud::tick);
+            NeoForge.EVENT_BUS.addListener(Projection::tick);
+            NeoForge.EVENT_BUS.addListener(Projection::click);
+            NeoForge.EVENT_BUS.addListener(Projection::forming);
+            NeoForge.EVENT_BUS.addListener(Projection::render);
             NeoForge.EVENT_BUS.addListener(ProcessScreen::bind);
             NeoForge.EVENT_BUS.addListener(ProcessScreen::notice);
             NeoForge.EVENT_BUS.addListener(ProcessScreen::hotkey);
@@ -304,6 +308,7 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
         event.register(ProcessScreen.LOOKUP);
+        Projection.register(event);
     }
 
     @SubscribeEvent
@@ -311,5 +316,6 @@ public final class ClientEvents {
         event.registerAboveAll(NucleoLab.id("radiation"), RadiationHud::draw);
         event.registerAboveAll(NucleoLab.id("traverse"), ExpeditionHud::draw);
         event.registerAboveAll(NucleoLab.id("telemetry"), TelemetryHud::draw);
+        event.registerAboveAll(NucleoLab.id("projection"), Projection::hud);
     }
 }

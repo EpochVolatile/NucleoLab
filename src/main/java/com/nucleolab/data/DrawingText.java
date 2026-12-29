@@ -1,0 +1,77 @@
+package com.nucleolab.data;
+
+final class DrawingText {
+    private DrawingText(){}
+    static void add(ClinicText.Pair t){
+        t.accept("draft.nucleolab.button","3D Plans","立体投影");
+        t.accept("draft.nucleolab.title","Field guide · Projections","实验手札 · 立体投影");
+        t.accept("draft.nucleolab.key.plans","Projection library (hold field guide)","打开投影目录（手持手札）");
+        t.accept("draft.nucleolab.key.turn","Rotate active drawing","投影顺时针旋转");
+        t.accept("draft.nucleolab.key.up","Next drawing layer","上一层楼");
+        t.accept("draft.nucleolab.key.down","Previous drawing layer","下一层楼");
+        t.accept("draft.nucleolab.key.all","Show all drawing layers","投影显示全层");
+        t.accept("draft.nucleolab.key.stop","Clear projection","结束投影");
+        t.accept("draft.nucleolab.shelf.basic","First builds","入门");
+        t.accept("draft.nucleolab.shelf.site","Campus","园区");
+        t.accept("draft.nucleolab.shelf.plant","Fission","反应堆");
+        t.accept("draft.nucleolab.shelf.fusion","Fusion","聚变");
+        t.accept("draft.nucleolab.shelf.hall","Full halls","大型厅");
+        t.accept("draft.nucleolab.shelf.class","Classroom","课堂版");
+        t.accept("draft.nucleolab.shelf.bench","Machines","仪器");
+        t.accept("draft.nucleolab.name.pool","Teaching pool","教学池堆");
+        t.accept("draft.nucleolab.name.cycle","Pool & power loop","池堆与发电回路");
+        t.accept("draft.nucleolab.name.flash","FLASH beam bay","FLASH 治疗舱");
+        t.accept("draft.nucleolab.name.anchor","Grid anchor & trunk","区块锚供电支路");
+        t.accept("draft.nucleolab.name.furnace","Induction workcell","感应电炉工作站");
+        t.accept("draft.nucleolab.name.dac","Direct air capture","直接空气捕集塔");
+        t.accept("draft.nucleolab.name.mini","Mini tokamak","教学托卡马克");
+        t.accept("draft.nucleolab.name.research","Gallery pool reactor","参观廊池式研究堆");
+        t.accept("draft.nucleolab.name.climate","Climate campus","气候综合园区");
+        t.accept("draft.nucleolab.name.school","Village school","村庄科学学校");
+        t.accept("draft.nucleolab.name.line","40 m pylon span","40 米输电档");
+        t.accept("draft.nucleolab.note.pool","Finish the walls first. Fill blue cells with source water. Keep the skylight open.","先封池壁，再向蓝色水格注入水源。顶层开口要留空。");
+        t.accept("draft.nucleolab.note.flash","Face the survey bearing. Place one kit at the middle of the near ring, one step behind the couch tip.","朝投影方向，在床头后方一格的近环底部正中放下一个套件。其余位置留空。");
+        t.accept("draft.nucleolab.note.anchor","Insert a charged drawer into the rack. Arm the anchor directly below the tap.","储能架中装已充电的抽屉，再启用分接器正下方的区块锚。");
+        t.accept("draft.nucleolab.note.furnace","Fit a charged drawer in the rack. The tap powers the furnace below it.","储能架中装已充电的抽屉，分接器给正下方电炉供电。");
+        t.accept("draft.nucleolab.note.dac","Wire the front collector to a turbine. The round gallery shows the contact bed.","前部捕集器接汽轮机。环廊和接触床用于展示气路。");
+        t.accept("draft.nucleolab.note.mini","Leave the ring channel empty. Aim the panel out of the ring.","环形真空通道要留空。面板朝环外。");
+        t.accept("draft.nucleolab.note.village","Power each load before operation. Craft blank shell sections for automatic shaping.","运行前给负载接电。合成空白弧段，按图放置时自动成形。");
+        t.accept("draft.nucleolab.note.line","Place two foundations facing the same way. Join them with one conductor spool.","两座塔基同向放置，留足上空，再用一卷导线连接。");
+        t.accept("draft.nucleolab.note.foot","Place one base on clear ground. Every upper section comes with it.","净空内安放一座基座，上部随基座自动装配。");
+        t.accept("draft.nucleolab.note.plant","Match the plinth and turbine bearings. Blank fairings form on placement. Check the console before start.","留意底座和汽轮机朝向。空白弧段按图成形。开机前检查控制台。");
+        t.accept("draft.nucleolab.note.fusion","Keep the panel inlay and charge the buffer one step in front of it. Blank pieces form on placement.","保留面板下方的识别砖，给前方下层的缓冲器充电。空白弧段按图成形。");
+        t.accept("draft.nucleolab.note.hall","Match the floor arrow. Sneak for compact consoles. Place blank fairings to form each curve.","核对地砖方向。潜行放置紧凑控制台。空白弧段按图自动成形。");
+        t.accept("draft.nucleolab.note.class","Sneak to place compact consoles. Use freshly crafted fairings to match each curve.","潜行放置紧凑控制台。使用新合成的空白弧段，按图放置自动成形。");
+        t.accept("draft.nucleolab.note.bench","Face the survey bearing. Leave the entire footprint clear, place one kit standing upright.","面朝投影方向，清空全部占位，站立放置一件套装。");
+        t.accept("draft.nucleolab.dir.north","North","北");
+        t.accept("draft.nucleolab.dir.east","East","东");
+        t.accept("draft.nucleolab.dir.south","South","南");
+        t.accept("draft.nucleolab.dir.west","West","西");
+        t.accept("draft.nucleolab.slab.top","Upper","上半");
+        t.accept("draft.nucleolab.slab.bottom","Lower","下半");
+        t.accept("draft.nucleolab.slab.double","Double","双层");
+        t.accept("draft.nucleolab.clear","Leave empty","此格留空");
+        t.accept("draft.nucleolab.compact","Sneak","潜行放置");
+        t.accept("draft.nucleolab.rotate","Turn · %s","旋转 · %s");
+        t.accept("draft.nucleolab.all","All layers","全层");
+        t.accept("draft.nucleolab.layer","Layer %s/%s","第 %s/%s 层");
+        t.accept("draft.nucleolab.tally","%s/%s placed   %s wrong   %s unchecked","已放 %s/%s    错放 %s    待查 %s");
+        t.accept("draft.nucleolab.complete","Geometry complete · check the console","结构已齐 · 请到控制台检查运行条件");
+        t.accept("draft.nucleolab.cut","Layer %s   %s/%s placed   Y %s","第 %s 层    已放 %s/%s    高度 Y %s");
+        t.accept("draft.nucleolab.origin","Datum   %s","放样点   %s");
+        t.accept("draft.nucleolab.disabled","Enable projections and set opacity above zero in client config.","请在客户端配置中开启投影，并将透明度调到零以上。");
+        t.accept("draft.nucleolab.place","Hold the guide and use the top of a block","主手拿手札，右键地面放样");
+        t.accept("draft.nucleolab.tips","%s list  %s turn  %s/%s slice  %s stop","%s 清单  %s 转向  %s/%s 切层  %s 结束");
+        t.accept("draft.nucleolab.help","%s list · %s all · Red means misplaced","%s 查看清单 · %s 恢复全层 · 红色为错放");
+        t.accept("draft.nucleolab.outside","Outside build area at %s. Move the datum.","%s 超出建造范围，请重新放样。");
+        t.accept("draft.nucleolab.swap","%s needs %s","%s 处应为 %s");
+        t.accept("draft.nucleolab.unseen","%s cells unchecked. Walk closer to load the site.","还有 %s 格待检查。走近相应区块即可更新。");
+        t.accept("draft.nucleolab.reserved","Clearance or automatic parts. Place the gold base first.","本层留空或由套件自动组装。请先放置金色标记的基座。");
+        t.accept("draft.nucleolab.socket","Place at %s","套件落点 %s");
+        t.accept("draft.nucleolab.stock","Remaining / held / short","用料 · 待放 / 持有 / 尚缺");
+        t.accept("draft.nucleolab.stop","Clear","结束");
+        t.accept("draft.nucleolab.back","Back","返回");
+        t.accept("draft.nucleolab.repin","Move datum","重新放样");
+        t.accept("draft.nucleolab.pin","Mark on ground","选定并放样");
+    }
+}

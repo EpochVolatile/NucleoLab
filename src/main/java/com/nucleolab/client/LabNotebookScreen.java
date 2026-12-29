@@ -69,6 +69,8 @@ public final class LabNotebookScreen extends Screen {
         bh = h - 59;
         listWidth = Math.min(136, bw / 3);
         addRenderableWidget(ProcessScreen.button(left+w/2-31, top+3, 62, null));
+        addRenderableWidget(new LabButton(left+w/2+34,top+3,PlanLayout.BOOK_BUTTON,18,com.nucleolab.guide.ConstructionBook.text("button"),
+                false,b->Projection.open(tab==3?plans.suggest():null)));
         for (int i = 0; i < TABS.length; i++) {
             int t = i;
             int start = (bw + 3) * i / TABS.length;
@@ -181,7 +183,7 @@ public final class LabNotebookScreen extends Screen {
         fit(g, font, title, left + 26, top + 8, w / 2 - 61, PAPER);
         var progress = text("progress", data.completedExperiments().size(), LESSONS.length,
                 data.discoveredNuclides().size(), NuclideRegistry.core().size());
-        int width = Math.min(w / 2 - 43, font.width(progress));
+        int width = Math.min(w / 2 - 103, font.width(progress));
         fit(g, font, progress, left + w - 8 - width, top + 8, width, CYAN);
         if (tab == 1) chart.draw(g, font, data, mouseX, mouseY);
         else if (tab == 3) plans.draw(g, font, mouseX, mouseY);

@@ -36,22 +36,19 @@ import net.minecraft.world.phys.AABB;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 
 /** Single source of geometry for the individual demonstrations and the park. */
-final class FusionDemoBuilder {
+final class FusionDemoBuilder extends FusionDrawing {
     private final CommandSourceStack source;
     private final ServerPlayer player;
     private final ServerLevel level;
-    final Direction forward;
-    final Direction right;
-    private final BlockPos origin;
-    final Map<BlockPos, BlockState> blocks = new LinkedHashMap<>();
-
     FusionDemoBuilder(CommandSourceStack source) throws CommandSyntaxException {
-        this.source = source;
-        this.player = source.getPlayerOrException();
-        this.level = player.serverLevel();
-        this.forward = player.getDirection();
-        this.right = forward.getClockWise();
-        this.origin = player.blockPosition();
+        this(source,source.getPlayerOrException());
+    }
+
+    private FusionDemoBuilder(CommandSourceStack source,ServerPlayer user){
+        super(user.blockPosition(),user.getDirection());
+        this.source=source;
+        this.player=user;
+        this.level=user.serverLevel();
     }
 
     final List<FusionInstallation> stations = new ArrayList<>();
@@ -101,9 +98,6 @@ final class FusionDemoBuilder {
     static int craft(CommandSourceStack source) throws CommandSyntaxException {
         return new FusionDemoBuilder(source).demo(FusionDesign.CRAFT);
     }
-
-    BlockPos at(int x, int y, int z) { return origin.relative(right, x).relative(forward, z).above(y); }
-    void put(int x, int y, int z, Block block) { blocks.put(at(x,y,z), block.defaultBlockState()); }
 
     private int demo(FusionDesign design) {
         var site = new FusionInstallation(design, at(0,1,5), forward.getOpposite());

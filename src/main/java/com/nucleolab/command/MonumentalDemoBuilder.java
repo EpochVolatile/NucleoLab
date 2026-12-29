@@ -264,29 +264,36 @@ public final class MonumentalDemoBuilder {
         return origin.relative(right, rx).above(dy).relative(forward, rz);
     }
 
+    public static BlockState oriented(Map<BlockPos,BlockState> parts,BlockPos p,BlockState state,
+                                      Direction forward,boolean physical) {
+        var right=forward.getClockWise();
+        var placed = state;
+        if (state.getBlock() instanceof StairBlock) {
+            Direction uphill = switch (state.getValue(StairBlock.FACING)) {
+                case SOUTH -> forward;
+                case NORTH -> forward.getOpposite();
+                case EAST -> right;
+                case WEST -> right.getOpposite();
+                default -> throw new IllegalStateException("Vertical stair");
+            };
+            placed = state.setValue(StairBlock.FACING, uphill);
+        }
+        if(state.getBlock() instanceof com.nucleolab.machine.ArcSection) {
+            var face=com.nucleolab.machine.ArcSection.FACE;
+            placed=state.setValue(face,state.getValue(face)==Direction.SOUTH?forward:forward.getCounterClockWise());
+        }
+        if (state.is(Blocks.LIME_GLAZED_TERRACOTTA) && parts.getOrDefault(p.above(),Blocks.AIR.defaultBlockState()).is(MetrologyContent.NEUTRON_CALIBRATION_HALL.get())
+                || physical && (state.is(Blocks.BLUE_GLAZED_TERRACOTTA) || state.is(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)))
+            placed = state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,forward);
+        return placed;
+    }
+
     private boolean place(MonumentalLayout.Plan layout) {
         Map<BlockPos, BlockState> blocks = new LinkedHashMap<>();
         var parts = physical == null ? layout.blocks()
                 : com.nucleolab.frontier.HumanScaleLayout.prior(physical).blocks();
         parts.forEach((p, state) -> {
-            var placed = state;
-            if (state.getBlock() instanceof StairBlock) {
-                Direction uphill = switch (state.getValue(StairBlock.FACING)) {
-                    case SOUTH -> forward;
-                    case NORTH -> forward.getOpposite();
-                    case EAST -> right;
-                    case WEST -> right.getOpposite();
-                    default -> throw new IllegalStateException("Vertical stair");
-                };
-                placed = state.setValue(StairBlock.FACING, uphill);
-            }
-            if(state.getBlock() instanceof com.nucleolab.machine.ArcSection) {
-                var face=com.nucleolab.machine.ArcSection.FACE;
-                placed=state.setValue(face,state.getValue(face)==Direction.SOUTH?forward:forward.getCounterClockWise());
-            }
-            if (state.is(Blocks.LIME_GLAZED_TERRACOTTA) && parts.getOrDefault(p.above(),Blocks.AIR.defaultBlockState()).is(MetrologyContent.NEUTRON_CALIBRATION_HALL.get())
-                    || physical != null && (state.is(Blocks.BLUE_GLAZED_TERRACOTTA) || state.is(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)))
-                placed = state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,forward);
+            var placed=oriented(parts,p,state,forward,physical!=null);
             blocks.put(at(p.getX(), p.getY(), p.getZ()), placed);
         });
         // Entry treads may project one block beyond the hall's clearance box.

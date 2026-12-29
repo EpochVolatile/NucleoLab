@@ -17,6 +17,14 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 26.3.0 · Field Notes 2.0 · Draw on the ground
+
+Combine a book and blue dye. Choose **3D Plans → Teaching pool**, then use the field guide on the ground. Press `Page Up` to lay the nine floor grids. Advance to the core and watch the blue ghosts clear as you build. Red marks a mismatch. Press `J` for the coordinates, materials left to place and stock on hand.
+
+Choose among 206 drawings, including 14 power plant designs, 11 fusion halls, 42 large halls with classroom variants, 83 machines, starter projects and campus modules. `V` rotates, `Home` reveals the whole drawing and `End` clears it.
+
+[Play guide and upgrade notes](RELEASE-26.3.0.md)
+
 ## 26.2.0 · When the lamps come on
 
 Start at the boiler outside the school. Bring power down from the transmission line, switch on district heat, wire a work light and arrange a clinic visit or a powered exhaust. Give the smoke time to clear. Craft **Community plans** with a book, paper, copper and cyan dye. Get the plans endorsed at the science lectern to reveal street wiring and the memorial assembly.

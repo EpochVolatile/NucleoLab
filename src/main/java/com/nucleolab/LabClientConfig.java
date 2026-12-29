@@ -23,6 +23,9 @@ public final class LabClientConfig {
     public static final ModConfigSpec.BooleanValue DEFER = BUILDER
             .comment("Defer to Jade or WTHIT when present. Turn off to keep the card alongside their HUD.")
             .define("deferToProbeMods", true);
+    public static final ModConfigSpec.BooleanValue PROJECTION=BUILDER.define("projectionEnabled",true);
+    public static final ModConfigSpec.DoubleValue OPACITY=BUILDER.defineInRange("projectionOpacity",0.51,0.0,1.0);
+    public static final ModConfigSpec.IntValue PROJECTION_RANGE=BUILDER.defineInRange("projectionDistance",112,16,192);
     public static final ModConfigSpec SPEC = BUILDER.build();
     private LabClientConfig() {}
 }

@@ -17,8 +17,8 @@ import static net.minecraft.world.level.block.Blocks.*;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 
 /** Service steel is independent of the interlocked machine drawing. */
-final class FusionHall {
-    private final FusionDemoBuilder builder;
+public final class FusionHall {
+    private final FusionDrawing builder;
     private final FusionInstallation site;
     private final FusionEnvelope envelope;
     private final int center;
@@ -81,7 +81,14 @@ final class FusionHall {
         return b.finish("fusion_park",b.at(0,1,5),b.at(-3,1,3),70,row+124,33);
     }
 
-    private FusionHall(FusionDemoBuilder b,FusionDesign design,int x,int z){
+    public static void draw(FusionDesign design,net.minecraft.core.Direction forward,
+                            java.util.Map<BlockPos,BlockState> out){
+        var floor=new FusionDrawing(BlockPos.ZERO,forward);
+        new FusionHall(floor,design,0,0);
+        out.putAll(floor.blocks);
+    }
+
+    private FusionHall(FusionDrawing b,FusionDesign design,int x,int z){
         builder=b;
         site=new FusionInstallation(design,b.at(x,1,z),b.forward.getOpposite(),true);
         envelope=site.scale;center=envelope.center();
@@ -107,7 +114,8 @@ final class FusionHall {
         for(var p:site.parts())b.blocks.put(p.pos(),p.state());
         b.blocks.put(site.controller,FusionInstallation.control(design).defaultBlockState().setValue(HORIZONTAL_FACING,site.front));
         b.blocks.put(site.at(0,0,-1),PowerContent.BUFFER.get().defaultBlockState());
-        b.plaque(site.at(3,1,-2),site.front,design.label,"原型 / Ref.",switch(design){
+        if(!(b instanceof FusionDemoBuilder demo))return;
+        demo.plaque(site.at(3,1,-2),site.front,design.label,"原型 / Ref.",switch(design){
             case SPARC -> "R1.85 a0.57 m";
             case RFP -> "R1.4 a0.4 m";
             case JTEXT -> "R1.05 a0.25 m";
@@ -117,7 +125,7 @@ final class FusionHall {
             case ITER -> "Ø~29×29 m";
             default -> envelope.label();
         });
-        b.stations.add(site);
+        demo.stations.add(site);
     }
     private void set(int x,int y,int z,Block block){set(x,y,z,block.defaultBlockState());}
     private void set(int x,int y,int z,BlockState state){builder.blocks.put(site.at(x,y,z+center),state);}

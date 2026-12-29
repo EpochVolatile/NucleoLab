@@ -47,6 +47,47 @@ public final class AnchorGameTests {
         h.assertTrue(leases(l,p)==base,"Wake ticket leaked");
         h.succeed();
     }
+    @GameTest(template="lab",batch="drawing_grid",timeoutTicks=120)
+    public static void notebookBranchesRunFromPhysicalDrawersInEveryDirection(GameTestHelper h){
+        var l=h.getLevel();
+        var book=AnchorBook.get(l.getServer());
+        var owner=new FakePlayer(l,new GameProfile(UUID.randomUUID(),"DraftKeeper"));
+        int offset=0;
+        for(var d:Direction.Plane.HORIZONTAL)for(String name:List.of("anchor","furnace")){
+            var base=h.absolutePos(new BlockPos(5,2,5)).atY(170+5*offset++);
+            var plan=com.nucleolab.guide.ConstructionBook.get(name).layout(d);
+            var before=leases(l,base);
+            Inverter hub=null;Frame rack=null;AnchorEntity anchor=null;
+            com.nucleolab.climate.ClimateUnit load=null;
+            try{
+                for(var c:plan.cells){
+                    var p=base.offset(c.pos());
+                    l.getChunkAt(p);
+                    l.setBlockAndUpdate(p,c.state());
+                    var be=l.getBlockEntity(p);
+                    if(be instanceof Inverter box)hub=box;
+                    if(be instanceof Frame frame)rack=frame;
+                    if(be instanceof AnchorEntity unit)anchor=unit;
+                    if(be instanceof com.nucleolab.climate.ClimateUnit unit)load=unit;
+                    if(be!=null)Access.placed(be,owner);
+                }
+                var drawer=Grid.PACK.toStack();
+                Pack.set(drawer,24000);
+                h.assertTrue(hub!=null&&rack!=null&&rack.insert(drawer),"Missing feeder");
+                if(anchor!=null){
+                    h.assertTrue(book.arm(l,anchor.getBlockPos(),owner),"No registration");
+                    anchor.resume(l);
+                    h.assertTrue(anchor.reserve()>0&&hub.spent()>0,"No debit "+d);
+                }else{
+                    hub.wake(l);
+                    h.assertTrue(load!=null&&load.energy()>0&&load.energy()==hub.delivered(),"Disconnected induction load "+d);
+                }
+                h.assertTrue(24000-rack.stored()==hub.spent(),"Free energy "+d);
+            }finally{for(var cell:plan.cells)l.removeBlock(base.offset(cell.pos()),false);}
+            h.assertTrue(leases(l,base)==before,"Projection fixture leaked a ticket");
+        }
+        h.succeed();
+    }
     private static int leases(ServerLevel l,BlockPos p){
         var data=l.getDataStorage().get(ForcedChunksSavedData.factory(),ForcedChunksSavedData.FILE_ID);
         if(data==null)return 0;

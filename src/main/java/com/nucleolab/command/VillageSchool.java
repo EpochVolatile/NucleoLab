@@ -166,16 +166,20 @@ public final class VillageSchool {
         for(int h=5;h<=10;h++)set(8,h,10,h%3==0?SEA_LANTERN:WAXED_OXIDIZED_COPPER);
         v.ring(8,10,10,2.4,2.4);
     }
-    public static int build(CommandSourceStack source,boolean campus,boolean preview)throws CommandSyntaxException {
-        var p=source.getPlayerOrException();
-        var dir=p.getDirection();
-        var origin=p.blockPosition().relative(dir,2);
+    /** The same bill of blocks drives both the survival projection and the teacher's command. */
+    public static Map<BlockPos,BlockState> drawing(Direction dir,boolean campus){
         var design=new VillageSchool(dir);
         if(campus)design.campus();else design.school();
         if(!campus)design.cells.put(new BlockPos(4,1,10),com.nucleolab.oncology.Clinic.DESK.get().defaultBlockState()
                 .setValue(com.nucleolab.oncology.Station.FACE,dir.getOpposite()));
+        return design.cells;
+    }
+    public static int build(CommandSourceStack source,boolean campus,boolean preview)throws CommandSyntaxException {
+        var p=source.getPlayerOrException();
+        var dir=p.getDirection();
+        var origin=p.blockPosition().relative(dir,2);
         Map<BlockPos,BlockState> plan=new LinkedHashMap<>();
-        design.cells.forEach((a,b)->plan.put(origin.relative(dir.getClockWise(),a.getX()).above(a.getY()).relative(dir,a.getZ()),b));
+        drawing(dir,campus).forEach((a,b)->plan.put(origin.relative(dir.getClockWise(),a.getX()).above(a.getY()).relative(dir,a.getZ()),b));
         var box=net.minecraft.world.level.levelgen.structure.BoundingBox.encapsulatingPositions(plan.keySet()).orElseThrow();
         var bad=ScaleSites.obstruction(p,new BlockPos(box.minX(),box.minY(),box.minZ()),new BlockPos(box.maxX(),box.maxY(),box.maxZ()));
         source.sendSuccess(()->School.text("size",box.getXSpan(),box.getYSpan(),box.getZSpan(),box.minX(),box.minZ(),box.maxX(),box.maxZ()),false);

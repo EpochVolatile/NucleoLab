@@ -97,6 +97,7 @@ public final class NucleoLab {
         com.nucleolab.expedition.Expedition.register(bus);
         LabSounds.register(bus);
         com.nucleolab.server.Telemetry.register(bus);
+        com.nucleolab.guide.SectionHint.register(bus);
         com.nucleolab.command.PlannedPlacement.register();
         com.nucleolab.team.Access.register();
         RadiationContent.register(bus);

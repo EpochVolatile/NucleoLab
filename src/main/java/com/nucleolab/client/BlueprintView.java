@@ -65,6 +65,14 @@ final class BlueprintView {
     private List<PoolBlueprint.Part> extension = List.of();
     private final Map<Block, Integer> parts = new LinkedHashMap<>();
 
+    String suggest(){
+        if(detail!=null)return "class_"+detail.kind.id;
+        if(page<=3)return page==3?"cycle":"pool";
+        if(page>=8&&page<=10)return "mini";
+        if(page==MICROGRID)return "anchor";
+        return null;
+    }
+
     void init(LabNotebookScreen owner, int x, int y, int width, int height) {
         this.x = x;
         this.y = y;

@@ -248,18 +248,7 @@ public final class ResearchCampus {
         plot(x+sign*drawing.left(),x+sign*drawing.right(),z+sign,z+sign*drawing.depth(),drawing.height());
         drawing.blocks().forEach((pos,state)->{
             var p=StandardsRoom.at(origin,dir,pos);
-            var s=state;
-            if(s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
-                var facing=s.getValue(BlockStateProperties.HORIZONTAL_FACING);
-                if(s.getBlock() instanceof com.nucleolab.machine.ArcSection){
-                    s=s.setValue(BlockStateProperties.HORIZONTAL_FACING,facing==Direction.SOUTH?dir:dir.getCounterClockWise());
-                }else s=s.setValue(BlockStateProperties.HORIZONTAL_FACING,switch(facing) {
-                    case SOUTH -> dir;
-                    case NORTH -> dir.getOpposite();
-                    case EAST -> dir.getClockWise();
-                    default -> dir.getCounterClockWise();
-                });
-            }
+            var s=oriented(state,dir);
             plan.put(p,s);
             if(s.getBlock() instanceof InstrumentBlock) {
                 halls.put(p,dir);
@@ -903,6 +892,22 @@ public final class ResearchCampus {
         var site=new ResearchCampus(src);
         site.prepare(name);
         return site;
+    }
+
+    public static BlockState oriented(BlockState state,Direction dir){
+        var s=state;
+        if(s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+            var facing=s.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            if(s.getBlock() instanceof com.nucleolab.machine.ArcSection){
+                s=s.setValue(BlockStateProperties.HORIZONTAL_FACING,facing==Direction.SOUTH?dir:dir.getCounterClockWise());
+            }else s=s.setValue(BlockStateProperties.HORIZONTAL_FACING,switch(facing) {
+                case SOUTH -> dir;
+                case NORTH -> dir.getOpposite();
+                case EAST -> dir.getClockWise();
+                default -> dir.getCounterClockWise();
+            });
+        }
+        return s;
     }
 
     // Use exactly the same orientation, secondary desks and sample loading as

@@ -1,5 +1,13 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 26.3.0 · 手札 2.0 · 在地面上展开图纸 / Field Notes 2.0 · Draw on the ground
+
+投影按原始方块坐标施工。宽、深、高按实体外包格数显示，游戏约定 1 格对应 1 m。净空层有单独的切片和错放检查。教学池堆需要 27 个实体格，池面上方的一格必须留空。进度只统计目标实体格，分母不含净空。未加载或世界范围外的格子不作通过判定。
+
+区分几何和成本。FLASH 的 19 个单元由 1 个套件生成。每个水源格按一份水计，空桶可重复取水。已有形状的弧段按轮廓和朝向抵扣。图纸不发放材料，不填充能量，也不替代主控、屏蔽、冷却或临床联锁。
+
+A metre is the game grid convention. Displayed extents describe the build, including its service structure. Each drawing retains its documented scale. Clearance participates in validation but never inflates progress. The material bill counts placement units. A completed geometry check does not certify operation or real-world suitability.
+
 ### 26.2.0 · 等村口那盏灯亮起来 / When the lamps come on
 
 每座主世界村校以讲台为球心，服务半径 16 格。每 40 个游戏刻检查一次居民、已接管的全部锅炉与本地煤电、讲台和居民及锅炉所在区块的颗粒物指标、世界气候、供电的排氡风机或有会诊记录的校医站、已经付费且可追溯的照明。启用气候模拟时要求世界浓度小于 380 游戏 ppm、局地颗粒物游戏指标不超过 5。停炉后按现有 `PM(t)=PM(0) exp(−t/2400)` 消散。称号与指数均为游戏机制，不代表真实零排放认证或空气质量标准。

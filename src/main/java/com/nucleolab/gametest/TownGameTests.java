@@ -232,15 +232,24 @@ public final class TownGameTests {
     }
 
     private static int cropEvents(ServerLevel l,BlockPos p){
-        l.setBlockAndUpdate(p.below(),Blocks.FARMLAND.defaultBlockState());
-        l.setBlockAndUpdate(p,Blocks.WHEAT.defaultBlockState());
-        int grown=0;
-        for(int i=0;i<512;i++){
-            var event=new net.neoforged.neoforge.event.level.block.CropGrowEvent.Pre(l,p,l.getBlockState(p));
-            ClimateEvents.crops(event);
-            if(event.getResult()==net.neoforged.neoforge.event.level.block.CropGrowEvent.Pre.Result.GROW)grown++;
+        // Both plots lie beyond the six-block school teardown. They share the
+        // high-altitude test layer with subsequent full-scale campus surveys.
+        var soil=l.getBlockState(p.below());
+        var plant=l.getBlockState(p);
+        try{
+            l.setBlockAndUpdate(p.below(),Blocks.FARMLAND.defaultBlockState());
+            l.setBlockAndUpdate(p,Blocks.WHEAT.defaultBlockState());
+            int grown=0;
+            for(int i=0;i<512;i++){
+                var event=new net.neoforged.neoforge.event.level.block.CropGrowEvent.Pre(l,p,l.getBlockState(p));
+                ClimateEvents.crops(event);
+                if(event.getResult()==net.neoforged.neoforge.event.level.block.CropGrowEvent.Pre.Result.GROW)grown++;
+            }
+            return grown;
+        }finally{
+            l.setBlock(p,plant,18);
+            l.setBlock(p.below(),soil,18);
         }
-        return grown;
     }
     @GameTest(template="megaplant",batch="school_district",timeoutTicks=1660)
     public static void paidServicesPromoteAnExistingSchoolAndWithdrawWhenTheClinicCloses(GameTestHelper h){
@@ -298,8 +307,16 @@ public final class TownGameTests {
                     "Science Town "+r);
             h.assertTrue(book.gradeAt(l,pos.west(17))==Grade.VILLAGE&&l.getBlockEntity(chest)==savedBarrel,"Local non-destructive benefits");
             h.assertTrue(book.farmBonus(l,pos)==.25,"Dry inland town");
+            var plots=List.of(pos.west(8),pos.west(17));
+            var soil=plots.stream().map(point->l.getBlockState(point.below())).toList();
+            var plants=plots.stream().map(l::getBlockState).toList();
             int local=cropEvents(l,pos.west(8));
             h.assertTrue(local>65&&local<195&&cropEvents(l,pos.west(17))==0,"Local crop response only "+local);
+            for(int i=0;i<plots.size();i++){
+                var pt=plots.get(i);
+                h.assertTrue(l.getBlockState(pt)==plants.get(i)&&l.getBlockState(pt.below())==soil.get(i),
+                        "Crop event fixture leaked into the next campus at "+pt);
+            }
             podium.receiveWater();
             h.assertTrue(Math.abs(book.farmBonus(l,pos)-.30)<1e-12,"Irrigation applies once");
             trade(h,podium,mentor,doctor);

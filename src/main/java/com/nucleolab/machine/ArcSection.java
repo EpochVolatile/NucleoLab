@@ -262,6 +262,10 @@ public sealed class ArcSection extends Block {
             return names.get(index<names.size()?index:0);
         }
     }
+    public static boolean canonical(BlockState s){
+        if(!(s.getBlock() instanceof Field))return s.getBlock() instanceof ArcSection;
+        return s.getValue(Field.PAGE)*Field.WIDTH+s.getValue(Field.SLOT)<Field.names.size();
+    }
     public static String key(BlockState s){
         return s.getBlock() instanceof Field?Field.profile(s):s.getValue(PART);
     }
@@ -272,7 +276,7 @@ public sealed class ArcSection extends Block {
         return state.setValue(FACE,rot.rotate(state.getValue(FACE)));
     }
     @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACE,ctx.getHorizontalDirection());
+        return com.nucleolab.guide.SectionHint.form(ctx,defaultBlockState().setValue(FACE,ctx.getHorizontalDirection()));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(PART,FACE);}
     private static VoxelShape shape(BlockState state) {

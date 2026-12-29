@@ -1,5 +1,17 @@
 # NucleoLab / 核理视界 — Progress
 
+**26.3.0 · MIT · [WP-236](#wp-236)** · 300 JUnit tests · 423 GameTests · 6,676 bilingual keys · 59 machine processes · 176 optional recipes
+
+<a id="wp-236"></a>
+## WP-236 · 26.3.0 · 手札 2.0 · 在地面上展开图纸 / Field Notes 2.0 · Draw on the ground
+
+- 206 张图纸由原有建造和验收代码生成。区分净空、分段与材料，支持旋转、切层、错放定位和背包核算。投影随世界结束，预览不申请区块。
+- 合成的空白护罩和壳体支持按图成形。仅真实手动放置时传递一次成形请求，专服复核物品、玩家、位置、可替换性、区块、范围和写权限。
+- 补上聚变大厅的供电基座，修复远景只画出半座建筑的问题。小镇测试在采样后恢复每个远端作物点，防止残留耕地影响下一座园区的施工检查。
+- Regression coverage includes live SPARC supply, four bearings, paid inverter branches, per-layer accounting, disposable placement hints, inventory and geometry changes, and layout checks at multiple GUI scales.
+- Replayed both Iris key conflict and English label clipping before changing the turn key to V and shortening the entry to 3D Plans. Both remain covered by the layout tests.
+- [玩法与升级 / Release notes](docs/RELEASE-26.3.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
+
 **26.2.0 · MIT · [WP-235](#wp-235)** · 295 JUnit tests · 417 GameTests · 6,606 bilingual keys · 59 machine processes · 176 optional recipes
 
 <a id="wp-235"></a>
