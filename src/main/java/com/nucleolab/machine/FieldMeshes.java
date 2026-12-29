@@ -342,6 +342,36 @@ public final class FieldMeshes {
         raster(out,"hotlock",1,0,0,2,GallerySections::shield);
         raster(out,"halfmetre",1,0,0,2,GallerySections::magnetic);
         raster(out,"cablepost",1,0,0,2,GallerySections::routes);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"metricgravity",1,0,0,3,(x,y,z)->ReferenceSections.gravity(x*16,y*16,z*16));
+        raster(out,"metricport",1,0,0,4,(x,y,z)->ReferenceSections.port(x*16,y*16,z*16));
+        raster(out,"metrictracker",1,1,0,3,(x,y,z)->ReferenceSections.tracker(x*16,y*16,z*16));
+        raster(out,"metriclens",1,0,0,2,(x,y,z)->ReferenceSections.lens(x*16,y*16,z*16));
+        raster(out,"metricions",1,0,0,2,(x,y,z)->ReferenceSections.ions(x*16,y*16,z*16));
+        raster(out,"metricspecimen",1,0,0,2,(x,y,z)->ReferenceSections.specimen(x*16,y*16,z*16));
+        raster(out,"metricclock",1,0,0,2,(x,y,z)->ReferenceSections.clock(x*16,y*16,z*16));
+        raster(out,"metricbasin",1,1,0,2,(x,y,z)->ReferenceSections.basin(x*16,y*16,z*16));
+        raster(out,"metricparity",1,0,0,2,(x,y,z)->ReferenceSections.parity(x*16,y*16,z*16));
+        raster(out,"metriceast",1,0,0,2,(x,y,z)->ReferenceSections.east(x*16,y*16,z*16));
+        raster(out,"metricreturnyoke",1,0,0,2,(x,y,z)->ReferenceSections.returnYoke(x*16,y*16,z*16));
+        raster(out,"metricmirror",1,0,0,2,(x,y,z)->ReferenceSections.mirror(x*16,y*16,z*16));
+        raster(out,"metricexhaust",1,0,0,2,(x,y,z)->ReferenceSections.exhaust(x*16,y*16,z*16));
+        raster(out,"metricnozzle",1,0,0,2,(x,y,z)->ReferenceSections.nozzle(x*16,y*16,z*16));
+        raster(out,"metricseedlings",1,0,0,2,(x,y,z)->ReferenceSections.seedlings(x*16,y*16,z*16));
+        raster(out,"metricscreen",1,0,0,2,(x,y,z)->ReferenceSections.screen(x*16,y*16,z*16));
+        raster(out,"metricclouds",1,0,0,2,(x,y,z)->ReferenceSections.clouds(x*16,y*16,z*16));
+        raster(out,"metricpanels0",1,0,0,2,(x,y,z)->ReferenceSections.panels(0,x*16,y*16,z*16));
+        raster(out,"metricpanels1",1,0,0,2,(x,y,z)->ReferenceSections.panels(1,x*16,y*16,z*16));
+        raster(out,"metricpanels2",1,0,0,2,(x,y,z)->ReferenceSections.panels(2,x*16,y*16,z*16));
+        raster(out,"metrictokamak",1,0,0,2,(x,y,z)->ReferenceSections.tokamak(x*16,y*16,z*16));
+        raster(out,"metriccyclotron",1,0,0,2,(x,y,z)->ReferenceSections.cyclotron(x*16,y*16,z*16));
+        raster(out,"metricscattering",1,0,0,2,(x,y,z)->ReferenceSections.scattering(x*16,y*16,z*16));
+        raster(out,"metriccooling",1,0,0,2,(x,y,z)->ReferenceSections.cooling(x*16,y*16,z*16));
+        raster(out,"metriccrossing",1,0,0,2,(x,y,z)->ReferenceSections.crossing(x*16,y*16,z*16));
+        raster(out,"metricroutes",1,0,0,2,(x,y,z)->ReferenceSections.routes(x*16,y*16,z*16));
+        raster(out,"metriccounter",1,0,0,2,(x,y,z)->ReferenceSections.counter(x*16,y*16,z*16));
+        raster(out,"metricsample",1,0,0,2,(x,y,z)->ReferenceSections.sample(x*16,y*16,z*16));
+        raster(out,"metricsightglass",1,0,0,2,(x,y,z)->ReferenceSections.sightGlass(x*16,y*16,z*16));
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

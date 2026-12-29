@@ -231,10 +231,12 @@ final class PrecisionTranslations {
 
         // Commands
         pair("command.nucleolab.precision_frontier_wing",
-                "Walkable 31×11×17 Precision Quantum Frontier Wing built! Explore 1:1 Cold-Neutron SANS Optics (left), 1:1 UCN Magnetic Bottle + 18-Mode Trophy & Field Barrel (center), and 1:1 Muon (g−2) Magic Storage Ring (right) at %s, %s, %s.",
-                "31×11×17 精密量子前沿翼楼已建成！左翼 1:1 冷中子超镜小角衍射仪、中区 1:1 超冷中子磁瓶与 18 态奖杯/补给桶、右翼 1:1 缪子 (g−2) 魔幻动量储存环，中心位于 %s，%s，%s！");
+                "Precision Wing at %s, %s, %s. Inspect the sample holder from the side, look over the lip of the neutron trap and step into the storage ring.",
+                "精密量子前沿翼楼位于 %s，%s，%s。侧看散射样品架，俯看中子阱，再进入储存环内侧。");
         pair("command.nucleolab.demo_sans_1to1", "Walkable 1:1 11×7×11 Cold-Neutron SANS & ⁵⁸Ni Supermirror Diffractometer built at %s, %s, %s!", "1:1（11×7×11）冷中子小角衍射与 ⁵⁸Ni 超镜束线已建于 %s，%s，%s！");
-        pair("command.nucleolab.demo_ucn_1to1", "Walkable 1:1 9×9×9 Ultracold Neutron (UCN) Halbach Magnetic Bottle built at %s, %s, %s!", "1:1（9×9×9）超冷中子哈尔巴赫磁悬浮瓶已建于 %s，%s，%s！");
+        pair("command.nucleolab.demo_ucn_1to1",
+                "Ultracold neutron trap at %s, %s, %s. Look down into the asymmetric bowl beside the suspended detector.",
+                "超冷中子阱位于 %s，%s，%s。从悬臂探头旁俯看非对称碗形阱。");
         pair("command.nucleolab.demo_g2_1to1", "Walkable 1:1 11×9×11 Fermilab Muon (g−2) Magic-Momentum Storage Ring built at %s, %s, %s!", "1:1（11×9×11）缪子 (g−2) 魔幻动量超导储存环已建于 %s，%s，%s！");
     }
 

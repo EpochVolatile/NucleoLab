@@ -16,7 +16,9 @@ final class SurveyHalls extends FacilityLayout {
         return switch(kind) {
             case METROLOGY_HALL_1TO1, CP1_PILE_1TO1, POUND_REBKA_TOWER_1TO1, NEUTRON_SANS_1TO1, FUEL_CASCADE_1TO1,
                     GAMMA_BUNKER_1TO1, MSR_CHEMISTRY_LOOP_1TO1, HEAVY_WATER_TOWER_1TO1,
-                    NUCLEAR_DESALINATION_1TO1, TRITIUM_TOWER_1TO1 -> true;
+                    NUCLEAR_DESALINATION_1TO1, TRITIUM_TOWER_1TO1, BUBBLE_CHAMBER_1TO1,
+                    PENNING_TRAP_1TO1, WU_CRYOSTAT_1TO1, MUOGRAPHY_TELESCOPE_1TO1, OKLO_REACTOR_1TO1,
+                    UCN_BOTTLE_1TO1, ALPHA_G_TOWER_1TO1, RADIOBIOLOGY_LAB_1TO1, TH229_NUCLEAR_CLOCK_1TO1 -> true;
             default -> false;
         };
     }
@@ -26,6 +28,9 @@ final class SurveyHalls extends FacilityLayout {
         d.blocks.putAll(earlier.blocks());
         d.parts.putAll(earlier.hardware());
         switch(kind){
+            case BUBBLE_CHAMBER_1TO1, PENNING_TRAP_1TO1, WU_CRYOSTAT_1TO1, MUOGRAPHY_TELESCOPE_1TO1,
+                    OKLO_REACTOR_1TO1, UCN_BOTTLE_1TO1, ALPHA_G_TOWER_1TO1, RADIOBIOLOGY_LAB_1TO1,
+                    TH229_NUCLEAR_CLOCK_1TO1 -> d.scaleDetail(kind);
             case METROLOGY_HALL_1TO1 -> d.neutron();
             case CP1_PILE_1TO1 -> d.staggField();
             case POUND_REBKA_TOWER_1TO1 -> d.redshift();
@@ -43,6 +48,30 @@ final class SurveyHalls extends FacilityLayout {
             if(b==WAXED_COPPER_BULB)d.put(p.getX(),p.getY(),p.getZ(),b);
         });
         return d.plan();
+    }
+
+    private void scaleDetail(MonumentalKind kind){
+        String piece="metric"+com.nucleolab.machine.ScaleReference.instrument(kind);
+        if(kind==MonumentalKind.MUOGRAPHY_TELESCOPE_1TO1){
+            clear(-1,1,1,3,7,9);
+            field(piece,0,1,8);
+            for(int x:new int[]{-1,1})for(int z=6;z<=10;z++)
+                put(x,0,z,z%2==0?WAXED_CUT_COPPER:FOOT);
+            return;
+        }
+        // The comparison is a separate, removable object. The experiment interlock
+        // checks the apparatus, not the explanatory model next to the entrance.
+        int x=switch(kind){
+            case ALPHA_G_TOWER_1TO1, TH229_NUCLEAR_CLOCK_1TO1, WU_CRYOSTAT_1TO1, RADIOBIOLOGY_LAB_1TO1 -> 2;
+            // The asymmetric bowl spans three cells. Keep the x=-3 entrance aisle clear.
+            case UCN_BOTTLE_1TO1 -> 3;
+            default -> -2;
+        };
+        FieldMeshes.draw(piece,Direction.SOUTH,(p,s)->{
+            var pos=p.offset(x,1,4);
+            if(blocks.putIfAbsent(pos,s)!=null)throw new IllegalStateException(kind+" comparison at "+pos);
+        });
+        put(x,0,4,WAXED_CUT_COPPER);
     }
 
     private void field(String key,int x,int y,int z) {

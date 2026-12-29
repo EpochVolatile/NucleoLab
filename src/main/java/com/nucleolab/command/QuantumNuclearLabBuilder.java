@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.nobel.NobelContent;
 import com.nucleolab.physics.quantum.BindingEnergySimulator.ReactionChannel;
@@ -28,10 +30,10 @@ import static com.nucleolab.frontier.FrontierContent.*;
 import static com.nucleolab.quantum.QuantumContent.*;
 
 /**
- * Walkable 27x10x13 Quantum & Precision Nuclear Physics Institute (/nucleolab quantum_nuclear_lab):
+ * Walkable Quantum & Precision Nuclear Physics Institute (/nucleolab quantum_nuclear_lab):
  *  - Left Bay: Bethe–Weizsäcker SEMF Nuclear Binding Energy & Iron-Wall Simulator Bench
- *  - Center Bay: 1:1 7x7x7 Superconducting 7-Tesla Cryogenic Penning Trap Spectrometer
- *  - Right Bay: 1:1 7x7x7 Chien-Shiung Wu 10 mK Co-60 Parity Violation Adiabatic Cryostat + Emergency ALARA Kit Barrel!
+ *  - Center Bay: Classroom Superconducting 7-Tesla Cryogenic Penning Trap Spectrometer
+ *  - Right Bay: Classroom Chien-Shiung Wu 10 mK Co-60 Parity Violation Adiabatic Cryostat + Emergency ALARA Kit Barrel!
  * Grants ZERO free discoveries on build.
  */
 public final class QuantumNuclearLabBuilder {
@@ -87,33 +89,8 @@ public final class QuantumNuclearLabBuilder {
         for (int dx = -1; dx <= 1; dx++) put(-9 + dx, 1, 9, Blocks.QUARTZ_BLOCK.defaultBlockState());
         put(-9, 1, 7, BINDING_ENERGY_BENCH.get().defaultBlockState());
 
-        // CENTER BAY (0, 9): 1:1 7x7x7 Superconducting 7 T Penning Trap Mass Spectrometer
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                if (Math.abs(dx) != 2 && Math.abs(dz) != 2) continue;
-                for (int y = 1; y <= 6; y++) {
-                    if (dz == -2 && Math.abs(dx) <= 1 && y <= 3) continue;
-                    put(dx, y, 9 + dz, (y == 3 || y == 4) ? PENNING_ELECTRODE_RING.get().defaultBlockState()
-                            : (y == 1 || y == 6 ? SOLENOID_CRYOSTAT_RING.get().defaultBlockState()
-                            : STEEL_LINER_WALL.get().defaultBlockState()));
-                }
-            }
-        }
-        put(0, 1, 6, PENNING_TRAP_SPECTROMETER.get().defaultBlockState());
-
-        // RIGHT BAY (+9, 9): 1:1 7x7x7 Chien-Shiung Wu 10 mK Co-60 Parity Cryostat
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                if (Math.abs(dx) != 2 && Math.abs(dz) != 2) continue;
-                for (int y = 1; y <= 6; y++) {
-                    if (dz == -2 && Math.abs(dx) <= 1 && y <= 3) continue;
-                    put(9 + dx, y, 9 + dz, (y == 1 || y == 6)
-                            ? SOLENOID_CRYOSTAT_RING.get().defaultBlockState()
-                            : ADIABATIC_CRYOSTAT_WALL.get().defaultBlockState());
-                }
-            }
-        }
-        put(9, 1, 6, WU_PARITY_CRYOSTAT.get().defaultBlockState());
+        ClassroomBay.exhibit(blocks, at(0,0,9), forward, MonumentalKind.PENNING_TRAP_1TO1);
+        ClassroomBay.exhibit(blocks, at(9,0,9), forward, MonumentalKind.WU_CRYOSTAT_1TO1);
 
         // Supply Barrel (ALARA Emergency Kit, CMN Cryo Crystal, Scale Inspector & Core Samples)
         put(-5, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));

@@ -42,7 +42,9 @@ final class PetCtScannerScreen extends MachineScreen {
         var res = PetSpectTomographSimulator.evaluate(new ScanInput(
                 mod, crys, hasPos, hasSp, ctOn, coinOn, winNs, mono));
 
-        // Left telemetry summary
+        boolean measured=v(4)!=0 && res.diagnosticQualified();
+        boolean missingBatch=menu.hall(12)==4 && (menu.hall(7)==1 || menu.hall(7)==3);
+        // Model previews remain available for comparing settings before acquisition.
         label(g, Component.translatable(mod == ImagingModality.TOF_PET_CT
                 ? "med11.nucleolab.pet.header_pet" : "med11.nucleolab.pet.header_spect"), 12, 28, 134, CYAN);
         label(g, Component.translatable("med11.nucleolab.pet.sens",
@@ -54,9 +56,10 @@ final class PetCtScannerScreen extends MachineScreen {
                 String.format("%.1f", res.tumorContrastRatio()),
                 String.format("%.1f", winNs)), 12, 66, 134, CYAN);
         label(g, Component.translatable("med11.nucleolab.pet.flags",
-                ctOn ? "ON" : "OFF", coinOn ? "ON" : "OFF"), 12, 78, 134, MUTED);
-        paragraph(g, font, Component.translatable("med11.nucleolab.status." + res.statusKey()),
-                12, 92, 134, 28, res.diagnosticQualified() ? GREEN : ALERT);
+                flag(ctOn),flag(coinOn)),12,78,134,MUTED);
+        String state=missingBatch?(menu.hall(7)==1?"med11.nucleolab.pet.f18":"med11.nucleolab.pet.tc99m"):
+                res.diagnosticQualified()&&!measured?"med11.nucleolab.pet.pending":"med11.nucleolab.status."+res.statusKey();
+        paragraph(g,font,Component.translatable(state),12,92,134,28,measured?GREEN:missingBatch?GOLD:res.diagnosticQualified()?CYAN:ALERT);
 
         // Right: Live 8x8 reconstructed axial slice heatmap + hint
         int px = 154, py = 32, pw = 152, ph = 92;
@@ -71,7 +74,12 @@ final class PetCtScannerScreen extends MachineScreen {
                 g.fill(mx + x * 8, my + y * 8, mx + x * 8 + 7, my + y * 8 + 7, col);
             }
         }
-        label(g, Component.translatable("med11.nucleolab.pet.slice_title"), px + 4, py + 3, pw - 8, GOLD);
+        label(g,Component.translatable(measured?"med11.nucleolab.pet.slice_title":"med11.nucleolab.pet.preview"),
+                px+4,py+3,pw-8,measured?GOLD:MUTED);
         caption(g, Component.translatable("med11.nucleolab.pet.hint"));
+    }
+
+    private static Component flag(boolean on) {
+        return Component.translatable(on?"med11.nucleolab.pet.on":"med11.nucleolab.pet.off");
     }
 }

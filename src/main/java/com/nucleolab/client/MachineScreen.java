@@ -36,7 +36,7 @@ abstract class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case 31 -> fmt("W  #%06x   %d → %d%%",c,a,b);
             case 32 -> fmt("FLiBe #%06x  IV/III %d  Xe %d pcm",c,a,b);
             case 33 -> fmt("Ge %d/16 · BI %.1e",a,b*1e-6);
-            case 1 -> fmt("FDG #%07x · %.2f MBq · %d s",c,a/100.,b);
+            case 1 -> fmt("F-18 #%07x · %.2f MBq · %d s",c,a/100.,b);
             case 3 -> fmt("SPECT %d° · ",mode==0?180:90).copy().append(menu.hall(12)>0?alarm:fmt("Tc #%07x · %.2f MBq",c,a/100.));
             case 5,6 -> fmt("%s · %d MeV · %d µA",type==5?"SRF":"SRF → RAMP",a,b);
             case 7 -> c==0 ? Component.translatable("facility.nucleolab.info.7",new String[]{"O-18","Zn-68","Ra-226"}[a])

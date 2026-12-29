@@ -1133,3 +1133,7 @@ Each NIF bay has two clusters of six bundles. Each bundle contains eight optical
 NIF 两厅共 192 个光路截面，原靶室联锁仍检查 48 组入口。CRAFT 的测试容器、真空室样段和卧式线圈盒是不同部件。新转运工装不参与原有三工位的资格判定。见[原型尺寸与取舍](RELEASE-24.18.0.md)。
 
 The two preview count rates in the neutron hall are simulated. Only the completed open-minus-shadow comparison is labelled as direct. A raw reading or a shadow-only reading is not a net count. The thermal position reports the bare to cadmium-covered activity ratio and a modelled fluence rate after comparison. Changing either input invalidates the previous measurement.
+
+模型中 1 格按 1 m、1 像素按 6.25 cm 读取。三层 μ 子望远镜沿倾斜轴取 10 像素间距，参考值为 60 cm。非对称 UCNτ 磁阱从底到沿取 8 像素，约 50 cm。3 mm 圆片和 1.8 mm 晶体长边分别放大约 125 和 350 倍。对照件用于展示尺寸，不能把模型读数或教学活度当成仪器校准结果。见[各装置尺寸与主要来源](RELEASE-24.30.0.md)。
+
+One model pixel spans 6.25 cm at nominal scale. The classroom chamber applies the existing game assay to the individual F-18 sample. The verified batch travels with that item. The assay alone does not establish a chemical identity. PET/SPECT sensitivity ratios shown by the simulation are model-dependent. Magnified sections, support frames and teaching galleries have no role in calculating activity.

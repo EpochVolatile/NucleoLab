@@ -75,6 +75,7 @@ public final class FieldSites {
             for(int x:new int[]{-3,3}){put(x,1,8,FLUOR.get());put(x,2,8,AMETHYST_CLUSTER);}
             vault.bow(0,1,11,3,3,false,false);vault.ring(0,1,8,3.55,3.55);
             put(0,1,4,AIR);put(0,1,5,AIR);
+            com.nucleolab.machine.ScaleReference.install(blocks,at(1,1,6),forward,"lens");
         }else{
             boolean muon=name.equals("muon_dome");
             if(muon)muonStation();else weatherStation();
@@ -98,6 +99,7 @@ public final class FieldSites {
             var crop=(side<0?(z<12?GRAIN:TUBER):(z<12?ROOT:TREE)).get();
             blocks.put(at(side*x,1,z),crop.getStateForAge(z%4==0?5:7));
         }
+        com.nucleolab.machine.ScaleReference.install(blocks,at(-2,1,6),forward,"seedlings");
         put(0,1,13,BREED.get());put(0,1,14,SEA_LANTERN);
         for(int x:new int[]{-1,1})put(x,1,14,COMPOSTER);
     }
@@ -158,6 +160,7 @@ public final class FieldSites {
         vault.ring(0,1,7,3.4,2.8);
         for(int x=-1;x<=1;x++)for(int z=3;z<=5;z++)blocks.remove(at(x,1,z));
         put(0,1,10,POLISHED_DEEPSLATE);
+        com.nucleolab.machine.ScaleReference.install(blocks,at(0,1,6),forward,"tracker");
     }
     private void mast(BlockPos pos,String kind,Direction face){
         blocks.put(pos,com.nucleolab.NucleoLab.ARC_SECTION.get().defaultBlockState()
@@ -188,6 +191,7 @@ public final class FieldSites {
         for(var f:Direction.Plane.HORIZONTAL)mast(at(3,7,7).relative(f),"cup",f);
         put(-1,3,7,SEA_LANTERN);put(0,1,10,RELAY.get());
         put(2,1,11,CAULDRON);
+        com.nucleolab.machine.ScaleReference.install(blocks,at(2,1,6),forward,"screen");
     }
     private ScalePlate fieldNote;
     private void mineLab(){

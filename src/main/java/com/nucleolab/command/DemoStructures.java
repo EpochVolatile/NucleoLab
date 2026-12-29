@@ -194,6 +194,7 @@ final class DemoStructures {
             blocks.put(local(lane, 2, 4), Blocks.DARK_OAK_SIGN.defaultBlockState()
                     .setValue(StandingSignBlock.ROTATION, RotationSegment.convertToSegment(facing)));
         }
+        for(int i=0;i<3;i++)exhibitScale(4*(i-1)+1,0,6,"panels"+i);
         var tools = local(-6, 0, 4);
         blocks.put(tools, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, facing));
         blocks.put(tools.above(), SampleContent.ANALYZER.get().defaultBlockState());
@@ -259,6 +260,7 @@ final class DemoStructures {
 
     private int buildChamber() {
         var barrel = supplies(-2);
+        exhibitScale(2,0,3,"clouds");
         var chamber = local(0, 1, 3);
         var coil = local(1, 1, 3);
         blocks.put(chamber.below(), Blocks.BLUE_ICE.defaultBlockState());
@@ -403,6 +405,7 @@ final class DemoStructures {
         var panel = local(0, 1, 4);
         var front = forward.getOpposite();
         addTokamak(panel);
+        exhibitScale(4,0,5,"tokamak");
         // Reserve every vacuum cell as well. No water, plants or living occupants inside the vessel.
         for (int x = 1; x <= 3; x++) for (int z = 1; z <= 3; z++) {
             if (x == 2 && z == 2) continue;
@@ -521,6 +524,10 @@ final class DemoStructures {
     boolean accessible(BlockPos pos) {
         return level.isInWorldBounds(pos) && level.getWorldBorder().isWithinBounds(pos) && level.isLoaded(pos)
                 && level.mayInteract(player, pos);
+    }
+
+    void exhibitScale(int x,int y,int z,String key) {
+        com.nucleolab.machine.ScaleReference.install(blocks, local(x,y,z), forward, key);
     }
 
     void decorateClassroom() {

@@ -42,7 +42,7 @@ public final class HallOperationGameTests {
                 player.setPos(Vec3.atBottomCenterOf(base));
                 h.assertTrue(run(player,"demo " + id) == 1, "Build " + id);
                 var kind = ScaleSites.halls(id).getFirst().kind();
-                var plan = com.nucleolab.frontier.ClassroomLayout.of(kind);
+                var plan = com.nucleolab.frontier.ClassroomLayout.exhibit(kind);
                 var key = plan.blocks().entrySet().stream().filter(e -> !e.getValue().hasBlockEntity()
                         && MonumentalScanner.matchBit(kind,e.getValue().getBlock()) >= 0).findFirst().orElseThrow().getKey();
                 var gap = south(base,key);

@@ -206,6 +206,12 @@ public sealed class ArcSection extends Block {
                 BlockPos pos,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,
                 net.minecraft.world.phys.BlockHitResult hit) {
             String id=profile(state);
+            if(id.startsWith("field_metric") && (stack.isEmpty() ||
+                    stack.getItem() instanceof com.nucleolab.nobel.BlueprintScaleInspectorItem)) {
+                if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && !level.isClientSide)
+                    player.displayClientMessage(ScaleReference.label(id.substring("field_metric".length(),id.lastIndexOf('_'))),false);
+                return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
             if(id.startsWith("field_heps")||id.startsWith("field_scan")){
                 if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof net.minecraft.server.level.ServerPlayer p)
                     p.displayClientMessage(net.minecraft.network.chat.Component.translatable(

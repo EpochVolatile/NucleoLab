@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.frontier.FrontierContent;
 import com.nucleolab.frontier.NuclearTrophyBlockEntity;
@@ -29,10 +31,10 @@ import static com.nucleolab.frontier.FrontierContent.*;
 import static com.nucleolab.precision.PrecisionContent.*;
 
 /**
- * Walkable 31x11x17 Precision Quantum Frontier Wing (/nucleolab precision_frontier_wing):
- *  - Left Wing (-10, 10): 1:1 11x7x11 Cold-Neutron Scattering & Ni-58 Supermirror SANS Diffractometer
- *  - Center Wing (0, 10): 1:1 9x9x9 Ultracold Neutron (UCN) Halbach Magnetic Bottle + Mode-17 Trophy + Barrel
- *  - Right Wing (+10, 10): 1:1 11x9x11 Muon (g - 2) 3.094 GeV/c Magic-Momentum Superconducting Storage Ring
+ * Walkable Precision Quantum Frontier Wing (/nucleolab precision_frontier_wing):
+ *  - Left Wing (-10, 10): Classroom Cold-Neutron Scattering & Ni-58 Supermirror SANS Diffractometer
+ *  - Center Wing (0, 11): Classroom Ultracold Neutron (UCN) Halbach Magnetic Bottle + Mode-17 Trophy + Barrel
+ *  - Right Wing (+10, 10): Classroom Muon (g - 2) 3.094 GeV/c Magic-Momentum Superconducting Storage Ring
  * Grants ZERO free discoveries on build.
  */
 public final class PrecisionFrontierWingBuilder {
@@ -83,51 +85,15 @@ public final class PrecisionFrontierWingBuilder {
         for (int rx : new int[]{-13, -5, 5, 13}) {
             for (int rz : new int[]{3, 15}) put(rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
         }
+        int lx=-10,lz=10,cx=0,cz=11,rx0=10,rz0=10;
+        ClassroomBay.install(blocks, at(lx,0,lz), forward, MonumentalKind.NEUTRON_SANS_1TO1);
+        ClassroomBay.install(blocks, at(cx,0,cz), forward, MonumentalKind.UCN_BOTTLE_1TO1);
+        ClassroomBay.install(blocks, at(rx0,0,rz0), forward, MonumentalKind.MUON_G2_RING_1TO1);
+        com.nucleolab.machine.ScaleReference.install(blocks,at(-12,1,8),forward,"sample");
 
-        var steel = STEEL_LINER_WALL.get().defaultBlockState();
-        var cryo = SOLENOID_CRYOSTAT_RING.get().defaultBlockState();
-
-        // LEFT WING (-10, 10): 1:1 11x7x11 Cold-Neutron SANS Supermirror Guide & Tank
-        int lx = -10, lz = 10;
-        var guide = NEUTRON_SUPERMIRROR_GUIDE.get().defaultBlockState();
-        for (int dz = -2; dz <= 4; dz++) {
-            for (int y = 1; y <= 3; y++) {
-                put(lx - 1, y, lz + dz, guide);
-                put(lx + 1, y, lz + dz, guide);
-            }
-            put(lx, 3, lz + dz, steel);
-        }
-        for (int dx = -2; dx <= 2; dx++) for (int y = 1; y <= 4; y++) put(lx + dx, y, lz + 4, steel);
-        put(lx, 1, lz - 4, NEUTRON_DIFFRACTOMETER_CONSOLE.get().defaultBlockState());
-
-        // CENTER WING (0, 11): 1:1 9x9x9 Ultracold Neutron (UCN) Halbach Magnetic Bottle + Trophy + Barrel
-        int cx = 0, cz = 11;
-        var ucnCoil = UCN_MAGNETIC_TRAP_COIL.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
-                if (Math.abs(dx) == 2 || Math.abs(dz) == 2) {
-                    if (dz == -2 && dx == 0 && y <= 2) continue;
-                    put(cx + dx, y, cz + dz, (y == 2 || y == 4) ? ucnCoil : cryo);
-                }
-            }
-        }
-        put(cx, 1, cz - 4, UCN_LIFETIME_BOTTLE_CONSOLE.get().defaultBlockState());
         put(cx - 2, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         put(cx + 2, 1, 5, Blocks.GOLD_BLOCK.defaultBlockState());
         put(cx + 2, 2, 5, FrontierContent.NUCLEAR_TROPHY_PEDESTAL.get().defaultBlockState());
-
-        // RIGHT WING (+10, 10): 1:1 11x9x11 Muon (g - 2) Magic-Momentum Storage Ring
-        int rx0 = 10, rz0 = 10;
-        var g2Mag = MUON_STORAGE_MAGNET.get().defaultBlockState();
-        for (int y = 1; y <= 4; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                double r = Math.hypot(dx, dz);
-                if (r >= 2.2 && r <= 3.3 && !(dz == -3 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(rx0 + dx, y, rz0 + dz, (y == 2 || y == 3) ? g2Mag : cryo);
-                }
-            }
-        }
-        put(rx0, 1, rz0 - 4, MUON_G2_RING_CONSOLE.get().defaultBlockState());
 
         CampusDesign.decorate(CampusDesign.Site.PRECISION, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;

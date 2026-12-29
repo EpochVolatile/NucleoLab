@@ -212,9 +212,11 @@ final class NobelTranslations {
 
         // Commands
         pair("command.nucleolab.nobel_hall",
-                "Walkable 29×19×16 Nobel Hall of Nuclear & Particle Physics built! Inspect the 1:1 Bubble Chamber (left), 1:1 Super-K/SNO Golden PMT Cherenkov Vault (center), and 19 m Pound–Rebka Mössbauer Gravity Tower + Scale Inspector Barrel (right) at %s, %s, %s.",
-                "29×19×16 诺贝尔核物理与粒子物理殿堂已建成！左翼 1:1 过热液氢气泡室、中区 1:1 超级神冈/SNO 黄金 PMT 切伦科夫水箱、右翼 19 米庞德-雷布卡引力红移塔与 1:1 比例巡检仪箱，中心位于 %s，%s，%s！");
-        pair("command.nucleolab.demo_bubble_1to1", "Walkable 1:1 7×7×7 Superconducting Liquid-H₂ Bubble Chamber built at %s, %s, %s!", "1:1（7×7×7）超导过热液氢气泡室大厅已建于 %s，%s，%s！");
+                "Nobel Hall at %s, %s, %s. View the bubble chamber cameras, step into the tank section and find the two redshift markers. These are teaching models.",
+                "诺贝尔殿堂位于 %s，%s，%s。看气泡室双相机，走入水池剖面，再找红移塔上下标记。三座均为教学展品。");
+        pair("command.nucleolab.demo_bubble_1to1",
+                "Bubble chamber exhibit at %s, %s, %s. Find both cameras above the enlarged inspection port.",
+                "气泡室展品位于 %s，%s，%s。对照观察窗旁的立尺，抬头找两台摄影机。");
         pair("command.nucleolab.demo_superk_1to1", "Walkable 1:1 15×15×15 Super-Kamiokande / SNO Golden PMT Cherenkov Vault built at %s, %s, %s!", "1:1（15×15×15）超级神冈/SNO 黄金光电倍增管切伦科夫水箱已建于 %s，%s，%s！");
         pair("command.nucleolab.demo_pound_rebka_1to1", "Walkable 1:1 7×19×7 Pound–Rebka 19-Meter Gravitational Redshift Mössbauer Tower built at %s, %s, %s!", "1:1（7×19×7）十九米庞德-雷布卡引力红移穆斯堡尔实验塔已建于 %s，%s，%s！");
     }

@@ -20,7 +20,7 @@ public final class ClassroomLayout {
     private static final Map<MonumentalKind,MonumentalLayout.Plan> PLANS=new ConcurrentHashMap<>();
     public static boolean revised(MonumentalKind k) {
         return switch(k) {
-            case CP1_PILE_1TO1,FUEL_CASCADE_1TO1,GAMMA_BUNKER_1TO1,METROLOGY_HALL_1TO1,
+            case UCN_BOTTLE_1TO1,MUOGRAPHY_TELESCOPE_1TO1,CP1_PILE_1TO1,FUEL_CASCADE_1TO1,GAMMA_BUNKER_1TO1,METROLOGY_HALL_1TO1,
                     MSR_CHEMISTRY_LOOP_1TO1,NEUTRON_SANS_1TO1,POUND_REBKA_TOWER_1TO1,TRITIUM_TOWER_1TO1,
                     JUNO_SPHERE_1TO1,SUPER_K_TANK_1TO1,ONION_COLLIDER_1TO1,LINAC_RING_1TO1,SSRF_UNDULATOR_1TO1,ADS_CORE_1TO1,CSNS_SPALLATION_1TO1,
                     AMS_FACILITY_1TO1,MUON_G2_RING_1TO1,CONTAINMENT_DOME_1TO1,ALPHA_G_TOWER_1TO1,LIGO_KILONOVA_1TO1,BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
@@ -38,6 +38,23 @@ public final class ClassroomLayout {
         if(!revised(k))return MonumentalLayout.of(k);
         return PLANS.computeIfAbsent(k,key->key==MonumentalKind.CONTAINMENT_DOME_1TO1?
                 ContainmentWalk.classroom(MonumentalLayout.of(key)):new ClassroomLayout(key).draw(separate(key)));
+    }
+
+    /** A comparison piece can be lifted out of a bench without changing the old interlock. */
+    public static MonumentalLayout.Plan exhibit(MonumentalKind k) {
+        var original=of(k);
+        String reference=com.nucleolab.machine.ScaleReference.instrument(k);
+        if(reference==null || k==MonumentalKind.MUOGRAPHY_TELESCOPE_1TO1 || k==MonumentalKind.UCN_BOTTLE_1TO1)
+            return original;
+        var drawing=new LinkedHashMap<>(original.blocks());
+        int x=k==MonumentalKind.WU_CRYOSTAT_1TO1 || k==MonumentalKind.TH229_NUCLEAR_CLOCK_1TO1?2:-2;
+        int d=k==MonumentalKind.WU_CRYOSTAT_1TO1 || k==MonumentalKind.PENNING_TRAP_1TO1?-2:-3;
+        // Local X has yet to rotate. All seven comparisons fit in a single block in plan.
+        FieldMeshes.draw("metric"+reference,Direction.SOUTH,(p,state)->{
+            var pos=p.offset(x,1,original.centerZ()+d);
+            if(drawing.putIfAbsent(pos,state)!=null)throw new IllegalStateException("Obstructed "+k+" at "+pos);
+        });
+        return new MonumentalLayout.Plan(Collections.unmodifiableMap(drawing),original.centerZ());
     }
 
     public static boolean separate(MonumentalKind k){
@@ -381,6 +398,38 @@ public final class ClassroomLayout {
                     put(5,2,d,shell);
                 }
                 mesh("beamport",-3,1,-3);
+            }
+            case MUOGRAPHY_TELESCOPE_1TO1 -> {
+                mesh("metrictracker",0,1,0);
+                // Readout rails frame a clear optical axis. Brass notches are survey stations.
+                for(int side:new int[]{-1,1}){
+                    for(int d=-2;d<=2;d++){
+                        put(2*side,1,d,shell);
+                        put(2*side,2,d,d%2==0?main:WAXED_COPPER_GRATE);
+                    }
+                    for(int d=-2;d<=2;d++)put(3*side,1,d,d%2==0?WAXED_CUT_COPPER:main);
+                    put(2*side,3,2,main);
+                    put(2*side,4,2,shell);
+                }
+                for(int x=-1;x<=1;x++)put(x,4,2,x==0?SEA_LANTERN:WAXED_COPPER_GRATE);
+            }
+            case UCN_BOTTLE_1TO1 -> {
+                mesh("metricbasin",0,1,0);
+                // U-shaped cryostat, deliberately open at the front for a view over the rim.
+                for(int side:new int[]{-1,1}){
+                    for(int d=-1;d<=2;d++){
+                        put(2*side,1,d,main);
+                        put(3*side,1,d,shell);
+                        if(d>=1)put(3*side,2,d,main);
+                    }
+                    for(int h=2;h<=4;h++)put(2*side,h,2,h==3?main:shell);
+                }
+                for(int x=-2;x<=2;x++){
+                    put(x,1,3,shell);
+                    put(x,2,3,x%2==0?main:WAXED_CUT_COPPER);
+                    if(Math.abs(x)<2)put(x,4,2,main);
+                }
+                mesh("exguide",0,3,3);
             }
             case BUBBLE_CHAMBER_1TO1 -> {
                 mesh("exvessel",0,1,0);

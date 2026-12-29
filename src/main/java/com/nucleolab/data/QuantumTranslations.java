@@ -233,10 +233,14 @@ final class QuantumTranslations {
 
         // Commands
         pair("command.nucleolab.quantum_nuclear_lab",
-                "Walkable 27×10×13 Quantum & Precision Nuclear Physics Institute built! Inspect the Bethe–Weizsäcker SEMF Lab (left), 1:1 7 T Penning Trap (center), and 1:1 1957 Wu 10 mK Co-60 Parity Cryostat + ALARA Emergency Kit Barrel (right) at %s, %s, %s.",
-                "27×10×13 量子与精密核物理研究所已建成！左区贝特-魏茨泽克结合能铁壁台、中区 1:1 7 T 超导彭宁离子阱、右区 1:1 1957 吴健雄 10 mK 宇称不守恒低温装置与 ALARA 应急急救包箱，中心位于 %s，%s，%s！");
-        pair("command.nucleolab.demo_penning_1to1", "Walkable 1:1 7×7×7 Superconducting 7-Tesla Penning Trap Spectrometer built at %s, %s, %s!", "1:1（7×7×7）7 特斯拉超导彭宁离子阱精密质谱仪大厅已建于 %s，%s，%s！");
-        pair("command.nucleolab.demo_wu_1to1", "Walkable 1:1 7×7×7 1957 Chien-Shiung Wu 10 mK Co-60 Parity Cryostat built at %s, %s, %s!", "1:1（7×7×7）1957 吴健雄 10 mK 钴-60 宇称不守恒低温实验厅已建于 %s，%s，%s！");
+                "Quantum Laboratory at %s, %s, %s. Compare the Penning trap caliper and the cold end of the Wu cryostat beside the binding-energy station.",
+                "量子与精密核物理研究所位于 %s，%s，%s。结合能台旁有彭宁阱夹具和吴实验杜瓦冷端，空手右击剖件查看比例。");
+        pair("command.nucleolab.demo_penning_1to1",
+                "Penning trap exhibit at %s, %s, %s. Use the small caliper to compare the enlarged electrodes.",
+                "彭宁阱展品位于 %s，%s，%s。从黄铜夹具对照放大电极。");
+        pair("command.nucleolab.demo_wu_1to1",
+                "Wu cryostat at %s, %s, %s. Compare the light pipe length with the enlarged cold-end gap.",
+                "吴实验杜瓦位于 %s，%s，%s。对照导光管长度与放大的冷端间隔。");
     }
 
     private void ach(String id, String enTitle, String enDesc, String zhTitle, String zhDesc) {

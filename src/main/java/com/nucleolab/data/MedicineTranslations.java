@@ -83,7 +83,7 @@ final class MedicineTranslations {
         pair("facility.nucleolab.btn.9", "Station", "换站");
         pair("facility.nucleolab.btn.10", "Unlink", "断开");
         pair("facility.nucleolab.btn.11", "Crane", "吊车");
-        pair("facility.nucleolab.info.1", "FDG · bed docked", "FDG · 扫描床就位");
+        pair("facility.nucleolab.info.1", "PET · bed docked", "PET · 扫描床就位");
         pair("facility.nucleolab.info.2", "RF sealed · 4.2 K · Fe clear", "射频门闭合 · 4.2 K · 无铁磁物");
         pair("facility.nucleolab.info.4", "6D aligned · plan confirmed", "床位对中 · 计划已确认");
         pair("facility.nucleolab.info.10", "Local drill · bind with I&C cable", "本地演练 · 可用仪控线接机组");
@@ -121,6 +121,20 @@ final class MedicineTranslations {
         pair("block.nucleolab.emergency_drill_console", "Control Room Emergency Drill Simulator", "核电主控室应急规程 (EOP) 演练模拟器");
 
         // PET/CT & SPECT UI
+        pair("met.nucleolab.clin.error", "Relative error %s%%", "相对误差 %s%%");
+        pair("met.nucleolab.clin.current", "Ion current %s pA", "电离电流 %s pA");
+        pair("met.nucleolab.clin.activity", "Reading %s MBq", "示值 %s MBq");
+        pair("met.nucleolab.clin.sum", "2505 keV sum · %s counts", "2505 keV 和峰 · %s 计数");
+        pair("met.nucleolab.clin.preview", "Predicted response", "预估响应 · 未核验");
+        pair("met.nucleolab.clin.check", "Match the dial to the sample. Measure with a blank certificate, then take the verified sample from the left slot.", "将核素档位调到与样品一致，放入空白证书，点击实测。核验后从左边样品槽取回原样品。");
+        pair("met.nucleolab.clin.transfer.f18", "F-18 verified. Take this sample to PET/CT. The separate certificate stays in the output slot.", "氟-18 样品已核验。取出左侧样品，送到 PET/CT。右侧是单独签发的证书。");
+        pair("met.nucleolab.clin.transfer.tc99m", "Tc-99m verified. Take this sample to SPECT. Pick up the certificate separately.", "锝-99m 样品已核验。取出左侧样品，送到 SPECT。右侧是单独签发的证书。");
+        pair("med11.nucleolab.pet.pending", "Ready to acquire", "参数已就绪 · 等待采集");
+        pair("med11.nucleolab.pet.preview", "Model preview · 8×8", "8×8 模型预览");
+        pair("med11.nucleolab.pet.on", "On", "开");
+        pair("med11.nucleolab.pet.off", "Off", "关");
+        pair("med11.nucleolab.pet.f18", "Insert verified F-18 from the well chamber.", "装入井型台核验过的氟-18 样品。");
+        pair("med11.nucleolab.pet.tc99m", "Insert verified Tc-99m from the well chamber.", "装入井型台核验过的锝-99m 样品。");
         pair("med11.nucleolab.pet.btn_mod", "PET / SPECT", "切换 PET/SPECT");
         pair("med11.nucleolab.pet.btn_crys", "LYSO / BGO", "晶体 LYSO/BGO");
         pair("med11.nucleolab.pet.btn_ct", "CT μ-Map", "CT 衰减校正");
@@ -134,12 +148,12 @@ final class MedicineTranslations {
         pair("med11.nucleolab.pet.contrast", "Contrast %s:1 · Win %s ns", "病灶对比 %s:1 · 窗宽 %s ns");
         pair("med11.nucleolab.pet.flags", "CT μ-Map: %s · Collim/Coinc: %s", "CT 校正：%s · 符合/准直：%s");
         pair("med11.nucleolab.pet.slice_title", "8×8 Axial Tumor Slice", "8×8 轴向断层重建热图");
-        pair("med11.nucleolab.pet.hint", "PET electronic coincidence delivers >150× higher sensitivity than SPECT lead collimators; 220 ps LYSO TOF sharpens deep lesions!", "PET 电子准直灵敏度超 SPECT 铅准直器 150 倍以上；220 ps LYSO 飞行时间显著提升深层病灶信噪比！");
+        pair("med11.nucleolab.pet.hint", "PET uses pairs of 511 keV photons. Compare the model sensitivity with a collimated SPECT scan. Results depend on the detector and settings.", "PET 利用成对的 511 keV 光子符合成像。对比 SPECT 的铅准直模式，观察探测器和设置如何影响模拟灵敏度。");
         pair("med11.nucleolab.status.med11_tof_pet_ct_lyso_diagnostic_locked", "LYSO 220 ps TOF PET/CT LOCKED!", "LYSO 220 ps 飞行时间 PET/CT 诊断清晰！");
         pair("med11.nucleolab.status.med11_bgo_pet_ct_no_tof_qualified", "BGO PET/CT OK (No TOF Gain)", "BGO PET/CT 成像合格（无 TOF 增益）");
         pair("med11.nucleolab.status.med11_spect_collimated_diagnostic_ok", "SPECT Collimated OK (~0.015% Sens)", "SPECT 铅准直成像合格（灵敏度仅 ~0.015%）");
-        pair("med11.nucleolab.status.med11_pet_needs_511kev_positron_not_tc99m", "WRONG TRACER! PET needs 511 keV F-18!", "示踪剂错误！PET 须用 511 keV 正电子 F-18！");
-        pair("med11.nucleolab.status.med11_load_fdg_f18_positron_vial", "Load FDG (F-18) / Ga-68 Vial in Slot 1!", "请在槽 1 装入 F-18 FDG 或 Ga-68 正电子核药！");
+        pair("med11.nucleolab.status.med11_pet_needs_511kev_positron_not_tc99m", "PET needs a positron emitter.", "PET 需要发射正电子的示踪剂。");
+        pair("med11.nucleolab.status.med11_load_fdg_f18_positron_vial", "Load a positron emitter such as F-18 or Ga-68.", "可装入氟-18 或镓-68 等正电子示踪剂。");
         pair("med11.nucleolab.status.med11_pet_coincidence_window_off_blurred", "Coincidence OFF — Blurred Single Flood!", "电子符合窗关闭 — 图像完全模糊失效！");
         pair("med11.nucleolab.status.med11_enable_ct_attenuation_mu_map", "Enable CT μ-Map Attenuation Correction!", "请开启 CT 衰减校正消除深部冷伪影！");
         pair("med11.nucleolab.status.med11_coincidence_window_too_wide_randoms", "Window >18 ns — Random Flood!", "符合窗 >18 ns 偶然符合泛滥，请调回 4.5 ns！");
@@ -220,7 +234,7 @@ final class MedicineTranslations {
 
         // 15 New Visible Achievements (30 -> 45!)
         ach("pet_ct_tof_radiologist", "511 keV TOF PET/CT Radiologist", "Acquire a 220 ps LYSO Time-of-Flight PET/CT clinical scan with CT μ-map!", "511 keV 飞行时间 PET/CT 医师", "开启 CT 衰减校正与 220 ps LYSO 飞行时间采集高清 PET/CT 断层像！");
-        ach("spect_vs_pet_sensitivity", "Electronic vs Lead Collimation", "Contrast SPECT mechanical lead collimation against PET electronic coincidence!", "电子准直 vs 铅准直", "实测对比 SPECT 铅准直器灵敏度与 PET 511 keV 电子符合 150 倍差距！");
+        ach("spect_vs_pet_sensitivity", "Electronic vs Lead Collimation", "Contrast SPECT mechanical lead collimation against PET electronic coincidence!", "电子准直 vs 铅准直", "比较 SPECT 铅准直与 PET 电子符合的模拟灵敏度。");
         ach("doppler_negative_feedback", "Doppler Negative Feedback (α_D < 0)", "Heat U-238 to 1200 K to prove 6.67 eV Doppler resonance broadening!", "多普勒瞬时负反馈", "将 U-238 升至 1200 K 实证 6.67 eV 共振峰展宽带来的天然负反应性！");
         ach("xenon_poison_spectrum", "2.65-Million-Barn Xenon Wall", "Measure Xe-135's giant thermal capture peak and fast-spectrum drop.", "两百六十五万靶氙墙", "实测 Xe-135 惊人的热中子共振毒物峰及其在快谱中暴跌百万倍的特性。");
         ach("senior_reactor_operator", "Licensed Senior Reactor Operator", "Pass 4 Control Room Emergency Operating Procedure drills and earn the SRO Badge!", "持证高级核电操纵员 (SRO)", "通过 4 项核电主控室应急规程演练，获颁高级操纵员执业徽章！");
@@ -338,13 +352,13 @@ final class MedicineTranslations {
                 "TOF PET/CT vs SPECT", "飞行时间 PET/CT 与 SPECT",
                 "Acquire both a 220 ps LYSO TOF PET/CT scan (with CT μ-map) and a collimated SPECT scan.",
                 "在同一核医学系统中完成 220 ps LYSO 飞行时间 PET/CT（含 CT 衰减校正）与铅准直 SPECT 成像对比。",
-                "Visit /nucleolab nuclear_medicine_center or build the 1:1 7×5×9 PET/CT Suite. Scan F-18 FDG with LYSO + CT μ-map + 4.5 ns window, then scan Tc-99m in SPECT mode.",
-                "前往 /nucleolab nuclear_medicine_center 或搭建 1:1 7×5×9 PET/CT 机房，分别用 F-18（LYSO+CT 校正+4.5 ns 窗）与 Tc-99m（SPECT 铅准直）采集断层像。",
-                "PET electronic coincidence achieves >150× higher sensitivity than SPECT mechanical lead collimation.",
-                "PET 电子准直灵敏度超 SPECT 机械铅准直器 150 倍以上，TOF 定位大幅锐化深层肿瘤对比度。",
+                "Visit /nucleolab nuclear_medicine_center. Verify F-18 and Tc-99m in the well chamber. Use the F-18 sample at PET/CT and Tc-99m at SPECT.",
+                "前往 /nucleolab nuclear_medicine_center。先在井型活度计核验样品，分别用氟-18 做 PET/CT、锝-99m 做 SPECT。",
+                "In the model, compare the sensitivity of PET coincidence detection with SPECT mechanical collimation. The ratio depends on instrument settings.",
+                "在本模型中比较 PET 的符合探测和 SPECT 的机械准直。灵敏度之比随仪器设置而变化。",
                 "Clinical PET/CT & SPECT Imaging", "临床 PET/CT 与 SPECT 核医学成像",
-                "Positron emitters like F-18 annihilate into back-to-back 511 keV gamma pairs detected electronically along a Line-of-Response (LOR), avoiding the >99.98% photon loss of SPECT's mechanical lead collimator. Fast 220 ps LYSO(Ce) timing localizes each event to ~3.3 cm along the LOR, while helical CT provides the exact tissue μ-map.",
-                "F-18 等正电子核素湮灭产生一对 180° 背对背 511 keV 光子，PET 通过环绕晶体电子符合重建响应线（LOR），无需像 SPECT 那样靠铅准直器挡掉 99.98% 光子。220 ps 超快 LYSO 飞行时间将湮灭点进一步缩至 ~3.3 cm，叠加螺旋 CT 衰减 μ 图呈现精准病灶。",
+                "A positron emitted by F-18 can annihilate with an electron, producing two nearly opposite 511 keV photons. Coincidence detection locates the line of response. A 220 ps timing resolution corresponds to about 3.3 cm along that line. CT estimates tissue attenuation.",
+                "氟-18 发射的正电子与电子湮灭，可产生一对方向近乎相反的 511 keV 光子。PET 通过符合探测确定响应线。220 ps 的时间分辨对应沿线约 3.3 cm 的定位尺度。CT 用于估算组织衰减。",
                 "Try turning off CT attenuation correction or widening the coincidence window to 25 ns to witness cold artifacts and random-coincidence noise!",
                 "试着关闭 CT 衰减校正或把符合窗拉宽到 25 ns，亲眼对比深部冷伪影与偶然符合噪点！");
         exp("exp_82_neutron_cross_sections_doppler", "doppler_cross_section",

@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.frontier.FrontierContent;
 import com.nucleolab.frontier.NuclearTrophyBlockEntity;
@@ -28,10 +30,10 @@ import static com.nucleolab.frontier.FrontierContent.*;
 import static com.nucleolab.history.HistoryContent.*;
 
 /**
- * Walkable 31x11x17 Nuclear History & Deep-Time Museum (/nucleolab nuclear_history_museum):
- *  - Left Wing (-10, 10): 1:1 11x9x11 Oklo (Gabon, 1.7 Ga) Natural Nuclear Fission Sandstone Geyser Reactor
- *  - Center Wing (0, 10): 1:1 13x9x13 Chicago Pile-1 (Dec 2, 1942) Stagg Field Oblate Graphite Pile + Mode-14 Trophy + Barrel
- *  - Right Wing (+10, 10): 1:1 11x7x9 5 MV Tandem Accelerator Mass Spectrometry (AMS) Facility (C-14 / Al-26 / Pu-244)
+ * Walkable Nuclear History & Deep-Time Museum (/nucleolab nuclear_history_museum):
+ *  - Left Wing (-10, 10): Classroom Oklo (Gabon, 1.7 Ga) Natural Nuclear Fission Sandstone Geyser Reactor
+ *  - Center Wing (0, 11): Classroom Chicago Pile-1 (Dec 2, 1942) Stagg Field Oblate Graphite Pile + Mode-14 Trophy + Barrel
+ *  - Right Wing (+10, 10): Classroom 5 MV Tandem Accelerator Mass Spectrometry (AMS) Facility (C-14 / Al-26 / Pu-244)
  * Grants ZERO free discoveries on build.
  */
 public final class NuclearHistoryMuseumBuilder {
@@ -83,58 +85,14 @@ public final class NuclearHistoryMuseumBuilder {
             for (int rz : new int[]{3, 15}) put(rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
         }
 
-        // LEFT WING (-10, 10): 1:1 11x9x11 Oklo Gabon Natural Sandstone Uranium Geyser Reactor
-        int lx = -10, lz = 10;
-        var okloMat = OKLO_SANDSTONE_MATRIX.get().defaultBlockState();
-        var waterWall = WATER_SHIELD_VETO_WALL.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                double r = Math.hypot(dx, dz);
-                if (r >= 2.2 && r <= 3.3 && !(dz == -3 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(lx + dx, y, lz + dz, (y == 3 || y == 4) && Math.abs(dx) == 3 ? waterWall : okloMat);
-                }
-            }
-        }
-        // Keep the spring inside the outcrop, clear of the console and neighbouring paths.
-        put(lx, 1, lz - 2, Blocks.SMOOTH_SANDSTONE_SLAB.defaultBlockState());
-        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) put(lx + dx, 1, lz + dz, Blocks.WATER.defaultBlockState());
-        put(lx, 1, lz - 4, OKLO_REACTOR_CONSOLE.get().defaultBlockState());
+        int lx=-10,lz=10,cx=0,cz=11,rx0=10,rz0=10;
+        ClassroomBay.exhibit(blocks, at(lx,0,lz), forward, MonumentalKind.OKLO_REACTOR_1TO1);
+        ClassroomBay.install(blocks, at(cx,0,cz), forward, MonumentalKind.CP1_PILE_1TO1);
+        ClassroomBay.install(blocks, at(rx0,0,rz0), forward, MonumentalKind.AMS_FACILITY_1TO1);
 
-        // CENTER WING (0, 11): 1:1 13x9x13 Chicago Pile-1 (1942) Flattened Graphite Ellipsoid + Trophy + Barrel
-        int cx = 0, cz = 11;
-        var grap = CP1_GRAPHITE_BRICK.get().defaultBlockState();
-        var steel = STEEL_LINER_WALL.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            int rad = (y == 1 || y == 6) ? 2 : 3;
-            for (int dx = -rad; dx <= rad; dx++) for (int dz = -rad; dz <= rad; dz++) {
-                if (Math.abs(dx) == rad || Math.abs(dz) == rad) {
-                    if (dz == -rad && Math.abs(dx) <= 1 && y <= 2) continue;
-                    put(cx + dx, y, cz + dz, (y == 6 && Math.abs(dx) == 2 && Math.abs(dz) == 2) ? steel : grap);
-                }
-            }
-        }
-        put(cx, 1, cz - 4, CP1_PILE_CONSOLE.get().defaultBlockState());
         put(cx - 2, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         put(cx + 2, 1, 5, Blocks.GOLD_BLOCK.defaultBlockState());
         put(cx + 2, 2, 5, FrontierContent.NUCLEAR_TROPHY_PEDESTAL.get().defaultBlockState());
-
-        // RIGHT WING (+10, 10): 1:1 11x7x9 5 MV Tandem AMS Facility (Tank + 90-deg Magnet Yoke + Bragg Chamber)
-        int rx0 = 10, rz0 = 10;
-        var yoke = AMS_MAGNET_YOKE.get().defaultBlockState();
-        var srf = SRF_CRYOMODULE_BLOCK.get().defaultBlockState();
-        for (int dz = -2; dz <= 3; dz++) {
-            put(rx0 - 2, 1, rz0 + dz, srf);
-            put(rx0 - 2, 2, rz0 + dz, steel);
-        }
-        for (int dx = -1; dx <= 2; dx++) for (int y = 1; y <= 4; y++) {
-            put(rx0 + dx, y, rz0 + 2, yoke);
-            put(rx0 + dx, y, rz0 + 3, yoke);
-        }
-        for (int dz = -2; dz <= 1; dz++) {
-            put(rx0 + 2, 1, rz0 + dz, steel);
-            put(rx0 + 2, 2, rz0 + dz, yoke);
-        }
-        put(rx0, 1, rz0 - 4, AMS_SPECTROMETER_CONSOLE.get().defaultBlockState());
 
         CampusDesign.decorate(CampusDesign.Site.HISTORY, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;

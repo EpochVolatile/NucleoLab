@@ -83,7 +83,7 @@ public final class ScaleSites {
         hall("aneutronic_frc",ANEUTRONIC_FRC_1TO1);
         hall("nuclear_desalination",NUCLEAR_DESALINATION_1TO1);
 
-        campus("classroom",ClassroomCampus::build,LINAC_RING_1TO1,PET_CT_SUITE_1TO1);
+        campus("classroom",ClassroomCampus::withWings,LINAC_RING_1TO1,PET_CT_SUITE_1TO1);
         campus("gif_park",GifParkBuilder::build,ADS_CORE_1TO1,MSR_CHEMISTRY_LOOP_1TO1);
         campus("fusion_park",FusionHall::campus,SPI_MITIGATOR_1TO1,DIVERTOR_TESTBED_1TO1);
         campus("detector_park",DetectorParkBuilder::build,ONION_COLLIDER_1TO1,MUOGRAPHY_TELESCOPE_1TO1);

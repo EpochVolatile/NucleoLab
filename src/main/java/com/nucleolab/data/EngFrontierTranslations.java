@@ -181,8 +181,8 @@ final class EngFrontierTranslations {
 
         // Commands
         pair("command.nucleolab.engineering_frontier_hall",
-                "Walkable 31×11×17 Nuclear Engineering Frontier Hall built! Explore 1:1 18 MeV H⁻ Medical Cyclotron Vault (left), 1:1 FLiBe Molten-Salt Chemistry Loop + 24-Mode Trophy & ALARA Wristwatch Barrel (center), and 1:1 W-184 Tokamak Divertor Testbed (right) at %s, %s, %s.",
-                "31×11×17 核工程前沿科技大厅已建成！左翼 1:1 18 MeV 负氢医用回旋掩体、中区 1:1 FLiBe 熔盐化学除氙回路与 24 态奖杯/ALARA 腕表桶、右翼 1:1 钨-184 偏滤器脱靶试验台，中心位于 %s，%s，%s！");
+                "Engineering Hall at %s, %s, %s. Compare the compact cyclotron, the salt-loop viewing port and three divertor cassettes.",
+                "核工程前沿大厅位于 %s，%s，%s。依次查看小型回旋机、熔盐回路观察窗和三段偏滤器盒。");
         pair("command.nucleolab.demo_medical_cyclotron_1to1", "Walkable 1:1 11×9×11 18 MeV H⁻ Self-Shielded Medical Cyclotron Vault built at %s, %s, %s!", "1:1（11×9×11）18 MeV 负氢自屏蔽医用回旋加速器掩体已建于 %s，%s，%s！");
         pair("command.nucleolab.demo_msr_chemistry_1to1", "Walkable 1:1 11×9×11 Thorium FLiBe Redox & Xe-135 Sparging Loop built at %s, %s, %s!", "1:1（11×9×11）钍基 FLiBe 熔盐氧化还原与吹氦除氙回路已建于 %s，%s，%s！");
         pair("command.nucleolab.demo_divertor_1to1", "Classroom divertor at %s, %s, %s. Compare three cutaways with the 3.5 m cassette in /nucleolab scale divertor_testbed.", "课堂偏滤器位于 %s，%s，%s。三盒剖面前后排列。3.5 米盒体并排展台见 /nucleolab scale divertor_testbed。");

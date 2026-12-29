@@ -32,10 +32,10 @@ import static com.nucleolab.frontier.FrontierContent.*;
 import static com.nucleolab.quantumbio.QuantumBioContent.*;
 
 /**
- * Walkable 31x11x17 Quantum & Bio-Nuclear Frontiers Wing (/nucleolab quantum_bio_wing):
- *  - Left Wing (-10, 10): 1:1 11x9x11 Clinical 3.0 Tesla Superconducting MRI / NMR Scanner Suite
- *  - Center Wing (0, 11): 1:1 11x9x11 Heavy-Ion Radiobiology & DNA LET/RBE/OER Microbeam Lab + Mode-29 Trophy + Barrel
- *  - Right Wing (+10, 10): 1:1 11x9x11 Thorium-229 (8.3557 eV, 148.38 nm) VUV Nuclear Optical Clock Chamber
+ * Walkable Quantum & Bio-Nuclear Frontiers Wing (/nucleolab quantum_bio_wing):
+ *  - Left Wing (-10, 10): Classroom Clinical 3.0 Tesla Superconducting MRI / NMR Scanner Suite
+ *  - Center Wing (0, 11): Classroom Heavy-Ion Radiobiology & DNA LET/RBE/OER Microbeam Lab + Mode-29 Trophy + Barrel
+ *  - Right Wing (+10, 10): Classroom Thorium-229 (8.3557 eV, 148.38 nm) VUV Nuclear Optical Clock Chamber
  * Grants ZERO free discoveries on build.
  */
 public final class QuantumBioWingBuilder {
@@ -89,8 +89,8 @@ public final class QuantumBioWingBuilder {
 
         int lx = -10, lz = 10, cx = 0, cz = 11, rx0 = 10, rz0 = 10;
         ClassroomBay.install(blocks,at(lx,0,lz),forward,MonumentalKind.MRI_3T_SUITE_1TO1);
-        ClassroomBay.install(blocks,at(cx,0,cz),forward,MonumentalKind.RADIOBIOLOGY_LAB_1TO1);
-        ClassroomBay.install(blocks,at(rx0,0,rz0),forward,MonumentalKind.TH229_NUCLEAR_CLOCK_1TO1);
+        ClassroomBay.exhibit(blocks,at(cx,0,cz),forward,MonumentalKind.RADIOBIOLOGY_LAB_1TO1);
+        ClassroomBay.exhibit(blocks,at(rx0,0,rz0),forward,MonumentalKind.TH229_NUCLEAR_CLOCK_1TO1);
         put(cx - 2, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         put(cx + 2, 1, 5, Blocks.GOLD_BLOCK.defaultBlockState());
         put(cx + 2, 2, 5, FrontierContent.NUCLEAR_TROPHY_PEDESTAL.get().defaultBlockState());

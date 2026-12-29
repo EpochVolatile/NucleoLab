@@ -42,6 +42,7 @@ public final class PetCtScannerBlockEntity extends HallConsole {
         ctAttenuationOn = ctOn;
         coincidenceOrCollimatorOn = coinOn;
         windowTenthsNs = (int) Math.round(Math.clamp(winNs, 1.0, 40.0) * 10.0);
+        visualScanning=false;
         syncVisuals();
         setChanged();
     }
@@ -71,6 +72,15 @@ public final class PetCtScannerBlockEntity extends HallConsole {
     }
 
     @Override protected void clearOperation() { visualScanning = false; }
+
+    @Override protected void slotChanged(int slot) {
+        super.slotChanged(slot);
+        // Standalone teaching consoles have no hall signal to reset after a swap.
+        if (visualScanning) {
+            visualScanning=false;
+            syncVisuals();
+        }
+    }
 
     @Override protected boolean experiment(ServerPlayer player) {
         var r = evaluate();
@@ -105,6 +115,7 @@ public final class PetCtScannerBlockEntity extends HallConsole {
             case 4 -> windowTenthsNs = windowTenthsNs >= 240 ? 45 : 250; // 4.5 ns vs 25.0 ns wide random flood
             default -> { return false; }
         }
+        visualScanning=false;
         syncVisuals();
         setChanged();
         return true;

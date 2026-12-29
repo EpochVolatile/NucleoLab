@@ -59,9 +59,18 @@ public record ClinicalBatch(UUID id,String isotope,long epoch,double mbq,double 
         return stack.get(AcceleratorContent.CLINICAL_BATCH.get());
     }
     private ItemStack mark(ItemStack stack) {
+        // A well verifies an isotope sample. It does not synthesize FDG. Preserve
+        // that name only along the F18_FDG hot-cell route and its matching vial.
+        var prior=read(stack);
+        String label=isotope;
+        if(isotope.equals("f18") && stage>TARGET) {
+            boolean fromCell=stage==VIAL || prior!=null && prior.stage==VIAL && prior.id.equals(id)
+                    && prior.isotope.equals(isotope);
+            label=fromCell ? "F-18 FDG" : "F-18";
+        }
         stack.set(AcceleratorContent.CLINICAL_BATCH.get(),this);
         stack.set(DataComponents.CUSTOM_NAME,Component.translatable("facility.nucleolab.batch."+stage,
-                isotope.equals("f18") && stage>TARGET ? "F-18 FDG" : isotope, id.toString().substring(0,7),epoch));
+                label,id.toString().substring(0,7),epoch));
         return stack;
     }
 }

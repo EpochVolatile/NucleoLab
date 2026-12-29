@@ -130,11 +130,31 @@ public final class BlueprintScaleInspectorItem extends Item {
             GuideProgress.awardAchievement(sp, NuclearAchievement.ARCHITECT_SCALE_INSPECTOR);
             GuideProgress.observeCentennial(sp, 5);
             GuideProgress.recordInspection(sp, kind);
+            var reference=com.nucleolab.machine.ScaleReference.instrument(kind);
+            if(reference!=null)sp.displayClientMessage(com.nucleolab.machine.ScaleReference.label(reference),false);
+        }
+        int width=plan==null?kind.widthM:plan.width();
+        int height=plan==null?kind.heightM:plan.height();
+        int depth=plan==null?kind.depthM:plan.depth();
+        if(match.cutaway(kind)&&com.nucleolab.machine.ScaleReference.instrument(kind)!=null){
+            var drawing=com.nucleolab.frontier.ClassroomLayout.exhibit(kind);
+            var xs=new java.util.IntSummaryStatistics();
+            var ys=new java.util.IntSummaryStatistics();
+            var zs=new java.util.IntSummaryStatistics();
+            drawing.blocks().forEach((p,s)->{
+                if(!s.isAir()){
+                    xs.accept(p.getX());
+                    ys.accept(p.getY());
+                    zs.accept(p.getZ());
+                }
+            });
+            width=xs.getMax()-xs.getMin()+1;
+            height=ys.getMax()-ys.getMin()+1;
+            depth=zs.getMax()-zs.getMin()+1;
         }
         player.displayClientMessage(Component.translatable(
                 scan.fullOneToOneScale() ? "nobel12.nucleolab.inspector.full_ok" : "nobel12.nucleolab.inspector.partial",
-                kind.id, plan==null?kind.widthM:plan.width(), plan==null?kind.heightM:plan.height(),
-                plan==null?kind.depthM:plan.depth(),
+                kind.id,width,height,depth,
                 scan.structuralBlocksFound(), scan.subsystemsMatched(), kind.requiredSubsystems,
                 String.format("%.2f", scan.precisionBonusMultiplier())), false);
         if (!scan.fullOneToOneScale()) {

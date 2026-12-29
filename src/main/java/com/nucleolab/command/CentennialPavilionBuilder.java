@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.centennial.*;
 import com.nucleolab.frontier.FrontierContent;
@@ -29,10 +31,10 @@ import static com.nucleolab.centennial.CentennialContent.*;
 import static com.nucleolab.frontier.FrontierContent.*;
 
 /**
- * Walkable 29x14x16 Centennial Pavilion of 100 Guided Experiments (/nucleolab centennial_pavilion):
- *  - Left Wing: 1:1 9x9x9 Cosmic-Ray Muography 3-Plane Hodoscope Telescope (ScanPyramids / Volcano / Corium)
+ * Walkable Centennial Pavilion of 100 Guided Experiments (/nucleolab centennial_pavilion):
+ *  - Left Wing: Classroom Cosmic-Ray Muography 3-Plane Hodoscope Telescope (ScanPyramids / Volcano / Corium)
  *  - Center Plinth: Commemorative 12-Mode Centennial Golden Crown Atom Trophy + Survival Field Tool Barrel!
- *  - Right Wing: 1:1 9x13x9 Fusion Tritium Breeding (6Li(n,α)T) & 24 K Cryogenic Isotope Distillation Tower
+ *  - Right Wing: Classroom Fusion Tritium Breeding (6Li(n,α)T) & 24 K Cryogenic Isotope Distillation Tower
  * Grants ZERO free discoveries on build.
  */
 public final class CentennialPavilionBuilder {
@@ -84,37 +86,17 @@ public final class CentennialPavilionBuilder {
             for (int rz : new int[]{3, 14}) put(rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
         }
 
-        // LEFT WING (-9, 10): 1:1 9x9x9 Cosmic-Ray Muography 3-Plane Hodoscope Telescope
-        int lx = -9, lz = 10;
-        for (int sx : new int[]{-3, 3}) for (int sz : new int[]{-3, 3}) {
-            for (int y = 1; y <= 8; y++) put(lx + sx, y, lz + sz, STEEL_LINER_WALL.get().defaultBlockState());
-        }
-        for (int y : new int[]{2, 5, 8}) {
-            for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
-                if (Math.abs(dx) == 2 || Math.abs(dz) == 2) put(lx + dx, y, lz + dz, MUON_HODOSCOPE_PLANE.get().defaultBlockState());
-            }
-        }
-        put(lx, 1, lz - 4, MUOGRAPHY_SCANNER_CONSOLE.get().defaultBlockState());
+        int lx=-9, lz=10, rx0=9, rz0=10;
+        ClassroomBay.install(blocks, at(lx,0,lz), forward, MonumentalKind.MUOGRAPHY_TELESCOPE_1TO1);
+        ClassroomBay.install(blocks, at(rx0,0,rz0), forward, MonumentalKind.TRITIUM_TOWER_1TO1);
+        // The maintenance ladder faces out from the existing seven-block service chase.
+        for (int y=1;y<=7;y++) put(rx0+4,y,rz0+2,Blocks.LADDER.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LadderBlock.FACING,forward.getClockWise()));
 
         // CENTER PLINTH (0, 9): Centennial 100-Experiment Golden Crown Trophy Pedestal + Field Tool Barrel!
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) put(dx, 1, 9 + dz, Blocks.GOLD_BLOCK.defaultBlockState());
         put(0, 2, 9, FrontierContent.NUCLEAR_TROPHY_PEDESTAL.get().defaultBlockState());
         put(0, 1, 6, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
-
-        // RIGHT WING (+9, 10): 1:1 9x13x9 Cryogenic 24 K Tritium Distillation Tower
-        int rx0 = 9, rz0 = 10;
-        for (int y = 1; y <= 12; y++) {
-            for (int sx : new int[]{-2, 2}) for (int sz : new int[]{-2, 2}) put(rx0 + sx, y, rz0 + sz, STEEL_LINER_WALL.get().defaultBlockState());
-            if (y % 2 == 1) {
-                put(rx0 - 1, y, rz0 + 1, CRYO_DISTILLATION_COLUMN.get().defaultBlockState());
-                put(rx0 + 1, y, rz0 + 1, CRYO_DISTILLATION_COLUMN.get().defaultBlockState());
-                put(rx0, y, rz0 + 2, CRYO_DISTILLATION_COLUMN.get().defaultBlockState());
-            } else {
-                put(rx0, y, rz0 - 1, SOLENOID_CRYOSTAT_RING.get().defaultBlockState());
-            }
-        }
-        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) put(rx0 + dx, 13, rz0 + dz, CRYO_DISTILLATION_COLUMN.get().defaultBlockState());
-        put(rx0, 1, rz0 - 3, TRITIUM_FUEL_PLANT_CONSOLE.get().defaultBlockState());
 
         CampusDesign.decorate(CampusDesign.Site.CENTENNIAL, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;

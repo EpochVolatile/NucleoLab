@@ -211,9 +211,11 @@ final class CentennialTranslations {
 
         // Commands
         pair("command.nucleolab.centennial_pavilion",
-                "Walkable 29×14×16 Centennial Pavilion of 100 Experiments built! Inspect the 1:1 Cosmic-Ray Muography Telescope (left), 12-Mode Centennial Golden Crown Trophy & Field Tool Barrel (center), and 1:1 24 K Tritium Distillation Tower (right) at %s, %s, %s.",
-                "29×14×16 《核理视界》百项实验终极纪念馆已建成！左翼 1:1 宇宙线 μ 子透视望远镜、中央 12 态百年黄金原子奖杯与野外工具补给箱、右翼 1:1 24 K 聚变产氚精馏塔，中心位于 %s，%s，%s！");
-        pair("command.nucleolab.demo_muography_1to1", "Walkable 1:1 9×9×9 Cosmic-Ray Muography 3-Plane Hodoscope Telescope built at %s, %s, %s!", "1:1（9×9×9）宇宙线 μ 子三平面透视望远镜已建于 %s，%s，%s！");
+                "Centennial Pavilion at %s, %s, %s. Sight along the three tilted panels on the left. Walk around the column on the right to the service ladder.",
+                "百项实验纪念馆位于 %s，%s，%s。左侧沿三层倾斜探测面瞄准，右侧绕过精馏柱可找到检修梯。");
+        pair("command.nucleolab.demo_muography_1to1",
+                "Field muography telescope at %s, %s, %s. Right-click the frame to compare the planes and their spacing.",
+                "野外 μ 子望远镜位于 %s，%s，%s。空手右击倾斜框架查看探测面宽度与间距。");
         pair("command.nucleolab.demo_tritium_1to1", "Walkable 1:1 9×13×9 Fusion Tritium Breeding & 24 K Cryogenic Distillation Tower built at %s, %s, %s!", "1:1（9×13×9）聚变 ⁶Li 产氚与 24 K 极低温氢同位素精馏塔已建于 %s，%s，%s！");
     }
 

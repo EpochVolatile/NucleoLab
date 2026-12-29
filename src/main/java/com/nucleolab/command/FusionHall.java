@@ -42,6 +42,15 @@ final class FusionHall {
         }
         new FusionHall(b,design,0,5);
         if(expansion!=null)new FusionWorkshops(b,design);
+        String comparison=switch(design){
+            case EAST -> "east";
+            case JTEXT -> "returnyoke";
+            case MIRROR -> "mirror";
+            case ST -> "exhaust";
+            case W7X -> "nozzle";
+            default -> null;
+        };
+        if(comparison!=null)com.nucleolab.machine.ScaleReference.install(b.blocks,b.at(2,0,6),b.forward,comparison);
         return b.finish(design.id,b.at(0,1,5),b.at(-3,1,3),
                 bounds.left(),bounds.right(),bounds.end(),bounds.top());
     }

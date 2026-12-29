@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.frontier.FrontierContent;
 import com.nucleolab.nobel.*;
@@ -29,10 +31,10 @@ import static com.nucleolab.frontier.FrontierContent.*;
 import static com.nucleolab.nobel.NobelContent.*;
 
 /**
- * Walkable 29x19x16 Nobel Hall of Nuclear & Particle Physics (/nucleolab nobel_hall):
- *  - Left Wing: 1:1 7x7x7 Superconducting Liquid-H2 Bubble Chamber (Pair Production, Λ0 Vee & Gargamelle NC)
- *  - Center Vault: 1:1 13x13x13 Super-Kamiokande / SNO Heavy-Water Golden PMT Cherenkov Tank
- *  - Right Wing: 1:1 7x19x7 Pound–Rebka Harvard Mössbauer Gravitational Redshift Tower + Blueprint Scale Inspector Barrel!
+ * Walkable Nobel Hall of Nuclear & Particle Physics (/nucleolab nobel_hall):
+ *  - Left Wing: Classroom Superconducting Liquid-H2 Bubble Chamber (Pair Production, Λ0 Vee & Gargamelle NC)
+ *  - Center Vault: Classroom water Cherenkov detector cutaway
+ *  - Right Wing: Classroom Pound–Rebka Harvard Mössbauer Gravitational Redshift Tower + Blueprint Scale Inspector Barrel!
  * Grants ZERO free discoveries on build.
  */
 public final class NobelHallBuilder {
@@ -84,37 +86,11 @@ public final class NobelHallBuilder {
             for (int rz : new int[]{3, 16}) put(rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
         }
 
-        // LEFT WING (-10, 10): 1:1 7x7x7 Superconducting Liquid-H2 Bubble Chamber
-        int lx = -10, lz = 10;
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                if (Math.abs(dx) != 2 && Math.abs(dz) != 2) continue;
-                for (int y = 1; y <= 6; y++) {
-                    if (y == 1 || y == 6) put(lx + dx, y, lz + dz, SOLENOID_CRYOSTAT_RING.get().defaultBlockState());
-                    else put(lx + dx, y, lz + dz, dz <= 0 ? BUBBLE_CHAMBER_WINDOW.get().defaultBlockState() : STEEL_LINER_WALL.get().defaultBlockState());
-                }
-            }
-        }
-        put(lx, 1, lz - 3, BUBBLE_CHAMBER_CONSOLE.get().defaultBlockState());
-
-        // CENTER VAULT (0, 11): 1:1 Super-K / SNO Golden PMT Cherenkov Cylinder
-        int cz = 11;
-        com.nucleolab.frontier.MonumentalLayout.campus(
-                com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind.SUPER_K_TANK_1TO1)
-                .blocks().forEach((p, state) -> put(p.getX(), p.getY(), p.getZ(), state));
-
-        // RIGHT WING (+10, 10): 1:1 19-Meter Pound–Rebka Gravitational Redshift Mössbauer Tower
-        int rx0 = 10, rz0 = 10;
-        for (int y = 1; y <= 18; y++) {
-            for (int sx : new int[]{-2, 2}) for (int sz : new int[]{-2, 2}) put(rx0 + sx, y, rz0 + sz, STEEL_LINER_WALL.get().defaultBlockState());
-            if (y % 2 == 1) {
-                put(rx0 - 1, y, rz0 + 1, MOSSBAUER_TOWER_COLUMN.get().defaultBlockState());
-                put(rx0 + 1, y, rz0 + 1, MOSSBAUER_TOWER_COLUMN.get().defaultBlockState());
-                put(rx0, y, rz0 + 2, MOSSBAUER_TOWER_COLUMN.get().defaultBlockState());
-            }
-        }
-        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) put(rx0 + dx, 19, rz0 + dz, MOSSBAUER_TOWER_COLUMN.get().defaultBlockState());
-        put(rx0, 1, rz0 - 2, MOSSBAUER_GRAVITY_TOWER.get().defaultBlockState());
+        int lx=-10,lz=10,cz=11,rx0=10,rz0=10;
+        ClassroomBay.exhibit(blocks, at(lx,0,lz), forward, MonumentalKind.BUBBLE_CHAMBER_1TO1);
+        ClassroomBay.install(blocks, at(0,0,cz), forward, MonumentalKind.SUPER_K_TANK_1TO1);
+        ClassroomBay.install(blocks, at(rx0,0,rz0), forward, MonumentalKind.POUND_REBKA_TOWER_1TO1);
+        com.nucleolab.machine.ScaleReference.install(blocks,at(2,1,6),forward,"counter");
 
         // Supply barrel with 1:1 Scale Inspector & Nobel Sources
         put(5, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));

@@ -236,9 +236,11 @@ final class HistoryTranslations {
 
         // Commands
         pair("command.nucleolab.nuclear_history_museum",
-                "Walkable 31×11×17 Nuclear History & Deep-Time Museum built! Explore 1:1 Oklo 1.7 Ga Natural Reactor (left), 1:1 1942 Chicago Pile-1 + 15-Mode Trophy & Field Barrel (center), and 1:1 5 MV Tandem AMS Facility (right) at %s, %s, %s.",
-                "31×11×17 核科学历史与深时博物馆已建成！左翼 1:1 17 亿年前奥克洛天然核反应堆、中区 1:1 1942 芝加哥一号堆与 15 态奖杯/补给桶、右翼 1:1 5 MV 串列加速器质谱仪 (AMS)，中心位于 %s，%s，%s！");
-        pair("command.nucleolab.demo_oklo_1to1", "Walkable 1:1 11×9×11 Oklo (Gabon, 1.7 Ga) Natural Nuclear Fission Reactor built at %s, %s, %s!", "1:1（11×9×11）加蓬奥克洛 17 亿年前天然核反应堆已建于 %s，%s，%s！");
+                "History Museum at %s, %s, %s. The Oklo slice, terraced CP-1 model and horizontal tandem spectrometer each have a separate base.",
+                "核科学历史博物馆位于 %s，%s，%s。依次查看奥克洛岩层切片、分层石墨堆和横卧串列质谱仪。");
+        pair("command.nucleolab.demo_oklo_1to1",
+                "Oklo outcrop at %s, %s, %s. Compare the thin lens with the stepped rock section.",
+                "奥克洛露头位于 %s，%s，%s。将薄透镜状反应带与台阶状岩层剖面进行对照。");
         pair("command.nucleolab.demo_cp1_1to1", "Walkable 1:1 13×9×13 Chicago Pile-1 (Dec 2, 1942) Graphite Pile built at %s, %s, %s!", "1:1（13×9×13）1942 芝加哥一号堆 (CP-1) 石墨扁球堆已建于 %s，%s，%s！");
         pair("command.nucleolab.demo_ams_1to1", "Walkable 1:1 11×7×9 5 MV Tandem AMS Ultratrace Facility built at %s, %s, %s!", "1:1（11×7×9）5 MV 串列加速器质谱仪 (AMS) 已建于 %s，%s，%s！");
     }

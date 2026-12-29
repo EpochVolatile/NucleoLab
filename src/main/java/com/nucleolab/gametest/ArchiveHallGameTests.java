@@ -56,6 +56,19 @@ public final class ArchiveHallGameTests {
         }
         h.succeed();
     }
+    @GameTest(template="lab",batch="bottleWalk",timeoutTicks=300)
+    public static void neutronBottleAccessStaysOpenInBothDirections(GameTestHelper h){
+        try(var player=new LabTestPlayer(h.getLevel())){
+            player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            for(var facing:Direction.Plane.HORIZONTAL){
+                try(var plot=new ResearchCampusGameTests.Plot(h,player,facing,"ucn_bottle")){
+                    cross(h,player,plot,-3,4,8,1);
+                }
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest(template="lab",timeoutTicks=400)
     public static void interferometerEndStation(GameTestHelper h){
         var level=h.getLevel();

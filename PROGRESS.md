@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.29.0 · MIT · [WP-226](#wp-226)** · 246 JUnit tests · 297 GameTests · 500 items · 312 blocks · 5,900 bilingual keys · 176 optional recipes
+**24.30.0 · MIT · [WP-227](#wp-227)** · 246 JUnit tests · 304 GameTests · 500 items · 312 blocks · 5,965 bilingual keys · 176 optional recipes
+
+<a id="wp-227"></a>
+
+## WP-227 · 24.30.0 · 从整机到样品 / From the instrument to the sample
+
+- 40 个入口采用 29 种可读的对照件。主手空置或拿巡检仪右击可查看原尺寸、放大倍数与示意范围。七座展厅接入课堂图，诺贝尔馆保留池底阵列。超冷中子阱对照碗移至通道右侧。新旧望远镜和磁阱各用对应的修复图。
+- 新建两翼课堂增加井型活度计，核验氟-18 后可转运到 PET/CT。预估和采集结果分别标示，直接送检的样品只标核素。另一翼先注入后加速。已有课堂不回填。五处聚变场地增加局部剖面，保留主机。详见[参观路线与尺寸来源](docs/RELEASE-24.30.0.md)。
+- Use the inspector or an empty hand to read a cutaway. Follow a checked sample from a classroom well chamber to PET/CT. The ring still needs a live injector. Earlier worlds keep their original layouts, inventory and repair routes.
 
 <a id="wp-226"></a>
 

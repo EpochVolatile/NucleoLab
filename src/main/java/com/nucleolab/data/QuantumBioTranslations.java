@@ -307,11 +307,15 @@ final class QuantumBioTranslations {
 
         // Commands
         pair("command.nucleolab.quantum_bio_wing",
-                "Walkable 31×11×17 Quantum & Bio-Nuclear Frontiers Wing built! Explore 1:1 3.0 T Superconducting MRI Suite (left), 1:1 Heavy-Ion Radiobiology Lab + 30-Mode Trophy & 5-Gauss Magnetometer Barrel (center), and 1:1 Thorium-229 VUV Nuclear Clock (right) at %s, %s, %s.",
-                "31×11×17 量子精密与生物核医学翼楼已建成！左翼 1:1 3.0 T 超导 MRI 室、中区 1:1 重离子放射生物学微束室与 30 态奖杯/5-高斯巡检仪桶、右翼 1:1 钍-229 真空紫外固体核钟，中心位于 %s，%s，%s！");
+                "Quantum and Biology Wing at %s, %s, %s. The MRI bore, microscope and folded light path are separate exhibits. Use an empty hand on a sample to read its scale.",
+                "量子与生物核医学翼楼位于 %s，%s，%s。查看磁共振通孔、显微物镜和折叠光路。空手右击放大样品查看比例。");
         pair("command.nucleolab.demo_mri_3t_1to1", "Walkable 1:1 11×9×11 Clinical 3.0 T Superconducting MRI / NMR Scanner Suite built at %s, %s, %s!", "1:1（11×9×11）临床 3.0 T 超导核磁共振 MRI 成像室已建于 %s，%s，%s！");
-        pair("command.nucleolab.demo_radiobiology_1to1", "Walkable 1:1 11×9×11 Heavy-Ion Radiobiology & DNA LET/RBE Microbeam Lab built at %s, %s, %s!", "1:1（11×9×11）重离子放射生物学 LET/RBE 微束实验室已建于 %s，%s，%s！");
-        pair("command.nucleolab.demo_th229_clock_1to1", "Walkable 1:1 11×9×11 Thorium-229 (148.38 nm) VUV Nuclear Optical Clock built at %s, %s, %s!", "1:1（11×9×11）钍-229（148.38 nm）真空紫外固体核光钟已建于 %s，%s，%s！");
+        pair("command.nucleolab.demo_radiobiology_1to1",
+                "Microbeam exhibit at %s, %s, %s. Right-click the specimen stage to read the magnification.",
+                "微束展品位于 %s，%s，%s。空手右击载物台上的样品查看放大倍数。");
+        pair("command.nucleolab.demo_th229_clock_1to1",
+                "Thorium-229 nuclear clock at %s, %s, %s. Look for the illuminated point on the enlarged crystal.",
+                "钍-229 核钟位于 %s，%s，%s。在放大的晶体表面找光斑。");
     }
 
     private void ach(String id, String enTitle, String enDesc, String zhTitle, String zhDesc) {

@@ -172,7 +172,9 @@ final class CosmosTranslations {
         pair("command.nucleolab.cosmos_antimatter_dome",
                 "Walkable 31×11×17 Cosmos, Antimatter & Multimessenger Dome built! Explore 1:1 CERN ALPHA-g Tower (left), 1:1 LIGO GW170817 Interferometer + 21-Mode Trophy & Flask Barrel (center), and 1:1 Borexino Solar Core Dome (right) at %s, %s, %s.",
                 "31×11×17 宇宙核天体与反物质穹顶已建成！左翼 1:1 CERN ALPHA-g 反氢重力塔、中区 1:1 LIGO 引力波千新星干涉仪与 21 态奖杯/反物质储瓶桶、右翼 1:1 Borexino 太阳核心中微子球，中心位于 %s，%s，%s！");
-        pair("command.nucleolab.demo_alpha_g_1to1", "Walkable 1:1 11×9×11 CERN ALPHA-g Antihydrogen Gravity Drop Tower built at %s, %s, %s!", "1:1（11×9×11）CERN ALPHA-g 反氢重力自由落体塔已建于 %s，%s，%s！");
+        pair("command.nucleolab.demo_alpha_g_1to1",
+                "ALPHA-g exhibit at %s, %s, %s. Compare the 3 m shaft with the enlarged vertical column.",
+                "反氢重力塔位于 %s，%s，%s。将 3 米竖井参照件与放大塔架并排比较。");
         pair("command.nucleolab.demo_ligo_1to1", "Walkable 1:1 13×7×13 LIGO Laser Interferometer & GW170817 Kilonova Lab built at %s, %s, %s!", "1:1（13×7×13）LIGO 引力波干涉仪与千新星观测台已建于 %s，%s，%s！");
         pair("command.nucleolab.demo_solar_1to1", "Walkable 1:1 11×9×11 Borexino Solar Core pp/CNO Observatory built at %s, %s, %s!", "1:1（11×9×11）Borexino 太阳核心 pp/CNO 聚变中微子球已建于 %s，%s，%s！");
     }

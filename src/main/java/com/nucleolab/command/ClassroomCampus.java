@@ -1,5 +1,12 @@
 package com.nucleolab.command;
 
+import com.nucleolab.metrology.ClinicalCalibratorBlockEntity;
+import com.nucleolab.metrology.MetrologyContent;
+import com.nucleolab.metrology.ReferenceHeadBlock;
+import com.nucleolab.metrology.ReferenceStation;
+import com.nucleolab.metrology.StandardsRoom;
+import com.nucleolab.physics.metrology.ActivityStandardsSimulator.ClinicalNuclide;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.apps.AppsContent;
 import com.nucleolab.collider.ColliderContent;
@@ -39,12 +46,19 @@ final class ClassroomCampus {
     private final List<Runnable> setup = new ArrayList<>();
 
     private boolean full;
+    private boolean wings;
     private ClassroomCampus(DemoStructures site) {
         this.site = site;
     }
 
     static int build(CommandSourceStack source) throws CommandSyntaxException {
         return new ClassroomCampus(new DemoStructures(source)).build();
+    }
+
+    static int withWings(CommandSourceStack source) throws CommandSyntaxException {
+        var campus = new ClassroomCampus(new DemoStructures(source));
+        campus.wings = true;
+        return campus.build();
     }
 
     static int full(CommandSourceStack source,boolean preview) throws CommandSyntaxException {
@@ -81,6 +95,13 @@ final class ClassroomCampus {
         particles();
         fuelCycle();
         rings();
+        site.exhibitScale(-15,1,21,"cyclotron");
+        site.exhibitScale(-5,1,21,"scattering");
+        site.exhibitScale(-12,1,19,"cooling");
+        site.exhibitScale(-13,1,30,"tokamak");
+        site.exhibitScale(12,1,30,"crossing");
+        site.exhibitScale(-1,1,37,"routes");
+        if(wings)activityBench();
         if(full)rotunda();else site.decorateClassroom();
         if (!(full?site.placeCampus():site.place()) || !site.warmPool(pool)) return 0;
         setup.forEach(Runnable::run);
@@ -106,6 +127,25 @@ final class ClassroomCampus {
             site.plan(at(x, step + 1, start + step), Blocks.QUARTZ_STAIRS.defaultBlockState()
                     .setValue(StairBlock.FACING, site.forward));
         }
+    }
+
+    /** Supply the missing verification step for the PET wing, never a pre-approved vial. */
+    private void activityBench() {
+        var desk=at(6,1,19);
+        var direction=site.forward.getClockWise();
+        site.plan(desk, MetrologyContent.CLINICAL_CALIBRATOR_BENCH.get().defaultBlockState());
+        ReferenceStation.WELL.plan().forEach((offset,block)->{
+            if(block!=Blocks.AIR)site.plan(StandardsRoom.at(desk,direction,offset),
+                    block instanceof ReferenceHeadBlock head?head.facing(direction):block.defaultBlockState());
+        });
+        sign(at(5,1,19),"F-18 > PET/CT","先核验再转运");
+        setup.add(()->{
+            var bench=(ClinicalCalibratorBlockEntity)site.level.getBlockEntity(desk);
+            bench.installReference(StandardsRoom.WELL,direction);
+            bench.configureWell(ClinicalNuclide.F18,true,true);
+            bench.inventory().setStackInSlot(0,com.nucleolab.sample.SampleContent.sample("f18"));
+            bench.inventory().setStackInSlot(1,MetrologyContent.CALIBRATION_CERTIFICATE.toStack());
+        });
     }
 
     private void rotunda() {

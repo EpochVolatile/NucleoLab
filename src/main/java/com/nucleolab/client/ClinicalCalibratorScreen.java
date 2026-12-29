@@ -1,5 +1,6 @@
 package com.nucleolab.client;
 
+import com.nucleolab.accelerator.ClinicalBatch;
 import com.nucleolab.machine.MachineMenu;
 import com.nucleolab.physics.metrology.ActivityStandardsSimulator;
 import com.nucleolab.physics.metrology.ActivityStandardsSimulator.*;
@@ -38,7 +39,8 @@ final class ClinicalCalibratorScreen extends StandardsScreen {
             opt1Btn.setMessage(Component.translatable("ui2.nucleolab.shelf_dist", v(2)));
             opt2Btn.setMessage(Component.translatable((f & 16) != 0 ? "ui2.nucleolab.tcs_on" : "ui2.nucleolab.tcs_off"));
         }
-        runBtn.active = v(5)!=2 && v(5)<5 && (f & 32) != 0;
+        var batch=ClinicalBatch.read(menu.getSlot(0).getItem());
+        runBtn.active = v(5)!=2 && v(5)<5 && (f & 32) != 0 && (batch==null || batch.stage()==ClinicalBatch.VIAL);
     }
 
     @Override protected void measurement(GuiGraphics g, float partial) {
@@ -52,21 +54,38 @@ final class ClinicalCalibratorScreen extends StandardsScreen {
         g.fill(px, py, px + pw, py + ph, 0xff06101a);
         g.renderOutline(px, py, pw, ph, LINE);
 
+        if (empty(0)) {
+            var load=Component.translatable("met.nucleolab.station.load");
+            paragraph(g,font,load,px+6,py+12,pw-12,53,GOLD);
+            caption(g,load);
+            return;
+        }
         if (!tcs) {
             var dials = ClinicalNuclide.values();
             var trueNuc = dials[Math.floorMod(v(3), dials.length)];
             var selDial = dials[Math.floorMod(v(1), dials.length)];
             var r = ActivityStandardsSimulator.evaluateWellCalibrator(new WellCalibratorInput(
                     trueNuc, selDial, v(4)/100.0, (f & 2) != 0, (f & 4) != 0));
-            label(g, fmt("Display: %.1f MBq (Err %.1f%%)", r.displayedActivityMBq(), r.relativeErrorPercent()),
-                    12, 112, 124, r.clinicalPass() ? GREEN : ALERT);
-            label(g, Component.translatable("met.nucleolab.status." + r.statusCode()),
-                    12, 128, 124, r.clinicalPass() ? GREEN : ALERT);
+            var sample=menu.getSlot(0).getItem();
+            var batch=ClinicalBatch.read(sample);
+            boolean checked=batch!=null && batch.stage()==ClinicalBatch.CHECKED && batch.matches(sample);
+            boolean preview=r.clinicalPass() && !checked;
+            int tint=!r.clinicalPass()?ALERT:checked?GREEN:CYAN;
+            label(g, Component.translatable("met.nucleolab.clin.error",fmt("%.1f",r.relativeErrorPercent())),
+                    12,112,124,tint);
+            label(g, Component.translatable(preview?"met.nucleolab.clin.preview":"met.nucleolab.status."+r.statusCode()),
+                    12,128,124,tint);
             label(g, Component.translatable("ui.nucleolab.clinical_well_title"), px + 4, py + 6, pw - 8, CYAN);
             label(g, fmt("%s · %.2f MBq", trueNuc.id.toUpperCase(), v(4)/100.0), px + 4, py + 24, pw - 8, PAPER);
-            label(g, fmt("Ion Current: %.1f pA", r.ionizationCurrentPa()), px + 4, py + 40, pw - 8, GOLD);
-            label(g, fmt("Readout: %.1f MBq", r.displayedActivityMBq()), px + 4, py + 58, pw - 8,
-                    r.clinicalPass() ? GREEN : ALERT);
+            label(g, Component.translatable("met.nucleolab.clin.current",fmt("%.1f",r.ionizationCurrentPa())),
+                    px+4,py+40,pw-8,GOLD);
+            label(g, Component.translatable("met.nucleolab.clin.activity",fmt("%.1f",r.displayedActivityMBq())),
+                    px+4,py+58,pw-8,tint);
+            if (v(5)==4 && (trueNuc==ClinicalNuclide.F18 || trueNuc==ClinicalNuclide.TC99M)) {
+                caption(g,Component.translatable(checked ? "met.nucleolab.clin.transfer."+trueNuc.id :
+                        "met.nucleolab.clin.check"));
+                return;
+            }
         } else {
             var r = ActivityStandardsSimulator.evaluateHpgeEfficiencyAndTcs(new HpgeEfficiencyInput(
                     v(2), (f & 8) != 0, (f & 16) != 0, 10_000.0));
@@ -82,7 +101,7 @@ final class ClinicalCalibratorScreen extends StandardsScreen {
                 int bh = Math.max(3, (int) Math.round((r.efficiencyCurve()[i] / maxE) * 44));
                 g.fill(bx, py + 68 - bh, bx + 14, py + 68, (f & 8) != 0 ? 0xff22d3ee : 0xff475569);
             }
-            label(g, fmt("2505 keV Sum: %.0f cts", r.sumPeak2505Counts()), px + 4, py + 71, pw - 8, GOLD);
+            label(g, Component.translatable("met.nucleolab.clin.sum",fmt("%.0f", r.sumPeak2505Counts())), px + 4, py + 71, pw - 8, GOLD);
         }
         caption(g, Component.translatable("met.nucleolab.clin.hint"));
     }

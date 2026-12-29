@@ -1,5 +1,7 @@
 package com.nucleolab.command;
 
+import com.nucleolab.physics.frontier.MonumentalStructureModel.MonumentalKind;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nucleolab.engfrontier.*;
 import com.nucleolab.frontier.FrontierContent;
@@ -30,10 +32,10 @@ import static com.nucleolab.engfrontier.EngFrontierContent.*;
 import static com.nucleolab.frontier.FrontierContent.*;
 
 /**
- * Walkable 31x11x17 Nuclear Engineering Frontier Hall (/nucleolab engineering_frontier_hall):
- *  - Left Wing (-10, 10): 1:1 11x9x11 18 MeV H- Self-Shielded Medical Cyclotron Radioisotope Vault
- *  - Center Wing (0, 11): 1:1 11x9x11 Thorium FLiBe Molten-Salt Chemistry, Redox & He-Sparging Loop + Mode-23 Trophy + Barrel
- *  - Right Wing (+10, 10): 1:1 11x9x11 Tokamak Tungsten Monoblock Divertor Radiative Detachment & RMP ELM Testbed
+ * Walkable Nuclear Engineering Frontier Hall (/nucleolab engineering_frontier_hall):
+ *  - Left Wing (-10, 10): Classroom 18 MeV H- Self-Shielded Medical Cyclotron Radioisotope Vault
+ *  - Center Wing (0, 11): Classroom Thorium FLiBe Molten-Salt Chemistry, Redox & He-Sparging Loop + Mode-23 Trophy + Barrel
+ *  - Right Wing (+10, 10): Classroom Tokamak Tungsten Monoblock Divertor Radiative Detachment & RMP ELM Testbed
  * Grants ZERO free discoveries on build.
  */
 public final class EngFrontierHallBuilder {
@@ -85,56 +87,16 @@ public final class EngFrontierHallBuilder {
             for (int rz : new int[]{3, 15}) put(rx, 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
         }
 
-        var steel = STEEL_LINER_WALL.get().defaultBlockState();
-        var cryo = SOLENOID_CRYOSTAT_RING.get().defaultBlockState();
+        int lx=-10,lz=10,cx=0,cz=11,rx0=10,rz0=10;
+        ClassroomBay.install(blocks, at(lx,0,lz), forward, MonumentalKind.MEDICAL_CYCLOTRON_1TO1);
+        ClassroomBay.install(blocks, at(cx,0,cz), forward, MonumentalKind.MSR_CHEMISTRY_LOOP_1TO1);
+        ClassroomBay.install(blocks, at(rx0,0,rz0), forward, MonumentalKind.DIVERTOR_TESTBED_1TO1);
 
-        // LEFT WING (-10, 10): 1:1 11x9x11 Self-Shielded 18 MeV H- Medical Cyclotron Vault
-        int lx = -10, lz = 10;
-        var shield = CYCLOTRON_SELF_SHIELD_WALL.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                boolean wall = Math.abs(dx) == 3 || Math.abs(dz) == 3;
-                if (wall && !(dz == -3 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(lx + dx, y, lz + dz, (y == 3 || y == 4) ? shield : (y == 6 ? steel : shield));
-                }
-            }
-        }
-        put(lx, 1, lz, cryo);
-        put(lx, 2, lz, cryo);
-        put(lx, 1, lz - 4, MEDICAL_CYCLOTRON_CONSOLE.get().defaultBlockState());
-
-        // CENTER WING (0, 11): 1:1 11x9x11 Molten-Salt FLiBe Hastelloy-N Redox & He-Sparging Loop + Trophy + Barrel
-        int cx = 0, cz = 11;
-        var hastelloy = HASTELLOY_SALT_VESSEL.get().defaultBlockState();
-        for (int y = 1; y <= 7; y++) {
-            for (int sx : new int[]{-2, 2}) for (int sz : new int[]{-2, 2}) {
-                put(cx + sx, y, cz + sz, (y % 2 == 0) ? hastelloy : steel);
-            }
-            if (y == 2 || y == 5 || y == 7) {
-                for (int d = -1; d <= 1; d++) {
-                    put(cx + d, y, cz + 2, hastelloy);
-                    put(cx + d, y, cz - 2, hastelloy);
-                }
-            }
-        }
-        put(cx, 1, cz - 4, MSR_CHEMISTRY_CONSOLE.get().defaultBlockState());
         put(cx - 2, 1, 5, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         put(cx + 2, 1, 5, Blocks.GOLD_BLOCK.defaultBlockState());
         put(cx + 2, 2, 5, FrontierContent.NUCLEAR_TROPHY_PEDESTAL.get().defaultBlockState());
 
-        // RIGHT WING (+10, 10): 1:1 11x9x11 Tokamak Tungsten Monoblock Divertor & RMP ELM Testbed
-        int rx0 = 10, rz0 = 10;
-        var tungsten = TUNGSTEN_MONOBLOCK_TILE.get().defaultBlockState();
-        for (int y = 1; y <= 6; y++) {
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                double r = Math.hypot(dx, dz);
-                if (r >= 2.2 && r <= 3.3 && !(dz == -3 && Math.abs(dx) <= 1 && y <= 2)) {
-                    put(rx0 + dx, y, rz0 + dz, (y <= 3) ? tungsten : cryo);
-                }
-            }
-        }
-        put(rx0, 1, rz0 - 4, DIVERTOR_PLASMA_CONSOLE.get().defaultBlockState());
-
+        com.nucleolab.machine.ScaleReference.install(blocks, at(2,1,7), forward, "sightglass");
         CampusDesign.decorate(CampusDesign.Site.ENGINEERING, blocks, origin, forward);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
 
