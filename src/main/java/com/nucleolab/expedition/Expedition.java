@@ -44,6 +44,8 @@ public final class Expedition {
     /** PlayerList saves a lone rider together with the vehicle. With two riders
      * the vehicle stays in the world, so save the leaver on the ground beside it. */
     private static void beforeLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.getVehicle() instanceof com.nucleolab.ocean.Icebreaker boat
+                && boat.getPassengers().size()>1) player.stopRiding();
         if (event.getEntity() instanceof ServerPlayer player && player.getVehicle() instanceof Rover car
                 && car.getPassengers().size()>1) player.stopRiding();
     }

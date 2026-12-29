@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ocean.nucleolab.goal.line"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:abyss_array"
+    },
+    "title": {
+      "translate": "ocean.nucleolab.ach.line"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

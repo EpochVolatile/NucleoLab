@@ -21,6 +21,7 @@ final class ExpeditionHud {
     static void tick(ClientTickEvent.Post event) {
         var mc=Minecraft.getInstance();
         RoverMotor.update(mc);
+        if(SeaHud.drive(mc)){age=0;sent=null;return;}
         if (mc.player==null || !(mc.player.getVehicle() instanceof Rover car)
                 || car.getFirstPassenger()!=mc.player) {
             age=0;
@@ -49,6 +50,7 @@ final class ExpeditionHud {
     static void draw(GuiGraphics g, DeltaTracker time) {
         var mc=Minecraft.getInstance();
         var me=mc.player;
+        SeaHud.draw(mc,g);
         if (me==null || !(me.getVehicle() instanceof Rover car) || mc.screen!=null
                 || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
         boolean driver=car.getFirstPassenger()==me;

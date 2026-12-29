@@ -129,6 +129,29 @@ public final class ModDataGenerators {
                         var microgrid = new GridModels(models());
                         for (var holder : NucleoLab.BLOCKS.getEntries()) {
                             var block = holder.get();
+                            if(block instanceof com.nucleolab.ocean.Mooring || block instanceof com.nucleolab.ocean.Mooring.Riser){
+                                var key=holder.getId().getPath();
+                                getVariantBuilder(block).forAllStates(state->{
+                                    int h=block instanceof com.nucleolab.ocean.Mooring?0:state.getValue(com.nucleolab.ocean.Mooring.HEIGHT);
+                                    boolean live=state.getValue(com.nucleolab.ocean.Mooring.LIVE);
+                                    var model=models().getBuilder(key+"_"+h+(live?"_live":"")).parent(models().getExistingFile(mcLoc("block/block")));
+                                    String[] paints={"abyss_keel","abyss_brace","abyss_glass",!live?"abyss_glass":"abyss_lens","abyss_foam"};
+                                    model.texture("particle",NucleoLab.id("block/"+paints[0]));
+                                    for(int i=0;i<paints.length;i++)model.texture("mat"+i,NucleoLab.id("block/"+paints[i]));
+                                    for(var b:com.nucleolab.ocean.Mooring.pieces(h))
+                                        model.element().from(b[0],b[1],b[2]).to(b[3],b[4],b[5])
+                                                .allFaces((face,v)->v.texture("#mat"+b[6])).end();
+                                    return ConfiguredModel.builder().modelFile(model).build();
+                                });
+                                if(block instanceof com.nucleolab.ocean.Mooring)
+                                    itemModels().getBuilder(key).parent(itemModels().getExistingFile(mcLoc("item/generated")))
+                                            .texture("layer0",NucleoLab.id("item/"+key));
+                                continue;
+                            }
+                            if(block instanceof com.nucleolab.ocean.DiveLight){
+                                simpleBlock(block,models().getBuilder("dive_light").texture("particle",NucleoLab.id("block/abyss_lens")));
+                                continue;
+                            }
                             if (LightModels.has(block)) {
                                 var key = holder.getId().getPath();
                                 getVariantBuilder(block).forAllStates(s -> ConfiguredModel.builder()
@@ -664,6 +687,19 @@ public final class ModDataGenerators {
                         .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                         .save(save,NucleoLab.id("expedition/"+key),files);
             }
+            for(String key:List.of("floe","line","sample","track")){
+                var icon=switch(key){
+                    case "floe"->com.nucleolab.ocean.SeaLab.HULL.toStack();
+                    case "line"->com.nucleolab.ocean.SeaLab.LINE.toStack();
+                    case "track"->com.nucleolab.ocean.SeaLab.TRACE.toStack();
+                    default ->com.nucleolab.ocean.SeaLab.NODULE.toStack();
+                };
+                new Advancement.Builder().parent(notebook)
+                        .display(icon,com.nucleolab.ocean.SeaLab.msg("ach."+key),com.nucleolab.ocean.SeaLab.msg("goal."+key),
+                                null,AdvancementType.GOAL,true,false,false)
+                        .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                        .save(save,NucleoLab.id("ocean/"+key),files);
+            }
             for(String key:List.of("village","science","monument","exchange")){
                 var icon=switch(key){
                     case "village"->com.nucleolab.light.Lighting.LANTERN.toStack();
@@ -1156,6 +1192,7 @@ public final class ModDataGenerators {
             GridText.add(this::pair);
             ExpeditionText.add(this::pair);
             PolarText.add(this::pair);
+            OceanText.add(this::pair);
             OperationsText.add(this::pair);
             LineText.add(this::pair);
             TownText.add(this::pair);

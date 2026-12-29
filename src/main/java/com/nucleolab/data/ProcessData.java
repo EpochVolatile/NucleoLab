@@ -12,6 +12,7 @@ import com.nucleolab.process.Materials;
 import com.nucleolab.process.ProcessRecipe;
 import com.nucleolab.process.ProcessSpec.Mode;
 import com.nucleolab.reactor.ReactorContent;
+import com.nucleolab.ocean.SeaLab;
 import com.nucleolab.sample.SampleContent;
 import java.util.*;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -51,6 +52,9 @@ final class ProcessData {
             add(FuelContent.KILN,"waste_"+form,Mode.COOLED,VitrificationKilnBlockEntity.COST*VitrificationKilnBlockEntity.TICKS,
                     VitrificationKilnBlockEntity.TICKS,0,"",List.of(item(FuelContent.SPENT),item(Items.GLASS),tag(form+"/borax")),
                     FuelContent.WASTE.toStack());
+        run(TOWER,"nodules",800,40,item(SeaLab.NODULE),RARE.toStack(),com.nucleolab.detector.DetectorContent.RARE_EARTH_OXIDE.toStack(),YB.toStack(),TAIL.toStack());
+        add(TOWER,"abyss_water",Mode.DIRECT,3200,160,0,"",List.of(item(SeaLab.BRINE),item(Items.IRON_INGOT)),
+                com.nucleolab.nobel.NobelContent.HEAVY_WATER_D2O_DRUM.toStack(),new ItemStack(Items.GLASS_BOTTLE));
         run(TOWER,"monazite",400,20,tag("ores/monazite"),SampleContent.sample("th232"),RARE.toStack(2),YB.toStack(),TAIL.toStack());
         var batch=FieldPhysics.separate(1);
         run(TOWER,"zircon",400,20,tag("ores/zircon"),CLAD.toStack(batch.zirconium()),HAF.toStack(batch.hafnium()),TAIL.toStack());

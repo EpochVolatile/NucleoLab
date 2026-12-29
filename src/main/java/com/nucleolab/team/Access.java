@@ -38,7 +38,9 @@ public final class Access {
         if(!equipment(be)||owner(be.getPersistentData())!=null)return;
         identify(be.getPersistentData(),p);be.setChanged();
     }
-    public static void placed(Rover rover,ServerPlayer p) {
+    public static void placed(Rover rover,ServerPlayer p){placedVehicle(rover,p);}
+    public static void placed(com.nucleolab.ocean.Icebreaker rover,ServerPlayer p){placedVehicle(rover,p);}
+    private static void placedVehicle(net.minecraft.world.entity.Entity rover,ServerPlayer p) {
         if(owner(rover.getPersistentData())==null)identify(rover.getPersistentData(),p);
     }
     public static UUID holder(BlockEntity be){return owner(be.getPersistentData());}
@@ -59,13 +61,16 @@ public final class Access {
         try {return AccessPolicy.valueOf(tag.getString(MODE));}
         catch(IllegalArgumentException unknown){return AccessPolicy.PRIVATE;}
     }
-    public static View inspect(ServerPlayer p,Rover rover){
+    public static View inspect(ServerPlayer p,Rover rover){return inspectVehicle(p,rover);}
+    public static View inspect(ServerPlayer p,com.nucleolab.ocean.Icebreaker rover){return inspectVehicle(p,rover);}
+    private static View inspectVehicle(ServerPlayer p,net.minecraft.world.entity.Entity rover){
         var tag=rover.getPersistentData();
         return describe(p,vehicleMode(tag),owner(tag),tag.getString(LABEL));
     }
     public static BlockPos base(ServerLevel l,BlockPos pos) {
         if(!l.isLoaded(pos))return pos;
         var state=l.getBlockState(pos);
+        if(state.getBlock() instanceof com.nucleolab.ocean.Mooring.Riser)return com.nucleolab.ocean.Mooring.origin(state,pos);
         if(state.getBlock() instanceof com.nucleolab.hv.LineSection)return com.nucleolab.hv.LineSection.root(state,pos);
         return state.is(NucleoLab.STATION_TOP.get())?pos.below():pos;
     }
@@ -202,12 +207,16 @@ public final class Access {
         p.displayClientMessage(text(right==Right.READ?"access.read":"access.private"),true);
         return false;
     }
-    public static boolean ride(ServerPlayer p,Rover rover,boolean tell){
+    public static boolean ride(ServerPlayer p,Rover rover,boolean tell){return rideVehicle(p,rover,tell);}
+    public static boolean ride(ServerPlayer p,com.nucleolab.ocean.Icebreaker rover,boolean tell){return rideVehicle(p,rover,tell);}
+    private static boolean rideVehicle(ServerPlayer p,net.minecraft.world.entity.Entity rover,boolean tell){
         if(rover.level()!=p.level()||!p.serverLevel().mayInteract(p,rover.blockPosition()))return false;
-        var r=inspect(p,rover).right();
+        var r=inspectVehicle(p,rover).right();
         return tell?allow(p,r):r==Right.WRITE;
     }
-    public static boolean protectedVehicle(Rover r){return vehicleMode(r.getPersistentData())!=AccessPolicy.PUBLIC;}
+    public static boolean protectedVehicle(Rover r){return secured(r);}
+    public static boolean protectedVehicle(com.nucleolab.ocean.Icebreaker r){return secured(r);}
+    private static boolean secured(net.minecraft.world.entity.Entity r){return vehicleMode(r.getPersistentData())!=AccessPolicy.PUBLIC;}
     private static boolean mayKey(ServerPlayer p,UUID id){
         if(!p.mayBuild()||p.isSpectator())return false;
         if(operator(p)||p.getUUID().equals(id))return true;
@@ -215,15 +224,17 @@ public final class Access {
         p.displayClientMessage(text(id==null?"access.legacy":"access.owner"),true);
         return false;
     }
-    public static boolean key(ServerPlayer p,Rover rover){
+    public static boolean key(ServerPlayer p,Rover rover){return keyVehicle(p,rover);}
+    public static boolean key(ServerPlayer p,com.nucleolab.ocean.Icebreaker rover){return keyVehicle(p,rover);}
+    private static boolean keyVehicle(ServerPlayer p,net.minecraft.world.entity.Entity rover){
         if(!p.serverLevel().mayInteract(p,rover.blockPosition())||rover.level()!=p.level())return false;
         var tag=rover.getPersistentData();
         if(p.isShiftKeyDown()){
             if(!mayKey(p,owner(tag)))return false;
-            placed(rover,p);
+            placedVehicle(rover,p);
             tag.putString(MODE,vehicleMode(tag).next().name());
         }
-        p.displayClientMessage(inspect(p,rover).details(),true);return true;
+        p.displayClientMessage(inspectVehicle(p,rover).details(),true);return true;
     }
     public static boolean key(ServerPlayer p,BlockPos origin){
         var l=p.serverLevel();

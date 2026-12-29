@@ -40,7 +40,7 @@ public final class RoverRenderer extends EntityRenderer<Rover> {
         super.render(car,yaw,dt,pose,buffers,light);
     }
 
-    private static final class Paint {
+    static final class Paint {
         private final PoseStack stack;
         private final VertexConsumer out;
         private final int worldLight;
@@ -55,7 +55,7 @@ public final class RoverRenderer extends EntityRenderer<Rover> {
         }
 
         // Center and spans, with opposite faces wound outwards.
-        private void piece(int shade,double x,double y,double z,double w,double h,double d) {
+        void piece(int shade,double x,double y,double z,double w,double h,double d) {
             u0=((shade&3)*4+.12f)/16;
             v0=((shade>>2)*4+.12f)/16;
             u1=u0+3.76f/16;

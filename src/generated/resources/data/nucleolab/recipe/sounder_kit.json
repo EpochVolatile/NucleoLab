@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:vessel_hull"
+    },
+    {
+      "item": "nucleolab:vessel_hull"
+    },
+    {
+      "item": "nucleolab:plant_reactor_controller"
+    },
+    {
+      "item": "nucleolab:steam_generator_unit"
+    },
+    {
+      "item": "nucleolab:coolant_pump"
+    },
+    {
+      "item": "nucleolab:turbine_shaft"
+    },
+    {
+      "item": "nucleolab:power_trunk"
+    },
+    {
+      "item": "minecraft:orange_dye"
+    },
+    {
+      "item": "minecraft:iron_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:sounder_kit"
+  }
+}

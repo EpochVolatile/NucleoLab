@@ -1,0 +1,29 @@
+{
+  "type": "nucleolab:process",
+  "fe": 800,
+  "inputs": [
+    {
+      "item": "nucleolab:manganese_nodule"
+    }
+  ],
+  "machine": "nucleolab:separation_tower",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:rare_earth"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:rare_earth_oxide"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:yb_target"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:mineral_tailings"
+    }
+  ],
+  "ticks": 40
+}

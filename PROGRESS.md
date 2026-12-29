@@ -1,5 +1,16 @@
 # NucleoLab / 核理视界 — Progress
 
+**26.6.0 · MIT · [WP-239](#wp-239)** · 317 JUnit tests · 449 GameTests · 6,836 bilingual keys · 63 machine processes · 176 optional recipes
+
+<a id="wp-239"></a>
+## WP-239 · 26.6.0 · 澄海号与深海光学阵列 / Sounder and the deep-sea observatory
+
+- 双座科考艇复用驾驶信道、团队权限和储能抽屉，加入艇艏扫掠、受保护浮冰、停艇绞车、短时水下灯与近距定位。Two seats share one authoritative helm, a limited fuel reserve and a removable drawer.
+- 三线布阵要求实际水柱、带原始批号的微电池、几何间距与连接权限。探测线、锚座、电池、记录、采样区块分别核算。The optical array checks real water columns, powered lines, geometry and team policies. No offline catch-up.
+- 增加 4 项成就，两种数据包加工和可选的材料转化。以同一条分离塔产物路径进入旧版核药靶站。Four advancements, two data-driven processes and new downstream crafting alternatives reach the existing isotope target station.
+- 修复搁浅待机取电、下艇落点和水下供电指示，平滑变电站循环声的接缝。Regression coverage includes stranding, disembarkation, paired controls, protection, power indication and exactly-once recovery.
+- [玩法与升级 / Release notes](docs/RELEASE-26.6.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
+
 **26.5.0 · MIT · [WP-238](#wp-238)** · 312 JUnit tests · 436 GameTests · 6,755 bilingual keys · 61 machine processes · 176 optional recipes
 
 <a id="wp-238"></a>

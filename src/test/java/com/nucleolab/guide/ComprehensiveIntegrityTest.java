@@ -162,6 +162,10 @@ final class ComprehensiveIntegrityTest {
                 "polar_relay", "rover_drill", "rover_kit", "reserve_pack", "outpost_terminal",
                 "light_feeder", "light_conduit", "work_strip", "high_bay", "carbide_ntr_fuel_rod")));
         // Follow the powered machines here as well as in the source-specific graph.
+        dependencies.put("abyss_water",List.of(Set.of("sounder_kit","reserve_pack","fuel_column_naval_compact","echo_sounder")));
+        dependencies.put("manganese_nodule",List.of(Set.of("sounder_kit","reserve_pack","fuel_column_naval_compact","echo_sounder")));
+        dependencies.put("coincidence_film",List.of(Set.of("abyss_array","ni63_power_module","sounder_kit",
+                "fuel_column_naval_compact","reserve_pack","echo_sounder")));
         dependencies.put("return_capsule", List.of(Set.of("isotope_rabbit", "nickel_target",
                 "pool_reactor_controller", "heat_exchanger", "steam_turbine", "energy_buffer")));
         dependencies.put("assayed_source", List.of(Set.of("source_assay", "source_jacket",

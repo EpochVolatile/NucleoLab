@@ -5716,6 +5716,61 @@ def microgrid():
         write("block/grid_"+("sine" if lit else "idle"),p)
 
 
+def ocean():
+    tones = ["192837", "134067", "506c81", "aecbd0", "edf0db", "ef6a18", "f6bf45", "bd3734",
+             "aa6541", "245576", "36ecec", "fff4a8", "922b34", "167995", "78c7dc", "b97f49"]
+    def lit(code, n):
+        return tuple(max(0, min(255, c + n)) for c in rgba(code)[:3]) + (255,)
+    atlas = canvas()
+    for i, tone in enumerate(tones):
+        for y in range(4):
+            for x in range(4):
+                glint = (16 if y == 0 else -18 if y == 3 else 0) + (4*x + 7*y + i) % 11 - 5
+                atlas[(i//4)*4+y][(i%4)*4+x] = lit(tone, glint)
+    write("entity/sounder", atlas)
+    for name, index in (("keel", 1), ("brace", 15), ("glass", 9), ("lens", 10), ("foam", 5)):
+        tile = canvas()
+        for y in range(16):
+            for x in range(16):
+                grain = (11*x + 7*y + x*y) % 17 - 8
+                if name in ("lens", "glass"):
+                    grain += 33 if (x+y)%13 < 2 else -15 if y > 10 else 0
+                elif name == "brace":
+                    grain += 30 if x%5 == 1 else -14
+                else:
+                    grain += -22 if y % 8 == 7 or x == 0 else 15 if y % 8 == 0 else 0
+                tile[y][x] = lit(tones[index], grain)
+        write("block/abyss_"+name, tile)
+    paint = dict(zip("knsmwogrdactvbih", tones))
+    icons = {
+        "sounder_kit": [
+            ".......s", "......mms", "....smwms", "......gs", ".....kws...ks", "....kwowk.kmk",
+            "....kwmwkkkk...k", "..kswwowwkmwk.ko", ".swwaanaawwwwkgo", "knmwwwwwwwooogok",
+            ".krnnniiiiiinnk", "..kvrrrvvvvrvk", "....kkkkkkkkk", ".bc..bbb...icbb", "...bb...bic", ""],
+        "echo_sounder": [
+            "", ".....kkk", "...ksssssk", "..kmwwwwsmk", ".kmkcbbbcnmk", ".kwkbckcbnsk",
+            ".kwkbkckbnsk", ".kskbcccbnsk", "..ksnnnnnsk", "...kkgggkkm", ".....kos..km",
+            ".....kos..km", ".....kks..ks", ".......ksms", "........kk", ""],
+        "abyss_array":[
+            "......kkkk", ".....kgttok", ".....kooogk", "......hhhh", "......s..s", ".....kmccmk",
+            ".....kabbak", "......knnk", "......s..s", ".....kmccmk", ".....kabbak", "......knnk",
+            "....kksssskk", "..ksnnoooonnsk", ".ksskkknnkkkssk", ".kk..........kk"],
+        "manganese_nodule":[
+            "", "", "......kkk", "....kkshdkk", "...ksmsdhvnkk", "..kmshdnkksnnk",
+            ".kssndkvshddsk", ".kmdvkksddvnnnk", ".ksnksmssnknhvk", ".kvssnsddvnnkvk",
+            "..knnvnshvkvnk", "...kknddknvvk", ".....kkvknnk", ".......kkk", "", ""],
+        "abyss_water":[
+            "", ".....kkkkkk", ".....khhggk", ".....kwwsmk", ".....kw..mk", "....km....mk",
+            "...km..m...mk", "..kw..icci..mk", "..kwiibbccibbk", "..kmtcbbbabank",
+            "..kmbibaaibank", "..kiaaaanannnk", "...kinannnnak", "....kkmmmmkk", "......kkkk", ""],
+        "coincidence_film":[
+            "", "....kkkkkkkkkkk", "...kswswswswssk", "...knacnnncaank", "..knnnncncaank",
+            "..ksnnnnccnnnk", "..knnngccnnank", ".knnnncngnnnk", ".ksnacnnngnnk", ".knncnnnnntnk",
+            "knncnnnannnk", "kscnnnnnnnsk", "kmswswswsmsk", "knnnnnnnnnk", ".kkkkkkkkk", ""]}
+    for name, rows in icons.items():
+        sprite("item/"+name, [s.ljust(16, ".") for s in rows], paint)
+
+
 def expedition():
     paint={
         "k":"111d2e","d":"2b3c51","s":"547493","m":"9db5bb","w":"d9e3db","h":"fff5d9",
@@ -5925,6 +5980,7 @@ def polar_equipment():
 def generate():
     polar_equipment()
     expedition()
+    ocean()
     microgrid()
     lighting()
     isotope_art()

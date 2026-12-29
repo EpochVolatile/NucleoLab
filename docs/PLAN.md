@@ -1,6 +1,6 @@
 # NucleoLab / 核理视界 — Engineering plan
 
-## 26.5.0 之后的版本队列 / Work after 26.5.0
+## 26.6.0 之后的版本队列 / Work after 26.6.0
 
 各版本单独实现并验收。已交付的内容见 [进度记录](../PROGRESS.md)。每一项后续规划以实测为准。
 
@@ -8,7 +8,6 @@ See the [release log](../PROGRESS.md) for completed work. The remaining mileston
 
 | 阶段 / Phase | 版本与目标 / Proposal | 建议实测 / What to demonstrate |
 | --- | --- | --- |
-| 远征 / Expeditions | 26.6.0 双座破冰科考艇与深海阵列 / Icebreaker and submerged observatory | 船体、声呐、可破冰范围与领地权限联测。布放光学浮标，比较不同水深的探测背景并追踪资源去向。 Check navigation, protected ice, sonar, optical sensors and deep-sea resource use. |
 | 生存 / Survival | 26.7.0 安全演练与荣誉馆 / Drills and exhibit cases | 验证主泵停转、氙毒等教学情境的可重复评分，明确游戏评分与现实认证的区别。检查展柜归属、装裱、拆除返还和旧收藏迁移。 Repeat classroom drills and verify ownership and recovery of mounted collections. |
 | 发布 / Distribution | 26.8.0 生存与整合包平衡 / Modpack balance | 在原生与联动环境分别记录开荒、能量供需、资源瓶颈和可达性。区分实际游玩时长与加速模拟，逐条复核中英文说明。 Compare standalone and modded progression. Report simulated time separately from player hours. |
 | 发布 / Distribution | 27.0.0 大版本整合与商店素材 / Distribution candidate | 验证 25.2.0 经各 26.x 版本迁移、多人长稳、隔离运行和复建。规划中英文商店页、至少 40 张实机图及发布工作流。提交各平台前另核对作者授权、素材来源与平台要求。 Test staged migrations and long-running servers. Prepare store pages, screenshots and a reviewed release workflow before any publication. |

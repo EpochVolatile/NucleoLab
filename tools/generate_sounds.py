@@ -114,7 +114,9 @@ def generate(wav_dir=None, compare=False):
             env = min(1, t / fade, (seconds - t) / min(.12, seconds / 4))
             if name in ("rover_drive", "turbine_hum", "substation_hum"):
                 # A very short join prevents clicks without a long dip every loop.
-                env = min(1, t / .003, (seconds - t) / .003)
+                # The smooth transformer tone needs a little more headroom at the Vorbis join.
+                join = .005 if name == "substation_hum" else .003
+                env = min(1, t / join, (seconds - t) / join)
             samples.append(env * signal(name, t, noise, low))
         gain = peak / max(map(abs, samples))
         buf = BytesIO()

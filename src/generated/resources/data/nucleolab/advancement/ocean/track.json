@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "ocean.nucleolab.goal.track"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:coincidence_film"
+    },
+    "title": {
+      "translate": "ocean.nucleolab.ach.track"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

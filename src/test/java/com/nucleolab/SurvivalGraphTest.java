@@ -117,6 +117,10 @@ class SurvivalGraphTest {
         processes("@lit", "@power light_feeder light_conduit work_strip charcoal_wick field_torch");
         processes("@lighting", "@lit @clean high_bay yard_flood");
         processes("minecraft:minecart", "minecraft:iron_ingot");
+        processes("@ocean","sounder_kit reserve_pack fuel_column_naval_compact echo_sounder");
+        processes("abyss_water","@ocean minecraft:glass_bottle");
+        processes("manganese_nodule","@ocean");
+        processes("coincidence_film","@ocean abyss_array ni63_power_module minecraft:paper");
         processes("@expedition", "@microgrid @isotopes rover_kit field_slate outpost_terminal");
         processes("@dock","@expedition stirling_dock vacuum_wing radiator_truss polar_relay carbide_ntr_fuel_rod light_feeder light_conduit work_strip high_bay");
         processes("surface_core","@dock rover_drill minecraft:cobbled_deepslate");
@@ -197,7 +201,7 @@ class SurvivalGraphTest {
     @Test void standaloneOverworldClosure() throws IOException {
         Set<String> items = ids(ASSETS.resolve("models/item"));
         Set<String> goals = new TreeSet<>(items);
-        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes","@lighting","@microgrid","@expedition","@sortie"));
+        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes","@lighting","@microgrid","@expedition","@sortie","@ocean"));
         Set<String> known = new TreeSet<>();
         // Explicit vanilla supply. Quartz blocks and brewing stands come from villages.
         for (String id : ("""
@@ -314,7 +318,8 @@ class SurvivalGraphTest {
         Path loot = DATA.resolve("loot_table/blocks");
         var blocks = ids(ASSETS.resolve("blockstates"));
         var items = ids(ASSETS.resolve("models/item"));
-        var sections = Set.of("instrument_section", "station_top", "transmission_section");
+        // The optical riser returns its foot. A temporary searchlight leaves only the original water.
+        var sections = Set.of("instrument_section", "station_top", "transmission_section", "abyss_riser", "dive_light");
         assertEquals(sections, blocks.stream().filter(b -> !items.contains(b))
                 .collect(java.util.stream.Collectors.toSet()));
         assertEquals(blocks,ids(loot));

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "nucleolab:block/abyss_array_0"
+    },
+    "lit=true": {
+      "model": "nucleolab:block/abyss_array_0_live"
+    }
+  }
+}

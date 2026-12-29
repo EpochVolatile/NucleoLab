@@ -1,5 +1,19 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 26.6.0 · 澄海号与深海光学阵列 / Sounder and the deep-sea observatory
+
+#### 声呐、水柱和线阵 / Sounding, overburden and coincidence
+
+- **测深。** 在艇下和前方 6 格分别向下查找，最大探测距离 80 格。未加载的水柱不给出水深。用代表声速 `c = 1,500 m/s` 和往返时间 `t = 2d/c` 算回波延时，按毫秒取整。实测种子 42 的 23 格站点显示 31 ms。实际声速还受温度、压力等因素影响。[NOAA 的海洋声传播说明](https://oceanservice.noaa.gov/facts/sound.html)
+- **深度与本底。** 水下 μ 子强度随覆盖水层增加而降低。参考 [KM3NeT 概念设计报告图 1-3](https://www.km3net.org/wp-content/uploads/2023/05/KM3NeT_DS_2008_002-CDR.pdf#page=17)。游戏按锚座上的连续水柱高度 `D` 取三只模块的代表深度 `d = D − 4`。`B(d) = (1 + d/12)^(-1.7)` 是无量纲教学曲线，显示为 `round(1000 B)‰`。每 20 刻记 `round(100/(1 + 6B))` 点有效曝光，上限 1,200。深度只改变背景筛选效率，不提高中微子通量。模型没有粒子输运、真实光子计时或方向重建。
+- **几何。** 每根线要有两条有权限、已加载、供电足够且结构完整的邻线。三条水平边均为 4–14 格，任意两座锚高差至多 8 格，三角形投影面积至少 6 格²。实际 [ARCA 站点](https://www.km3net.org/research/detector/arca-and-orca-detector/) 在约 3,500 米水深处，单线约 700 米高，光学模块竖直间距约 40 米，线间约 100 米。[技术说明](https://www.km3net.org/wp-content/uploads/2021/03/D9.6-KM3NeT-Panel-activities.pdf#page=3)列出每线 18 个模块、每模块 31 支光电倍增管。游戏缩为锚座加 8 格系缆，3 个光学球和 1 个浮体。真实设施通过[海缆与岸站](https://www.km3net.org/research/research-infrastructure/)连接。微电池、指示灯和环形闪光属于玩法与读数提示。
+- **供能。** 每根线沿用原封装批次、起点和半衰期。直接转换型微电池按剩余份额计算输出，达到 0.04 FE/刻才能工作。拔下电池保留已记录曝光。后台不积算，重新加载后按当前游戏时间检查电池。艇上两套发电单元合计每刻最多转移 16 FE，受燃料剩余量及储能空间限制，搁浅停发。参考民用 [RITM-200 双堆配置](https://world-nuclear-news.org/articles/first-reactor-unit-launched-on-chukotka-icebreaker)与 [22220 级船体尺度](https://www.world-nuclear-news.org/articles/nuclear-powered-icebreaker-leningrad-launched)。游戏把工程路线缩进两人工作艇，不把热功率直接换算为 FE。
+- **海样。** [国际海底管理局的多金属结核介绍](https://isa.org.jm/exploration-contracts/polymetallic-nodules/)提供了矿物背景。[标准平均海水的氢同位素组成](https://ciaaw.org/pubs/EXER-1984.pdf#page=23)说明海水中有微量氘。海样代表一次调查批次。配方中的稀土、镱靶、重水产额与耗电只用于游戏平衡，水深限制表示采样任务条件。
+
+**English.** One block represents a metre for the echo calculation. The vertical sounder samples beneath the launch and six blocks forward. A 23-block column gives 31 ms for a round trip. The depth curve above is a dimensionless classroom index for the penetrating atmospheric muon background. Greater overburden improves the selection of candidates. The model does not change the incident neutrino flux or reconstruct a direction.
+
+A horizontal triangle needs all three sides between 4 and 14 blocks, a projected area of at least 6 square blocks and at most 8 blocks of elevation difference. A powered, intact string integrates once per second of game time when the other two are loaded and accessible. Exposures stop at 1,200. A stored record can be printed once. The lights indicate power and readout state. The full-size ARCA geometry and shore connection are documented above. Three optical nodes per line, sealed cells, two-seat propulsion, fuel credit and product yields are specific to the game. Deep seawater contains trace deuterium like surface water. The sample stands for a batch, with no claim of a higher natural concentration at depth.
+
 ### 26.5.0 · 转动的机房与可听的事件 / Inside a running plant
 
 **轴系 / Rotation.** 服务端给出工况。大型汽轮机取动力岛模拟转速，3,600 rpm 映射到画面 58 rpm，便于观察叶片。小汽轮机沿用实际接收的换热发电量，转鼓取加工扣电状态，排氡扇取红石信号或 FE 预付时段，塔内风扇取散热负荷。后四类显示的是等效转速。压缩后的运动不参与能量结算，不应据此校准真实设备。

@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "lit=false,span=1": {
+      "model": "nucleolab:block/abyss_riser_1"
+    },
+    "lit=false,span=2": {
+      "model": "nucleolab:block/abyss_riser_2"
+    },
+    "lit=false,span=3": {
+      "model": "nucleolab:block/abyss_riser_3"
+    },
+    "lit=false,span=4": {
+      "model": "nucleolab:block/abyss_riser_4"
+    },
+    "lit=false,span=5": {
+      "model": "nucleolab:block/abyss_riser_5"
+    },
+    "lit=false,span=6": {
+      "model": "nucleolab:block/abyss_riser_6"
+    },
+    "lit=false,span=7": {
+      "model": "nucleolab:block/abyss_riser_7"
+    },
+    "lit=false,span=8": {
+      "model": "nucleolab:block/abyss_riser_8"
+    },
+    "lit=true,span=1": {
+      "model": "nucleolab:block/abyss_riser_1_live"
+    },
+    "lit=true,span=2": {
+      "model": "nucleolab:block/abyss_riser_2_live"
+    },
+    "lit=true,span=3": {
+      "model": "nucleolab:block/abyss_riser_3_live"
+    },
+    "lit=true,span=4": {
+      "model": "nucleolab:block/abyss_riser_4_live"
+    },
+    "lit=true,span=5": {
+      "model": "nucleolab:block/abyss_riser_5_live"
+    },
+    "lit=true,span=6": {
+      "model": "nucleolab:block/abyss_riser_6_live"
+    },
+    "lit=true,span=7": {
+      "model": "nucleolab:block/abyss_riser_7_live"
+    },
+    "lit=true,span=8": {
+      "model": "nucleolab:block/abyss_riser_8_live"
+    }
+  }
+}

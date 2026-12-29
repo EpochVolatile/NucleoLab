@@ -38,6 +38,7 @@ import com.nucleolab.grid.Grid;
 import com.nucleolab.hv.HighVoltage;
 import com.nucleolab.expedition.Expedition;
 import com.nucleolab.expedition.Polar;
+import com.nucleolab.ocean.SeaLab;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -1816,6 +1817,16 @@ final class LabRecipes extends RecipeProvider {
     }
 
     private static void expedition(RecipeOutput out) {
+        mix(out, SeaLab.HULL, 1, PlantContent.VESSEL_HULL, PlantContent.VESSEL_HULL, PlantContent.REACTOR_CONTROLLER,
+                PlantContent.STEAM_GENERATOR, PlantContent.COOLANT_PUMP, PlantContent.TURBINE_SHAFT, Grid.BUS,
+                Items.ORANGE_DYE, Items.IRON_BLOCK);
+        mix(out, SeaLab.PING, 1, Items.COMPASS, Items.AMETHYST_SHARD, Items.COPPER_INGOT, Items.REDSTONE, Items.GLOW_INK_SAC);
+        mix(out, SeaLab.LINE, 1, Items.IRON_BARS, Items.STRING, Items.COPPER_INGOT, Items.GLASS, Items.ORANGE_DYE,
+                DetectorContent.PMT_TUBE, DetectorContent.PMT_TUBE, DetectorContent.PMT_TUBE, Items.COMPARATOR);
+        alternative(out,"abyss_pmt",DetectorContent.PMT_TUBE,3,SeaLab.TRACE,Items.GLASS,Items.GOLD_NUGGET,Items.COPPER_INGOT);
+        alternative(out,"ocean_ce",DetectorContent.CERIUM_DOPANT,2,DetectorContent.RARE_EARTH_OXIDE,Items.QUARTZ,Items.AMETHYST_SHARD);
+        alternative(out,"ocean_fusion",FusionContent.DEUTERIUM,4,NobelContent.HEAVY_WATER_D2O_DRUM,
+                Items.GLASS_BOTTLE,Items.REDSTONE,Items.IRON_INGOT);
         mix(out, Polar.PLANT, 1, FrontierContent.KILOPOWER_SPACE_REACTOR, Items.PISTON, Items.PISTON,
                 Grid.BUS, Items.COMPARATOR, Items.COPPER_BLOCK);
         mix(out, Polar.TRUSS, 7, Items.IRON_BARS, Items.IRON_BARS, Items.COPPER_INGOT, Items.CYAN_DYE);

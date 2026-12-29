@@ -1,0 +1,24 @@
+{
+  "type": "nucleolab:process",
+  "fe": 3200,
+  "inputs": [
+    {
+      "item": "nucleolab:abyss_water"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "machine": "nucleolab:separation_tower",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:heavy_water_d2o_drum"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:glass_bottle"
+    }
+  ],
+  "ticks": 160
+}

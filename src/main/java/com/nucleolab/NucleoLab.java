@@ -96,6 +96,7 @@ public final class NucleoLab {
         com.nucleolab.town.Town.register();
         com.nucleolab.expedition.Expedition.register(bus);
         com.nucleolab.expedition.Polar.register();
+        com.nucleolab.ocean.SeaLab.register(bus);
         LabSounds.register(bus);
         com.nucleolab.server.Telemetry.register(bus);
         com.nucleolab.guide.SectionHint.register(bus);

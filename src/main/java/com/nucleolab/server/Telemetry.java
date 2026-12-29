@@ -3,6 +3,7 @@ package com.nucleolab.server;
 import com.nucleolab.NucleoLab;
 import com.nucleolab.climate.*;
 import com.nucleolab.expedition.Rover;
+import com.nucleolab.ocean.Icebreaker;
 import com.nucleolab.field.ProcessUnit;
 import com.nucleolab.frontier.HallConsole;
 import com.nucleolab.fusion.TokamakControllerBlockEntity;
@@ -107,7 +108,14 @@ public final class Telemetry {
         var hit=p.pick(range,1,false);
         var stop=hit.getLocation();
         var entity=ProjectileUtil.getEntityHitResult(p,eye,stop,new AABB(eye,stop).inflate(1),
-                e->Rover.fromHit(e)!=null && e.isPickable(),eye.distanceToSqr(stop));
+                e->(Rover.fromHit(e)!=null || Icebreaker.fromHit(e)!=null) && e.isPickable(),eye.distanceToSqr(stop));
+        var ship=entity==null?null:Icebreaker.fromHit(entity.getEntity());
+        if(ship!=null && p.canInteractWithEntity(entity.getEntity(),0)){
+            var v=Access.inspect(p,ship);
+            var right=v.right();
+            return new Card(ship.blockPosition(),ship.getId(),right,ship.getName(),right==Right.HIDDEN?msg("locked"):ship.powerLine(),
+                    right==Right.HIDDEN?Component.empty():ship.seabed(),access(v,right));
+        }
         var r=entity==null?null:Rover.fromHit(entity.getEntity());
         if(r!=null && p.canInteractWithEntity(entity.getEntity(),0)){
             var v=Access.inspect(p,r);
@@ -141,6 +149,7 @@ public final class Telemetry {
     }
     private record Lines(Component first,Component second){}
     private static Lines lines(ServerPlayer player,BlockPos pos,BlockEntity be){
+        if(be instanceof com.nucleolab.ocean.OpticalLine sensor)return new Lines(sensor.status(),sensor.detail());
         var level=player.serverLevel();
         var block=level.getBlockState(pos);
         var standby=Component.translatable("ops.nucleolab.standby");

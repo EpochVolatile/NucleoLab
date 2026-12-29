@@ -212,6 +212,8 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(com.nucleolab.expedition.Expedition.ROVER.get(), RoverRenderer::new);
+        event.registerEntityRenderer(com.nucleolab.ocean.SeaLab.SHIP.get(), IcebreakerRenderer::new);
+        event.registerBlockEntityRenderer(com.nucleolab.ocean.SeaLab.SENSOR.get(), OpticalRenderer::new);
         event.registerBlockEntityRenderer(com.nucleolab.climate.ClimateContent.TYPE.get(), SchoolRenderer::new);
         event.registerBlockEntityRenderer(ReactorContent.ENTITY.get(), CherenkovPoolRenderer::new);
         event.registerBlockEntityRenderer(FuelContent.RACK_ENTITY.get(), ctx -> (rack,partial,poses,buffers,light,overlay) -> {

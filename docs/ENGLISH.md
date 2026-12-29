@@ -17,6 +17,16 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 26.6.0 · Sounder and the deep-sea observatory
+
+Launch the two-seat **R/V Sounder** in a frozen ocean. Put one player at the helm and one on the sounder. Stop in at least 16 blocks of water, lower three battery-powered optical strings and return above a cyan marker with paper to recover a coincidence record.
+
+- **Under way** · A compact naval fuel column charges a removable energy drawer. Jump brakes. Sprint with Forward opens eligible single-layer floes.
+- **On station** · Hold the sounder to check depth and illuminate the water. The north-up plot shows the bow in white and range rings at 4 and 14 blocks. Compare the muon background index at two depths.
+- **Back ashore** · Feed seawater and nodules into a separation tower for the scintillator, nuclear medicine and fusion routes. The 6.8-block launch fits two players. The array, depth scale and power supply are classroom models.
+
+[Play guide and upgrade notes](RELEASE-26.6.0.md)
+
 ## 26.5.0 · Inside a running plant
 
 Listen to a turbine spin up and follow the line to the transformer. Look up through the cooling tower’s rain deck. Cut power to an exhaust fan and follow the copper tip as the rotor slows. From the collider gallery, try to tell a diphoton event from a muon pair or a spray of jets before the display fades. Each player can adjust motion and the mix independently.

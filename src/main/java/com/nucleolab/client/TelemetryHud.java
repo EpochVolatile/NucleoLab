@@ -3,6 +3,7 @@ package com.nucleolab.client;
 import com.nucleolab.LabClientConfig;
 import com.nucleolab.NucleoLab;
 import com.nucleolab.expedition.Rover;
+import com.nucleolab.ocean.Icebreaker;
 import com.nucleolab.radiation.RadiationContent;
 import com.nucleolab.server.Telemetry;
 import com.nucleolab.team.AccessPolicy.Right;
@@ -31,7 +32,7 @@ final class TelemetryHud {
         if(mc.hitResult instanceof BlockHitResult b && b.getType()==HitResult.Type.BLOCK){
             var block=mc.level.getBlockState(b.getBlockPos()).getBlock();
             if(!BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(NucleoLab.MODID))return;
-        }else if(!(mc.hitResult instanceof EntityHitResult e && Rover.fromHit(e.getEntity())!=null))return;
+        }else if(!(mc.hitResult instanceof EntityHitResult e && (Rover.fromHit(e.getEntity())!=null || Icebreaker.fromHit(e.getEntity())!=null)))return;
         PacketDistributor.sendToServer(Telemetry.Probe.REQUEST);
     }
     static void draw(GuiGraphics g,DeltaTracker time){
@@ -41,7 +42,8 @@ final class TelemetryHud {
         if(card==null)return;
         if(card.entity()!=0){
             if(!(mc.hitResult instanceof EntityHitResult e))return;
-            var car=Rover.fromHit(e.getEntity());
+            net.minecraft.world.entity.Entity car=Rover.fromHit(e.getEntity());
+            if(car==null)car=Icebreaker.fromHit(e.getEntity());
             if(car==null || car.getId()!=card.entity())return;
         }else if(!(mc.hitResult instanceof BlockHitResult b) || b.getType()!=HitResult.Type.BLOCK
                 || !b.getBlockPos().equals(card.pos()))return;
@@ -52,7 +54,7 @@ final class TelemetryHud {
         int h=detail?54:43;
         boolean meter=mc.player.isHolding(RadiationContent.GEIGER.get())||mc.player.isHolding(RadiationContent.DOSIMETER.get());
         var box=HudLayout.card(g.guiWidth(),g.guiHeight(),LabClientConfig.DOCK.get(),width,h,
-                meter,mc.player.getVehicle() instanceof Rover,ToastSpace.width(),ToastSpace.top());
+                meter,mc.player.getVehicle() instanceof Rover || mc.player.getVehicle() instanceof Icebreaker,ToastSpace.width(),ToastSpace.top());
         if(box.width()<92)return;
         int x=box.x(),y=box.y(),w=box.width();
         int accent=switch(card.right()){case HIDDEN->ALERT;case READ->GOLD;case WRITE->CYAN;};

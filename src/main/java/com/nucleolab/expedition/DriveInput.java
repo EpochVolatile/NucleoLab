@@ -17,6 +17,7 @@ public record DriveInput(int vehicle, int forward, int left, boolean brake) impl
 
     @Override public Type<DriveInput> type() { return TYPE; }
     public boolean apply(ServerPlayer user) {
+        if(user.getVehicle() instanceof com.nucleolab.ocean.Icebreaker boat)return boat.command(user,this);
         if (!(user.getVehicle() instanceof Rover car) || car.getId()!=vehicle || car.isRemoved()
                 || car.getFirstPassenger()!=user || !user.isAlive() || user.isSpectator()
                 || !Access.ride(user,car,true) || user.level()!=car.level() || user.containerMenu!=user.inventoryMenu
