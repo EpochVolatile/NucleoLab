@@ -1,6 +1,6 @@
 # NucleoLab / 核理视界 — Engineering plan
 
-## 26.0.1 之后的版本队列 / Work after 26.0.1
+## 26.1.0 之后的版本队列 / Work after 26.1.0
 
 各版本单独实现并验收。已交付的内容见 [进度记录](../PROGRESS.md)。每一项后续规划以实测为准。
 
@@ -8,7 +8,6 @@ See the [release log](../PROGRESS.md) for completed work. The remaining mileston
 
 | 阶段 / Phase | 版本与目标 / Proposal | 建议实测 / What to demonstrate |
 | --- | --- | --- |
-| 城镇电力 / Regional power | 26.1.0 高压输电与储热 / Transmission and thermal storage | 用桁架塔、垂弧导线、变电站和熔盐罐连接异地负载。比较同功率下不同电压的线路损耗，核对断线、重载和调峰前后能量收支。 Compare losses at equal power and verify energy balance through disconnection, reload and peak demand. |
 | 城镇电力 / Regional power | 26.2.0 零碳科学小镇 / Science towns | 两村分别跟踪供电、供暖、淡水与医疗。验证路灯、交易和蓝图的解锁、服务中断与恢复，避免重复发奖。 Show independent village progression, service interruptions and one-time rewards. |
 | 生存 / Survival | 26.3.0 手札分层投影 / Layered construction previews | 从游戏内同一份图纸生成分层投影、缺料表和错件定位。验证四朝向、边界区块、多人同时查看及纯生存徒手搭建，预览期间不改世界。 Build from the same drawings as the validator in four orientations without preview writes. |
 | 远征 / Expeditions | 26.4.0 巡迹号改装与异维前哨 / Rover modules and outposts | 取样臂、隔热屏蔽、天线和助推器分别验证装拆与双人同步。在下界和末地检查微堆、散热翼、储能与维生，明确哪些环境规则来自模组设定。 Test removable modules, two riders and outpost survival across dimensions. Distinguish game environments from measured conditions. |

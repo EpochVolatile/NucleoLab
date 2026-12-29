@@ -35,6 +35,7 @@ import net.minecraft.data.PackOutput;
 import com.nucleolab.isotope.Isotopes;
 import com.nucleolab.light.Lighting;
 import com.nucleolab.grid.Grid;
+import com.nucleolab.hv.HighVoltage;
 import com.nucleolab.expedition.Expedition;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -1830,6 +1831,16 @@ final class LabRecipes extends RecipeProvider {
         mix(out, com.nucleolab.team.Access.CARD, 1, Items.PAPER, Items.GOLD_NUGGET, Items.COPPER_INGOT, Items.REDSTONE);
         mix(out, Grid.ANCHOR, 1, Grid.BUS, Items.COMPASS, Items.COMPARATOR, Items.AMETHYST_SHARD,
                 Items.COPPER_INGOT, Items.COPPER_INGOT, Items.IRON_BARS, Items.IRON_BARS, Items.ENDER_PEARL);
+        mix(out, HighVoltage.PYLON, 1, Items.IRON_BLOCK, Items.IRON_BARS, Items.IRON_BARS, Items.IRON_BARS,
+                Items.BRICK, Items.BRICK, Items.COPPER_INGOT, Grid.BUS, Items.REDSTONE);
+        mix(out, HighVoltage.SPOOL, 2, Items.STICK, Items.IRON_INGOT, Items.IRON_INGOT,
+                Lighting.WIRE, Lighting.WIRE, Lighting.WIRE, Items.QUARTZ);
+        mix(out, HighVoltage.BOOST, 1, Items.IRON_BLOCK, Items.COPPER_BLOCK, Items.COPPER_BLOCK,
+                Items.BRICK, Items.COMPARATOR, Grid.BUS, Items.ORANGE_DYE);
+        mix(out, HighVoltage.DROP, 1, Items.IRON_BLOCK, Items.COPPER_BLOCK, Items.COPPER_BLOCK,
+                Items.BRICK, Items.COMPARATOR, Grid.BUS, Items.BLUE_DYE);
+        mix(out, HighVoltage.STORE, 1, Items.CAULDRON, Items.CAULDRON, com.nucleolab.field.Field.BRINE,
+                Items.COPPER_BLOCK, Items.IRON_BLOCK, Items.IRON_BARS, Items.COMPARATOR, Grid.BUS, Items.GLASS);
         mix(out, Grid.PACK, 1, Items.IRON_INGOT, Items.COPPER_INGOT, Items.REDSTONE, Items.CHARCOAL, Items.REDSTONE);
         mix(out, Grid.RACK, 1, Items.IRON_BARS, Items.IRON_BARS, Items.IRON_INGOT, Grid.BUS);
         mix(out, Grid.HUB, 1, Lighting.FEED, Grid.BUS, Items.COMPARATOR, Items.COPPER_INGOT, Items.GOLD_INGOT);

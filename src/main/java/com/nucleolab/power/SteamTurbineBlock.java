@@ -69,6 +69,10 @@ public final class SteamTurbineBlock extends com.nucleolab.machine.EquipmentBloc
                 if (budget == 0) break;
                 BlockPos next = worldPosition.relative(dir);
                 if (!Access.maySupply(this,next)) continue;
+                if(level.getBlockEntity(next) instanceof com.nucleolab.hv.LineEntity station){
+                    budget-=output.extractEnergy(station.generation(this,budget),false);
+                    continue;
+                }
                 var receiver = level.getCapability(Capabilities.EnergyStorage.BLOCK, next, dir.getOpposite());
                 if (receiver == null || !receiver.canReceive()) continue;
                 int accepted = receiver.receiveEnergy(budget, false);

@@ -64,7 +64,10 @@ public final class Access {
         return describe(p,vehicleMode(tag),owner(tag),tag.getString(LABEL));
     }
     public static BlockPos base(ServerLevel l,BlockPos pos) {
-        return l.isLoaded(pos) && l.getBlockState(pos).is(NucleoLab.STATION_TOP.get())?pos.below():pos;
+        if(!l.isLoaded(pos))return pos;
+        var state=l.getBlockState(pos);
+        if(state.getBlock() instanceof com.nucleolab.hv.LineSection)return com.nucleolab.hv.LineSection.root(state,pos);
+        return state.is(NucleoLab.STATION_TOP.get())?pos.below():pos;
     }
     private static BlockPos link(BlockEntity be) {
         if(be instanceof HallConsole hall)return hall.linkedFacility();
@@ -88,7 +91,8 @@ public final class Access {
                 pos=controlled(be);
                 continue;
             }
-            return be instanceof HallConsole h && h.standby()
+            return be instanceof com.nucleolab.hv.LineEntity unit && unit.standby()
+                    || be instanceof HallConsole h && h.standby()
                     || be instanceof PlantReactorControllerBlockEntity plant && plant.standby()
                     || be instanceof PoolReactorControllerBlockEntity pool && pool.standby()
                     || be instanceof com.nucleolab.fusionlab.FusionConsole fusion && fusion.standby()
@@ -296,6 +300,13 @@ public final class Access {
         var set=new LongOpenHashSet();
         var p=be.getBlockPos();
         java.util.function.Consumer<BlockPos> mark=pt->set.add(pt.asLong());
+        if(be instanceof com.nucleolab.hv.LineEntity unit){
+            for(var cell:com.nucleolab.hv.LineShape.cells(unit.kind())){
+                var part=p.offset(cell.delta(unit.front()));
+                if(!l.isLoaded(part))complete=false;
+                mark.accept(part);
+            }
+        }
         if(be instanceof HallConsole hall)hall.interlocks(mark);
         if(be instanceof PlantReactorControllerBlockEntity plant)plant.interlocks(mark);
         if(be instanceof com.nucleolab.fusionlab.FusionConsole fusion && fusion.installation()!=null)

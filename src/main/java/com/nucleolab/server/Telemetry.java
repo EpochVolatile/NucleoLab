@@ -144,6 +144,7 @@ public final class Telemetry {
         var block=level.getBlockState(pos);
         var standby=Component.translatable("ops.nucleolab.standby");
         var dose=msg("dose",format("%.2f",player.getData(RadiationContent.RADIATION).rate().total()));
+        if(be instanceof com.nucleolab.hv.LineEntity line)return new Lines(line.first(),line.second());
         if(be instanceof PoolReactorControllerBlockEntity core){
             var s=core.state();
             return new Lines(format("%.2f MW   ·   %.1f K",s.thermalPowerMW(),s.coreTempKelvin()),

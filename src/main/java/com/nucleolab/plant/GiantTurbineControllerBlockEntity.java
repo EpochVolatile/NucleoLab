@@ -167,6 +167,10 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
                 if (rem <= 0) break;
                 var pos = origin.relative(dir);
                 if (!Access.maySupply(GiantTurbineControllerBlockEntity.this,pos)) continue;
+                if(server.getBlockEntity(pos) instanceof com.nucleolab.hv.LineEntity station){
+                    rem-=station.generation(GiantTurbineControllerBlockEntity.this,rem);
+                    continue;
+                }
                 var sink = server.getCapability(Capabilities.EnergyStorage.BLOCK, pos, dir.getOpposite());
                 if (sink != null && sink.canReceive()) rem -= sink.receiveEnergy(rem, false);
             }

@@ -104,6 +104,7 @@ public final class LabCommands {
                         .then(literal("pool_reactor").executes(ctx -> DemoStructures.pool(ctx.getSource())))
                         .then(literal("isotope_workshop").executes(ctx -> IsotopeWorkshop.build(ctx.getSource())))
                         .then(literal("lighting_hall").executes(ctx -> LightingHall.build(ctx.getSource())))
+                        .then(literal("hv_corridor").executes(ctx -> HighVoltageCorridor.build(ctx.getSource())))
                         .then(literal("grid_pavilion").executes(ctx -> GridPavilion.build(ctx.getSource())))
                         .then(literal("lunar_outpost").executes(ctx -> ExpeditionCamp.build(ctx.getSource())))
                         .then(literal("nuclear_apps").executes(ctx -> DemoStructures.nuclearApps(ctx.getSource())))

@@ -114,7 +114,9 @@ final class DemoStructures {
     }
 
     void addPool(BlockPos panel, int layers) {
-        Direction front = forward.getOpposite();
+        addPool(panel,layers,forward.getOpposite());
+    }
+    void addPool(BlockPos panel,int layers,Direction front) {
         for (int page = 0; page < layers; page++) for (var part : PoolBlueprint.layer(page)) {
             var pos = PoolStructure.at(panel, front, 3, part.x(), part.y(), part.z());
             var state = part.block().defaultBlockState();
@@ -168,7 +170,10 @@ final class DemoStructures {
     }
 
     boolean warmPool(BlockPos panel) {
-        var heat = (HeatExchangerBlock.Entity) level.getBlockEntity(panel.relative(forward.getOpposite()));
+        return warmPool(panel,forward.getOpposite());
+    }
+    boolean warmPool(BlockPos panel,Direction face) {
+        var heat = (HeatExchangerBlock.Entity) level.getBlockEntity(panel.relative(face));
         var core = (PoolReactorControllerBlockEntity) level.getBlockEntity(panel);
         heat.tank().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
         if (!core.setInsertion(0.05)) {

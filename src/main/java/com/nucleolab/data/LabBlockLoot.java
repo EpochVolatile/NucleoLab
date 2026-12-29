@@ -32,7 +32,7 @@ final class LabBlockLoot extends BlockLootSubProvider {
                         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DepositBlock.NATURAL, true));
                 add(block, createSingleItemTable(block).apply(ApplyBonusCount.addOreBonusCount(fortune)
                         .when(natural).when(doesNotHaveSilkTouch())));
-            } else if (block == NucleoLab.INSTRUMENT_SECTION.get() || block == NucleoLab.STATION_TOP.get())
+            } else if (block instanceof com.nucleolab.hv.LineSection || block == NucleoLab.INSTRUMENT_SECTION.get() || block == NucleoLab.STATION_TOP.get())
                 add(block, net.minecraft.world.level.storage.loot.LootTable.lootTable());
             else if(block==NucleoLab.FIELD_SECTION.get())
                 add(block,createSingleItemTable(block).apply(net.minecraft.world.level.storage.loot.functions.CopyBlockState

@@ -83,6 +83,7 @@ public final class ClimateUnit extends BlockEntity {
     public boolean burning(){return !hydrogen && burn>0 && energy()<64000;}
     public int energy(){return battery.getEnergyStored();}
     public static IEnergyStorage turbine(BlockEntity be){
+        if(be instanceof com.nucleolab.hv.LineEntity u)return u.cleanOutput();
         if(be instanceof com.nucleolab.field.ProcessUnit u && u.generator())return u.energy;
         if(be instanceof SteamTurbineBlock.Entity t)return t.output();
         if(be instanceof GiantTurbineControllerBlockEntity t)return t.energy();

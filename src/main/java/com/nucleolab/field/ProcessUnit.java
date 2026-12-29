@@ -125,6 +125,10 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
         for(var dir:Direction.values()){
             var p=worldPosition.relative(dir);
             if(energy.getEnergyStored()==0 || !Access.maySupply(this,p))continue;
+            if(l.getBlockEntity(p) instanceof com.nucleolab.hv.LineEntity station){
+                energy.extractEnergy(station.generation(this,Math.min(PULSE_FE,energy.getEnergyStored())),false);
+                continue;
+            }
             var receiver=l.getCapability(Capabilities.EnergyStorage.BLOCK,p,dir.getOpposite());
             if(receiver!=null && receiver.canReceive())
                 energy.extractEnergy(receiver.receiveEnergy(Math.min(PULSE_FE,energy.getEnergyStored()),false),false);

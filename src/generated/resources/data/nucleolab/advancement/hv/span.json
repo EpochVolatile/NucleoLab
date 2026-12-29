@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "hv.nucleolab.goal.span"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:conductor_spool"
+    },
+    "title": {
+      "translate": "hv.nucleolab.ach.span"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

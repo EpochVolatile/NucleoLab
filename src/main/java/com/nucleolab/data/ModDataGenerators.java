@@ -150,7 +150,9 @@ public final class ModDataGenerators {
                                 if (block instanceof com.nucleolab.grid.Bus)
                                     view = view.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST,true)
                                             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST,true);
-                                simpleBlockItem(block, microgrid.model(key, view));
+                                if(block instanceof com.nucleolab.hv.LineBlock line)
+                                    simpleBlockItem(block,microgrid.miniature(key,line.kind));
+                                else if(!(block instanceof com.nucleolab.hv.LineSection))simpleBlockItem(block,microgrid.model(key,view));
                                 continue;
                             }
                             if (block == NucleoLab.STATION_TOP.get()) {
@@ -654,6 +656,18 @@ public final class ModDataGenerators {
                         .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                         .save(save,NucleoLab.id("expedition/"+key),files);
             }
+            for(String key:List.of("span","power","backup")){
+                var icon=switch(key){
+                    case "span"->com.nucleolab.hv.HighVoltage.SPOOL.toStack();
+                    case "power"->com.nucleolab.hv.HighVoltage.BOOST.toStack();
+                    default->com.nucleolab.hv.HighVoltage.STORE.toStack();
+                };
+                new Advancement.Builder().parent(notebook)
+                        .display(icon,com.nucleolab.hv.HighVoltage.msg("ach."+key),
+                                com.nucleolab.hv.HighVoltage.msg("goal."+key),null,AdvancementType.GOAL,true,false,false)
+                        .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                        .save(save,NucleoLab.id("hv/"+key),files);
+            }
             for (String id : List.of("drawer", "island", "return")) {
                 var icon = switch (id) {
                     case "drawer" -> com.nucleolab.grid.Grid.PACK.toStack();
@@ -1121,6 +1135,7 @@ public final class ModDataGenerators {
             GridText.add(this::pair);
             ExpeditionText.add(this::pair);
             OperationsText.add(this::pair);
+            LineText.add(this::pair);
             pair("block.nucleolab.plant_reactor_controller", "Modular Reactor Vessel Controller", "巨型反应堆容器主控台");
             pair("block.nucleolab.vessel_hull", "Reactor Pressure Vessel Hull", "反应堆压力容器外壳");
             pair("block.nucleolab.vessel_window", "Armored Vessel Observation Window", "压力容器装甲观察窗");

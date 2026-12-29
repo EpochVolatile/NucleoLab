@@ -17,6 +17,14 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 26.1.0 · Across the valley
+
+Build your power station outside town. Connect two masts with a conductor reel and feed a microgrid or a district heat substation. Surplus electricity heats the salt. Open the breaker and watch the amber tank run down while the lamps stay on.
+
+Craft all five parts in survival or visit the two-span, 72-block `/nucleolab demo hv_corridor`. Sneak-use the step-up station with an empty hand to compare 10 kV with a 400 V bypass. Aim at the fins or insulators to read current, losses and deliveries.
+
+[Play guide and upgrade notes](RELEASE-26.1.0.md)
+
 ## 26.0.1 · Handing over the lab
 
 Flowing water leaves the top of a tall instrument intact. Fans remember the time they have already paid for. A read-only badge fits small displays, and the rover, radiation and inspection displays make room for notifications.

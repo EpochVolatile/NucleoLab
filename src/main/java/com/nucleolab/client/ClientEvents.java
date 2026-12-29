@@ -291,6 +291,7 @@ public final class ClientEvents {
         event.registerBlockEntityRenderer(Civ22Content.COGENERATION_ENTITY.get(), InstrumentDisplay.inspect(NuclearCogenerationRenderer::new));
         event.registerBlockEntityRenderer(ColliderContent.ENTITY.get(), ColliderRingRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.REACTOR_ENTITY.get(), PlantVesselRenderer::new);
+        event.registerBlockEntityRenderer(com.nucleolab.hv.HighVoltage.UNIT.get(),TransmissionRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.CRDM_ENTITY.get(), CrdmRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.PIPE_ENTITY.get(), CoolantPipeRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.PUMP_ENTITY.get(), CoolantPumpRenderer::new);

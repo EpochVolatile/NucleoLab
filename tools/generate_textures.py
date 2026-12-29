@@ -5577,6 +5577,25 @@ def microgrid():
         "................"
     ], {"d":"101b32","b":"245574","s":"477495","w":"dbf4f8",
         "t":"3cbdc4","x":"8dfff4","g":"ffbd58"})
+    sprite("item/conductor_spool", [
+        "................",
+        "........ddddd...",
+        "......ddfgggfdd.",
+        ".....dfghhggbbd.",
+        "...ddftfwsssgbd.",
+        "..dgggdwstswfgd.",
+        ".dghhggdwswstbd.",
+        ".dhggfgbdwssfgd.",
+        ".dfgwdfbdtssgbd.",
+        ".dfgdsfbdwsfbd..",
+        "..dbggbbdfbd....",
+        "...dbbbdssdtwd..",
+        "....ddd..ddswtd.",
+        "..........d....d",
+        "................",
+        "................"
+    ], {"d":"101a28","f":"c9772f","g":"efa842","h":"ffe795","b":"80451f",
+        "w":"e7f6ff","t":"adc7d6","s":"65819a"})
     sprite("item/reserve_pack", [
         "................",
         "................",
@@ -5597,6 +5616,12 @@ def microgrid():
     ], {"d":"101c2e", "m":"87a9bb", "w":"cde1e6", "b":"405976", "s":"59738a",
         "t":"92a7ad", "g":"4bdbb0", "x":"d7ffdc", "r":"bd4836", "a":"e5b157"})
     for name,lo,mid,hi in [
+            ("frame","24344a","485e73","778ca5"),
+            ("steel","4c6272","89a0ad","c3d3de"),
+            ("porcelain","247077","66b7ba","d3fff2"),
+            ("sage","26454b","476d6b","709493"),
+            ("shell","768a97","c5d3d4","e6f3f0"),
+            ("cable","414759","92a8b5","d7ebf0"),
             ("bus","8c5222","dda435","ffe78a"),
             ("orange","9a3d1b","e87529","ffb747"),
             ("gold","8b511f","ebaa3b","ffdb63"),
@@ -5611,6 +5636,10 @@ def microgrid():
                     col=lo if x in [0,15] or y in [0,15] else hi if x in [3,4] else mid
                 elif name=="vent":
                     col=(lo,mid,hi,lo)[y%4] if 1<=x<=14 else mid
+                elif name=="cable":
+                    col=(mid,lo,mid,hi,mid,mid,lo,mid)[(x+y//2)%8]
+                elif name in ("porcelain","shell","sage"):
+                    col=hi if y in (0,1) or x==1 else lo if y==15 or x==15 else mid
                 elif name=="drawer":
                     col=hi if y in [0,2,14] or x in [0,15] else lo if y>=12 or (x<6 and y<5) else mid
                 else:

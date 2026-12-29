@@ -1,5 +1,16 @@
 # NucleoLab / 核理视界 — Progress
 
+**26.1.0 · MIT · [WP-234](#wp-234)** · 292 JUnit tests · 409 GameTests · 6,538 bilingual keys · 59 machine processes · 176 optional recipes
+
+<a id="wp-234"></a>
+## WP-234 · 26.1.0 · 跨过山谷的电 / Across the valley
+
+- 16.8 格桁架塔、三层横担、七条弧线、升降压端子与两座圆顶储罐。分块模型、选取和碰撞共用一套尺寸，单个仓储物品安装整机。
+- 逐段检查已加载区块、障碍和团队权限，在同一轮内结算多端需求，再用余量充热。已消费的卷轴只在首次断开时退回。区分核能输出与普通外部 FE。
+- 两档电压、红石隔离、热量守恒与冷却、双语遥测和三项成就。回归覆盖四向走廊、顶部拆除、跨区块、锁后重试与时钟跳变。
+- One dimension-local span ledger, a conservative aggregate line model, heat storage and metered backup. Existing IDs, worlds and low-voltage wiring are retained.
+- [玩法与升级 / Release notes](docs/RELEASE-26.1.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
+
 **26.0.1 · MIT · [WP-233](#wp-233)** · 286 JUnit tests · 404 GameTests · 6,490 bilingual keys · 59 machine processes · 176 optional recipes
 
 <a id="wp-233"></a>

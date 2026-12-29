@@ -34,7 +34,8 @@ public final class Bus extends Block {
         return GridMesh.trunk(mask(s)).shape();
     }
     public static boolean joins(BlockState neighbor, Direction toNeighbor) {
-        return neighbor.getBlock() instanceof Bus || toNeighbor == Direction.DOWN
+        return neighbor.getBlock() instanceof Bus || neighbor.getBlock() instanceof com.nucleolab.hv.LineBlock && toNeighbor.getAxis().isHorizontal()
+                || toNeighbor == Direction.DOWN
                 && (neighbor.is(Grid.HUB.get()) || neighbor.is(Grid.TAP.get()));
     }
     public static BlockState align(BlockState s, BlockPos p, java.util.Map<BlockPos,BlockState> plan) {

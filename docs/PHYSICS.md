@@ -1,5 +1,17 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 26.1.0 · 跨过山谷的电 / Across the valley
+
+**电能账 / Electrical balance**　`Transmission` 取功率因数为 1 的等效回路。每 10 个游戏刻结算一次，1 FE 在本模块按 1 kJ 计，1 刻代表 1 模型秒。P 是线侧功率，I = P/V，电阻损失为 I²R，线路等效电阻 R = 0.005 Ω/m × 弧长。10 kV 模式在送、受两端各乘 0.995。400 V 旁路不计变压损耗。显示的百分数包含变压损耗和电阻损耗，不包含 FE 整数舍入。原有池堆的热功率与 FE 换算仍由 `HeatCycle` 定义。[OpenStax 的变压器说明](https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers)给出了提高电压降低电流和线路损耗的基本关系。
+
+七条线用六根相线和一根架空地线表现。多点分流按所有负载位于线路末端的保守情形估算，长度为沿塔心地面投影和高差求出的各档弧长之和。先限制线侧压降比例到 45% 以下或等于 45%，再求满足需求的最小整笔送出量。输入每轮上限 10,240 FE，输出向下取整。各负载先均分、轮换取余，剩余才供储热。95%–99% 是全额送出的设计范围。小额需求有舍入差，低压旁路还会限流。
+
+**导线 / Conductors**　对水平档距 D、归一化距离 u，弧垂 f = D² / 960，y(u) = (1−u)y₀ + uy₁ − 4fu(1−u)。36 格一跨时，跨中低于两端连线 1.35 格。该式取[威斯康星大学 PSERC 弧垂研究，第 5 章](https://documents.pserc.wisc.edu/documents/publications/papers/2000_general_publications/Instrumentation%20And%20Measurement_Ph.D.-dissertation_April-2001.pdf#page=99)中小弧垂近似的抛物线形式。曲率已为可读性调整。线长分 64 段计算，每根导线沿 192 个间隔采样占用格，客户端用共享端面的 32 段网格绘制。几何模型不含风、覆冰、材料拉力和温度变形。靠近带电瓷瓶的提示只作游戏反馈。
+
+**储热 / Sensible heat**　`SensibleHeat` 采用固定盐总量和冷热互补液位。m = 12,000 kg，cₚ = 1,500 J/(kg·K)，冷端 290 °C，热端 565 °C，Qₘₐₓ = mcₚΔT = 4,950 MJ。热盐份额为 Q/Qₘₐₓ，表盘显示全库存等效均温。每消费 1 FE 增加 960 J，回供 1 FE 扣除 2,500 J。每轮最多吸收 5,120 FE 或放出 2,560 FE。每 10 个加载刻保温后，热量取 Q exp(−10/120000) 的整数下界。停机与失电可以由已存热量补给，库存耗尽或需求超限时会掉电。冷热两罐间转移的原理参照[美国能源部双罐储热说明](https://www.energy.gov/cmei/systems/thermal-storage-system-concentrating-solar-thermal-power-basics)。
+
+The two-terminal equivalent applies I²R at unity power factor before rounding a single dispatch down. A shared line treats all loads as remote. The meter includes both transformers in high-voltage mode. The 400 V bypass can saturate well below the available input. The two salt columns share one inventory. The indicated temperature is the inventory mean. Charge and return cannot occur in the same ten-tick period. FE conversions, conductor resistance, curvature, tower dimensions, warning radius, salt parameters and decay time are game values. None specify actual operating limits or clearance distances.
+
 ### 26.0.1 · 实验室交接班 / Handing over the lab
 
 GIF 与仪控园区逐刻排程。大型图纸的绘制动作分开运行，每次合图最多处理 2,048 个位置，每 128 个位置检查一次剩余时间。此处是模拟调度预算，独立于实际方块写入上限。

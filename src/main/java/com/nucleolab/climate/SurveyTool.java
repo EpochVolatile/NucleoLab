@@ -23,7 +23,9 @@ public final class SurveyTool extends Item {
     @Override public InteractionResult useOn(UseOnContext ctx){
         if(!(ctx.getPlayer() instanceof ServerPlayer p))return InteractionResult.SUCCESS;
         if(mode!=0)return InteractionResult.PASS;
-        var l=p.serverLevel();var pos=ctx.getClickedPos();var be=l.getBlockEntity(pos);
+        var l=p.serverLevel();var hit=ctx.getClickedPos();var pos=l.getBlockState(hit).getBlock() instanceof com.nucleolab.hv.LineSection ? Access.base(l,hit) : hit;
+        if(!l.isLoaded(pos))return InteractionResult.FAIL;
+        var be=l.getBlockEntity(pos);
         var stack=ctx.getItemInHand();
         if(ClimateUnit.turbine(be)!=null){
             CustomData.update(DataComponents.CUSTOM_DATA,stack,t->{t.putLong("source",pos.asLong());t.putString("level",l.dimension().location().toString());});

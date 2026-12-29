@@ -311,7 +311,7 @@ class SurvivalGraphTest {
         Path loot = DATA.resolve("loot_table/blocks");
         var blocks = ids(ASSETS.resolve("blockstates"));
         var items = ids(ASSETS.resolve("models/item"));
-        var sections = Set.of("instrument_section", "station_top");
+        var sections = Set.of("instrument_section", "station_top", "transmission_section");
         assertEquals(sections, blocks.stream().filter(b -> !items.contains(b))
                 .collect(java.util.stream.Collectors.toSet()));
         assertEquals(blocks,ids(loot));

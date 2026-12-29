@@ -92,6 +92,7 @@ public final class NucleoLab {
         com.nucleolab.isotope.Isotopes.register(bus);
         com.nucleolab.light.Lighting.register(bus);
         com.nucleolab.grid.Grid.register(bus);
+        com.nucleolab.hv.HighVoltage.register(bus);
         com.nucleolab.expedition.Expedition.register(bus);
         LabSounds.register(bus);
         com.nucleolab.server.Telemetry.register(bus);
