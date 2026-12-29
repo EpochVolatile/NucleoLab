@@ -125,6 +125,16 @@ final class ComprehensiveIntegrityTest {
                 }
             }
         }
+        // LightingGameTests covers placement of a vanilla torch in survival and
+        // all five mounts. The recovered handle is a block drop, not a recipe.
+        var handle = JsonParser.parseString(Files.readString(
+                GEN.resolve("data/nucleolab/loot_table/blocks/field_torch.json"))).getAsJsonObject()
+                .getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject();
+        assertEquals("minecraft:item", handle.get("type").getAsString());
+        assertEquals("nucleolab:field_torch", handle.get("name").getAsString());
+        dependencies.put("field_torch", List.of(Set.of("minecraft:torch")));
+        dependencies.put("minecraft:torch", List.of(Set.of())); // Vanilla stick + coal or charcoal.
         // Follow the powered machines here as well as in the source-specific graph.
         dependencies.put("return_capsule", List.of(Set.of("isotope_rabbit", "nickel_target",
                 "pool_reactor_controller", "heat_exchanger", "steam_turbine", "energy_buffer")));

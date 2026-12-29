@@ -31,7 +31,9 @@ public final class Atmosphere {
         return 6000-grams(fe,nuclear);
     }
     public static final int DAC_FE=32000;
-    public static double change(double c,double grams,double speed) {return ppm(c+grams*rate(speed)/10000);}
+    /** Signed classroom grams at the configured simulation rate. */
+    public static double scaledGrams(double grams,double speed) {return grams*rate(speed);}
+    public static double change(double c,double grams,double speed) {return ppm(c+scaledGrams(grams,speed)/10000);}
     public static double particles(double current,double grams,double speed) {
         requireFinite(current, grams, speed);
         return Math.clamp(current+Math.max(0,grams)*rate(speed)/160,0,160);

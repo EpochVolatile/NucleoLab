@@ -1147,3 +1147,11 @@ One model pixel spans 6.25 cm at nominal scale. The classroom chamber applies th
 - 空程以批号和当时的 f 标记。比较时按同一批次衰减校正空程计数 I₀，再由两格材料得到 `I ≈ I₀ · exp(−s · (a₁ + a₂))`，各计数取整。s 与 a 为无量纲教学量。显示 T = I/I₀，红石信号为 `1 + round(14 · (1 − T))`，0 留给离线或无效读数。原料和产物槽中的封装件都计入该工作站外场。没有校准剂量、厚度或真实仪器噪声含义。
 
 The game clock follows each lot across transfers. A press preserves the batch ID, start time and original fraction. The power dock accrues fractional FE on loaded ticks only. Its full buffer discards the excess. Beta conversion and thermoelectric conversion share a linear game output curve with independent nominal values. Neither FE nor relative count rates are SI units. Transmission compares the two occupied spaces against an age-corrected open path for the same source. An invalid path gives no signal. See [the routes, scale choices and references](RELEASE-24.31.0.md).
+
+### 25.0.0 · 计时、碳账与用电 / Timed light and metering
+
+`LightCycle` 记录世界刻，不以现实时间、昼夜角度或 FPS 计算。燃料余量从 12,000 降到 2,400、600 和 0 时，亮度依次从 14 降为 10、5 和 0。结算长度受实际已过世界刻和剩余燃料的双重限制。单支默认排放的教学预算为 24 克，结算 n 刻时将 24 × n / 12,000 交给原有气候模型。气候关闭时仍耗时但不入账。每支灯芯保存本次实际计入的模拟克数，装新灯芯归零。倍率以各次结算时的服务器配置为准。每 200 刻以内结算一次，另在读取、拆除或加载时结算。离线服务器没有经过的世界刻。旧世界、创造模式与世界生成的普通火把不启动这个时钟。
+
+配电箱每 10 刻检查可达负荷。每盏请求点亮的灯最多提前 10 刻续约 40 刻的服务，分别消耗 40、80、120 FE。灯上的到期时间对相连的全部电源可见，闭环和双馈只需一次付费。未满一份的电量留在箱内。关灯不会倒拨世界时间或退费。供电中断后，已付时段最多延续 50 刻。面板显示已交付的总 FE、上次来源、灯具额定需求与本地储能。接线数量上限为 128 段及 32 盏灯。遇到未加载区块只服务当前可达部分，返回后重新寻路。发电与排放统计沿用原始电源，灯端不重复记账。机箱、线槽和三种灯的实物参考及游戏尺度见[尺寸说明](RELEASE-25.0.0.md)。
+
+A torch has 12,000 world ticks of fuel. Each accounting step spends the lesser of elapsed ticks and remaining fuel. The shared climate model applies its configured multiplier to a teaching budget of 24 grams per wick. The fixture meter measures FE delivered in 40-tick reservations. Each lamp keeps one expiry for all connected feeds, avoiding duplicate charges. The shortest service includes the full pulse. A disconnected lamp may still have up to 50 ticks of purchased service. FE/t, block light, scaled carbon and torch lifetime are game parameters. They do not predict a real installation's energy, light distribution or emissions.

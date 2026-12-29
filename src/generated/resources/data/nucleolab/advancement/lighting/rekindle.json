@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "lighting.nucleolab.goal.rekindle"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:charcoal_wick"
+    },
+    "title": {
+      "translate": "lighting.nucleolab.ach.rekindle"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

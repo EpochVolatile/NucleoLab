@@ -21,6 +21,7 @@ public final class ClimateData extends SavedData {
         THAW=b.define("meltFreshNaturalPrecipitation",true);
         SPEED=b.defineInRange("carbonRate",1d,0d,10d);
         com.nucleolab.oncology.Clinic.configure(b);
+        com.nucleolab.light.Lighting.configure(b);
         CONFIG=b.build();
     }
     public static boolean enabled(){return ENABLED.getAsBoolean() && SPEED.get()>0;}
@@ -60,7 +61,11 @@ public final class ClimateData extends SavedData {
         return OptionalDouble.of(com.nucleolab.oncology.RoomAir.read(level,pos).concentration());
     }
     public void emit(ServerLevel l,BlockPos p,double grams){
-        if(!enabled()||grams<=0)return;
+        emitMeasured(l,p,grams);
+    }
+    /** Return the same simulated grams used by the climate ledger. */
+    public double emitMeasured(ServerLevel l,BlockPos p,double grams){
+        if(!enabled()||grams<=0||!Double.isFinite(grams))return 0;
         double rate=SPEED.get();
         var plume=new Plume(Atmosphere.particles(pm(l,p),grams,rate),l.getGameTime());
         String k=key(l,p);
@@ -70,6 +75,7 @@ public final class ClimateData extends SavedData {
         concentration=Atmosphere.change(concentration,grams,rate);
         if(stage()!=Stage.CLEAR){polluted=true;restored=false;}
         setDirty();
+        return Atmosphere.scaledGrams(grams,rate);
     }
     public boolean remove(double grams,boolean capture){
         if(!enabled()||grams<=0||concentration<=Atmosphere.MIN)return false;

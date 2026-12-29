@@ -5382,7 +5382,76 @@ def isotope_art():
         write("item/" + iso + "_power_module", p)
 
 
+def lighting():
+    # A coiled wick with charcoal chips tucked beneath the paper band.
+    sprite("item/charcoal_wick", [
+        "................",
+        "..........cc....",
+        ".........cssc...",
+        ".......cccwscc..",
+        ".....ccdssdwdc..",
+        "....cddsddssdc..",
+        "...cdsssscddc...",
+        "..ccsdwwwdcc....",
+        ".cddswaaatc.....",
+        ".csswaatdddc....",
+        ".cddaatdddc.....",
+        "..cctddccc......",
+        "..csccc.........",
+        ".cws.c..........",
+        "..c.............",
+        "................"
+    ], {"c": "162232", "s": "6c8690", "w": "efe1bc", "d": "354859",
+        "t": "9d5435", "a": "eba457"})
+    for name, lo, mid, hi in [
+            ("wick_0","27212a","443535","67544c"),
+            ("wick_5","773327","c65022","ff9946"),
+            ("wick_10","db5026","ff9c36","ffdf7b"),
+            ("wick_14","e87f17","ffe052","fff6c0"),
+            ("wick_stem","653528","93512d","c0894a"),
+            ("conduit_jacket","11283a","194c56","329b9b"),
+            ("lens_idle","354454","596c77","8b9da7"),
+            ("lens_led","1a827c","4ed9c5","e7fff7"),
+            ("lens_array","b68a4a","ffd584","ffffd7"),
+            ("lens_round","8fc2db","d3edfe","faffff"),
+            ("lens_strip","aecac1","d8f0d4","f3fff4")]:
+        p = canvas(rgba(mid))
+        for y in range(16):
+            for x in range(16):
+                border = min(x, 15-x, y, 15-y)
+                if name == "conduit_jacket" or name == "wick_stem":
+                    tone = (lo, mid, hi, hi, mid, mid, mid, mid)[x % 8]
+                    if name == "wick_stem" and (x*29+y*13)%51 == 0:
+                        tone = lo
+                elif name.startswith("wick"):
+                    tone = lo if y > 11 else hi if y < 5 else mid
+                    if (x*13+y*37)%19 < 4:
+                        tone = (mid, hi, lo)[(x+y)%3]
+                elif name == "lens_array":
+                    r = min(x%8,7-x%8,y%8,7-y%8)
+                    tone = lo if r == 0 else hi if r > 1 else mid
+                elif name == "lens_round":
+                    r = (x-7.5)**2 + (y-7.5)**2
+                    tone = lo if r > 80 else mid if r > 39 or r < 5 else hi
+                elif name == "lens_strip":
+                    tone = hi if y%4 in (1,2) else mid
+                else:
+                    tone = lo if border < 2 else hi if y < 4 or x == 3 else mid
+                p[y][x] = rgba(tone)
+        write("block/" + name, p)
+    for on in (False, True):
+        p = canvas(rgba("0f2635"))
+        line = "49edd3" if on else "485b6b"
+        box(p, 1, 2, 14, 2, line)
+        for x,h in [(2, 3), (5, 7), (8, 5), (11, 9)]:
+            box(p,x,13-h,x+1,12,line if on else "253f51")
+        if on:
+            box(p,11,4,12,5,"ffcd68")
+        write("block/feeder_" + ("live" if on else "idle"),p)
+
+
 def generate():
+    lighting()
     isotope_art()
     fieldwork()
     instrument_finishes()

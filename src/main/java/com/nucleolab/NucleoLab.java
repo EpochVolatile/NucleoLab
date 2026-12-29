@@ -88,6 +88,7 @@ public final class NucleoLab {
         com.nucleolab.oncology.Clinic.register(bus);
         com.nucleolab.field.Field.register(bus);
         com.nucleolab.isotope.Isotopes.register(bus);
+        com.nucleolab.light.Lighting.register(bus);
         LabSounds.register(bus);
         RadiationContent.register(bus);
         SampleContent.register(bus);

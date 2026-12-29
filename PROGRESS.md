@@ -1,6 +1,15 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.31.0 · MIT · [WP-228](#wp-228)** · 253 JUnit tests · 314 GameTests · 517 items · 318 blocks · 6,086 bilingual keys · 176 optional recipes
+**25.0.0 · MIT · [WP-229](#wp-229)** · 259 JUnit tests · 325 GameTests · 524 items · 324 blocks · 6,170 bilingual keys · 176 optional recipes
+
+<a id="wp-229"></a>
+
+## WP-229 · 25.0.0 · 日落以后 / After sundown
+
+- [夜班照明厅与尺寸资料](docs/RELEASE-25.0.0.md)。新增 6 种方块、7 种物品、6 条配方、14 张像素贴图、手札蓝图第 21 页与 3 个个人目标。生存玩家新放普通火把有四档亮度、计时与模拟排放读数。回收空柄后可以重新安装，主副手都能装灯芯。历史火把保留原状。
+- 线形工作灯、圆形工矿灯和支架投光灯各用独立灯具、接线口和光学面。供电来自相邻汽轮机、聚变示范电站、同位素底座、燃料发电机、储能器或外部 FE 端口。工坊的电费按灯具已经取得的工作时段计算。支持双电源、红石断电、逐灯开关、比较器和双人查看同一电表。演示命令为 `/nucleolab demo lighting_hall`。
+- 解决较晚的旧定时事件遮住熄灭时刻、重载后火光迟滞、拆除增殖木棍、聚变示范电站错标、快速查看漏记成就等问题。检修通道上方重新布线，告示移至支架外侧。测试覆盖五种火把安装方式、回收、取消放置、副手、多人续燃、双路计费、输入权限、超限、接线与真实池堆供电。
+- Six blocks and a wick introduce timed survival torches, local lighting circuits and a shared service panel. The old world keeps its existing light sources. Inspect the wick, switch loads and see how a turbine keeps the hall lit. The blueprint, controls and three personal goals are bilingual.
 
 <a id="wp-228"></a>
 

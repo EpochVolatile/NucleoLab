@@ -60,6 +60,13 @@ public final class ClientEvents {
 
     private static void tooltips(ItemTooltipEvent event) {
         var item = event.getItemStack();
+        if (item.is(net.minecraft.world.item.Items.TORCH)) {
+            event.getToolTip().add(com.nucleolab.light.Lighting.say("tip.torch").withStyle(ChatFormatting.GOLD));
+        } else if (item.is(com.nucleolab.light.Lighting.TORCH.get().asItem())) {
+            event.getToolTip().add(com.nucleolab.light.Lighting.say("tip.handle").withStyle(ChatFormatting.GOLD));
+        } else if (item.is(com.nucleolab.light.Lighting.WICK.get())) {
+            event.getToolTip().add(com.nucleolab.light.Lighting.say("tip.wick").withStyle(ChatFormatting.GOLD));
+        }
         if (item.getOrDefault(AppsContent.IRRADIATED_FOOD.get(), false)) {
             event.getToolTip().add(Component.translatable("apps.nucleolab.sterilized").withStyle(ChatFormatting.AQUA));
             event.getToolTip().add(Component.translatable("apps.nucleolab.zero").withStyle(ChatFormatting.GREEN));
@@ -74,6 +81,7 @@ public final class ClientEvents {
     public static void menus(RegisterMenuScreensEvent event) {
         event.register(com.nucleolab.field.Field.LOG_MENU.get(), WellScreen::new);
         event.register(com.nucleolab.climate.ClimateContent.MENU.get(), ClimateScreen::new);
+        event.register(com.nucleolab.light.Lighting.MENU.get(), FeedScreen::new);
         event.register(SampleContent.MENU.get(), NuclideAnalyzerScreen::new);
         event.register(ReactorContent.MENU.get(), PoolReactorScreen::new);
         event.register(AppsContent.MEDICAL_MENU.type.get(), MedicalGeneratorScreen::new);

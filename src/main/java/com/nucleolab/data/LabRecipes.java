@@ -33,6 +33,7 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import com.nucleolab.isotope.Isotopes;
+import com.nucleolab.light.Lighting;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -59,6 +60,7 @@ final class LabRecipes extends RecipeProvider {
         overworld(out);
         field(out);
         isotopes(out);
+        lighting(out);
         climate(out);
         mix(out,com.nucleolab.oncology.Clinic.MONITOR,1,Items.COPPER_INGOT,Items.REDSTONE,Items.GLASS_PANE,Items.COMPASS);
         mix(out,com.nucleolab.oncology.Clinic.FAN,1,Items.IRON_INGOT,Items.IRON_INGOT,Items.COPPER_INGOT,Items.PISTON,Items.REDSTONE);
@@ -1803,6 +1805,15 @@ final class LabRecipes extends RecipeProvider {
         var recipe=ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,result,count);
         for(var item:materials)recipe.requires(item);
         recipe.unlockedBy("material",has(materials[0])).save(out,com.nucleolab.NucleoLab.id("field/"+id));
+    }
+
+    private static void lighting(RecipeOutput out) {
+        mix(out, Lighting.WICK, 4, Items.CHARCOAL, Items.STRING);
+        mix(out, Lighting.WIRE, 12, Items.COPPER_INGOT, Items.COPPER_INGOT, Items.BLACK_DYE);
+        mix(out, Lighting.FEED, 1, Lighting.WIRE, Items.REDSTONE, Items.IRON_INGOT, Items.LEVER);
+        mix(out, Lighting.STRIP, 2, Items.GLASS_PANE, Items.GLASS_PANE, Lighting.WIRE, Items.REDSTONE);
+        mix(out, Lighting.BAY, 1, Lighting.STRIP, Items.IRON_NUGGET, Items.IRON_NUGGET, Items.IRON_BARS);
+        mix(out, Lighting.FLOOD, 1, Lighting.STRIP, Lighting.STRIP, Items.IRON_INGOT, Items.GLASS);
     }
 
     private static void isotopes(RecipeOutput out) {

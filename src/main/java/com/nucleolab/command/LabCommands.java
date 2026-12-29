@@ -100,6 +100,7 @@ public final class LabCommands {
 
                         .then(literal("pool_reactor").executes(ctx -> DemoStructures.pool(ctx.getSource())))
                         .then(literal("isotope_workshop").executes(ctx -> IsotopeWorkshop.build(ctx.getSource())))
+                        .then(literal("lighting_hall").executes(ctx -> LightingHall.build(ctx.getSource())))
                         .then(literal("nuclear_apps").executes(ctx -> DemoStructures.nuclearApps(ctx.getSource())))
                         .then(literal("cloud_chamber").executes(ctx -> DemoStructures.cloudChamber(ctx.getSource())))
                         .then(literal("particle_lab").executes(ctx -> DemoStructures.particleLab(ctx.getSource())))

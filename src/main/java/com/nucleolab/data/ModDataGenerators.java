@@ -125,8 +125,22 @@ public final class ModDataGenerators {
                     @Override
                     protected void registerStatesAndModels() {
                         var instruments = new InstrumentModels(models());
+                        var illumination = new LightModels(models());
                         for (var holder : NucleoLab.BLOCKS.getEntries()) {
                             var block = holder.get();
+                            if (LightModels.has(block)) {
+                                var key = holder.getId().getPath();
+                                getVariantBuilder(block).forAllStates(s -> ConfiguredModel.builder()
+                                        .modelFile(illumination.model(key, s)).rotationY(illumination.rotation(s)).build());
+                                var view = block.defaultBlockState();
+                                if (block instanceof com.nucleolab.light.HandTorch)
+                                    view = view.setValue(com.nucleolab.light.HandTorch.FIRE, 0);
+                                if (block instanceof com.nucleolab.light.Wire)
+                                    view = view.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST,true)
+                                            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST,true);
+                                simpleBlockItem(block, illumination.model(key, view));
+                                continue;
+                            }
                             if (block == NucleoLab.STATION_TOP.get()) {
                                 // The lower model already draws every part, including the overhang.
                                 simpleBlock(block, models().getBuilder("station_top")
@@ -600,6 +614,19 @@ public final class ModDataGenerators {
                     .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                     .save(save,NucleoLab.id("climate/"+id),files);
             }
+            for (String id : List.of("rekindle", "powered", "turbine")) {
+                var icon = switch (id) {
+                    case "rekindle" -> com.nucleolab.light.Lighting.WICK.toStack();
+                    case "powered" -> com.nucleolab.light.Lighting.STRIP.toStack();
+                    default -> com.nucleolab.light.Lighting.BAY.toStack();
+                };
+                new Advancement.Builder().parent(notebook)
+                        .display(icon, com.nucleolab.light.Lighting.say("ach." + id),
+                                com.nucleolab.light.Lighting.say("goal." + id), null,
+                                AdvancementType.GOAL, true, false, false)
+                        .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                        .save(save, NucleoLab.id("lighting/" + id), files);
+            }
             for (String id : List.of("trace", "cell", "measure")) {
                 var icon = switch (id) {
                     case "trace" -> com.nucleolab.isotope.Isotopes.RABBIT.toStack();
@@ -1050,6 +1077,7 @@ public final class ModDataGenerators {
             ClinicText.add(this::pair);
             FieldText.add(this::pair);
             IsotopeText.add(this::pair);
+            LightingText.add(this::pair);
             pair("block.nucleolab.plant_reactor_controller", "Modular Reactor Vessel Controller", "巨型反应堆容器主控台");
             pair("block.nucleolab.vessel_hull", "Reactor Pressure Vessel Hull", "反应堆压力容器外壳");
             pair("block.nucleolab.vessel_window", "Armored Vessel Observation Window", "压力容器装甲观察窗");
