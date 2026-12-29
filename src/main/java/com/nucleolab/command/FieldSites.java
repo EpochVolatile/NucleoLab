@@ -189,8 +189,33 @@ public final class FieldSites {
         put(-1,3,7,SEA_LANTERN);put(0,1,10,RELAY.get());
         put(2,1,11,CAULDRON);
     }
+    private ScalePlate fieldNote;
     private void mineLab(){
         deck(0,11,9,YELLOW_TERRACOTTA);
+        // A raised stratigraphic section cannot dig into the ground under a player's build.
+        for(int x=-8;x<=-4;x++)for(int y=1;y<=4;y++){
+            var layer=y==4?MOSS_BLOCK:y==3?TERRACOTTA:y==2?TUFF:DEEPSLATE;
+            put(x,y,5,x==-6?y==1?SEA_LANTERN:IRON_BLOCK:layer);
+            put(x,y,6,layer);
+        }
+        for(int y=1;y<=4;y++)put(-6,y,4,y==1?YELLOW_CONCRETE:CHAIN);
+        put(-6,5,4,POLISHED_DEEPSLATE);
+        put(-6,5,5,WAXED_CUT_COPPER);
+        put(-6,6,5,IRON_BARS);
+        for(int x=-8;x<=-7;x++){
+            for(int h=1;h<=3;h++){
+                for(int y=1;y<h;y++)put(x,y,17-h,POLISHED_ANDESITE);
+                blocks.put(at(x,h,17-h),SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,forward.getOpposite()));
+            }
+            for(int z=9;z<=13;z++){
+                put(x,3,z,WAXED_COPPER_GRATE);
+                if(x==-8)put(x,4,z,IRON_BARS);
+                if(z!=10&&z!=12)for(int y=1;y<=2;y++)put(x,y,z,POLISHED_ANDESITE);
+            }
+        }
+        com.nucleolab.machine.FieldMeshes.draw("crank",forward,(p,s)->
+                blocks.put(at(-7+p.getX(),4+p.getY(),12+p.getZ()),s));
+        fieldNote=new ScalePlate(at(-3,1,4),"Well log","井下剖面","示意 · 无深标","Cutaway");
         // Open headframe with a hoist wheel and separate assay shed.
         for(int s:new int[]{-1,1})for(int z:new int[]{8,13}){
             vault.strut(-4+s*2,1,z,-4+s,9,11+(z==8?-1:1),YELLOW_CONCRETE);
@@ -222,6 +247,20 @@ public final class FieldSites {
     }
     private void disposalGallery(){
         deck(0,11,9,GRANITE);
+        for(int side:new int[]{-1,1}){
+            for(int i=0;i<4;i++){
+                int x=side*(4+i);
+                for(int y=1;y<=4;y++){
+                    Block layer=y==4?MOSS_BLOCK:y==3?TUFF:y==2?CALCITE:GRANITE;
+                    put(x,y,6,i==1?y%2==0?CYAN_TERRACOTTA:SMOOTH_QUARTZ:layer);
+                }
+            }
+            put(side*5,5,6,WAXED_CUT_COPPER);
+            put(side*5,6,6,END_ROD);
+            com.nucleolab.machine.FieldMeshes.draw("cablepost",forward,(p,s)->
+                    blocks.put(at(side*5+p.getX(),1+p.getY(),5+p.getZ()),s));
+        }
+        fieldNote=new ScalePlate(at(3,1,4),"Depth model","纵深压缩","WIPP 示例","≈655 m");
         // Cutaway berm. Leave the front open so the clay bed and inspection wells are visible.
         for(int x=-8;x<=8;x++)for(int z=7;z<=16;z++){
             int rise=(int)round(6*sqrt(max(0,1.-x*x/72.)));
@@ -474,6 +513,9 @@ public final class FieldSites {
             default->encounter(name);
         }
         if(Set.of("mine_lab","imaging_lab","repository","field_dome","muon_dome").contains(name)) {
+            if(fieldNote!=null)blocks.put(fieldNote.pos(),DARK_OAK_SIGN.defaultBlockState().setValue(
+                    net.minecraft.world.level.block.StandingSignBlock.ROTATION,
+                    net.minecraft.world.level.block.state.properties.RotationSegment.convertToSegment(forward.getOpposite())));
             int front=name.endsWith("_dome")?3:2;
             for(int x=-1;x<=1;x++)blocks.put(at(x,0,front),POLISHED_ANDESITE_STAIRS.defaultBlockState()
                     .setValue(StairBlock.FACING,forward));
@@ -507,6 +549,7 @@ public final class FieldSites {
             }
         }
         if(!PlannedPlacement.place(source,l,site.blocks))return 0;
+        if(site.fieldNote!=null)site.fieldNote.write(l);
         if(site.gallery!=null)site.gallery.stock(l);
         if(name.endsWith("_dome")&&!name.equals("breeding_dome")||name.equals("oklo_ruins"))site.stock(l,name);
         source.sendSuccess(()->msg("built",name),true);return 1;

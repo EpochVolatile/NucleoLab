@@ -20,7 +20,9 @@ public final class ClassroomLayout {
     private static final Map<MonumentalKind,MonumentalLayout.Plan> PLANS=new ConcurrentHashMap<>();
     public static boolean revised(MonumentalKind k) {
         return switch(k) {
-            case JUNO_SPHERE_1TO1,SUPER_K_TANK_1TO1,ONION_COLLIDER_1TO1,LINAC_RING_1TO1,SSRF_UNDULATOR_1TO1,ADS_CORE_1TO1,CSNS_SPALLATION_1TO1,
+            case CP1_PILE_1TO1,FUEL_CASCADE_1TO1,GAMMA_BUNKER_1TO1,METROLOGY_HALL_1TO1,
+                    MSR_CHEMISTRY_LOOP_1TO1,NEUTRON_SANS_1TO1,POUND_REBKA_TOWER_1TO1,TRITIUM_TOWER_1TO1,
+                    JUNO_SPHERE_1TO1,SUPER_K_TANK_1TO1,ONION_COLLIDER_1TO1,LINAC_RING_1TO1,SSRF_UNDULATOR_1TO1,ADS_CORE_1TO1,CSNS_SPALLATION_1TO1,
                     AMS_FACILITY_1TO1,MUON_G2_RING_1TO1,CONTAINMENT_DOME_1TO1,ALPHA_G_TOWER_1TO1,LIGO_KILONOVA_1TO1,BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
                     OKLO_REACTOR_1TO1,SOLAR_CORE_1TO1,MEDICAL_CYCLOTRON_1TO1,DIVERTOR_TESTBED_1TO1,
                     LEGEND_GE76_1TO1,NEP_THRUSTER_BAY_1TO1,SPI_MITIGATOR_1TO1,MRI_3T_SUITE_1TO1,PET_CT_SUITE_1TO1,
@@ -40,7 +42,7 @@ public final class ClassroomLayout {
 
     public static boolean separate(MonumentalKind k){
         return switch(k){
-            case SUPER_K_TANK_1TO1,SOLAR_CORE_1TO1,LEGEND_GE76_1TO1,SPI_MITIGATOR_1TO1,ANEUTRONIC_FRC_1TO1,DIVERTOR_TESTBED_1TO1,
+            case GAMMA_BUNKER_1TO1,SUPER_K_TANK_1TO1,SOLAR_CORE_1TO1,LEGEND_GE76_1TO1,SPI_MITIGATOR_1TO1,ANEUTRONIC_FRC_1TO1,DIVERTOR_TESTBED_1TO1,
                     MEDICAL_CYCLOTRON_1TO1,LIGO_KILONOVA_1TO1,
                     MMRTG_CHAMBER_1TO1,NEP_THRUSTER_BAY_1TO1,HEAVY_WATER_TOWER_1TO1,NUCLEAR_DESALINATION_1TO1 -> true;
             default -> false;
@@ -49,7 +51,7 @@ public final class ClassroomLayout {
 
     static MonumentalLayout.Plan firstEdition(MonumentalKind k) {
         // The old Nobel campus centered its tank two blocks behind the standalone model.
-        if(k==MonumentalKind.SUPER_K_TANK_1TO1)return MonumentalLayout.campus(k);
+        if(k==MonumentalKind.SUPER_K_TANK_1TO1 || k==MonumentalKind.GAMMA_BUNKER_1TO1)return MonumentalLayout.campus(k);
         return new ClassroomLayout(k).draw(false);
     }
 
@@ -99,6 +101,157 @@ public final class ClassroomLayout {
         var main=material[0];
         var shell=material[1];
         switch(kind){
+            case CP1_PILE_1TO1 -> {
+                for(int h=1;h<=5;h++){
+                    double shoulder=switch(h){case 1,5->2.25;case 2,4->2.82;default->3.12;};
+                    for(int x=-3;x<=3;x++)for(int d=-3;d<=3;d++){
+                        if(Math.hypot(x,d)>shoulder)continue;
+                        put(x,h,d,h==1&&Math.abs(x)<=1&&d==0?shell:main);
+                    }
+                }
+                for(int side:new int[]{-1,1}){
+                    for(int d:new int[]{-2,2})leg(side*4,d,6,STRIPPED_SPRUCE_LOG);
+                    for(int d=-1;d<=1;d++)put(side*4,6,d,DARK_OAK_PLANKS);
+                    mesh("staggshoe",side*3,1,-3);
+                }
+                for(int d:new int[]{-2,2})span(3,6,d,SPRUCE_PLANKS);
+                mesh("staggdial",-5,1,-2);
+            }
+            case FUEL_CASCADE_1TO1 -> {
+                // A tutorial slice through a recessed aisle, mezzanine and travelling bridge.
+                for(int x:new int[]{-6,-3,3,6}){
+                    leg(x,3,Math.abs(x)==3?5:6,x<0?main:shell);
+                    for(int d=-1;d<=2;d++)put(x,1,d,x<0?main:shell);
+                }
+                for(int d=-2;d<=2;d++)for(int x=2;x<=6;x++)put(x,2,d,POLISHED_ANDESITE);
+                for(int d=-2;d<=2;d++)put(1,2,d,POLISHED_ANDESITE);
+                for(int x=3;x<=6;x++)put(x,3,-2,YELLOW_CONCRETE);
+                for(int x=-6;x<=-2;x++)put(x,2,-1,LIGHT_BLUE_STAINED_GLASS);
+                span(5,6,3,YELLOW_CONCRETE);
+                for(int d=0;d<=2;d++)put(0,6,d,GRAY_CONCRETE);
+                for(int y=4;y<=5;y++)put(0,y,0,CHAIN);
+                put(0,1,0,POLISHED_DEEPSLATE);
+                mesh("parcel",0,2,0);
+                // Preserve the front rotor position and its fault address from the original exhibit.
+                leg(-5,-3,5,main);
+                leg(5,-3,3,shell);
+                put(-5,6,-3,WAXED_CUT_COPPER);
+                put(5,4,-3,SEA_LANTERN);
+                put(5,5,-3,POLISHED_DEEPSLATE);
+                put(5,6,-3,WAXED_CUT_COPPER);
+                // Twin travelling rails bear on the existing rear frame.
+                for(int side:new int[]{-5,5})for(int d=-2;d<=2;d++)
+                    put(side,6,d,d==0?YELLOW_CONCRETE:POLISHED_DEEPSLATE);
+                for(int x=-4;x<=4;x++)if(x!=0)
+                    put(x,6,0,Math.abs(x)==4?BLACK_CONCRETE:YELLOW_CONCRETE);
+                for(int x:new int[]{-1,1})put(x,5,0,WAXED_CUT_COPPER);
+                for(int x=-5;x<=-4;x++)put(x,4,3,SEA_LANTERN);
+                for(int x=3;x<=6;x++)put(x,3,2,x==6?SEA_LANTERN:IRON_BARS);
+                mesh("crank",-4,1,-3);
+                for(int x:new int[]{1,2})for(int h=1;h<=2;h++){
+                    BlockPos p=new BlockPos(x,h,z+h-5);
+                    cells.put(p,SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING,Direction.SOUTH));
+                }
+            }
+            case GAMMA_BUNKER_1TO1 -> {
+                // Folded entrance viewed from above. Leave a two-block-high passage around both corners.
+                for(int h=1;h<=4;h++){
+                    for(int x=-5;x<=5;x++)put(x,h,5,main);
+                    for(int d=-2;d<=4;d++)for(int side:new int[]{-5,5})put(side,h,d,main);
+                    for(int x=-2;x<=4;x++)put(x,h,-2,h==2&&x>=0&&x<=2?
+                            com.nucleolab.radiation.RadiationContent.LEAD_GLASS.get():main);
+                    for(int d=-1;d<=2;d++)put(-2,h,d,main);
+                    for(int x=-4;x<=0;x++)put(x,h,-4,
+                            x==-4||x==0?POLISHED_DEEPSLATE:h==3?YELLOW_CONCRETE:main);
+                }
+                // A suspended return rail follows the inner dogleg. Two clear blocks below it.
+                for(int x=-3;x<=3;x++)put(x,4,3,x==3?WAXED_CUT_COPPER:YELLOW_CONCRETE);
+                for(int d=-2;d<=2;d++)put(-3,4,d,(d&1)==0?BLACK_CONCRETE:YELLOW_CONCRETE);
+                put(2,3,3,CHAIN);
+                for(int x=1;x<=3;x++)leg(x,3,2,shell);
+                for(int x=-4;x<=4;x++)put(x,5,5,x%3==0?BLACK_CONCRETE:YELLOW_CONCRETE);
+                for(int x=-4;x<=0;x++)put(x,4,-5,x==-4||x==0?SEA_LANTERN:WAXED_CUT_COPPER_SLAB);
+                for(int x=1;x<=4;x++){
+                    put(x,4,-3,WAXED_CUT_COPPER);
+                    put(x,4,-4,x==1||x==4?SEA_LANTERN:WAXED_CUT_COPPER_SLAB);
+                    put(x,5,-2,x%2==0?GRAY_CONCRETE:LIGHT_GRAY_CONCRETE);
+                }
+                for(int x:new int[]{-5,5})for(int d:new int[]{0,4})put(x,5,d,SEA_LANTERN);
+                for(int d=0;d<=4;d++)for(int side:new int[]{-5,5})
+                    cells.put(new BlockPos(side,3,z+d),((d&1)==0?WAXED_CUT_COPPER:POLISHED_DEEPSLATE).defaultBlockState());
+                put(4,1,-4,POLISHED_DEEPSLATE);
+                put(4,2,-4,WAXED_CUT_COPPER);
+                put(4,3,-4,GRAY_CONCRETE);
+                mesh("parcel",2,1,-4);
+                mesh("parcelframe",1,1,-4);
+                mesh("viewdesk",3,1,-4);
+                for(int d=-3;d<=3;d++)cells.put(new BlockPos(-3,0,z+d),YELLOW_TERRACOTTA.defaultBlockState());
+                for(int x=-2;x<=0;x++)cells.put(new BlockPos(x,0,z+3),YELLOW_TERRACOTTA.defaultBlockState());
+            }
+            case METROLOGY_HALL_1TO1 -> {
+                // Retain both satellite instruments and open the front wall to expose the moving head.
+                MonumentalLayout.of(kind).blocks().forEach((p,s)->{
+                    int x=Math.abs(p.getX()), d=p.getZ();
+                    if(p.getY()<=0||s.hasBlockEntity()||p.equals(new BlockPos(0,2,z)))return;
+                    if(d<=4 || p.getY()>=5&&x<6||x<=1&&d>=10&&p.getY()>=3)return;
+                    cells.put(p,s);
+                });
+                SurveyHalls.rail(cells);
+                for(int side:new int[]{-1,1}){
+                    for(int d=10;d<=13;d++){
+                        cells.put(new BlockPos(side*2,2,d),POLISHED_ANDESITE.defaultBlockState());
+                        if(d==10||d==13)cells.put(new BlockPos(side*2,1,d),POLISHED_DEEPSLATE.defaultBlockState());
+                    }
+                }
+            }
+            case MSR_CHEMISTRY_LOOP_1TO1 -> {
+                mesh("saltpot",-2,1,0);
+                mesh("saltcolumn",2,1,0);
+                for(int h=1;h<=3;h++)for(int d=2;d<=3;d++)span(3,h,d,h==1?shell:main);
+                for(int x=-3;x<=3;x++)put(x,4,2,WAXED_CUT_COPPER);
+                mesh("saltread",0,1,-2);
+                mesh("sampleview",-3,1,-3);
+                mesh("viewdesk",3,1,-3);
+            }
+            case NEUTRON_SANS_1TO1 -> {
+                for(int x=-4;x<=4;x++){
+                    put(x,1,0,shell);
+                    put(x,2,0,x==0?AMETHYST_BLOCK:main);
+                    put(x,1,1,main);
+                    put(x,2,1,x<0?main:shell);
+                }
+                for(int x=-4;x<=-1;x++)mesh("rule",x,1,-1);
+                mesh("sanssample",0,1,-2);
+                for(int i=1;i<=3;i++)mesh("dock"+(4*i),i,1,-1);
+                mesh("sandisc",3,2,-1);
+                mesh("sanguard",-3,2,-1);
+            }
+            case POUND_REBKA_TOWER_1TO1 -> {
+                for(int h=1;h<=19;h++){
+                    for(int side:new int[]{-1,1}){
+                        put(side*2,h,1,main);
+                        put(side*2,h,-1,h%4==1?RED_CONCRETE:shell);
+                    }
+                    if(h%4==1)for(int d=-1;d<=1;d++)put(d,h,1,RED_CONCRETE);
+                    if(h>=3&&h<=17)put(0,h,0,h%5==0?SEA_LANTERN:LIGHT_BLUE_STAINED_GLASS);
+                }
+                mesh("redcounter",0,1,0);
+                mesh("reddriver",0,18,0);
+                mesh("redlow",1,1,-1);
+                mesh("redhigh",1,19,-1);
+            }
+            case TRITIUM_TOWER_1TO1 -> {
+                mesh("jacket",0,1,0);
+                for(int side:new int[]{-1,1}){
+                    leg(2*side,1,8,main);
+                    for(int h=1;h<=8;h++)put(2*side,h,2,shell);
+                    leg(3*side,2,7,main);
+                }
+                for(int h:new int[]{1,4,7})span(1,h,2,shell);
+                span(1,8,1,CYAN_CONCRETE);
+                mesh("cryoport",3,1,-2);
+                mesh("dialstand",-3,1,-2);
+            }
             case JUNO_SPHERE_1TO1 -> {
                 for(int x=-5;x<=5;x++)for(int h=-5;h<=5;h++)for(int d=-5;d<=5;d++){
                     if(d<0&&Math.abs(x)<=2&&h<=3||x>=3&&Math.abs(h)<=2&&d<2)continue;
@@ -413,6 +566,14 @@ public final class ClassroomLayout {
                 }
                 span(2,6,0,main);
                 jambRow(6,2,1,shell);
+                if(separate){
+                    for(int x=-2;x<=2;x++)put(x,6,-1,x==0?SEA_LANTERN:WAXED_COPPER_GRATE);
+                    for(int s:new int[]{-1,1}){
+                        leg(4*s,1,3,POLISHED_ANDESITE);
+                        put(4*s,4,1,s<0?WAXED_CUT_COPPER:CYAN_CONCRETE);
+                        for(int d=-3;d<=1;d++)cells.put(new BlockPos(4*s,0,z+d),(s<0?WAXED_CUT_COPPER:CYAN_CONCRETE).defaultBlockState());
+                    }
+                }
             }
             case ANEUTRONIC_FRC_1TO1 -> {
                 mesh("cfrc",0,1,0);
@@ -430,6 +591,15 @@ public final class ClassroomLayout {
                 }
                 for(int d=-2;d<=2;d++)leg(0,d,2,shell);
                 span(3,3,0,main);
+                if(separate){
+                    for(int s:new int[]{-1,1}){
+                        for(int i=0;i<7;i++)cells.put(new BlockPos(4*s,0,z-3+i),
+                                (i%2==0?WAXED_CUT_COPPER:SEA_LANTERN).defaultBlockState());
+                        put(4*s,1,0,QUARTZ_PILLAR);
+                        put(4*s,2,0,CYAN_CONCRETE);
+                        put(4*s,3,0,SEA_LANTERN);
+                    }
+                }
             }
             default -> throw new IllegalArgumentException(kind.toString());
         }

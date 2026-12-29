@@ -21,6 +21,11 @@ public final class PlantReactorScreen extends MachineScreen {
         super(menu, inv, title, "2.0  /  PLANT");
     }
 
+    private static Component coolantLabel(int flags,CoolantType coolant){
+        // Production retains its original enum in storage, but the museum has no boiling cycle.
+        return ((flags>>>9)&15)==com.nucleolab.command.VesselGallery.Exhibit.PRODUCTION.ordinal()+1
+                ?Component.translatable("nucleolab.cycle.river"):tr("coolant."+coolant.id);
+    }
     private static Component tr(String key, Object... args) {
         return Component.translatable("plant.nucleolab." + key, args);
     }
@@ -51,7 +56,7 @@ public final class PlantReactorScreen extends MachineScreen {
         var arch = ReactorArchetype.values()[Math.clamp(v(0), 0, ReactorArchetype.values().length - 1)];
         int mode = v(15);
         int flags = v(16);
-        coolantBtn.setMessage(tr("coolant." + coolant.id));
+        coolantBtn.setMessage(coolantLabel(flags,coolant));
         coolantBtn.active = mode == 0 && (flags & 0x1e00) == 0;
         toggleBtn.setMessage(tr(mode == 1 ? "stop" : "start"));
         toggleBtn.active = (flags & 8192) == 0 && (mode == 1 || (mode == 0 && v(4) <= 3));
@@ -87,7 +92,7 @@ public final class PlantReactorScreen extends MachineScreen {
         label(g, model==null?tr("arch." + arch.id):Component.literal(model.displayName()), 14, 31, 122, CYAN);
         if ((flags & 8192)!=0) {
             label(g,Component.translatable("nucleolab.scale.interrupted"),14,43,122,ALERT);
-            label(g,tr("coolant."+CoolantType.values()[v(2)].id),14,54,122,MUTED);
+            label(g,coolantLabel(flags,CoolantType.values()[v(2)]),14,54,122,MUTED);
         } else {
             var tags = Component.empty()
                     .append(tr("spectrum." + spec.name().toLowerCase(java.util.Locale.ROOT)))

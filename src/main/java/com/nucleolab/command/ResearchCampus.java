@@ -162,6 +162,13 @@ public final class ResearchCampus {
         if(site.equals("advanced_lab")||site.equals("detector_park"))labs(site.equals("advanced_lab"));
         for(var w:row) {
             wing(w.name(),w.x(),w.z(),1,w.deskX(),6,legend(w.name()));
+            if(site.equals("centennial_pavilion")||site.equals("civilization_pavilion")
+                    ||site.equals("engineering_frontier_hall")||site.equals("nuclear_history_museum")
+                    ||site.equals("precision_frontier_wing")||site.equals("quantum_bio_wing")){
+                new SurveyGallery(plan,at(w.x(),0,w.z()),f).annex(w.name());
+                if(w.name().equals("ams_facility"))label(at(w.x()+3,1,w.z()+2),f,"¹⁴C · AMS/半衰期/5 730 yr/测年 · Dating");
+                if(w.name().equals("mri_3t_suite"))label(at(w.x()+4,1,w.z()+3),f,"NMR /Sample rack/科研样品架/非临床");
+            }
             if(site.equals("nobel_hall")){
                 if(w.name().equals("bubble_chamber"))plot(w.x()-8,w.x()+8,w.z()+3,w.z()+14,11);
                 if(w.name().equals("pound_rebka_tower"))plot(w.x()-4,w.x()+4,w.z()+7,w.z()+11,25);
@@ -284,10 +291,11 @@ public final class ResearchCampus {
             case "solar_core_lab" -> "SSS Ø13.7 m";
             case "legend_ge76" -> "Ge · 14 strings";
             case "containment_dome" -> "Containment";
-            case "fuel_canyon" -> "Fuel hall";
             case "onion_collider" -> "6 layers";
             default -> "";
         };
+        var note=ScalePlate.survey(plan,origin,dir,name);
+        if(note!=null)setup.add(()->note.write(level));
         if(!reference.isEmpty()){
             var plate=ScalePlate.plan(plan,origin,dir,reference,"Hall "+drawing.width()+"×"+drawing.depth()+" m");
             if(plate!=null)setup.add(()->plate.write(level));
@@ -459,6 +467,7 @@ public final class ResearchCampus {
         int mode=table==MATERIALS_PIE_HOTCELL.get()?0:table==NUCLEAR_FORENSICS_BENCH.get()?1:
                 table==DATING_ASTROPHYSICS_LAB.get()?2:3;
         exhibitMesh("sample"+mode,x,z+2);
+        new SurveyGallery(plan,base,f).department(x,z,mode,false);
         for(int i=-1;i<=1;i++){
             put(x+i,1,z+3,trim);
             if(mode==0){
@@ -821,10 +830,29 @@ public final class ResearchCampus {
         }
     }
     private void commission(BlockPos p,Direction dir) {
-        var lab=(HallConsole)level.getBlockEntity(p);
+        var device=level.getBlockEntity(p);
+        // The neutron hall also has two independent, usable satellite instruments.
+        if(device instanceof ManganeseBathBlockEntity bath){
+            bath.inventory().setStackInSlot(0,SampleContent.sample("cf252"));
+            bath.inventory().setStackInSlot(1,MetrologyContent.MNSO4_BATH_SOLUTION.toStack());
+            bath.inventory().setStackInSlot(2,MetrologyContent.CALIBRATION_CERTIFICATE.toStack());
+            return;
+        }
+        if(device instanceof IsoDosimetryRailBlockEntity rail){
+            rail.inventory().setStackInSlot(0,com.nucleolab.advanced.AdvancedContent.TLD_BADGE.toStack());
+            rail.inventory().setStackInSlot(1,MetrologyContent.ISO_WATER_PHANTOM.toStack());
+            rail.inventory().setStackInSlot(2,MetrologyContent.CALIBRATION_CERTIFICATE.toStack());
+            return;
+        }
+        if(!(device instanceof HallConsole lab))throw new IllegalStateException("Unsupported console at "+p);
         lab.commission(dir,true);
         var slots=lab.inventory();
-        if(lab instanceof TandemLinacBlockEntity injector) {
+        if(lab instanceof NeutronCalibrationBlockEntity n){
+            n.configureShadowCone(com.nucleolab.physics.metrology.NeutronStandardsSimulator.NeutronStandardSource.CF252,150,true,false);
+            slots.setStackInSlot(0,com.nucleolab.ic.IcContent.HE3_NEUTRON_TUBE.toStack());
+            slots.setStackInSlot(1,MetrologyContent.SHADOW_CONE_ASSEMBLY.toStack());
+            slots.setStackInSlot(2,MetrologyContent.CALIBRATION_CERTIFICATE.toStack());
+        } else if(lab instanceof TandemLinacBlockEntity injector) {
             injector.configureLinac(25,true,true);
             slots.setStackInSlot(0,NIOBIUM_SRF_CAVITY.toStack());
         } else if(lab instanceof RingAcceleratorBlockEntity ring) {

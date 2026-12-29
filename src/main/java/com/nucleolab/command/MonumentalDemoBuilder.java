@@ -284,7 +284,8 @@ public final class MonumentalDemoBuilder {
                 var face=com.nucleolab.machine.ArcSection.FACE;
                 placed=state.setValue(face,state.getValue(face)==Direction.SOUTH?forward:forward.getCounterClockWise());
             }
-            if (physical != null && (state.is(Blocks.BLUE_GLAZED_TERRACOTTA) || state.is(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)))
+            if (state.is(Blocks.LIME_GLAZED_TERRACOTTA) && parts.getOrDefault(p.above(),Blocks.AIR.defaultBlockState()).is(MetrologyContent.NEUTRON_CALIBRATION_HALL.get())
+                    || physical != null && (state.is(Blocks.BLUE_GLAZED_TERRACOTTA) || state.is(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)))
                 placed = state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,forward);
             blocks.put(at(p.getX(), p.getY(), p.getZ()), placed);
         });

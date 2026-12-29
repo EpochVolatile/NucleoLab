@@ -110,4 +110,64 @@ public final class ReferenceStationGameTests {
         }
         h.succeed();
     }
+
+    private static boolean touches(net.minecraft.world.phys.shapes.VoxelShape shape,Direction f,
+                                   double x,double y,double z){
+        var sample=new net.minecraft.world.phys.Vec3(.5,y,.5)
+                .relative(f,z).relative(f.getClockWise(),x);
+        return shape.toAabbs().stream().anyMatch(box->box.contains(sample));
+    }
+
+    @GameTest(template="megaplant",timeoutTicks=160)
+    public static void instrumentContactFollowsTheMovingPart(GameTestHelper h){
+        var level=h.getLevel();
+        try(var player=new LabTestPlayer(level)){
+            for(var f:Direction.Plane.HORIZONTAL){
+                var c=place(h,ReferenceStation.GRAPHITE,f);
+                var pos=c.part(c.station().head);
+                var state=level.getBlockState(pos);
+                h.assertTrue(touches(state.getShape(level,pos),f,0,.35,-.170)
+                        && touches(state.getCollisionShape(level,pos),f,0,.35,-.170),"Docked cavity "+f);
+                player.setPos(pos.getCenter().relative(f,-1.6).add(0,-1.5,0));
+                var hit=new net.minecraft.world.phys.BlockHitResult(pos.getCenter(),f.getOpposite(),pos,false);
+                player.gameMode.useItemOn(player,level,player.getMainHandItem(),net.minecraft.world.InteractionHand.MAIN_HAND,hit);
+                h.assertTrue(!c.docked()&&touches(state.getShape(level,pos),f,0,.35,-.018),"Withdrawn cavity "+f);
+                h.assertFalse(touches(state.getShape(level,pos),f,0,.35,-.17)
+                        ||touches(state.getCollisionShape(level,pos),f,0,.35,-.17),"Stale probe contact "+f);
+                for(var part:c.station().plan().keySet()){
+                    var target=c.part(part);
+                    level.removeBlockEntity(target);
+                    level.setBlock(target,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),18);
+                }
+                level.removeBlockEntity(c.getBlockPos());
+                level.setBlock(c.getBlockPos(),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),18);
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab",timeoutTicks=100)
+    public static void eightReferenceHeadsStayInsideTheirOwnCells(GameTestHelper h){
+        var level=h.getLevel();
+        var pos=h.absolutePos(new BlockPos(2,2,2));
+        for(var ref:ReferenceStation.values()){
+            var head=ref.block.get();
+            for(var piece:head.frame.pieces()){
+                h.assertTrue(piece.x0()>=0&&piece.x1()<=16.001&&piece.y0()>=0&&piece.y1()<=16.001
+                        &&piece.z0()>=0&&piece.z1()<=16.001,"Oversized housing "+ref+" "+piece);
+            }
+            for(var f:Direction.Plane.HORIZONTAL){
+                var state=head.facing(f);
+                var pick=state.getShape(level,pos);
+                var body=state.getCollisionShape(level,pos);
+                h.assertTrue(!pick.isEmpty()&&!body.isEmpty(),"Missing contact "+ref+" "+f);
+                for(var piece:head.frame.pieces()){
+                    double y=(piece.y()+piece.height()*.5)/1000;
+                    h.assertTrue(touches(pick,f,piece.x()*.001,y,piece.z()*.001)
+                            &&touches(body,f,piece.x()*.001,y,piece.z()*.001),"Missed "+ref+" "+piece+" "+f);
+                }
+            }
+        }
+        h.succeed();
+    }
 }

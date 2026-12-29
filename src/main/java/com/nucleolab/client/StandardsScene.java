@@ -70,6 +70,13 @@ final class StandardsScene<T extends StandardsBench> implements BlockEntityRende
             var mount=be.part(new BlockPos(slot,1,end+1));
             if (!be.getLevel().hasChunkAt(mount) || !be.getLevel().getBlockState(mount)
                     .is(xray?net.minecraft.world.level.block.Blocks.GRAY_CONCRETE:net.minecraft.world.level.block.Blocks.BLACK_CONCRETE)) continue;
+            if(!xray) {
+                // Round reference head, visually distinct from the four rectangular X-ray ports.
+                for(int j=-4;j<=4;j++){
+                    float w=2*(float)Math.sqrt(.206f-j*j*.01f);
+                    box(slot,1.47f+j*.10f,end+.48f,w,.10f,.08f,STEEL);
+                }
+            }
             box(slot,1.17f,end+.47f,.68f,.68f,.09f,xray?STEEL:AMBER);
             box(slot,1.26f,end+.41f,.49f,.49f,.06f,BLACK);
             box(slot,1.36f,end+.36f,.30f,.30f,.08f,be.collimated()?BLUE:RED);
@@ -90,6 +97,11 @@ final class StandardsScene<T extends StandardsBench> implements BlockEntityRende
             // Front face of the 30 x 30 x 15 cm slab sits behind the badge.
             PlantMeshHelper.box(out,pose,x-.15f,1.40f,-z+.02f,x+.15f,1.70f,-z+.17f,0x18bce8,185);
             box(x,1.69f,z-.095f,.3f,.015f,.15f,WHITE);
+            for(int s:new int[]{-1,1}){
+                box(x+.174f*s,1.39f,z-.095f,.035f,.33f,.156f,STEEL);
+                box(x+.174f*s,1.63f,z-.19f,.055f,.048f,.055f,AMBER);
+            }
+            for(int j=1;j<6;j++)box(x-.106f,1.40f+j*.05f,z-.177f,j==3?.076f:.033f,.008f,.01f,WHITE);
         }
         if (be.meter()!=0) {
             box(x,1.39f,z,.06f,.13f,.04f,BLACK);
@@ -163,8 +175,9 @@ final class StandardsScene<T extends StandardsBench> implements BlockEntityRende
             case HPGE -> {
                 meterRack(-2,5,color,live,time);
                 box(0,.16f,3.485f,.82f,.73f,.047f,BLACK);
-                cylinder(0,.19f,3.465f,.24f,.51f,STEEL);
-                cylinder(0,.70f,3.465f,.121f,.31f,WHITE);
+                // The detachable dewar is now physical, alongside the shield.
+                for(int i=0;i<5;i++)box(-.28f+i*.13f,.26f,3.45f,.075f,.12f+(i==2?.34f:i==4?.19f:.06f),.036f,color);
+                box(0,.17f,3.45f,.69f,.035f,.038f,WHITE);
                 for(int j=0;j<4;j++) box(4,1.25f+j*.135f,.478f,.66f,.046f,.05f,j==2?color:STEEL);
             }
         }
@@ -230,14 +243,14 @@ final class StandardsScene<T extends StandardsBench> implements BlockEntityRende
                     cylinder(0,.01f+i*.049f,0,.98f*(float)Math.sqrt(1-t*t),.049f,(settings&4)!=0?0x88a8ad:STEEL);
                 }
                 cylinder(0,.958f,0,.183f,.04f,BLACK);
-                if(loaded) cylinder(0,.994f,0,.079f,.115f,AMBER);
-                box(0,.26f,-.48f,.29f,.41f,.055f,BLACK);
-                box(0,.28f,-.51f,.24f,.37f,.012f,BLUE);
+                if(loaded) cylinder(0,.885f,0,.079f,.115f,AMBER);
+                box(0,.26f,-.46f,.29f,.41f,.055f,BLACK);
+                box(0,.28f,-.49f,.24f,.37f,.012f,BLUE);
                 if (loaded) {
-                    box(0,.48f,-.52f,.011f,.17f,.01f,WHITE);
-                    box(0,.42f,-.52f,.055f,.06f,.01f,AMBER);
+                    box(0,.48f,-.495f,.011f,.17f,.01f,WHITE);
+                    box(0,.42f,-.495f,.055f,.06f,.01f,AMBER);
                 }
-                for(int j=0;j<5;j++) box(-.082f+j*.04f,.32f,-.52f,.025f,.021f,.01f,color);
+                for(int j=0;j<5;j++) box(-.082f+j*.04f,.32f,-.495f,.025f,.021f,.01f,color);
             }
             case COINCIDENCE -> {
                 // Opposed 76 x 127 mm detectors. Lift opens when the mount is removed.

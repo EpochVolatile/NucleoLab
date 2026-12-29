@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.28.0 · MIT · [WP-225](#wp-225)** · 246 JUnit tests · 293 GameTests · 500 items · 312 blocks · 5,897 bilingual keys · 176 optional recipes
+**24.29.0 · MIT · [WP-226](#wp-226)** · 246 JUnit tests · 297 GameTests · 500 items · 312 blocks · 5,900 bilingual keys · 176 optional recipes
+
+<a id="wp-226"></a>
+
+## WP-226 · 24.29.0 · 刻度、剖面与厂房 / Scales, cutaways and industrial halls
+
+- 计量院十室增加对照物与刻度。八台仪器重新区分固定支承、活动测头、容器和样品，调整碰撞及选取。中子厅的控制台、罩内探头和两个观察者共享距离。热中子比对期间锁定测距。净直射计数和镉比只在对应测量完成后显示，切换模式或换样要重测。
+- 十座大展厅、十座课堂版、两座实验与历史堆、两处野外场地和十个园区入口分别保留原操作与结构识别。区分有动作的吊车与静态吊架、测点间距与塔高、下部泵层与蒸发塔。原建筑不回填。计量口与离子推力舱原有端口采用独立模型名。
+- The shielded neutron slide follows the shared distance. Travel invalidates the previous subtraction. A covered track, a scale along the SANS line and two marked redshift heights connect the controls to the scene. Legacy sites keep their original plans. See [room guides and dimensions](docs/RELEASE-24.29.0.md).
 
 <a id="wp-225"></a>
 

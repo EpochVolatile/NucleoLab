@@ -114,7 +114,8 @@ public final class MetrologyInstituteBuilder {
         put(8, 1, 4, signState());
 
         CampusDesign.decorate(CampusDesign.Site.METROLOGY, blocks, origin, forward);
-        for (var e : blocks.entrySet()) level.setBlock(e.getKey(), e.getValue(), Block.UPDATE_ALL);
+        new SurveyGallery(blocks,origin,forward).compactInstitute();
+        if(!PlannedPlacement.place(source, level, blocks)) return 0;
 
         // Preload Wing 1: Dosimetry
         if (level.getBlockEntity(at(-8, 1, 7)) instanceof DosimetryStandardBlockEntity dos) {

@@ -75,6 +75,7 @@ public abstract class HallConsole extends LabMachine {
     private void attach(ServerLevel server) {
         boolean vault=(ArchiveHalls.revised(kind) || IndustrialHalls.revised(kind) || BeamlineHalls.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1 || kind==MonumentalKind.DIVERTOR_TESTBED_1TO1
                 || kind==MonumentalKind.LEGEND_GE76_1TO1) && plinth==Blocks.WHITE_GLAZED_TERRACOTTA;
+        if(plinth==Blocks.ORANGE_GLAZED_TERRACOTTA && SurveyHalls.revised(kind))vault=true;
         if(panel!=null || station!=null || (!vault && !clinicalFloor() && plinth!=Blocks.MAGENTA_GLAZED_TERRACOTTA && plinth!=Blocks.PINK_GLAZED_TERRACOTTA))return;
         int id=switch(kind) {
             case PET_CT_SUITE_1TO1 -> cameraBase(plinth)?FacilityPanel.CAMERA:FacilityPanel.PET;
@@ -398,6 +399,7 @@ public abstract class HallConsole extends LabMachine {
         if (facing == null || !facing.getAxis().isHorizontal()) facing = Direction.NORTH;
         plinth = switch (tag.getString("HallBase")) {
             case "magenta_glazed_terracotta" -> Blocks.MAGENTA_GLAZED_TERRACOTTA;
+            case "orange_glazed_terracotta" -> Blocks.ORANGE_GLAZED_TERRACOTTA;
             case "white_glazed_terracotta" -> Blocks.WHITE_GLAZED_TERRACOTTA;
             case "purple_glazed_terracotta" -> Blocks.PURPLE_GLAZED_TERRACOTTA;
             case "pink_glazed_terracotta" -> Blocks.PINK_GLAZED_TERRACOTTA;

@@ -79,7 +79,7 @@ final class PlantDemoBuilder {
         }
 
         var plate=upgrade?null:ScalePlate.plan(blocks,origin,forward,exhibit.displayName(),
-                "Ref. "+exhibit.diameter+"×"+unit.vesselHeight+" m");
+                ScalePlate.vesselSize(unit));
         var shaft=upgrade?null:ScalePlate.machine(blocks,origin,forward,unit);
         // A retrofit accepts only the exact original blocks. The old east-side
         // walkway, equipment, player inventories and independent machine stay put.

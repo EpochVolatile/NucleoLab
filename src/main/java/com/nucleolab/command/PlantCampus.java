@@ -73,7 +73,7 @@ final class PlantCampus {
             var p=unit.at(panel,f.getOpposite(),key);
             if(blocks.putIfAbsent(p,unit.oriented(key,f))!=null) {blocked=p;return;}
         }
-        var plate=ScalePlate.plan(blocks,origin,f,type.displayName(),"Ref. "+type.diameter+"×"+unit.vesselHeight+" m");
+        var plate=ScalePlate.plan(blocks,origin,f,type.displayName(),ScalePlate.vesselSize(unit));
         if(plate!=null)plates.add(plate);
         var shaft=ScalePlate.machine(blocks,origin,f,unit);
         if(shaft!=null)plates.add(shaft);

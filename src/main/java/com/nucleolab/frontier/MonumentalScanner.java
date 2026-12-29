@@ -65,12 +65,16 @@ public final class MonumentalScanner {
         if (base.is(Blocks.PINK_GLAZED_TERRACOTTA) && kind==MonumentalKind.PET_CT_SUITE_1TO1) return FacilityLayout.spect();
         if(base.is(Blocks.PURPLE_GLAZED_TERRACOTTA) && kind==MonumentalKind.PET_CT_SUITE_1TO1)return ClinicalRooms.spect();
         if(base.is(Blocks.MAGENTA_GLAZED_TERRACOTTA) && legacyEquipment(kind))return ClinicalRooms.previous(kind);
+        if (SurveyHalls.revised(kind) && !base.is(Blocks.ORANGE_GLAZED_TERRACOTTA))
+            return HumanScaleLayout.earlier(kind);
         return HumanScaleLayout.of(kind);
     }
 
     private static boolean legacyEquipment(MonumentalKind kind){
         return ArchiveHalls.revised(kind) || IndustrialHalls.revised(kind) || BeamlineHalls.revised(kind) || kind==MonumentalKind.LEGEND_GE76_1TO1 || kind==MonumentalKind.DIVERTOR_TESTBED_1TO1 || ClinicalRooms.revised(kind) || kind==MonumentalKind.MEDICAL_CYCLOTRON_1TO1;
     }
+
+    private static final java.util.Map<MonumentalKind,Shape> EARLIER = new java.util.concurrent.ConcurrentHashMap<>();
 
     static Shape assembly(MonumentalKind kind, Block plinth, boolean variant, boolean previous) {
         if (plinth == null) {
@@ -88,6 +92,8 @@ public final class MonumentalScanner {
         if(plinth==Blocks.PURPLE_GLAZED_TERRACOTTA && kind==MonumentalKind.PET_CT_SUITE_1TO1)return Camera.CURRENT;
         if(plinth==Blocks.MAGENTA_GLAZED_TERRACOTTA && legacyEquipment(kind))
             return LEGACY_CLINICS.computeIfAbsent(kind,k->outline(k,ClinicalRooms.previous(k)));
+        if (SurveyHalls.revised(kind) && plinth != Blocks.ORANGE_GLAZED_TERRACOTTA)
+            return EARLIER.computeIfAbsent(kind,k -> outline(k, HumanScaleLayout.earlier(k)));
         return PHYSICAL.computeIfAbsent(kind, k -> outline(k, HumanScaleLayout.of(k)));
     }
 
@@ -111,7 +117,10 @@ public final class MonumentalScanner {
 
     public static Direction physicalFacing(Level level, BlockPos console) {
         var floor = level.getBlockState(console.below());
-        if (!ClinicalRooms.current(floor.getBlock()) && !floor.is(Blocks.PINK_GLAZED_TERRACOTTA) && !floor.is(Blocks.MAGENTA_GLAZED_TERRACOTTA)
+        if (floor.is(Blocks.ORANGE_GLAZED_TERRACOTTA)) {
+            var kind=com.nucleolab.nobel.BlueprintScaleInspectorItem.kindFor(level.getBlockEntity(console));
+            if(kind==null || !SurveyHalls.revised(kind))return null;
+        } else if (!ClinicalRooms.current(floor.getBlock()) && !floor.is(Blocks.PINK_GLAZED_TERRACOTTA) && !floor.is(Blocks.MAGENTA_GLAZED_TERRACOTTA)
                 && !floor.is(net.minecraft.world.level.block.Blocks.CYAN_GLAZED_TERRACOTTA)
                 && !floor.is(net.minecraft.world.level.block.Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)
                 && !floor.is(net.minecraft.world.level.block.Blocks.BLUE_GLAZED_TERRACOTTA)) return null;
@@ -146,7 +155,7 @@ public final class MonumentalScanner {
         boolean variant = plan != MonumentalLayout.of(kind);
         int x = variant ? switch (kind) {
             case NTR_ROCKET_STAND_1TO1 -> -10;
-            case GAMMA_BUNKER_1TO1 -> -9;
+            case GAMMA_BUNKER_1TO1 -> plan.centerZ()==0?-9:0;
             default -> 0;
         } : 0;
         int z = switch (kind) {
@@ -154,7 +163,7 @@ public final class MonumentalScanner {
             case ADS_CORE_1TO1 -> 7;
             case PET_CT_SUITE_1TO1 -> 6;
             case SUPER_K_TANK_1TO1 -> plan.centerZ()==0 ? 11 : plan.centerZ();
-            case GAMMA_BUNKER_1TO1 -> variant ? 10 : plan.centerZ();
+            case GAMMA_BUNKER_1TO1 -> plan.centerZ()==0 ? 10 : plan.centerZ();
             default -> plan.centerZ();
         };
         return new Shape(List.copyOf(parts), List.copyOf(consoles), x, z, variant);
@@ -229,7 +238,8 @@ public final class MonumentalScanner {
                     var offset = BlockPos.ZERO.relative(forward, shape.centerZ - anchor.position.getZ())
                             .relative(right, shape.centerX - anchor.position.getX()).above(1 - anchor.position.getY());
                     return new Match(MonumentalStructureModel.evaluate(kind, best, subsystems), forward, offset, shape.variant,
-                            false,kind==MonumentalKind.SUPER_K_TANK_1TO1 && shape.centerZ==11);
+                            false,kind==MonumentalKind.SUPER_K_TANK_1TO1 && shape.centerZ==11
+                                    || kind==MonumentalKind.GAMMA_BUNKER_1TO1 && shape.centerX==-9);
                 }
             }
         }

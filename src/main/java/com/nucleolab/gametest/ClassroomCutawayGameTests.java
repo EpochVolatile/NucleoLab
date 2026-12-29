@@ -34,10 +34,12 @@ public final class ClassroomCutawayGameTests {
                     case CONTAINMENT_DOME_1TO1,CSNS_SPALLATION_1TO1 -> 5;
                     case LINAC_RING_1TO1 -> 6;
                     case SSRF_UNDULATOR_1TO1 -> 10;
-                    case SUPER_K_TANK_1TO1 -> 4;
+                    case SUPER_K_TANK_1TO1,CP1_PILE_1TO1,FUEL_CASCADE_1TO1,POUND_REBKA_TOWER_1TO1,TRITIUM_TOWER_1TO1 -> 4;
+                    case GAMMA_BUNKER_1TO1 -> 2;
+                    case METROLOGY_HALL_1TO1 -> 8;
                     default -> 3;
                 };
-                var panel = project.apply(new BlockPos(0,1,z));
+                var panel = project.apply(new BlockPos(0,kind==MonumentalKind.METROLOGY_HALL_1TO1?3:1,z));
                 h.assertTrue(level.getBlockEntity(panel)!=null,"Missing classroom instrument "+kind);
                 var match = MonumentalScanner.locate(level,panel,kind);
                 h.assertTrue(match.variant() && match.forward()==dir && match.summary().fullOneToOneScale(),

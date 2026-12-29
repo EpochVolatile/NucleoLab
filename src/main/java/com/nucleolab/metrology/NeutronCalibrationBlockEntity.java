@@ -37,6 +37,8 @@ public final class NeutronCalibrationBlockEntity extends HallConsole {
         super(NEUTRON_CAL_ENTITY.get(), pos, state, NEUTRON_CAL_MENU, MonumentalKind.METROLOGY_HALL_1TO1, 3);
     }
 
+    public int detectorDistanceCm() { return distanceCm; }
+    public boolean thermalMode() { return thermalPileMode; }
     public boolean visualCone() { return visualCone; }
 
     public void configureShadowCone(NeutronStandardSource src, int distCm, boolean lowScatter, boolean subDone) {
@@ -127,7 +129,15 @@ public final class NeutronCalibrationBlockEntity extends HallConsole {
         setChanged();
     }
 
-    @Override protected void slotChanged(int slot) { super.slotChanged(slot); syncVisuals(); }
+    @Override protected void slotChanged(int slot) {
+        super.slotChanged(slot);
+        // Changing a probe, foil or cover invalidates a comparison. Paper and output are independent.
+        if (slot == 0 || slot == 1) {
+            subtractionRunDone = false;
+            compareBareAndCdDone = false;
+        }
+        syncVisuals();
+    }
 
     private void syncVisuals() {
         visualCone = stack(1).is(SHADOW_CONE_ASSEMBLY.get());
@@ -140,15 +150,22 @@ public final class NeutronCalibrationBlockEntity extends HallConsole {
         switch (button) {
             case 0 -> thermalPileMode = !thermalPileMode;
             case 1 -> {
-                if (!thermalPileMode) sourceOrdinal = (sourceOrdinal + 1) % NeutronStandardSource.values().length;
-                else compareBareAndCdDone = !compareBareAndCdDone;
+                if (thermalPileMode) return false;
+                sourceOrdinal = (sourceOrdinal + 1) % NeutronStandardSource.values().length;
             }
             case 2 -> {
-                if (!thermalPileMode) lowScatterGrid = !lowScatterGrid;
-                else distanceCm = 150;
+                if (thermalPileMode) return false;
+                lowScatterGrid = !lowScatterGrid;
+            }
+            case 4 -> {
+                if(thermalPileMode)return false;
+                distanceCm=distanceCm>=300?75:25*(distanceCm/25+1);
             }
             default -> { return false; }
         }
+        // A comparison made at another station, floor or source is not transferable.
+        subtractionRunDone = false;
+        compareBareAndCdDone = false;
         syncVisuals();
         setChanged();
         return true;
@@ -180,7 +197,7 @@ public final class NeutronCalibrationBlockEntity extends HallConsole {
         super.loadAdditional(tag, r);
         thermalPileMode = tag.getBoolean("Pile");
         sourceOrdinal = Math.floorMod(tag.getInt("Src"), NeutronStandardSource.values().length);
-        distanceCm = tag.contains("Dist") ? tag.getInt("Dist") : 150;
+        distanceCm = tag.contains("Dist") ? Math.clamp(tag.getInt("Dist"),75,300) : 150;
         lowScatterGrid = !tag.contains("LowScat") || tag.getBoolean("LowScat");
         subtractionRunDone = tag.getBoolean("Sub");
         compareBareAndCdDone = tag.getBoolean("CdCmp");
@@ -191,6 +208,8 @@ public final class NeutronCalibrationBlockEntity extends HallConsole {
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider r) {
         var tag = new CompoundTag();
         tag.putBoolean("Cone", visualCone);
+        tag.putInt("Dist", distanceCm);
+        tag.putBoolean("Pile", thermalPileMode);
         savePanel(tag);
         return tag;
     }

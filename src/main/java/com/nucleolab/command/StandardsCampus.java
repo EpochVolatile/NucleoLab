@@ -143,6 +143,62 @@ final class StandardsCampus {
         sign(1,2);
     }
 
+    private void fitting(String id,int x,int y,int z){
+        var root=at(x,y,z);
+        com.nucleolab.machine.FieldMeshes.draw(id,forward,(p,state)->
+                plan.putIfAbsent(StandardsRoom.at(root,forward,p),state));
+    }
+
+    private void references(StandardsRoom lab){
+        int x=lab.x,z=lab.desk();
+        if(lab.rail()){
+            // Independent of the swept table, including its transverse detector path.
+            int side=x+lab.trackEdge()+1;
+            int start=z+lab.trackEnd();
+            for(int i=0;i<=(lab==StandardsRoom.XRAY?4:7);i++){
+                put(side,0,start-i,i%2==0?lab.accent:WHITE_CONCRETE);
+                if(i==0)fitting("nzero",side,1,start);
+                else fitting("dock"+i,side,1,start-i);
+            }
+            for(int i=0;i<3;i++)put(x+lab.trackEdge()+1,1+i,z+lab.trackEnd()+1,
+                    i==1?SEA_LANTERN:lab.accent);
+            if(lab==StandardsRoom.XRAY){
+                for(int dx:new int[]{-2,-1,1,2})fitting("surveyport",x+dx,3,z+10);
+            }else{
+                fitting("surveyport",x,3,z+14);
+                for(int dx:new int[]{-1,1})put(x+dx,3,z+14,WAXED_COPPER_GRATE);
+            }
+            return;
+        }
+        switch(lab){
+            case FREE_AIR -> fitting("surveyport",x-3,1,z+3);
+            case GRAPHITE -> fitting("cavitycut",x-2,1,z+2);
+            case WATER -> fitting("thermostat",x-1,1,z+3);
+            case BATH -> fitting("bathpump",x+2,1,z+3);
+            case COINCIDENCE -> fitting("vialset",x-2,1,z+3);
+            case TDCR -> fitting("tdcrcut",x-2,1,z+2);
+            case WELL -> fitting("specimenwell",x-1,1,z+3);
+            case HPGE -> fitting("vialset",x+2,1,z+4);
+            default -> throw new IllegalArgumentException(lab.code);
+        }
+    }
+
+    private void badge(ServerLevel level,StandardsRoom lab){
+        var lines=switch(lab){
+            case XRAY -> new String[]{"X · 4 轴","0.60–4.60 m"};
+            case GAMMA -> new String[]{"γ · 单轴","1.00–7.00 m"};
+            case FREE_AIR -> new String[]{"Plate gap","极距 200 mm"};
+            case GRAPHITE -> new String[]{"Ø53.4 mm","左剖面 ×10"};
+            case WATER -> new String[]{"Water cube","水箱 300 mm"};
+            case BATH -> new String[]{"Bath Ø980 mm","球心测量管"};
+            case COINCIDENCE -> new String[]{"2 × NaI(Tl)","Ø76 × 127 mm"};
+            case TDCR -> new String[]{"3 PMT · 120°","左侧放大示意"};
+            case WELL -> new String[]{"Ø61 × 254 mm","参考井 · 剖面"};
+            case HPGE -> new String[]{"747 shield","Ø508 × 635 mm"};
+        };
+        label(level,lab.x+2,lab.front+1,lab.code,lab.title,lines[0],lines[1]);
+    }
+
     private void outfit(ReferenceStation station,int x,int z,Block band) {
         // Keep a clear walk-up path between the controls and the front of each instrument.
         switch(station) {
@@ -265,6 +321,7 @@ final class StandardsCampus {
             outfit(station,cx,desk,r.accent);
         }
         sign(cx+2,z0+1);
+        references(r);
         var console=at(cx,1,desk);
         plan.put(console,r.console().defaultBlockState());
         (station==null?r.parts():station.plan()).forEach((offset,block)->{
@@ -308,7 +365,7 @@ final class StandardsCampus {
             default -> { }
         }
         items.setStackInSlot(items.getSlots()-2,new ItemStack(CALIBRATION_CERTIFICATE.get(),4));
-        label(level,lab.x+2,lab.front+1,lab.code,lab.title,"◆","N U C L E O");
+        badge(level,lab);
         source.sendSuccess(()->Component.translatable("met.nucleolab.station.hall",lab.code,pos.getX(),pos.getY(),pos.getZ()),false);
     }
 

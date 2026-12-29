@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Physical end of one measuring chain. All items stay in the linked desk's inventory. */
@@ -28,15 +27,13 @@ public final class ReferenceHeadBlock extends Block {
     public final ReferenceStation station;
     public final ReferenceFrame frame;
     private final EnumMap<Direction,VoxelShape> shapes=new EnumMap<>(Direction.class);
+    private final java.util.Map<Integer,VoxelShape> contacts=new java.util.concurrent.ConcurrentHashMap<>();
     public ReferenceHeadBlock(ReferenceStation station) {
-        super(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.BLOCK));
+        super(Properties.ofFullCopy(Blocks.IRON_BLOCK).dynamicShape().noOcclusion().pushReaction(PushReaction.BLOCK));
         this.station=station;
         this.frame=new ReferenceFrame(station);
         for (var forward:Direction.Plane.HORIZONTAL) {
-            var shape=frame.shape(forward);
-            if (station==ReferenceStation.BATH)
-                shape=Shapes.or(shape,Shapes.box(.07,.2,.07,.93,.8,.93),Shapes.box(.23,.08,.23,.77,.92,.77));
-            shapes.put(forward,shape);
+            shapes.put(forward,frame.shape(forward));
         }
     }
 
@@ -45,7 +42,16 @@ public final class ReferenceHeadBlock extends Block {
     }
 
     @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos pos,CollisionContext ctx) {
-        return shapes.get(s.getValue(BlockStateProperties.HORIZONTAL_FACING));
+        var dir=s.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        var shape=shapes.get(dir);
+        if(!(l instanceof Level level))return shape;
+        var desk=owner(level,pos,dir);
+        if(desk==null)return shape;
+        int flags=desk.display();
+        if((flags&4)!=0)return shape;
+        int pose=(flags&1) | (station==ReferenceStation.COINCIDENCE?flags&8:0)
+                | (station==ReferenceStation.HPGE?Math.min(20,(flags>>4)&255)<<4:0);
+        return contacts.computeIfAbsent(pose*4+dir.get2DDataValue(),k->frame.instrument(shape,dir,station,pose));
     }
 
     public BlockState facing(Direction forward) {

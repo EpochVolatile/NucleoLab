@@ -30,7 +30,12 @@ public final class HumanScaleLayout {
     private static final Map<MonumentalKind,Plan> REFERENCE = new ConcurrentHashMap<>();
     private static final Map<MonumentalKind,Plan> ALL = new ConcurrentHashMap<>();
     private static final Map<MonumentalKind,Plan> CURRENT = new ConcurrentHashMap<>();
+    private static final Map<MonumentalKind,Plan> EXHIBITS = new ConcurrentHashMap<>();
     public static Plan of(MonumentalKind kind) {
+        return SurveyHalls.revised(kind) ? EXHIBITS.computeIfAbsent(kind, k -> SurveyHalls.draw(k, earlier(k))) : earlier(kind);
+    }
+
+    static Plan earlier(MonumentalKind kind) {
         return CURRENT.computeIfAbsent(kind,k -> ArchiveHalls.revised(k) ? ArchiveHalls.draw(k)
                 : IndustrialHalls.revised(k) ? IndustrialHalls.draw(k)
                 : BeamlineHalls.revised(k) ? BeamlineHalls.draw(k)

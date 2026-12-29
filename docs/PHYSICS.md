@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 24.29.0 · 中子测距与几何参照 / Neutron range and geometric references
+
+影锥台以厘米存储距离，换算为米调用内核。把源强记作 Q（每秒），当 r 用米表示时，直达注量率为 Q / [4π(100r)²]，单位 cm⁻² s⁻¹。从 1.50 m 推到 3.00 m，直达分量降至四分之一。含房间散射的总读数不遵循这个简单比例。房间散射系数、扣除判定和 25 cm 步进为教学值。改变距离、源或地面条件后须重新比对。
+
+The shadow-cone stand sends its distance to the existing pure Java model. Direct fluence scales with inverse distance squared. The room term is separate. The detector travels inside a fixed cover. The 25-block redshift tower marks two centres 22.625 blocks apart. Neither its outside height nor the enlarged classroom sections replace physical constants. See [dimensions and limitations](RELEASE-24.29.0.md).
+
 ### 24.28.0 · 光学分区与转运 / Optical partitions and sample handoff
 
 超级神冈内探测器面向水体内部，外探测器的小管及移波板朝外，主要识别穿过边界的粒子。JUNO 与 Borexino 的同心轮廓和支承杆只表达相对位置，采样数量不进入效率或能谱计算。样品转运通过原有物品槽，保留晶体缺陷和表面状态。仅加工、装配或原有老化规则改变样品数据。
@@ -1125,3 +1131,5 @@ The compact displays use one block per metre where space permits. Tiny samples a
 Each NIF bay has two clusters of six bundles. Each bundle contains eight optical channels, two across and four high. The 48 original chamber ports represent four beams each. Beam paths and the CRAFT winding line and carrier are static teaching sections. No new energy or load calculation is inferred from their geometry.
 
 NIF 两厅共 192 个光路截面，原靶室联锁仍检查 48 组入口。CRAFT 的测试容器、真空室样段和卧式线圈盒是不同部件。新转运工装不参与原有三工位的资格判定。见[原型尺寸与取舍](RELEASE-24.18.0.md)。
+
+The two preview count rates in the neutron hall are simulated. Only the completed open-minus-shadow comparison is labelled as direct. A raw reading or a shadow-only reading is not a net count. The thermal position reports the bare to cadmium-covered activity ratio and a modelled fluence rate after comparison. Changing either input invalidates the previous measurement.

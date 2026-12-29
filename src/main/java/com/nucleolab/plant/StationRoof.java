@@ -205,6 +205,63 @@ final class StationRoof {
                 drawing.putIfAbsent(k,SMOOTH_STONE.defaultBlockState());
             }
         }
+        if(t==Exhibit.MSR){
+            // Keep the working air cooler and its existing pipe connections clear.
+            // The two external fans are a cutaway of the historic air-rejection system.
+            for(int s:new int[]{-1,1}){
+                mesh(drawing,"msreblower",sx+2*s,2,z-2);
+                for(int i=1;i<=7;i++)
+                    trim(drawing,sx+5*s,i,z-2,i==6?SEA_LANTERN:POLISHED_DEEPSLATE);
+                for(int i=-2;i<=2;i++)trim(drawing,sx+2*s,7,z-2,WAXED_CUT_COPPER);
+                for(int a=1;a<=3;a++)trim(drawing,sx+5*s,1,z-a,SMOOTH_STONE);
+            }
+            for(int a=6;a<=18;a+=4){
+                for(int s:new int[]{-1,1}){
+                    int dx=sx+a;
+                    mesh(drawing,"pipesaddle",dx,1,z+s);
+                    trim(drawing,dx,2,z+s,WAXED_CUT_COPPER);
+                }
+                trim(drawing,sx+a,3,z,WAXED_COPPER_GRATE);
+            }
+            mesh(drawing,"archivecase",sx+5,1,z-5);
+        }
+        if(t==Exhibit.PRODUCTION){
+            // Stepped 105-B brick frontage. Leave the central operating face exposed.
+            for(int side:new int[]{-1,1}){
+                for(int a=5;a<=9;a++){
+                    int dx=side*a,front=z-(a<=6?7:8);
+                    int parapet=a<=6?13:9;
+                    for(int y=1;y<=parapet;y++){
+                        if(a==8&&(y==4||y==5||y==7||y==8))continue;
+                        trim(drawing,dx,y,front,y==3||y==6||y==parapet?SMOOTH_STONE:BRICKS);
+                    }
+                    if(a==8){
+                        mesh(drawing,"hanwindow",dx,4,front);
+                        mesh(drawing,"hanwindow",dx,7,front);
+                        for(int height:new int[]{4,7})trim(drawing,dx,height,front+1,SEA_LANTERN);
+                    }
+                    for(int i=front;i<=z-5;i++)trim(drawing,dx,parapet+1,i,POLISHED_DEEPSLATE);
+                }
+                for(int i=z-7;i<=z-3;i++)for(int y=1;y<=9;y++)
+                    trim(drawing,side*9,y,i,y%3==0?SMOOTH_STONE:BRICKS);
+                for(int i=1;i<=3;i++)trim(drawing,side*4,i,z-7,i==3?SEA_LANTERN:BRICKS);
+                for(int y:new int[]{9,10,11})trim(drawing,side*4,y,z-7,BRICKS);
+            }
+            for(int a=-4;a<=4;a++){
+                trim(drawing,a,12,z-7,BRICKS);
+                trim(drawing,a,13,z-7,SMOOTH_STONE);
+                trim(drawing,a,14,z-7,POLISHED_DEEPSLATE);
+            }
+            mesh(drawing,"archivecase",3,1,4);
+            mesh(drawing,"crank",-3,1,4);
+        }
         return java.util.Collections.unmodifiableMap(drawing);
+    }
+
+    private static void mesh(Map<BlockPos,BlockState> out,String name,int x,int y,int z){
+        com.nucleolab.machine.FieldMeshes.draw(name,Direction.SOUTH,(p,s)->out.putIfAbsent(p.offset(x,y,z),s));
+    }
+    private static void trim(Map<BlockPos,BlockState> out,int x,int y,int z,net.minecraft.world.level.block.Block block){
+        out.putIfAbsent(new BlockPos(x,y,z),block.defaultBlockState());
     }
 }

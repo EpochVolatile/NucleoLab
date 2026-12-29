@@ -291,7 +291,7 @@ public abstract class StandardsBench extends LabMachine {
     }
 
     private int sampleDisplay, lastDisplay = -1;
-    public int display() { return sampleDisplay; }
+    public int display() { return level instanceof ServerLevel ? snapshot() : sampleDisplay; }
 
     private int snapshot() {
         if (room==null) return 0;

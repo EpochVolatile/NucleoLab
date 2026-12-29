@@ -156,6 +156,12 @@ final class ButtonTranslations {
         out.add("short.q21.nucleolab.mri.btn_lhe", "LHe bath", "4.2K液氦超导");
         out.add("short.q21.nucleolab.mri.btn_run", "Scan MRI", "采集 MRI");
         out.add("short.q21.nucleolab.mri.btn_seq", "Sequence", "脉冲序列");
+        out.add("short.ui.nucleolab.thermal_column_ev", "Column 0.025 eV", "热柱 0.025 eV");
+        out.add("short.ui2.nucleolab.mode_rcd", "Thermal pile (R_Cd)", "热中子堆镉比");
+        out.add("short.ui2.nucleolab.cd_need", "Fit Cd cover", "装入镉罩");
+        out.add("short.ui2.nucleolab.cd_ok", "Cd cover in place", "镉罩已就位");
+        out.add("short.ui2.nucleolab.floor_conc", "Concrete floor", "混凝土地面");
+        out.add("short.ui2.nucleolab.n_source", "%s ↻", "%s ↻");
         out.add("short.ui.nucleolab.iv_curve_btn", "I–V", "I–V 曲线");
         out.add("short.ui2.nucleolab.clinic_bragg", "Bragg gantry", "布拉格峰治疗");
         out.add("short.ui2.nucleolab.cryo_ln2", "LN2", "液氮");

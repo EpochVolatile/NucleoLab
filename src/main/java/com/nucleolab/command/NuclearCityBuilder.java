@@ -109,6 +109,8 @@ public final class NuclearCityBuilder {
         put(10, 1, 4, signState());
 
         CampusDesign.decorate(CampusDesign.Site.CITY, blocks, origin, forward);
+        var rooms=new SurveyGallery(blocks,origin,forward);
+        for(int mode=0;mode<4;mode++)rooms.department(mode<2?0:10,mode%2==0?8:14,mode,true);
         if (!PlannedPlacement.place(source, level, blocks)) return 0;
 
         if (level.getBlockEntity(at(-10, 1, 8)) instanceof FuelCascadePurexBlockEntity fc) {
