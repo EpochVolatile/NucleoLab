@@ -121,6 +121,7 @@ public final class AdvancedLabBuilder {
         put(7, 1, 15, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         put(7, 1, 4, signState());
 
+        new DetectorFittings(blocks,origin,forward).cleanroom();
         CampusDesign.decorate(CampusDesign.Site.CLEANROOM, blocks, origin, forward);
         for (var e : blocks.entrySet()) {
             level.setBlock(e.getKey(), e.getValue(), Block.UPDATE_CLIENTS | Block.UPDATE_NEIGHBORS);

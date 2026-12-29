@@ -46,6 +46,8 @@ public final class CvdReactorBlockEntity extends LabMachine {
     private int progress;
 
     private boolean visualValid;
+    private boolean visualSeed;
+    public boolean visualSeed(){return visualSeed;}
     private boolean visualRunning;
     private boolean visualSingleCrystal;
 
@@ -105,6 +107,8 @@ public final class CvdReactorBlockEntity extends LabMachine {
         if (firstStructureCheck || level.getGameTime() % 20 == 0) {
             firstStructureCheck = false;
             scan = CvdReactorScanner.scan(level, worldPosition, front());
+            if(!running && (scan.valid()!=visualValid || scan.valid() && visualSeed!=stack(1).is(DIAMOND_SEED_SUBSTRATE.get())))
+                syncVisuals();
         }
         // Pull FE from adjacent buffers/cables (chunk-safe)
         if (energy.getEnergyStored() < energy.getMaxEnergyStored()) {
@@ -190,6 +194,7 @@ public final class CvdReactorBlockEntity extends LabMachine {
 
     private void syncVisuals() {
         visualValid = scan.valid();
+        visualSeed = stack(1).is(DIAMOND_SEED_SUBSTRATE.get());
         visualRunning = running;
         visualSingleCrystal = stack(1).is(DIAMOND_SEED_SUBSTRATE.get()) && methanePercent <= 4;
         if (level instanceof ServerLevel server) {
@@ -202,6 +207,7 @@ public final class CvdReactorBlockEntity extends LabMachine {
         tag.putBoolean("vv", visualValid);
         tag.putBoolean("vr", visualRunning);
         tag.putBoolean("vs", visualSingleCrystal);
+        tag.putBoolean("vseed",visualSeed);
         return tag;
     }
 
@@ -218,6 +224,7 @@ public final class CvdReactorBlockEntity extends LabMachine {
         if (tag.contains("fe")) energy.set(tag.getInt("fe"));
         if (tag.contains("tank")) gasTank.readFromNBT(registries, tag.getCompound("tank"));
         visualValid = tag.getBoolean("vv");
+        visualSeed = tag.getBoolean("vseed");
         visualRunning = tag.getBoolean("vr");
         visualSingleCrystal = tag.getBoolean("vs");
     }

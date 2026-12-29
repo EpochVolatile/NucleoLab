@@ -34,6 +34,7 @@ public final class ClassroomCutawayGameTests {
                     case CONTAINMENT_DOME_1TO1,CSNS_SPALLATION_1TO1 -> 5;
                     case LINAC_RING_1TO1 -> 6;
                     case SSRF_UNDULATOR_1TO1 -> 10;
+                    case SUPER_K_TANK_1TO1 -> 4;
                     default -> 3;
                 };
                 var panel = project.apply(new BlockPos(0,1,z));

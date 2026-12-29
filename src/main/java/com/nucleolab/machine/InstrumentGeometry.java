@@ -505,17 +505,26 @@ public final class InstrumentGeometry {
     }
 
     private static void cvdReactorController(InstrumentPixels p) {
-        p.mount(12, 2);
-        p.plinth(COBALT, 14, 14, 3);
-        p.drum(ALLOY, 7, 3, 7, 10, 7);
-        p.drum(GRAPHITE, 7, 10, 7, 10, 1);
-        p.drum(COPPER, 7, 11, 7, 6, 3);
-        p.portal(STEEL, 7, 7, 0, 6, 0, 4);
-        p.portal(GLASS, 7, 7, 0, 4, 0, 1);
-        p.box(ALLOY, 5, 14, 5, 9, 2, 4);
-        p.box(ALLOY, 12, 8, 5, 2, 6, 4);
-        p.box(ALLOY, 12, 8, 8, 2, 2, 7);
-        p.box(DISPLAY, 11, 4, 3, 3, 3, 3);
+        // Resonant cavity, offset rectangular waveguide, front optical port and side load lock.
+        p.mount(9, 2);
+        p.plinth(COBALT, 16, 14, 2);
+        p.drum(STEEL, 6, 2, 9, 12, 2);
+        p.drum(COPPER, 6, 4, 9, 10, 1);
+        p.drum(ALLOY, 6, 5, 9, 10, 5);
+        p.drum(GRAPHITE, 6, 10, 9, 12, 1);
+        p.drum(STEEL, 6, 11, 9, 10, 1);
+        p.drum(PORCELAIN, 6, 12, 9, 6, 2);
+        p.box(ALLOY, 3, 14, 7, 12, 2, 4);
+        p.box(COBALT, 12, 11, 6, 3, 5, 6);
+        p.portal(STEEL, 6, 7, 1, 8, 0, 5);
+        p.portal(GRAPHITE, 6, 7, 0, 6, 0, 1);
+        p.portal(GLASS, 6, 7, 0, 4, 0, 1);
+        p.box(TRACE, 5, 6, 0, 2, 1, 1);
+        p.box(STEEL, 10, 5, 7, 6, 4, 5);
+        p.box(GRAPHITE, 14, 4, 6, 1, 6, 7);
+        p.box(AMBER, 15, 6, 6, 1, 2, 1);
+        p.box(ALLOY, 11, 2, 2, 5, 5, 4);
+        p.panel(11, 3, 1, 5, 4);
     }
 
     private static void semiconductorFabBench(InstrumentPixels p) {
@@ -550,19 +559,28 @@ public final class InstrumentGeometry {
     }
 
     private static void crystalFurnaceController(InstrumentPixels p) {
+        // A two-rail pull frame around a sight glass, below the actual growth column.
         p.mount(6, 2);
-        p.plinth(GRAPHITE, 14, 12, 2);
-        p.drum(STEEL, 8, 2, 8, 12, 5);
-        p.drum(COPPER, 8, 7, 8, 12, 2);
-        p.drum(GLASS, 8, 9, 8, 6, 3);
-        p.drum(PORCELAIN, 8, 12, 8, 8, 1);
-        p.box(ALLOY, 7, 13, 7, 2, 2, 2);
-        p.box(COBALT, 6, 14, 5, 4, 2, 10);
-        for (int x : new int[]{1, 13}) {
-            p.box(GRAPHITE, x, 7, 7, 2, 8, 2);
+        p.plinth(GRAPHITE, 16, 14, 2);
+        p.drum(STEEL, 8, 2, 9, 10, 2);
+        p.drum(COPPER, 8, 4, 9, 10, 1);
+        p.drum(ALLOY, 8, 5, 9, 8, 2);
+        p.drum(PORCELAIN, 8, 7, 9, 10, 1);
+        p.drum(GLASS, 8, 8, 9, 6, 3);
+        p.drum(STEEL, 8, 11, 9, 8, 1);
+        p.box(COPPER, 7, 12, 8, 2, 3, 2);
+        for(int x:new int[]{1,13}){
+            p.box(COBALT,x,2,8,2,13,3);
+            p.box(ALLOY,x,3,7,1,11,1);
+            p.box(AMBER,x,10,7,2,1,2);
         }
-        p.box(STEEL, 1, 14, 7, 14, 1, 2);
-        p.panel(5, 2, 1, 6, 4);
+        p.box(STEEL,1,14,7,14,1,5);
+        p.box(GRAPHITE,6,14,7,4,2,4);
+        p.portal(GRAPHITE,8,6,3,4,0,3);
+        p.portal(AMBER,8,6,2,2,0,1);
+        p.box(ALLOY,1,2,2,5,5,3);
+        p.panel(1,3,1,5,4);
+        p.box(GRILLE,11,2,2,4,4,3);
     }
 
     private static void polymerizationBench(InstrumentPixels p) {

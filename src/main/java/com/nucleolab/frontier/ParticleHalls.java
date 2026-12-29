@@ -30,17 +30,131 @@ final class ParticleHalls extends FacilityLayout {
     static HumanScaleLayout.Plan draw(MonumentalKind k) {
         var d=new ParticleHalls();
         switch(k) {
-            case JUNO_SPHERE_1TO1 -> d.juno();
-            case SUPER_K_TANK_1TO1 -> d.kamioka();
-            case SOLAR_CORE_1TO1 -> d.borexino();
-            case ONION_COLLIDER_1TO1 -> d.collider();
-            case LEGEND_GE76_1TO1 -> d.legend();
+            case JUNO_SPHERE_1TO1 -> { d.juno(); d.pool(); }
+            case SUPER_K_TANK_1TO1 -> { d.kamioka(); d.veto(); }
+            case SOLAR_CORE_1TO1 -> { d.borexino(); d.solarShield(); }
+            case ONION_COLLIDER_1TO1 -> { d.collider(); d.barrelServices(); }
+            case LEGEND_GE76_1TO1 -> { d.legend(); d.lock(); }
             default -> throw new IllegalArgumentException(k.id);
         }
         HumanScaleLayout.prior(k).hardware().forEach((p,b)->{
             if(b instanceof InstrumentBlock)d.console(p,b,WHITE_GLAZED_TERRACOTTA);
         });
         return d.plan();
+    }
+
+    private void optionalMesh(String name,int x,int y,int z){
+        FieldMeshes.draw(name,Direction.SOUTH,(p,state)->blocks.putIfAbsent(p.offset(x,y,z),state));
+    }
+
+    // Optional dry cutaways use only unused coordinates. Earlier equipment lists still apply.
+    private void pool(){
+        for(int x=-22;x<=22;x++)for(int d=-22;d<=22;d++){
+            double r=hypot(x,d);
+            if(r<21.08||r>=22.08||d<0&&abs(x)<13)continue;
+            double a=atan2(x,d)*12/PI;
+            boolean seam=abs(a-rint(a))*r<2.1;
+            for(int h=6;h<=44;h++){
+                if(h==44||h==43||h%11==0||seam)
+                    trim(x,h,28+d,h==44&&seam?LAMP:h==43?GOLD:seam?STEEL:TEAL);
+                else if(d>=0)trim(x,h,28+d,LIGHT_BLUE_STAINED_GLASS);
+            }
+        }
+        // Two service headers and suspension paths on the exposed side of the support sphere.
+        for(int s:SIDES){
+            for(int x=13;x<=21;x++)trim(s*x,45,22,x==13?GOLD:INK);
+            for(int d=22;d<=34;d++)trim(13*s,45,d,d%6==4?GOLD:STEEL);
+            for(int d:new int[]{22,28,34})for(int h=44;h>35;h--){
+                if(blocks.containsKey(new BlockPos(13*s,h,d)))break;
+                trim(s*13,h,d,h%4==0?COPPER:CHAIN);
+            }
+            // A contrasting stair-step section through steel, coupling and acrylic.
+            for(int h:new int[]{15,24,33})for(int x=12;x<=19;x++){
+                double r=hypot(hypot(x,11),h-24);
+                if(r>17&&r<20.75)trim(s*x,h,17,r<18?RAIL:r>19.5?STEEL:COPPER);
+            }
+        }
+    }
+
+    private void veto(){
+        for(int x=-19;x<=19;x++)for(int d=-19;d<0;d++){
+            double r=hypot(x,d);
+            if(r<16.6||r>19.45||abs(x)<6)continue;
+            trim(x,41,27+d,r<17?GOLD:r>18.35?STEEL:TEAL);
+            if((x+d)%5==0)trim(x,42,27+d,LAMP);
+        }
+        for(int s:SIDES){
+            // At the cut edge the outer veto tubes look away from the ID.
+            for(int h=2;h<=40;h++){
+                trim(s*12,h,15,h%4==0?GOLD:STEEL);
+                trim(s*12,h,14,h%5==0?WHITE_CONCRETE:COPPER);
+                if(h%3==1)optionalMesh(s<0?"vetoleft":"vetoright",12*s,h,13);
+                if(h%5==0)trim(11*s,h,14,h%10==0?LAMP:LIGHT_BLUE_STAINED_GLASS);
+            }
+            for(int d=14;d<=26;d++){
+                trim(s*12,42,d,d%4==0?LAMP:INK);
+                trim(s*12,43,d,IRON_BARS);
+                if(d%4==2)for(int h=44;h<=47;h++)trim(s*12,h,d,CHAIN);
+            }
+            for(int d=14;d<=34;d++)trim(s*12,48,d,d%4==2?GOLD:STEEL);
+            for(int h=1;h<=40;h++)trim(s*14,h,11,h==40?LAMP:h%10==0?GOLD:BLUE_TERRACOTTA);
+        }
+    }
+
+    private void solarShield(){
+        for(int x=-9;x<=9;x++)for(int d=-9;d<=9;d++){
+            double r=hypot(x,d);
+            if(r<8.03||r>9.04||d<0&&abs(x)<7)continue;
+            for(int y=1;y<=16;y++){
+                if(y==16||y==1||y%5==0||x%4==0)trim(x,y,15+d,y==16?COPPER:STEEL);
+                else if(d>=0)trim(x,y,15+d,BLUE_STAINED_GLASS);
+            }
+            for(int h=1;h<=3;h++){
+                int u=(int)round(x*(1-.23*h)),v=(int)round(d*(1-.23*h));
+                trim(u,16+h,15+v,h==3?GOLD:STEEL);
+            }
+        }
+        // Ring of tie-downs at the two ends of the fill axis and sparse external veto tubes.
+        for(int s:SIDES)for(int t:SIDES){
+            for(int y=1;y<=6;y++)trim(s*3,y,15+t*3,y==1?INK:CHAIN);
+            for(int y=16;y<20;y++)trim(s*3,y,15+t*3,CHAIN);
+            for(int y:new int[]{5,10,15})blocks.putIfAbsent(new BlockPos(s*6,y,15+t*5),
+                    FieldMeshes.eye(2,s*6,y-11,t*5));
+            for(int x=0;x<=3;x++)trim(s*x,19,15+t*3,COPPER);
+        }
+    }
+
+    private void barrelServices(){
+        // Colour-separated cable trays feed the rear electronics risers. Rail stops at the open end.
+        for(int s:SIDES){
+            for(int z=3;z<=27;z++){
+                trim(8*s,1,z,INK);
+                if(z<10)trim(8*s,2,z,z==3?GOLD:STEEL);
+                for(int h=4;h<=8;h+=2)trim(9*s,h,z,h==4?COPPER:h==6?TEAL:GOLD);
+                if(z%4==3){
+                    for(int h=1;h<=9;h++)trim(9*s,h,z,STEEL);
+                    for(int h=5;h<=9;h+=2)for(int x=6;x<9;x++)trim(s*x,h,z,h==7?LAMP:INK);
+                }
+            }
+            for(int z=6;z<=22;z+=4)for(int x=5;x<=9;x++)trim(x*s,3,z,STEEL);
+            for(int y=1;y<=12;y++)trim(s*9,y,28,y%2==0?TEAL:INK);
+        }
+        // Exposed yoke sample on the pulled-out sled, outside the beam axis.
+        optionalMesh("muongaps",5,3,5);
+        for(int x=4;x<=6;x++)for(int y=1;y<=2;y++)trim(x,y,5,y==1?INK:GOLD);
+    }
+
+    private void lock(){
+        optionalMesh("gegauge",5,2,7);
+        trim(5,1,7,INK);
+        for(int y=1;y<=7;y++)trim(6,y,7,y==6?GOLD:STEEL);
+        for(int x=4;x<=6;x++)trim(x,7,7,TEAL);
+        for(int y=4;y<7;y++)trim(5,y,7,y==4?COPPER:CHAIN);
+        for(int s:SIDES){
+            for(int z=10;z<=14;z++)trim(3*s,9,z,STEEL);
+            for(int y=5;y<=8;y++)trim(3*s,y,12,CHAIN);
+            for(int x=0;x<=3;x++)trim(s*x,9,12,COPPER);
+        }
     }
 
     private void section(BlockPos p,BlockState state) {

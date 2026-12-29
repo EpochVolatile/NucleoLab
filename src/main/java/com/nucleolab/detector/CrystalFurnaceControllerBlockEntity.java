@@ -65,6 +65,10 @@ public final class CrystalFurnaceControllerBlockEntity extends LabMachine {
     // Client-synced visual state
     private float visualProgress;
     private boolean visualGrowing;
+    private boolean visualVessel;
+    private boolean visualPuller;
+    public boolean visualVessel(){return visualVessel;}
+    public boolean visualPuller(){return visualPuller;}
     private boolean visualCzochralski;
     private int visualEmissionRgb = DetectorArchetype.NAI_TL.emissionRgb;
 
@@ -170,6 +174,7 @@ public final class CrystalFurnaceControllerBlockEntity extends LabMachine {
         if (firstStructureCheck || level.getGameTime() % 20 == 0) {
             firstStructureCheck = false;
             scan = CrystalFurnaceScanner.scan(level, worldPosition, front());
+            if(!growing && (visualVessel!=scan.valid() || visualPuller!=scan.hasPullerHead()))syncVisuals();
         }
         if (growing) {
             if (!scan.valid() || !hasMatchingRawMaterial() || !stack(3).isEmpty()
@@ -303,6 +308,8 @@ public final class CrystalFurnaceControllerBlockEntity extends LabMachine {
 
     private void syncVisuals() {
         visualProgress = growing ? progressTicks / (float) GROW_TICKS : 0.0f;
+        visualVessel = scan.valid();
+        visualPuller = scan.hasPullerHead();
         visualGrowing = growing;
         visualCzochralski = target().route == GrowthRoute.CZOCHRALSKI;
         visualEmissionRgb = target().emissionRgb;
@@ -317,6 +324,8 @@ public final class CrystalFurnaceControllerBlockEntity extends LabMachine {
         tag.putBoolean("vg", visualGrowing);
         tag.putBoolean("vcz", visualCzochralski);
         tag.putInt("vrgb", visualEmissionRgb);
+        tag.putBoolean("vessel",visualVessel);
+        tag.putBoolean("puller",visualPuller);
         return tag;
     }
 
@@ -339,6 +348,8 @@ public final class CrystalFurnaceControllerBlockEntity extends LabMachine {
         battery.set(tag.getInt("fe"));
         if (tag.contains("gas")) inertGasTank.readFromNBT(registries, tag.getCompound("gas"));
         visualProgress = tag.getFloat("vp");
+        visualVessel = tag.getBoolean("vessel");
+        visualPuller = tag.getBoolean("puller");
         visualGrowing = tag.getBoolean("vg");
         visualCzochralski = tag.getBoolean("vcz");
         if (tag.contains("vrgb")) visualEmissionRgb = tag.getInt("vrgb");

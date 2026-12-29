@@ -20,7 +20,7 @@ public final class ClassroomLayout {
     private static final Map<MonumentalKind,MonumentalLayout.Plan> PLANS=new ConcurrentHashMap<>();
     public static boolean revised(MonumentalKind k) {
         return switch(k) {
-            case LINAC_RING_1TO1,SSRF_UNDULATOR_1TO1,ADS_CORE_1TO1,CSNS_SPALLATION_1TO1,
+            case JUNO_SPHERE_1TO1,SUPER_K_TANK_1TO1,ONION_COLLIDER_1TO1,LINAC_RING_1TO1,SSRF_UNDULATOR_1TO1,ADS_CORE_1TO1,CSNS_SPALLATION_1TO1,
                     AMS_FACILITY_1TO1,MUON_G2_RING_1TO1,CONTAINMENT_DOME_1TO1,ALPHA_G_TOWER_1TO1,LIGO_KILONOVA_1TO1,BUBBLE_CHAMBER_1TO1,PENNING_TRAP_1TO1,WU_CRYOSTAT_1TO1,MMRTG_CHAMBER_1TO1,
                     OKLO_REACTOR_1TO1,SOLAR_CORE_1TO1,MEDICAL_CYCLOTRON_1TO1,DIVERTOR_TESTBED_1TO1,
                     LEGEND_GE76_1TO1,NEP_THRUSTER_BAY_1TO1,SPI_MITIGATOR_1TO1,MRI_3T_SUITE_1TO1,PET_CT_SUITE_1TO1,
@@ -40,7 +40,7 @@ public final class ClassroomLayout {
 
     public static boolean separate(MonumentalKind k){
         return switch(k){
-            case SPI_MITIGATOR_1TO1,ANEUTRONIC_FRC_1TO1,DIVERTOR_TESTBED_1TO1,
+            case SUPER_K_TANK_1TO1,SOLAR_CORE_1TO1,LEGEND_GE76_1TO1,SPI_MITIGATOR_1TO1,ANEUTRONIC_FRC_1TO1,DIVERTOR_TESTBED_1TO1,
                     MEDICAL_CYCLOTRON_1TO1,LIGO_KILONOVA_1TO1,
                     MMRTG_CHAMBER_1TO1,NEP_THRUSTER_BAY_1TO1,HEAVY_WATER_TOWER_1TO1,NUCLEAR_DESALINATION_1TO1 -> true;
             default -> false;
@@ -48,13 +48,15 @@ public final class ClassroomLayout {
     }
 
     static MonumentalLayout.Plan firstEdition(MonumentalKind k) {
+        // The old Nobel campus centered its tank two blocks behind the standalone model.
+        if(k==MonumentalKind.SUPER_K_TANK_1TO1)return MonumentalLayout.campus(k);
         return new ClassroomLayout(k).draw(false);
     }
 
     private final Map<BlockPos,BlockState> cells=new LinkedHashMap<>();
     private final MonumentalKind kind;
     private final int z;
-    private final Block[] material=new Block[3];
+    private final Block[] material=new Block[6];
 
     private ClassroomLayout(MonumentalKind k){
         kind=k;
@@ -97,6 +99,59 @@ public final class ClassroomLayout {
         var main=material[0];
         var shell=material[1];
         switch(kind){
+            case JUNO_SPHERE_1TO1 -> {
+                for(int x=-5;x<=5;x++)for(int h=-5;h<=5;h++)for(int d=-5;d<=5;d++){
+                    if(d<0&&Math.abs(x)<=2&&h<=3||x>=3&&Math.abs(h)<=2&&d<2)continue;
+                    double r=Math.sqrt(x*x+h*h+d*d);
+                    if(r>=3.14&&r<3.91){
+                        if(h==0||x==0||d==0||Math.abs(h)==3)put(x,h+6,d,main);
+                        else if(d>=0)put(x,h+6,d,LIGHT_BLUE_STAINED_GLASS);
+                    }
+                    if(r<4.44||r>5.28)continue;
+                    if(h%3==0||x==0||d==0)put(x,h+6,d,shell);
+                    else cells.put(new BlockPos(x,h+6,z+d),FieldMeshes.eye(0,x,h,d));
+                }
+                for(int d:new int[]{-2,2}){
+                    jambs(4,d,1,POLISHED_DEEPSLATE);
+                    for(int x:new int[]{-4,4})
+                        cells.putIfAbsent(new BlockPos(x,2,z+d),IRON_BLOCK.defaultBlockState());
+                }
+            }
+            case SUPER_K_TANK_1TO1 -> {
+                for(int x=-6;x<=6;x++)for(int d=-6;d<=6;d++){
+                    double r=Math.hypot(x,d);
+                    if(d<0&&Math.abs(x)<=3)continue;
+                    if(r<4.1){
+                        cells.put(new BlockPos(x,12,z+d),FieldMeshes.eye(1,0,1,0));
+                        put(x,13,d,Math.abs(x)%4==0?IRON_BLOCK:shell);
+                    }else if(r<5.22){
+                        for(int y=1;y<=12;y++)
+                            if(y%4==0||x==0||d==0)put(x,y,d,main);
+                            else cells.put(new BlockPos(x,y,z+d),FieldMeshes.eye(1,x,0,d));
+                    }else if(r<=6.4){
+                        for(int y=1;y<=13;y++)put(x,y,d,y%4==0?POLISHED_ANDESITE:shell);
+                    }
+                }
+                // Lintel over the opening makes the direction of the upper tubes visible.
+                for(int x=-3;x<=3;x++){
+                    put(x,13,-4,IRON_BLOCK);
+                    cells.put(new BlockPos(x,12,z-4),FieldMeshes.eye(1,0,1,0));
+                }
+            }
+            case ONION_COLLIDER_1TO1 -> {
+                mesh("layerwheel",0,1,0);
+                for(int d:new int[]{-3,0,3}){
+                    jambs(6,d,7,POLISHED_DEEPSLATE);
+                    jambRow(8,6,d,WAXED_CUT_COPPER);
+                    for(int x:new int[]{-5,5})for(int h=1;h<=5;h++)
+                        cells.putIfAbsent(new BlockPos(x,h,z+d),IRON_BLOCK.defaultBlockState());
+                }
+                for(int s:new int[]{-1,1})for(int i=0;i<6;i++){
+                    put(s*(i+1),6,5,material[i]);
+                    put(s*(i+1),5,5,WAXED_COPPER_GRATE);
+                }
+                jambs(6,5,4,IRON_BLOCK);
+            }
             case ADS_CORE_1TO1 -> {
                 mesh("adsmodel",0,1,7);
                 for(int s:new int[]{-1,1}){
@@ -249,6 +304,10 @@ public final class ClassroomLayout {
             }
             case SOLAR_CORE_1TO1 -> {
                 mesh("csphere",0,1,0);
+                if(separate){
+                    mesh("diameters",0,2,-3);
+                    span(1,1,-3,POLISHED_DEEPSLATE);
+                }
                 for(int d:new int[]{-1,1})jambs(3,d,5,shell);
                 for(int d:new int[]{-1,0,1})span(3,6,d,main);
             }
@@ -278,6 +337,12 @@ public final class ClassroomLayout {
             }
             case LEGEND_GE76_1TO1 -> {
                 mesh("strings",0,2,0);
+                if(separate){
+                    mesh("gegauge",3,2,-1);
+                    leg(3,-1,1,POLISHED_DEEPSLATE);
+                    put(3,4,-1,WAXED_CUT_COPPER);
+                    put(3,4,0,WAXED_CUT_COPPER);
+                }
                 for(int d=-1;d<=1;d++)span(1,1,d,shell);
                 for(int d=0;d<=2;d++)jambs(2,d,5,main);
                 for(int d=0;d<=1;d++)span(2,6,d,shell);

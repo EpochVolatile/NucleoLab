@@ -162,6 +162,11 @@ public final class ResearchCampus {
         if(site.equals("advanced_lab")||site.equals("detector_park"))labs(site.equals("advanced_lab"));
         for(var w:row) {
             wing(w.name(),w.x(),w.z(),1,w.deskX(),6,legend(w.name()));
+            if(site.equals("nobel_hall")){
+                if(w.name().equals("bubble_chamber"))plot(w.x()-8,w.x()+8,w.z()+3,w.z()+14,11);
+                if(w.name().equals("pound_rebka_tower"))plot(w.x()-4,w.x()+4,w.z()+7,w.z()+11,25);
+                new DetectorFittings(plan,at(w.x(),0,w.z()),f).museum(w.name());
+            }
             label(at(w.x()-2,1,w.z()-1),f,legend(w.name()));
             int z=w.z()-2,x=w.x();
             plot(x-4,x+4,z-2,z+1,10);
@@ -174,6 +179,12 @@ public final class ResearchCampus {
                 roof.column(x+side*3,z-1,1,3,fin);
                 roof.column(x+side*3,z+1,1,3,fin);
             }
+        }
+        if(site.equals("advanced_lab")){
+            plot(-15,15,40,48,7);
+            new DetectorFittings(plan,at(0,0,0),f).intake();
+            label(at(-5,1,29),f,"样品接收/Intake/密封样品");
+            label(at(5,1,29),f,"转运架/Transfer/待测样品");
         }
         // A transverse barrel between successive vestibules spans the whole
         // walk. Its uprights sit on the verges, leaving three lanes clear.
@@ -591,6 +602,9 @@ public final class ResearchCampus {
             label(at(25,1,28),f,"HPGe/77 K");
             label(at(16,1,28),f,"CVD/外延");
             DetectorParkBuilder.exhibit(source,plan,setup);
+            new DetectorFittings(plan,at(0,0,0),f).foundry(true);
+            label(at(-2,1,22),f,"双手空 潜行取/右键送样/Shift · collect/Use · load");
+            label(at(20,1,31),f,"CVD → Fab/晶圆转运/Wafer");
         }
     }
 

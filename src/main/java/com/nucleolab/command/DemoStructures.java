@@ -375,6 +375,7 @@ final class DemoStructures {
         var barrel = supplies(-3);
         var display = exhibit(3, ColliderContent.DISPLAY.get(), Blocks.POLISHED_DEEPSLATE);
         addCollider(panel);
+        new DetectorFittings(blocks,local(0,0,0),forward).teachingRing();
         var center = panel.relative(forward);
         if (!level.isLoaded(center) || !level.getBlockState(center).isAir() || !clear(center)) return blocked(center);
         signAt(barrel.above());

@@ -149,6 +149,7 @@ public final class DetectorParkBuilder {
         put(8, 1, 15, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
         put(6, 1, 15, signState());
 
+        new DetectorFittings(blocks,origin,forward).foundry(false);
         BlockPos blocked = checkClearance(-12, 12, 0, 6, 2, 21);
         if (blocked != null) {
             source.sendFailure(Component.translatable("command.nucleolab.blocked",

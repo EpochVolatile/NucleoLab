@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.27.0 · MIT · [WP-224](#wp-224)** · 246 JUnit tests · 289 GameTests · 500 items · 312 blocks · 5,891 bilingual keys · 176 optional recipes
+**24.28.0 · MIT · [WP-225](#wp-225)** · 246 JUnit tests · 293 GameTests · 500 items · 312 blocks · 5,897 bilingual keys · 176 optional recipes
+
+<a id="wp-225"></a>
+
+## WP-225 · 24.28.0 · 探测器与样品转运 / Detector halls and sample handoff
+
+- 五座大装置和五座教学台分区展示受光、吊挂、屏蔽、轭铁与尺寸对照。三处教学实验室、五个园区入口和两种控制器补工序细节。保留原有存档的图纸和库存。
+- 晶体炉、抛光台和 CVD 反应腔支持双手空置潜行右键取一份成品，手持样品右键对应接收台送样。炉下供电为新建实验台让出操作面。
+- The detector line uses the operator’s hand to carry crystals and diamond wafers. Occupied inputs reject delivery. An outward-facing buffer in front of a legacy crystal furnace passes empty-hand clicks to its controller. See [scale notes and controls](docs/RELEASE-24.28.0.md).
 
 <a id="wp-224"></a>
 

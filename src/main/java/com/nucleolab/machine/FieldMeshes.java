@@ -272,6 +272,21 @@ public final class FieldMeshes {
         raster(out,"returnplate",1,2,0,3,CoilSections::returnPlate);
         raster(out,"saddle",1,0,0,3,CoilSections::jack);
         raster(out,"mirrorcap",1,1,0,3,CoilSections::endCap);
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"gegauge",1,0,0,2,OpticalSections::stringGauge);
+        raster(out,"layerwheel",4,5,0,11,OpticalSections::teachingBarrel);
+        raster(out,"diameters",1,1,0,1,OpticalSections::diameters);
+        raster(out,"muongaps",2,1,0,4,OpticalSections::yoke);
+        raster(out,"porthole",2,1,0,3,SampleFixtures::sight);
+        raster(out,"pullhead",1,1,0,1,SampleFixtures::pullHead);
+        raster(out,"zones",1,1,0,1,SampleFixtures::meltZone);
+        raster(out,"waveguide",1,1,0,1,SampleFixtures::waveguide);
+        raster(out,"passtray",1,0,0,1,SampleFixtures::tray);
+        raster(out,"loadlock",1,0,0,1,SampleFixtures::lock);
+        raster(out,"vialrack",1,0,0,2,SampleFixtures::spectrometerRack);
+        raster(out,"barrelslice",1,0,0,1,SampleFixtures::slice);
+        raster(out,"vetoleft",1,0,0,1,(x,y,z)->SampleFixtures.veto(-1,x,y,z));
+        raster(out,"vetoright",1,0,0,1,(x,y,z)->SampleFixtures.veto(1,x,y,z));
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

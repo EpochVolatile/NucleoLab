@@ -24,7 +24,9 @@ final class CvdReactorRenderer implements BlockEntityRenderer<CvdReactorBlockEnt
 
         // Molybdenum substrate stage & seed chip
         PlantMeshHelper.drum(out, p, -0.24f, 0.0f, -0.24f, 0.24f, 0.14f, 0.24f, 0x5A6978, 240);
-        PlantMeshHelper.drum(out, p, -0.10f, 0.14f, -0.10f, 0.10f, 0.19f, 0.10f,
+        PlantMeshHelper.drum(out,p,-.37f,.85f,-.37f,.37f,.97f,.37f,0x7798B2,195);
+        PlantMeshHelper.drum(out,p,-.24f,.78f,-.24f,.24f,.86f,.24f,0xD7F6FF,170);
+        if (be.visualSeed() || be.visualRunning()) PlantMeshHelper.drum(out, p, -0.10f, 0.14f, -0.10f, 0.10f, 0.19f, 0.10f,
                 be.visualSingleCrystal() ? 0xD8F8FF : 0xA894C9, 230);
 
         if (be.visualRunning()) {

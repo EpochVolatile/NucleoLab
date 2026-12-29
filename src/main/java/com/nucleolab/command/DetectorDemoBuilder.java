@@ -97,11 +97,11 @@ public final class DetectorDemoBuilder {
 
         // Station 1A: 3x5x3 Bridgman Furnace at center (-6, 1, 8), controller facing player (-6, 1, 7)
         planFurnace(-6, 8, false);
-        put(-6, 1, 6, PowerContent.BUFFER.get().defaultBlockState());
+        put(-6, 0, 7, PowerContent.BUFFER.get().defaultBlockState());
 
         // Station 1B: 3x5x3 Czochralski Puller Furnace at center (-2, 1, 8), controller facing player (-2, 1, 7)
         planFurnace(-2, 8, true);
-        put(-2, 1, 6, PowerContent.BUFFER.get().defaultBlockState());
+        put(-2, 0, 7, PowerContent.BUFFER.get().defaultBlockState());
 
         // Station 2: Cleanroom Bench Line (z = 8)
         put(1, 1, 8, POLYMERIZATION_BENCH.get().defaultBlockState());
@@ -118,6 +118,7 @@ public final class DetectorDemoBuilder {
         put(2, 1, 4, signState());
         put(6, 1, 4, signState());
 
+        new DetectorFittings(blocks,origin,forward).course();
         // Strict obstruction check before placing a single block!
         BlockPos blocked = checkClearance(-8, 8, 0, 6, 2, 11);
         if (blocked != null) {
@@ -129,8 +130,8 @@ public final class DetectorDemoBuilder {
         blocks.forEach((pos, state) -> level.setBlock(pos, state, Block.UPDATE_ALL));
 
         // Charge energy buffers and preload demonstration machines
-        chargeBuffer(at(-6, 1, 6));
-        chargeBuffer(at(-2, 1, 6));
+        chargeBuffer(at(-6, 0, 7));
+        chargeBuffer(at(-2, 0, 7));
 
         if (level.getBlockEntity(at(-6, 1, 7)) instanceof CrystalFurnaceControllerBlockEntity bf) {
             bf.inspect();

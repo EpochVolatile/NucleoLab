@@ -25,7 +25,7 @@ final class LandmarkScene {
         p.translate(.5, 0, .5);
         double time = (be.getLevel().getGameTime() % 24000 + partial) / 20.0;
         var model = new ChamberHardware(p, PlantMeshHelper.buffer(buffers), time);
-        if(!hit.variant() || !com.nucleolab.frontier.ClassroomLayout.revised(kind))
+        if(!hit.cutaway(kind))
             model.draw(kind, hit.variant());
         p.popPose();
         return hit;

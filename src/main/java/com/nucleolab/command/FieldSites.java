@@ -265,6 +265,15 @@ public final class FieldSites {
         for(int x:new int[]{-4,-2})put(x,1,12,HYDRO.get());
         for(int x=1;x<=5;x++)for(int y=1;y<=3;y++)put(x,y,13,y==2?com.nucleolab.radiation.RadiationContent.LEAD_GLASS.get():SMOOTH_QUARTZ);
         put(3,1,11,RADIO.get());put(1,1,11,RELAY.get());put(5,1,11,NANO.get());
+        // Keep the approach to all five stations clear. The light trap has two offset openings.
+        for(int d=9;d<=13;d++)for(int j=1;j<=3;j++){
+            if(d!=10)blocks.putIfAbsent(at(-6,j,d),(j==2?TINTED_GLASS:BLACK_CONCRETE).defaultBlockState());
+            if(d>=12)blocks.putIfAbsent(at(-1,j,d),(j==2?RED_STAINED_GLASS:POLISHED_DEEPSLATE).defaultBlockState());
+        }
+        for(int x=-6;x<=-2;x++)for(int d=10;d<=13;d++)
+            blocks.putIfAbsent(at(x,4,d),(x==-4?RED_TERRACOTTA:BLACK_CONCRETE).defaultBlockState());
+        for(int x=1;x<=5;x++)blocks.putIfAbsent(at(x,3,12),(x%2==0?SEA_LANTERN:CYAN_CONCRETE).defaultBlockState());
+        com.nucleolab.machine.FieldMeshes.draw("vialrack",forward,(p,s)->blocks.putIfAbsent(at(-3+p.getX(),1+p.getY(),14+p.getZ()),s));
     }
     // Racetrack interpretation of the 454.5 m booster. The 177 m straights flank
     // the injector, with a flyover at the storage-ring crossing to keep its dipoles clear.

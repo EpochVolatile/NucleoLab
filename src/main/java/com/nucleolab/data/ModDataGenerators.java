@@ -2418,6 +2418,12 @@ public final class ModDataGenerators {
             pair("beam.nucleolab.scan13", "BL15 · High pressure · compact press", "BL15 · 高压中子衍射 · 多砧压力机");
             pair("beam.nucleolab.missing", "Check the missing or rotated section at %s, %s, %s.", "请检查坐标 %s、%s、%s 的缺件或朝向。");
             pair("beam.nucleolab.unloaded", "Section at %s, %s, %s is outside loaded chunks.", "坐标 %s、%s、%s 所在区块尚未加载。");
+            pair("detector.nucleolab.carry.waiting", "No finished sample. Open the panel to check the run.", "暂无成品，请打开控制台检查进度。");
+            pair("detector.nucleolab.carry.occupied", "Input occupied. The sample is still in your hand.", "进样位已占用，样品仍在手中。");
+            pair("detector.nucleolab.carry.loaded", "Sample loaded. Open the panel to continue.", "已放入一份样品，请打开面板继续。");
+            pair("detector.nucleolab.carry.polish", "Crystal collected. Right-click the optical polishing bench.", "晶锭已取出。手持晶锭右键光学抛光台。");
+            pair("detector.nucleolab.carry.seal", "Polished sample collected. Right-click the glovebox.", "抛光件已取出。手持样品右键手套箱。");
+            pair("detector.nucleolab.carry.fab", "Diamond wafer collected. Right-click the semiconductor fabrication bench.", "金刚石晶圆已取出。手持晶圆右键半导体加工台。");
             pair("command.nucleolab.neutral_beam", "Heating benches at %s, %s, %s. Use the injectors above the glazed tiles with an empty hand. The heads behind them are isolators.", "辅助加热展位已建于 %s，%s，%s。空手右键彩釉台上的注入器。后面的加热头可以隔离检修。");
             pair("nucleolab.heat.unloaded", "Load the section at %s before testing.", "请先加载 %s 处的展台区块。");
             pair("nucleolab.heat.isolated", "Heating head isolated at %s. Reset at the head.", "加热头已隔离，请到 %s 复位。");

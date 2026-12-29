@@ -41,7 +41,7 @@ final class ChamberEffects {
         // Local -Z points into the room, +X points to the operator's right.
         poses.mulPose(Axis.YP.rotationDegrees(180 - match.forward().toYRot()));
         var fx = new ChamberEffects(poses, PlantMeshHelper.buffer(buffers), (now % 24000 + partial) / 20, be);
-        boolean compact = match.variant() && com.nucleolab.frontier.ClassroomLayout.revised(kind);
+        boolean compact = match.cutaway(kind);
         if (!compact)
             new ChamberHardware(poses, fx.out).draw(kind, match.variant());
         active &= LabClientConfig.CHAMBERS.get();

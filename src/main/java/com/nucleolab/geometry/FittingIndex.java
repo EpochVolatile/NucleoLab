@@ -56,7 +56,7 @@ public final class FittingIndex {
             axis = be.getBlockPos().offset(hit.offset());
             // The injector has its own animation. Only the ring console draws the housing.
             cells = be instanceof com.nucleolab.accelerator.TandemLinacBlockEntity
-                    || hit.variant() && com.nucleolab.frontier.ClassroomLayout.revised(kind)
+                    || hit.cutaway(kind)
                     ? Map.of() : FittingVoxels.of(kind, hit.variant(), hit.forward());
             match = hit;
         }

@@ -20,7 +20,7 @@ final class CrystalFurnaceRenderer implements BlockEntityRenderer<CrystalFurnace
     @Override public void render(CrystalFurnaceControllerBlockEntity be, float partial, PoseStack pose,
                                  MultiBufferSource buffers, int light, int overlay) {
         if (!FacilityEffects.near(be)) return;
-        if (!be.visualGrowing()) return;
+        if (!be.visualGrowing() && !be.visualVessel()) return;
         Direction back = be.front().getOpposite();
         float cx = 0.5f + back.getStepX();
         float cz = 0.5f + back.getStepZ();
@@ -32,6 +32,25 @@ final class CrystalFurnaceRenderer implements BlockEntityRenderer<CrystalFurnace
         pose.pushPose();
         pose.translate(cx, 1.0, cz);
         var p = pose.last();
+
+        // Only the closed volume behind the real inspection window contains these moving parts.
+        if (!be.visualGrowing()) {
+            PlantMeshHelper.drum(out,p,-.36f,.03f,-.36f,.36f,.22f,.36f,0x516675,250);
+            if (be.visualPuller()) {
+                PlantMeshHelper.drum(out,p,-.32f,.22f,-.32f,.32f,.72f,.32f,0xB47944,245);
+                PlantMeshHelper.drum(out,p,-.24f,.71f,-.24f,.24f,.75f,.24f,0x282E3C,245);
+                PlantMeshHelper.drum(out,p,-.06f,1.15f,-.06f,.06f,2.97f,.06f,0xD5DEEA,250);
+                PlantMeshHelper.drum(out,p,-.14f,1.04f,-.14f,.14f,1.3f,.14f,0x7895AB,250);
+                PlantMeshHelper.drum(out,p,-.22f,2.58f,-.22f,.22f,2.89f,.22f,0xBA7D41,250);
+            } else {
+                PlantMeshHelper.drum(out,p,-.07f,.21f,-.07f,.07f,1.28f,.07f,0xB4BEC8,245);
+                PlantMeshHelper.drum(out,p,-.18f,1.28f,-.18f,.18f,1.56f,.18f,0x855638,245);
+                PlantMeshHelper.drum(out,p,-.24f,1.56f,-.24f,.24f,2.61f,.24f,0x91B7C8,200);
+                PlantMeshHelper.drum(out,p,-.28f,2.60f,-.28f,.28f,2.75f,.28f,0x4C6176,250);
+            }
+            pose.popPose();
+            return;
+        }
 
         // Warm vertical furnace gradient aura (top hot zone orange -> bottom cool zone amber)
         PlantMeshHelper.drum(out, p, -0.44f, 1.45f, -0.44f, 0.44f, 2.85f, 0.44f, 0xFF7B29, 52);

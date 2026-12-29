@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 24.28.0 · 光学分区与转运 / Optical partitions and sample handoff
+
+超级神冈内探测器面向水体内部，外探测器的小管及移波板朝外，主要识别穿过边界的粒子。JUNO 与 Borexino 的同心轮廓和支承杆只表达相对位置，采样数量不进入效率或能谱计算。样品转运通过原有物品槽，保留晶体缺陷和表面状态。仅加工、装配或原有老化规则改变样品数据。
+
+The outer veto and the inner light collection surfaces face different volumes. Display tube counts and cutaway apertures have no effect on detector resolution. Sample transfer preserves the original component data. See [instrument dimensions](RELEASE-24.28.0.md).
+
 ### 24.27.0 · 加热与隔离 / Auxiliary heating
 
 单电荷负离子束的理想功率 P = |UI|。电压用 MV、电流用 A 时，结果为 MW。教学对照固定 40 A、50% 中性化，1.0 与 0.5 MV 对应中性束 20 和 10 MW。其余离子功率记入收集器。此模型忽略束流散射、再电离和传输损耗。[RFX 试验线](https://www.igi.cnr.it/en/research/negative-ion-neutral-beam-injection/mitica/)和 [ITER 加热系统](https://www.iter.org/machine/supporting-systems/external-heating-systems)给出的每束 16.5 MW 是等离子体入口的设计目标。

@@ -38,6 +38,13 @@ public final class ParticleHallGameTests {
             }
             h.assertTrue(n>0,"Empty optical assembly");
         }
+        for(int side:new int[]{-1,1})for(int y=4;y<=40;y+=3){
+            String face=side<0?"vetoleft":"vetoright";
+            var p=new BlockPos(side*12,y,13);
+            var state=cylinder.get(p);
+            h.assertTrue(state!=null && state.getBlock() instanceof ArcSection.Field
+                    &&ArcSection.key(state).startsWith("field_"+face+"_"),"Missing outward veto "+p);
+        }
         h.assertTrue(cylinder.get(new BlockPos(1,3,28))!=cylinder.get(new BlockPos(1,39,28)),
                 "The opposing caps cannot share a normal");
         h.succeed();

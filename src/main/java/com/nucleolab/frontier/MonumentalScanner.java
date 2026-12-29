@@ -153,7 +153,7 @@ public final class MonumentalScanner {
             case NTR_ROCKET_STAND_1TO1 -> variant ? 13 : 7;
             case ADS_CORE_1TO1 -> 7;
             case PET_CT_SUITE_1TO1 -> 6;
-            case SUPER_K_TANK_1TO1 -> variant ? 11 : plan.centerZ();
+            case SUPER_K_TANK_1TO1 -> plan.centerZ()==0 ? 11 : plan.centerZ();
             case GAMMA_BUNKER_1TO1 -> variant ? 10 : plan.centerZ();
             default -> plan.centerZ();
         };
@@ -166,7 +166,13 @@ public final class MonumentalScanner {
         return locate(level, center, kind).summary;
     }
 
-    public record Match(ScanSummary summary, Direction forward, BlockPos offset, boolean variant, boolean physical) {
+    public record Match(ScanSummary summary, Direction forward, BlockPos offset, boolean variant, boolean physical, boolean campusTank) {
+        public Match(ScanSummary summary, Direction forward, BlockPos offset, boolean variant, boolean physical) {
+            this(summary,forward,offset,variant,physical,false);
+        }
+        public boolean cutaway(MonumentalKind kind) {
+            return variant && !campusTank && ClassroomLayout.revised(kind);
+        }
         public Match(ScanSummary summary, Direction forward, BlockPos offset, boolean variant) {
             this(summary,forward,offset,variant,false);
         }
@@ -222,7 +228,8 @@ public final class MonumentalScanner {
                     }
                     var offset = BlockPos.ZERO.relative(forward, shape.centerZ - anchor.position.getZ())
                             .relative(right, shape.centerX - anchor.position.getX()).above(1 - anchor.position.getY());
-                    return new Match(MonumentalStructureModel.evaluate(kind, best, subsystems), forward, offset, shape.variant);
+                    return new Match(MonumentalStructureModel.evaluate(kind, best, subsystems), forward, offset, shape.variant,
+                            false,kind==MonumentalKind.SUPER_K_TANK_1TO1 && shape.centerZ==11);
                 }
             }
         }

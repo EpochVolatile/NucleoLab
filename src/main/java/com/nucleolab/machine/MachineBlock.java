@@ -1,5 +1,9 @@
 package com.nucleolab.machine;
 
+import com.nucleolab.detector.SampleHandoff;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.ItemStack;
 import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -42,10 +46,20 @@ public class MachineBlock extends InstrumentBlock implements EntityBlock {
         };
     }
 
+    @Override protected ItemInteractionResult useItemOn(ItemStack item, BlockState state, Level level, BlockPos pos,
+                                                         Player player, InteractionHand hand, BlockHitResult hit) {
+        if (hand==InteractionHand.MAIN_HAND && !item.isEmpty() && level.getBlockEntity(pos) instanceof LabMachine bench
+                && SampleHandoff.accepts(bench,item)) {
+            if (player instanceof ServerPlayer user) SampleHandoff.load(user,bench);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return super.useItemOn(item,state,level,pos,player,hand,hit);
+    }
+
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                           Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof LabMachine machine) {
-            server.openMenu(machine, pos);
+            if (!SampleHandoff.collect(server,machine)) server.openMenu(machine, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
