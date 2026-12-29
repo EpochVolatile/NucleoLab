@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "nucleolab:block/transmission_receiver",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucleolab:block/transmission_receiver"
+    },
+    "facing=south": {
+      "model": "nucleolab:block/transmission_receiver",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nucleolab:block/transmission_receiver",
+      "y": 270
+    }
+  }
+}

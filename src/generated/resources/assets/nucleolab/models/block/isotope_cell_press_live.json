@@ -1,0 +1,6 @@
+{
+  "parent": "nucleolab:block/isotope_cell_press",
+  "textures": {
+    "dial": "nucleolab:block/isotope_cell_press_live"
+  }
+}

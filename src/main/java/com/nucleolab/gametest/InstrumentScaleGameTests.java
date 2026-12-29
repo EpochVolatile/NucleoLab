@@ -151,11 +151,20 @@ public final class InstrumentScaleGameTests {
     @GameTest(template="lab",batch="classroomWings",timeoutTicks=500)
     public static void wingsRequireInjectorAndAnAssayedVial(GameTestHelper h){
         var level=h.getLevel();
-        var base=h.absolutePos(new BlockPos(2,1,2)).atY(265);
-        // The wings span more than one template. Use an unused test layer and restore
-        // just the cells that were air when this test began.
-        var left=base.offset(-102,-1,-5);
-        var right=base.offset(102,24,55);
+        var anchor=h.absolutePos(new BlockPos(2,1,2)).atY(265);
+        // Reproduce the chunk phase where the last two columns of the LINAC
+        // fell outside the old test pad, even on an otherwise empty world.
+        var base=anchor.offset(7-Math.floorMod(anchor.getX(),16),0,0);
+        int reach=102, height=24, depth=55;
+        for(var wing:com.nucleolab.command.ScaleSites.halls("classroom")){
+            reach=Math.max(reach,Math.max(Math.abs(wing.x()+wing.plan().left()),
+                    Math.abs(wing.x()+wing.plan().right())));
+            height=Math.max(height,wing.plan().height());
+            depth=Math.max(depth,wing.plan().depth());
+        }
+        // Loading, snapshot and cleanup must cover the same footprint.
+        var left=base.offset(-reach,-1,-5);
+        var right=base.offset(reach,height,depth);
         for(int x=left.getX()>>4;x<=(right.getX()>>4);x++)for(int z=left.getZ()>>4;z<=(right.getZ()>>4);z++)
             level.getChunk(x,z);
         var occupied=new java.util.HashSet<BlockPos>();
@@ -163,6 +172,15 @@ public final class InstrumentScaleGameTests {
         try(var user=new LabTestPlayer(level);var peer=new LabTestPlayer(level)){
             user.setPos(Vec3.atBottomCenterOf(base));
             user.setYRot(Direction.SOUTH.toYRot());
+            var edge=base.offset(-104,0,1);
+            h.assertTrue(level.isLoaded(edge)&&level.isEmptyBlock(edge),"Unloaded or occupied wing at "+edge);
+            level.setBlock(edge,Blocks.BARREL.defaultBlockState(),18);
+            var barrel=level.getBlockEntity(edge);
+            h.assertTrue(barrel!=null&&EndToEndMvpGameTests.run(user,"scale classroom")==0
+                    &&level.getBlockEntity(edge)==barrel&&level.isEmptyBlock(base.offset(-6,1,19)),
+                    "Protect the outer LINAC column before placing the court");
+            level.removeBlockEntity(edge);
+            level.setBlock(edge,Blocks.AIR.defaultBlockState(),18);
             h.assertTrue(EndToEndMvpGameTests.run(user,"scale classroom")==1,"Two-wing classroom");
             var source=base.offset(-6,1,19);
             var well=(com.nucleolab.metrology.ClinicalCalibratorBlockEntity)level.getBlockEntity(source);

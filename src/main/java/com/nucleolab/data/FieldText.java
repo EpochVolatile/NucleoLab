@@ -93,7 +93,7 @@ final class FieldText {
         t.accept("field.nucleolab.layer9","Oklo","奥克洛岩芯");
         t.accept("field.nucleolab.layer10","Lithium","锂矿");
         t.accept("item.nucleolab.gamma_prospector.tip","Hold to follow the gradient. Carry a nickel cell for unlimited readings.","手持跟随梯度找矿，携带核电池可免充巡测。");
-        t.accept("item.nucleolab.nickel_diamond_cell.tip","50-year game abstraction. Carry for automatic readings or install in a monitor.","50 年为游戏设定。随身携带自动巡测，或装入监测站。");
+        t.accept("item.nucleolab.nickel_diamond_cell.tip","Legacy cell with no game time limit. Carry it or install in a monitor.","旧款电池没有游戏时限。随身携带自动巡测，或装入监测站。");
         t.accept("item.nucleolab.muon_record.tip","Muon rate rises with altitude. See what the sealed case hides.","高海拔缪子更易观测。带上密封匣去照相室吧。");
         t.accept("item.nucleolab.field_journal.tip","We left the monitor at the dome. Neutron imaging reveals the break.","圆顶站留下了故障仪表。中子照相能定位断点。");
         t.accept("item.nucleolab.sterile_ration.tip","Gamma processing does not make food radioactive.","规范的食品γ辐照不会使食物带上放射性。");
@@ -116,6 +116,6 @@ final class FieldText {
         t.accept("field.nucleolab.hint.block.nucleolab.iodine_plant","Use water within 16 m of a hot running helium plant. Allow 10 s between cycles.","在运行中的高温氦冷堆16米内放入水桶，每批间隔10秒。");
         t.accept("field.nucleolab.hint.block.nucleolab.deep_repository","Y ≤ −20. Two 3×3 beds, granite below bentonite. Add an adjacent well and a full canister.","Y≤−20，库下两层各铺满3×3，上膨润土下花岗岩。紧邻监测井，放入满罐。");
         t.accept("field.nucleolab.hint.block.nucleolab.monitoring_well","Install next to the repository. A good seal outputs 15.","紧邻处置库。屏障正常时库输出15级信号。");
-        t.accept("field.nucleolab.hint.block.nucleolab.isotope_monitor","Install a nickel cell. Signal 1 means online, 15 means radiation alert.","装入微核电池，1级在线，15级辐射告警。");
+        t.accept("field.nucleolab.hint.block.nucleolab.isotope_monitor","Install a microcell. Crouch and use an empty hand to recover it. 1 online, 15 alert.","装入微电池，潜行空手取回。信号 1 在线，15 辐射告警。");
     }
 }

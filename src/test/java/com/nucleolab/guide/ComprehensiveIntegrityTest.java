@@ -125,6 +125,15 @@ final class ComprehensiveIntegrityTest {
                 }
             }
         }
+        // Follow the powered machines here as well as in the source-specific graph.
+        dependencies.put("return_capsule", List.of(Set.of("isotope_rabbit", "nickel_target",
+                "pool_reactor_controller", "heat_exchanger", "steam_turbine", "energy_buffer")));
+        dependencies.put("assayed_source", List.of(Set.of("source_assay", "source_jacket",
+                "return_capsule", "nuclide_analyzer", "nuclide_sample")));
+        for (String source : List.of("ni63","c14","h3","pu238","sr90","am241")) {
+            var converter = Set.of("ni63","c14","h3").contains(source) ? "diamond_junction" : "thermopile_stack";
+            dependencies.put(source + "_power_module", List.of(Set.of("assayed_source", converter, "isotope_cell_press")));
+        }
         boolean changed;
         do {
             changed = false;

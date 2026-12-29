@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/isotope_rabbit",
+  "textures": {
+    "back": "nucleolab:block/isotope_rabbit",
+    "deck": "nucleolab:block/isotope_rabbit",
+    "dial": "nucleolab:block/isotope_rabbit",
+    "particle": "nucleolab:block/isotope_rabbit"
+  }
+}

@@ -69,7 +69,11 @@ public final class InstrumentContactGameTests {
                 var gap = voids.toAabbs().stream().max(Comparator.comparingDouble(AABB::getSize)).orElseThrow();
                 h.assertTrue(level.noBlockCollision(null,AABB.ofSize(gap.move(p).getCenter(),.001,.001,.001)),
                         "Air wall in " + state);
-                if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+                if (block instanceof com.nucleolab.isotope.SourceStation) {
+                    // Open-frame benches have no tall rear cabinet. Compare the
+                    // entire rotated solid with north, including the throat and well.
+                    IsotopeGameTests.checkBenchRotation(h, p, state);
+                } else if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                     var front = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
                     var rim = p.getCenter().relative(front,.48).add(0,.45,0);
                     h.assertTrue(level.noBlockCollision(null,AABB.ofSize(rim,.02,.02,.02))

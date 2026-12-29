@@ -217,6 +217,22 @@ public final class ModDataGenerators {
                                 simpleBlockItem(block,cells.get(ArcSection.key(block.defaultBlockState())));
                                 continue;
                             }
+                            if (block instanceof com.nucleolab.isotope.SourceStation
+                                    || block instanceof com.nucleolab.isotope.SourceStation.Receiver) {
+                                var name = holder.getId().getPath();
+                                var model = instruments.station(name, blockTexture(block), blockTexture(block));
+                                if (block instanceof com.nucleolab.isotope.SourceStation) {
+                                    var live = models().getBuilder(name + "_live").parent(model)
+                                            .texture("dial", modLoc("block/" + name + "_live"));
+                                    getVariantBuilder(block).forAllStates(s -> ConfiguredModel.builder()
+                                            .modelFile(s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)
+                                                    ? live : model)
+                                            .rotationY(((int)s.getValue(com.nucleolab.isotope.SourceStation.FACE).toYRot() + 180) % 360)
+                                            .build());
+                                } else horizontalBlock(block, model);
+                                simpleBlockItem(block, model);
+                                continue;
+                            }
                             if (block instanceof InstrumentSection) {
                                 var sections = new java.util.HashMap<String, net.neoforged.neoforge.client.model.generators.ModelFile>();
                                 InstrumentLayout.sections().forEach((name,cell) -> sections.put(name,instruments.cell(cell)));
@@ -583,6 +599,19 @@ public final class ModDataGenerators {
                     com.nucleolab.climate.School.text("goal."+id),null,AdvancementType.TASK,true,false,false)
                     .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                     .save(save,NucleoLab.id("climate/"+id),files);
+            }
+            for (String id : List.of("trace", "cell", "measure")) {
+                var icon = switch (id) {
+                    case "trace" -> com.nucleolab.isotope.Isotopes.RABBIT.toStack();
+                    case "cell" -> com.nucleolab.isotope.Isotopes.DOCK.toStack();
+                    default -> com.nucleolab.isotope.Isotopes.GAUGE.toStack();
+                };
+                new Advancement.Builder().parent(notebook)
+                        .display(icon, com.nucleolab.isotope.Isotopes.text("ach." + id),
+                                com.nucleolab.isotope.Isotopes.text("goal." + id), null,
+                                AdvancementType.GOAL, true, false, false)
+                        .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                        .save(save,NucleoLab.id("isotope/" + id),files);
             }
             for(String id:List.of("nobel","keeper")){
                 var icon=id.equals("nobel")?com.nucleolab.field.Field.OKLO.toStack():com.nucleolab.field.Field.CAN.toStack();
@@ -1020,6 +1049,7 @@ public final class ModDataGenerators {
         protected void addTranslations() {
             ClinicText.add(this::pair);
             FieldText.add(this::pair);
+            IsotopeText.add(this::pair);
             pair("block.nucleolab.plant_reactor_controller", "Modular Reactor Vessel Controller", "巨型反应堆容器主控台");
             pair("block.nucleolab.vessel_hull", "Reactor Pressure Vessel Hull", "反应堆压力容器外壳");
             pair("block.nucleolab.vessel_window", "Armored Vessel Observation Window", "压力容器装甲观察窗");

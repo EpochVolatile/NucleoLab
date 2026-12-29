@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/transmission_receiver",
+  "textures": {
+    "back": "nucleolab:block/transmission_receiver",
+    "deck": "nucleolab:block/transmission_receiver",
+    "dial": "nucleolab:block/transmission_receiver",
+    "particle": "nucleolab:block/transmission_receiver"
+  }
+}

@@ -87,6 +87,7 @@ public final class NucleoLab {
         com.nucleolab.climate.ClimateContent.register(bus);
         com.nucleolab.oncology.Clinic.register(bus);
         com.nucleolab.field.Field.register(bus);
+        com.nucleolab.isotope.Isotopes.register(bus);
         LabSounds.register(bus);
         RadiationContent.register(bus);
         SampleContent.register(bus);
@@ -124,7 +125,10 @@ public final class NucleoLab {
                 .title(Component.translatable("itemGroup.nucleolab"))
                 .icon(LAB_BADGE::toStack)
                 .displayItems((params, output) -> {
-                    ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+                    ITEMS.getEntries().forEach(item -> {
+                        // A blank serialised lot cannot be used. Creative labs get live lots from the demo.
+                        if (!(item.get() instanceof com.nucleolab.isotope.LotItem)) output.accept(item.get());
+                    });
                     SampleContent.references(output);
                     DetectorContent.references(output);
                 })

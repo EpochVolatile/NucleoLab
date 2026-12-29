@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,lit=false": {
+      "model": "nucleolab:block/transmission_gauge",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "nucleolab:block/transmission_gauge_live",
+      "y": 90
+    },
+    "facing=north,lit=false": {
+      "model": "nucleolab:block/transmission_gauge"
+    },
+    "facing=north,lit=true": {
+      "model": "nucleolab:block/transmission_gauge_live"
+    },
+    "facing=south,lit=false": {
+      "model": "nucleolab:block/transmission_gauge",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "nucleolab:block/transmission_gauge_live",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "nucleolab:block/transmission_gauge",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "nucleolab:block/transmission_gauge_live",
+      "y": 270
+    }
+  }
+}

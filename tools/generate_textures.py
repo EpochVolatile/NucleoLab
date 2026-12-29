@@ -5250,7 +5250,140 @@ def fieldwork():
         write('item/'+name,p)
 
 
+def isotope_art():
+    # A dark instrument bezel, trace and a different badge for each operator face.
+    ink, edge, steel, white = "102030", "324960", "8ba3b4", "d8eef0"
+    brass, gold, shadow, cyan = "bf7132", "ffd27a", "764628", "55e6eb"
+    panels = (
+        ("isotope_rabbit", "ffac52", (2, 2, 4, 4, 4, 2, 2, 6, 6, 6, 3, 3)),
+        ("source_assay", "57e7d2", (1, 1, 2, 3, 6, 7, 4, 2, 1, 3, 2, 1)),
+        ("isotope_cell_press", "ff8853", (6, 5, 4, 3, 2, 1, 1, 2, 3, 4, 5, 6)),
+        ("isotope_power_dock", "ffcb54", (7, 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3)),
+        ("transmission_gauge", "73f3ff", (2, 2, 6, 6, 6, 2, 2, 4, 4, 4, 2, 2)),
+        ("transmission_receiver", "75d9ff", (3, 1, 1, 7, 3, 1, 4, 1, 1, 5, 2, 1)),
+    )
+    for name, color, trace in panels:
+        p = canvas(rgba(ink))
+        frame(p, 0, 0, 15, 15, steel, edge)
+        for x in (2, 5, 8, 11):
+            box(p, x, 3, x, 11, edge)
+        for x, h in enumerate(trace, 2):
+            box(p, x, 11 - h, x, 11, "14657c")
+            box(p, x, 11 - h, x, 11 - h, color)
+        box(p, 2, 2, 6, 2, white)
+        box(p, 11, 2, 13, 2, color)
+        box(p, 2, 13, 7, 13, cyan)
+        box(p, 12, 13, 13, 13, gold)
+        write("block/" + name, p)
+        if name != "transmission_receiver":
+            # The live display has a bright border and longer, solid trace.
+            frame(p, 0, 0, 15, 15, "acf5ff", "147187")
+            for x, h in enumerate(trace, 2):
+                box(p, x, 11 - h, x, 11, color)
+                box(p, x, 11 - h, x, 11 - h, "fff7ce")
+            box(p, 2, 13, 13, 13, "b3ffff")
+            write("block/" + name + "_live", p)
+
+    # A copper-ringed empty can, a pneumatic capsule and a sealed gold puck.
+    for name, sealed in (("source_jacket", False), ("assayed_source", True)):
+        p = canvas()
+        for i, (w, color) in enumerate(((1, ink), (0, ink), (0, edge), (0, steel), (0, edge),
+                                        (0, brass), (0, gold), (0, edge), (0, steel), (0, edge), (1, ink))):
+            box(p, 3 + w, 3 + i, 12 - w, 3 + i, color)
+        box(p, 4, 4, 4, 11, white)
+        box(p, 11, 4, 12, 11, shadow)
+        box(p, 3, 7, 12, 8, brass)
+        box(p, 4, 7, 9, 7, gold)
+        box(p, 4, 2, 11, 4, steel)
+        box(p, 5, 2, 10, 2, white)
+        box(p, 5, 3, 10, 4, gold if sealed else ink)
+        if sealed:
+            box(p, 7, 1, 8, 3, brass)
+            box(p, 7, 1, 8, 1, gold)
+            box(p, 7, 9, 10, 12, ink)
+            stamp(p, 7, 9, ["...x", "x.x.", ".x.."], cyan)
+        write("item/" + name, p)
+
+    p = canvas()
+    box(p, 5, 1, 10, 14, ink)
+    box(p, 4, 3, 11, 12, edge)
+    box(p, 5, 4, 10, 11, "2a8092")
+    box(p, 6, 4, 6, 11, white)
+    box(p, 8, 5, 9, 10, cyan)
+    for y in (2, 11):
+        box(p, 3, y, 12, y + 2, shadow)
+        box(p, 4, y, 11, y + 1, brass)
+        box(p, 5, y, 9, y, gold)
+    write("item/return_capsule", p)
+
+    p = canvas()
+    for d, color in ((0, ink), (1, brass), (2, gold), (3, "167882"), (4, cyan)):
+        for y in range(1+d, 15-d):
+            dx = abs(15-2*y)//2
+            box(p, 1+dx+d, y, 14-dx-d, y, color)
+    stamp(p, 5, 5, ["..xx", ".xx.", "xx.."], white)
+    box(p, 8, 8, 9, 8, white)
+    write("item/diamond_junction", p)
+    p = canvas()
+    for x in (2, 6, 10):
+        box(p, x, 4, x+3, 11, ink)
+        box(p, x, 5, x, 10, "509ebc")
+        box(p, x+2, 5, x+2, 10, brass)
+        box(p, x, 4, x+2, 4, gold)
+        box(p, x, 11, x+2, 11, steel)
+    for y, color in ((2, white), (12, steel)):
+        box(p, 1, y, 14, y+1, edge)
+        box(p, 1, y, 13, y, color)
+    write("item/thermopile_stack", p)
+
+    # Terminal and outline silhouettes also differ when seen in greyscale.
+    for index, (iso, color) in enumerate((("ni63", "66e6e8"), ("c14", "5d9bea"), ("h3", "c5a5eb"))):
+        p = canvas()
+        x, y = (2, 4) if index == 0 else (3, 3) if index == 1 else (1, 5)
+        for offset in range(index+1):
+            xx = 7 - 2*index + offset*4
+            box(p, xx, y-2, xx+1, y+1, gold)
+        box(p, x, y, 15-x, 13, edge)
+        frame(p, x, y, 15-x, 13, white, ink)
+        box(p, x+1, y+1, 14-x, 10, ink)
+        box(p, x+1, 11, 14-x, 11, color)
+        if index == 0:
+            for xx in (4, 7, 10):
+                box(p, xx, 6, xx+1, 9, color)
+                box(p, xx, 6, xx, 6, white)
+        elif index == 1:
+            stamp(p, 5, 4, ["..xx..", ".xxxx.", "xxxxxx", ".xxxx.", "..xx.."], color)
+            box(p, 6, 5, 7, 5, white)
+        else:
+            for xx in (3, 6, 9):
+                box(p, xx, 7, xx+2, 9, color)
+                box(p, xx, 7, xx+1, 7, white)
+        box(p, 6, 12, 9, 12, gold)
+        write("item/" + iso + "_power_module", p)
+
+    for k, (iso, color) in enumerate((("pu238", "ffc46b"), ("sr90", "87bfe5"), ("am241", "e18268"))):
+        p = canvas()
+        box(p, 5, 1, 10, 14, ink)
+        box(p, 6, 1, 9, 2, steel)
+        box(p, 4, 3, 11, 12, edge)
+        box(p, 5, 4, 10, 11, shadow)
+        for y in range(4, 13, 2 + k):
+            box(p, 1, y, 14, y+1, ink)
+            box(p, 1, y, 13, y, steel)
+            box(p, 2, y, 4, y, white)
+        box(p, 5, 3, 10, 12, edge)
+        box(p, 6, 3, 8, 12, color)
+        box(p, 6, 3, 6, 10, white)
+        box(p, 4, 4, 11, 5, brass)
+        box(p, 4, 4, 10, 4, gold)
+        box(p, 5, 12, 10, 13, color)
+        for x in range(6-k, 7+k, 2):
+            box(p, x, 1, x, 2, gold)
+        write("item/" + iso + "_power_module", p)
+
+
 def generate():
+    isotope_art()
     fieldwork()
     instrument_finishes()
     detector_wp32()

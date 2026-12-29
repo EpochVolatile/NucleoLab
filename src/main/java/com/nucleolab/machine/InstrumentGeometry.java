@@ -37,6 +37,8 @@ public final class InstrumentGeometry {
             case "mca_ore" -> DetectorPixels.analyzer(p,2);
             case "mca_vial" -> DetectorPixels.analyzer(p,3);
             case "mca_alpha" -> DetectorPixels.analyzer(p,4);
+            case "isotope_rabbit", "source_assay", "isotope_cell_press", "isotope_power_dock",
+                    "transmission_gauge", "transmission_receiver" -> IsotopePixels.draw(type, p);
             case "nuclide_analyzer" -> nuclideAnalyzer(p);
             case "pool_reactor_controller" -> poolReactorController(p);
             case "medical_isotope_generator" -> medicalIsotopeGenerator(p);

@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "isotope.nucleolab.goal.trace"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:isotope_rabbit"
+    },
+    "title": {
+      "translate": "isotope.nucleolab.ach.trace"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

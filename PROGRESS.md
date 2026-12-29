@@ -1,6 +1,16 @@
 # NucleoLab / 核理视界 — Progress
 
-**24.30.0 · MIT · [WP-227](#wp-227)** · 246 JUnit tests · 304 GameTests · 500 items · 312 blocks · 5,965 bilingual keys · 176 optional recipes
+**24.31.0 · MIT · [WP-228](#wp-228)** · 253 JUnit tests · 314 GameTests · 517 items · 318 blocks · 6,086 bilingual keys · 176 optional recipes
+
+<a id="wp-228"></a>
+
+## WP-228 · 24.31.0 · 一枚电池的来历 / Following a batch
+
+- 独立复建暴露双翼课堂测试只准备了左右各 102 格，直线加速器侧厅已延伸至 104 格。测试按实际图纸加载、清理并复现跨区块边界，先验证最外列的木桶可以拦截施工，再验证清场后能建成。保留游戏本身的区块与占位保护。
+
+- [同位素工坊](docs/RELEASE-24.31.0.md)引入 6 台仪器、8 条核素应用路线、6 种电源、9 条制作配方和 3 项个人进度。手札蓝图第 20 页说明池堆靶盒、核验台、压床、供电与透射测量。新工坊的加工线接实际池堆发电，成品接独立空储能器。老世界保留原有布局与监测站电池。
+- 靶盒、密封源和电源沿用同一批号。故障和断电暂停加工，物料仍然衰变。微电池兼容随身仪表与监测站。透射测量需要同批次空程，能用白纸留下材料和相对计数记录。
+- Carry a traced batch through the workshop. Use a small cell in a field instrument, send power to an adjacent FE load, or compare materials in the two-block transmission gauge. Existing devices and the core chart retain their original IDs.
 
 <a id="wp-227"></a>
 

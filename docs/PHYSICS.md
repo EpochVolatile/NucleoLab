@@ -1137,3 +1137,13 @@ The two preview count rates in the neutron hall are simulated. Only the complete
 模型中 1 格按 1 m、1 像素按 6.25 cm 读取。三层 μ 子望远镜沿倾斜轴取 10 像素间距，参考值为 60 cm。非对称 UCNτ 磁阱从底到沿取 8 像素，约 50 cm。3 mm 圆片和 1.8 mm 晶体长边分别放大约 125 和 350 倍。对照件用于展示尺寸，不能把模型读数或教学活度当成仪器校准结果。见[各装置尺寸与主要来源](RELEASE-24.30.0.md)。
 
 One model pixel spans 6.25 cm at nominal scale. The classroom chamber applies the existing game assay to the individual F-18 sample. The verified batch travels with that item. The assay alone does not establish a chemical identity. PET/SPECT sensitivity ratios shown by the simulation are model-dependent. Magnified sections, support frames and teaching galleries have no role in calculating activity.
+
+## 24.31.0 · 批次寿命、电源与透射 / Lots, cells and transmission
+
+[同位素工坊](RELEASE-24.31.0.md)区分两类换能。直接换能用 β 粒子产生的载流子形成电流。热电模块利用衰变热维持的温差发电。两条路线都以游戏中的初始出力乘以剩余比例。实物半衰期仅作展示。Ni-63 用约 100 年作展示，10,800 游戏秒作半衰期，沿用独立物品，不改变 80 核素图。另七种沿用核素表。代码中 `SourceModel`、`SourceLot` 及样品分析的职责分别是计算、保存批次、记录物料。
+
+- 批次在经过 Δt 游戏刻后剩余 `f = f₀ · 2^(−Δt/(20 T))`，T 以游戏秒计。核验已有样品时 f₀ 取当刻的母核份额，核验旧镍源或新靶盒时沿用相应入口的记录。箱中、断电、换壳和移交都不会重置批次时钟。区块卸载期间不追发 FE。
+- 底座只向外输出，分数 FE 留到下一刻，满载舍弃溢出。`f < 1/64` 为课堂停用阈值。随身负载另要求直接换能出力至少 0.02 FE/t。固定功率、温差恒定、无热惯性、无额外电子器件老化都是课堂近似。
+- 空程以批号和当时的 f 标记。比较时按同一批次衰减校正空程计数 I₀，再由两格材料得到 `I ≈ I₀ · exp(−s · (a₁ + a₂))`，各计数取整。s 与 a 为无量纲教学量。显示 T = I/I₀，红石信号为 `1 + round(14 · (1 − T))`，0 留给离线或无效读数。原料和产物槽中的封装件都计入该工作站外场。没有校准剂量、厚度或真实仪器噪声含义。
+
+The game clock follows each lot across transfers. A press preserves the batch ID, start time and original fraction. The power dock accrues fractional FE on loaded ticks only. Its full buffer discards the excess. Beta conversion and thermoelectric conversion share a linear game output curve with independent nominal values. Neither FE nor relative count rates are SI units. Transmission compares the two occupied spaces against an age-corrected open path for the same source. An invalid path gives no signal. See [the routes, scale choices and references](RELEASE-24.31.0.md).

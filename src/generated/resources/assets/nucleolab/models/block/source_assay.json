@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/source_assay",
+  "textures": {
+    "back": "nucleolab:block/source_assay",
+    "deck": "nucleolab:block/source_assay",
+    "dial": "nucleolab:block/source_assay",
+    "particle": "nucleolab:block/source_assay"
+  }
+}

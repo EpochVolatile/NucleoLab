@@ -1,0 +1,6 @@
+{
+  "parent": "nucleolab:block/isotope_rabbit",
+  "textures": {
+    "dial": "nucleolab:block/isotope_rabbit_live"
+  }
+}

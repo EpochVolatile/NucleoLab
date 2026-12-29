@@ -1,0 +1,6 @@
+{
+  "parent": "nucleolab:block/source_assay",
+  "textures": {
+    "dial": "nucleolab:block/source_assay_live"
+  }
+}

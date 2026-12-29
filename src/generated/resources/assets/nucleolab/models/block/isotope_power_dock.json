@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/isotope_power_dock",
+  "textures": {
+    "back": "nucleolab:block/isotope_power_dock",
+    "deck": "nucleolab:block/isotope_power_dock",
+    "dial": "nucleolab:block/isotope_power_dock",
+    "particle": "nucleolab:block/isotope_power_dock"
+  }
+}

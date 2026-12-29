@@ -468,7 +468,7 @@ final class DemoStructures {
         return pos;
     }
 
-    private void fill(BlockPos pos, ItemStack... stacks) {
+    void fill(BlockPos pos, ItemStack... stacks) {
         var barrel = (BarrelBlockEntity) level.getBlockEntity(pos);
         barrel.setItem(0, GuideContent.NOTEBOOK.toStack());
         barrel.setItem(1, GEIGER.toStack());

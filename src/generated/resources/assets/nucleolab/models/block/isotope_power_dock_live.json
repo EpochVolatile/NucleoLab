@@ -1,0 +1,6 @@
+{
+  "parent": "nucleolab:block/isotope_power_dock",
+  "textures": {
+    "dial": "nucleolab:block/isotope_power_dock_live"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/isotope_cell_press",
+  "textures": {
+    "back": "nucleolab:block/isotope_cell_press",
+    "deck": "nucleolab:block/isotope_cell_press",
+    "dial": "nucleolab:block/isotope_cell_press",
+    "particle": "nucleolab:block/isotope_cell_press"
+  }
+}

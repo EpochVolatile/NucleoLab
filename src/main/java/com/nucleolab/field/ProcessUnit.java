@@ -81,7 +81,7 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
     public boolean loaded(){return loaded;}
     public void drop(){
         for(int i=0;i<2;i++)drop(slots.getStackInSlot(i));
-        if(loaded)drop(kind==REPO.get()?CAN.toStack():kind==RELAY.get()?BATTERY.toStack():source);
+        if(loaded)drop(kind==REPO.get()?CAN.toStack():kind==RELAY.get() && source.isEmpty()?BATTERY.toStack():source);
     }
     private void drop(ItemStack s){
         if(!s.isEmpty())Containers.dropItemStack(level,worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5,s);
@@ -126,7 +126,10 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
             }
         }
         if(kind==REPO.get() && loaded)update(safe()?15:0);
-        if(kind==RELAY.get() && loaded)update(RadiationField.at(l,RadiationField.center(worldPosition)).total()>com.nucleolab.physics.radiation.DoseBreakdown.BACKGROUND.total()+.005?15:1);
+        if(kind==RELAY.get() && loaded) {
+            if(!source.isEmpty() && !com.nucleolab.isotope.Isotopes.portable(source,l.getGameTime())) update(0);
+            else update(RadiationField.at(l,RadiationField.center(worldPosition)).total()>com.nucleolab.physics.radiation.DoseBreakdown.BACKGROUND.total()+.005?15:1);
+        }
         if(kind==PGNA.get() && energy.getEnergyStored()>=600 && !slots.getStackInSlot(0).isEmpty() && slots.getStackInSlot(1).isEmpty()){
             var input=slots.getStackInSlot(0);
             var output=sort(input,l.random.nextDouble());
@@ -183,6 +186,19 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
         var l=(ServerLevel)level;
         if(kind==RIG.get()){LogMenu.open(p,worldPosition);return;}
         if(kind==RELAY.get() && loaded){
+            if(in.isEmpty() && p.isShiftKeyDown()) {
+                var back=source.isEmpty()?BATTERY.toStack():source;
+                loaded=false;
+                source=ItemStack.EMPTY;
+                setChanged();
+                update(0);
+                give(p,back);
+                return;
+            }
+            if(!source.isEmpty() && !com.nucleolab.isotope.Isotopes.portable(source,l.getGameTime())){
+                p.sendSystemMessage(com.nucleolab.isotope.Isotopes.text("field.off"));
+                return;
+            }
             p.sendSystemMessage(msg("dose",Math.round(RadiationField.at(l,RadiationField.center(worldPosition)).total()*1000)));return;
         }
         if(kind==TOWER.get()){
@@ -273,8 +289,8 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
                 loaded=true;in.shrink(1);update(15);setChanged();award(p,"keeper");p.sendSystemMessage(msg("sealed"));return;
             }
         }
-        if(kind==RELAY.get() && !loaded && in.is(BATTERY.get())){
-            in.shrink(1);loaded=true;setChanged();update(1);return;
+        if(kind==RELAY.get() && !loaded && com.nucleolab.isotope.Isotopes.portable(in,l.getGameTime())){
+            source=in.split(1);loaded=true;setChanged();update(1);return;
         }
         hint(p);
     }

@@ -99,6 +99,24 @@ class SurvivalGraphTest {
         processes("hardy_carrot", "@breeder minecraft:carrot");
         processes("sterile_ration", "@breeder minecraft:bread");
         processes("sealed_nickel_source", "@pool nickel_target");
+        // Keep the isotope identity on each path, so a cobalt batch cannot
+        // satisfy a missing thermal or direct source in the survival graph.
+        processes("minecraft:dropper", "minecraft:cobblestone minecraft:redstone");
+        processes("@return_ni63 return_capsule", "nickel_target @clean isotope_rabbit");
+        processes("@return_co60 return_capsule", "co59_target @clean isotope_rabbit");
+        processes("@seal_ni63 assayed_source", "@return_ni63 source_assay source_jacket @power");
+        processes("@seal_ni63 assayed_source", "sealed_nickel_source source_assay source_jacket @power");
+        processes("@seal_co60 assayed_source", "@return_co60 source_assay source_jacket @power");
+        for (String source : List.of("c14","h3","pu238","sr90","am241","co60","cs137")) {
+            processes("@seal_" + source + " assayed_source",
+                    "@" + source + " nuclide_analyzer source_assay source_jacket @power");
+        }
+        for (String source : List.of("ni63","c14","h3","pu238","sr90","am241")) {
+            var converter = Set.of("ni63","c14","h3").contains(source) ? "diamond_junction" : "thermopile_stack";
+            processes(source + "_power_module", "@seal_" + source + " " + converter + " isotope_cell_press @power");
+        }
+        processes("@transmission", "transmission_gauge transmission_receiver @seal_co60 @seal_cs137 minecraft:paper minecraft:glass");
+        processes("@isotopes", "@return_ni63 @return_co60 @transmission isotope_power_dock ni63_power_module c14_power_module h3_power_module pu238_power_module sr90_power_module am241_power_module");
         processes("@helium", "plant_reactor_controller vessel_hull fuel_column_triso moderator_graphite_column coolant_port coolant_pump coolant_pipe crdm_drive intermediate_hx_unit turbine_controller turbine_casing turbine_shaft turbine_blade_rotor generator_coil_block condenser_basin cooling_tower_shell @power");
         processes("hydrogen_cell", "@helium process_heat_reformer");
         processes("clean_hydrogen", "@helium iodine_plant minecraft:water_bucket");
@@ -109,12 +127,12 @@ class SurvivalGraphTest {
     @Test void standaloneOverworldClosure() throws IOException {
         Set<String> items = ids(ASSETS.resolve("models/item"));
         Set<String> goals = new TreeSet<>(items);
-        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid"));
+        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes"));
         Set<String> known = new TreeSet<>();
         // Explicit vanilla supply. Quartz blocks and brewing stands come from villages.
         for (String id : ("""
                 amethyst_shard apple arrow black_dye black_wool blast_furnace blue_dye blue_ice bone bone_block bone_meal book
-                brewing_stand brick bricks bucket cauldron charcoal clay_ball clock coal coal_block compass copper_block copper_ingot
+                brewing_stand brick bricks bucket cauldron charcoal clay_ball clock coal coal_block cobblestone compass copper_block copper_ingot
                 cyan_dye deepslate deepslate_bricks diamond diamond_block dispenser emerald ender_pearl furnace glass glass_bottle
                 glass_pane glow_ink_sac glowstone glowstone_dust gold_block gold_ingot gold_nugget golden_apple granite gravel gray_dye
                 green_dye honeycomb hopper ice ink_sac iron_axe iron_bars iron_block iron_door iron_ingot iron_nugget iron_pickaxe

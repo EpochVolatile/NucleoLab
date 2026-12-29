@@ -1,0 +1,9 @@
+{
+  "parent": "nucleolab:instrument/transmission_gauge",
+  "textures": {
+    "back": "nucleolab:block/transmission_gauge",
+    "deck": "nucleolab:block/transmission_gauge",
+    "dial": "nucleolab:block/transmission_gauge",
+    "particle": "nucleolab:block/transmission_gauge"
+  }
+}

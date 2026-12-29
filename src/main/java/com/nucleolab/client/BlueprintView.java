@@ -50,7 +50,10 @@ import static com.nucleolab.client.LabUi.*;
 final class BlueprintView {
     private static final String[] PAGES = {"floor", "core", "water", "power", "apps", "cloud", "beam", "fuel",
             "fusion_floor", "fusion_ring", "fusion_roof", "collider",
-            "mono1", "mono2", "mono3", "mono4", "mono5", "mono6", "mono7"};
+            "mono1", "mono2", "mono3", "mono4", "mono5", "mono6", "mono7", "isotopes"};
+    private static final int ISOTOPES = 19;
+    private int process;
+    private static final String[] STEPS = {"return", "assay", "press", "power", "measure"};
     private static final int MONO_START = 12;
     private static final int MONO_PER_PAGE = 6;
     private int x, y, width, height, split, page;
@@ -90,6 +93,14 @@ final class BlueprintView {
             pool = List.of();
             extension = List.of();
             parts.clear();
+        }
+        if (page == ISOTOPES) {
+            for (int i = 0; i < STEPS.length; i++) {
+                int part = i;
+                owner.button(x + i * width / STEPS.length, y, width / STEPS.length - 2, 20,
+                        com.nucleolab.isotope.Isotopes.text("step." + STEPS[i]), () -> process = part)
+                        .selected(i == process);
+            }
         }
         owner.button(x, y + height - 21, 21, 21, Component.literal("←"), () -> step(-1));
         owner.button(x + width - 21, y + height - 21, 21, 21, Component.literal("→"), () -> step(1));
@@ -147,7 +158,7 @@ final class BlueprintView {
     }
 
     boolean select(double mx, double my) {
-        if (page < MONO_START || detail != null) return false;
+        if (page < MONO_START || page == ISOTOPES || detail != null) return false;
         int card = cardAt(mx, my);
         if (card == -1) return false;
         var kinds = MonumentalKind.values();
@@ -160,6 +171,10 @@ final class BlueprintView {
 
     void draw(GuiGraphics g, Font font, int mx, int my) {
         int bottom = y + height - 27;
+        if (page == ISOTOPES) {
+            drawIsotopes(g, font, bottom);
+            return;
+        }
         if (page >= MONO_START) {
             if (detail == null) drawMonumentalCatalog(g, font, bottom, cardAt(mx, my));
             else drawLayer(g, font, bottom, mx, my);
@@ -202,6 +217,36 @@ final class BlueprintView {
         g.fill(left, ty + 2, left + w, ty + 3, LINE);
         paragraph(g, font, text("plan." + PAGES[page] + ".body"), left, ty + 9, w, bottom - ty - 12, MUTED);
         if (hovered != null) g.renderTooltip(font, hovered, mx, my);
+    }
+
+    private void drawIsotopes(GuiGraphics g, Font font, int bottom) {
+        int row = (bottom - y - 24) / 3;
+        for (int i = 0; i < 3; i++) {
+            int top = y + 24 + i * row;
+            int n = process * 3 + i;
+            net.minecraft.world.level.ItemLike icon = switch (n) {
+                case 0 -> com.nucleolab.isotope.Isotopes.RABBIT;
+                case 1 -> PowerContent.BUFFER;
+                case 2 -> com.nucleolab.field.Field.NI62;
+                case 3 -> com.nucleolab.sample.SampleContent.ANALYZER;
+                case 4 -> com.nucleolab.isotope.Isotopes.JACKET;
+                case 5 -> com.nucleolab.isotope.Isotopes.ASSAY;
+                case 6 -> com.nucleolab.isotope.Isotopes.JUNCTION;
+                case 7 -> com.nucleolab.isotope.Isotopes.COUPLE;
+                case 8 -> com.nucleolab.isotope.Isotopes.PRESS;
+                case 9 -> com.nucleolab.isotope.Isotopes.DOCK;
+                case 10 -> com.nucleolab.field.Field.PROBE;
+                case 11 -> com.nucleolab.field.Field.RELAY;
+                case 12 -> com.nucleolab.isotope.Isotopes.RECEIVER;
+                case 13 -> com.nucleolab.isotope.Isotopes.GAUGE;
+                default -> Items.PAPER;
+            };
+            g.fill(x,top,x+width,top+row-3,INK);
+            g.fill(x,top,x+2,top+row-3,i == 2 ? GOLD : CYAN);
+            g.renderItem(new ItemStack(icon), x+8, top+row/2-9);
+            paragraph(g,font,com.nucleolab.isotope.Isotopes.text("plan."+n),
+                    x+32,top+6,width-40,row-9,i == 2 ? GOLD : PAPER);
+        }
     }
 
     private void drawMonumentalCatalog(GuiGraphics g, Font font, int bottom, int hover) {

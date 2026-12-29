@@ -140,6 +140,9 @@ public final class ClientEvents {
         event.register(FrontierContent.ADS_MENU.type.get(), AdsTransmutationScreen::new);
         event.register(FrontierContent.QUIZ_MENU.type.get(), NuclearQuizScreen::new);
         event.register(MedicineContent.PET_CT_MENU.type.get(), PetCtScannerScreen::new);
+        for (var stage : com.nucleolab.isotope.Isotopes.Stage.values()) {
+            event.<com.nucleolab.machine.MachineMenu, SourceScreen>register(stage.layout.type.get(), (menu, inv, title) -> new SourceScreen(menu, inv, title, stage));
+        }
         event.register(MedicineContent.CROSS_SECTION_MENU.type.get(), NeutronCrossSectionScreen::new);
         event.register(MedicineContent.EMERGENCY_DRILL_MENU.type.get(), EmergencyDrillScreen::new);
         event.register(NobelContent.BUBBLE_MENU.type.get(), BubbleChamberScreen::new);

@@ -1,0 +1,6 @@
+{
+  "parent": "nucleolab:block/transmission_gauge",
+  "textures": {
+    "dial": "nucleolab:block/transmission_gauge_live"
+  }
+}

@@ -22,16 +22,24 @@ public class FieldItem extends Item {
                 ||this==DAMAGED.get()||this==SCANNED.get()||this==OPEN.get()||this==CASE.get()||this==CAN.get())
             list.add(Component.translatable(s.getDescriptionId()+".tip").withStyle(net.minecraft.ChatFormatting.AQUA));
     }
-    public static boolean powered(ServerPlayer p){return p.getInventory().contains(BATTERY.toStack());}
+    private static int activeSlot(ServerPlayer p) {
+        var inventory = p.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++)
+            if (com.nucleolab.isotope.Isotopes.portable(inventory.getItem(i), p.level().getGameTime())) return i;
+        return -1;
+    }
+    public static boolean powered(ServerPlayer p) { return activeSlot(p) >= 0; }
     @Override public void inventoryTick(ItemStack s,Level world,Entity entity,int slot,boolean selected){
         if(!(entity instanceof ServerPlayer p) || p.tickCount%20!=0)return;
         var l=p.serverLevel();
         if(this==PROBE.get() && selected){
             var r=Survey.scan(l,p.blockPosition());
-            boolean cell=powered(p);
-            p.displayClientMessage(msg("gamma",Math.round(r.bi()),Math.round(r.tl()),r.bearing(),cell?"∞":s.getMaxDamage()-s.getDamageValue()),true);
+            int supply=activeSlot(p);
+            boolean cell=supply>=0;
+            var lot=cell?com.nucleolab.isotope.SourceLot.read(p.getInventory().getItem(supply)):null;
+            p.displayClientMessage(msg("gamma",Math.round(r.bi()),Math.round(r.tl()),r.bearing(),cell ? (lot==null ? "∞" : lot.isotope().label()) : s.getMaxDamage()-s.getDamageValue()),true);
             if(!cell && p.tickCount%100==0)s.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
-        }else if(this==BATTERY.get() && p.getInventory().findSlotMatchingItem(s)==slot){
+        }else if(com.nucleolab.isotope.Isotopes.portable(s,world.getGameTime()) && activeSlot(p)==slot){
             var held=p.getMainHandItem();
             if(held.is(Clinic.MONITOR.get()))p.displayClientMessage(msg("radon",Math.round(RoomAir.read(l,p.blockPosition()).concentration())),true);
             if(held.is(ClimateContent.SCANNER.get()))p.displayClientMessage(msg("ppm",Math.round(ClimateData.get(l).ppm())),true);

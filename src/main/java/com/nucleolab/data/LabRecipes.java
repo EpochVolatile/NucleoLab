@@ -32,6 +32,7 @@ import com.nucleolab.sample.SampleContent;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import com.nucleolab.isotope.Isotopes;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -57,6 +58,7 @@ final class LabRecipes extends RecipeProvider {
     protected void buildRecipes(RecipeOutput out) {
         overworld(out);
         field(out);
+        isotopes(out);
         climate(out);
         mix(out,com.nucleolab.oncology.Clinic.MONITOR,1,Items.COPPER_INGOT,Items.REDSTONE,Items.GLASS_PANE,Items.COMPASS);
         mix(out,com.nucleolab.oncology.Clinic.FAN,1,Items.IRON_INGOT,Items.IRON_INGOT,Items.COPPER_INGOT,Items.PISTON,Items.REDSTONE);
@@ -1801,6 +1803,18 @@ final class LabRecipes extends RecipeProvider {
         var recipe=ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,result,count);
         for(var item:materials)recipe.requires(item);
         recipe.unlockedBy("material",has(materials[0])).save(out,com.nucleolab.NucleoLab.id("field/"+id));
+    }
+
+    private static void isotopes(RecipeOutput out) {
+        mix(out, Isotopes.JACKET, 4, Items.IRON_INGOT, Items.IRON_INGOT, LEAD, Items.COPPER_INGOT);
+        mix(out, Isotopes.JUNCTION, 2, Items.DIAMOND, Items.GOLD_NUGGET, Items.QUARTZ, Items.REDSTONE);
+        mix(out, Isotopes.COUPLE, 1, Items.COPPER_INGOT, Items.IRON_INGOT, Items.GOLD_INGOT, Items.REPEATER);
+        mix(out, Isotopes.RABBIT, 1, Items.DROPPER, Items.HOPPER, Items.GLASS, Items.COPPER_INGOT);
+        mix(out, Isotopes.ASSAY, 1, Isotopes.JACKET, Items.COMPARATOR, Items.GLASS, Items.COPPER_BLOCK);
+        mix(out, Isotopes.PRESS, 1, Items.PISTON, Items.IRON_BLOCK, Items.LEVER, Items.COPPER_INGOT);
+        mix(out, Isotopes.DOCK, 1, Items.LIGHTNING_ROD, Items.IRON_BARS, Items.IRON_BARS, Items.REDSTONE_BLOCK);
+        mix(out, Isotopes.GAUGE, 1, Isotopes.JACKET, Items.SPYGLASS, Items.COMPARATOR, Items.YELLOW_DYE);
+        mix(out, Isotopes.RECEIVER, 1, Items.AMETHYST_SHARD, Items.SPYGLASS, Items.REDSTONE_TORCH, Items.COPPER_INGOT);
     }
 
     private static void mix(RecipeOutput out, ItemLike result, int count, ItemLike... ingredients) {
