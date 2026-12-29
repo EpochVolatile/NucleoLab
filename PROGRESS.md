@@ -1,6 +1,15 @@
 # NucleoLab / 核理视界 — Progress
 
-**25.1.0 · MIT · [WP-230](#wp-230)** · 265 JUnit tests · 338 GameTests · 530 items · 329 blocks · 6,256 bilingual keys · 176 optional recipes
+**25.2.0 · MIT · [WP-231](#wp-231)** · 273 JUnit tests · 365 GameTests · 533 items · 330 blocks · 6,349 bilingual keys · 176 optional recipes
+
+<a id="wp-231"></a>
+
+## WP-231 · 25.2.0 · 巡迹号与长夜值守 / Traverse and the night shift
+
+- [勘测、交接与设备尺寸](docs/RELEASE-25.2.0.md)。手札蓝图第 23 页、四条无序配方、四项个人进度。用 `/nucleolab demo lunar_outpost` 在开阔地建造双层圆顶营地。三处停车带分别演示对照、γ 源和加屏蔽的读数。
+- 双人车可使用上一版的实物抽屉和同位素工坊的六种电池。驾驶、换座、移动源、取样耗电、障碍和物品回收均由服务器处理。车轴转向同时更新模型与选取范围。保险杠贴墙时可同时倒车和打方向，车轮移开后会自动转向。远征站背面与底部共用外送限额。离站后按世界刻补算本机，保留实际电池批次和测线。
+- 复电后工矿灯与工作灯会争用一次付款，现可提前分次备齐。短暂开屏也能识别连续值守。双人乘车中断连接先记录下车落点，单人仍随车保存。窄车道优先检查有支撑的车头、车尾和车轮间空隙，避开低顶和墙壁。测试覆盖迎面会车、车轮占位、断控停车、双人交接、两类模块的碰撞体、供电中断、重启以及跨越充满和耗尽的长期结算。
+- Drive or observe on a two-seat electric rover. Stop three times to sample the shared radiation field. Return a physical slate to an autonomous recorder and compare readings. A charged drawer supports local logging when the site unloads. The analogue camp and its lighting circuit use the same equipment as survival play.
 
 <a id="wp-230"></a>
 

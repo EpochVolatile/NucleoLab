@@ -228,7 +228,9 @@ public final class ModDataGenerators {
                                 var cells = new java.util.HashMap<String,net.neoforged.neoforge.client.model.generators.ModelFile>();
                                 section.profiles().forEach((name,strips)->{
                                     var model=models().getBuilder("rim/"+name).texture("particle","nucleolab:block/lab_ceramic");
-                                    if(name.startsWith("canopy_"))model.renderType("minecraft:translucent");
+                                    if(name.startsWith("canopy_") || name.startsWith("field_analog_")
+                                            && strips.stream().anyMatch(part->"lab_pane".equals(part.surface())))
+                                        model.renderType("minecraft:translucent");
                                     for(var strip:strips) {
                                         String face=strip.surface();
                                         model.texture(face,"nucleolab:block/"+face);
@@ -638,6 +640,19 @@ public final class ModDataGenerators {
                                 AdvancementType.GOAL, true, false, false)
                         .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                         .save(save, NucleoLab.id("lighting/" + id), files);
+            }
+            for (String key : List.of("drive","survey","archive","continuity")) {
+                var icon=switch (key) {
+                    case "drive" -> com.nucleolab.expedition.Expedition.KIT.toStack();
+                    case "survey","archive" -> com.nucleolab.expedition.Expedition.SLATE.toStack();
+                    default -> com.nucleolab.expedition.Expedition.HUB.toStack();
+                };
+                new Advancement.Builder().parent(notebook)
+                        .display(icon,com.nucleolab.expedition.Expedition.say("ach."+key),
+                                com.nucleolab.expedition.Expedition.say("goal."+key),null,
+                                AdvancementType.GOAL,true,false,false)
+                        .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                        .save(save,NucleoLab.id("expedition/"+key),files);
             }
             for (String id : List.of("drawer", "island", "return")) {
                 var icon = switch (id) {
@@ -1104,6 +1119,7 @@ public final class ModDataGenerators {
             IsotopeText.add(this::pair);
             LightingText.add(this::pair);
             GridText.add(this::pair);
+            ExpeditionText.add(this::pair);
             pair("block.nucleolab.plant_reactor_controller", "Modular Reactor Vessel Controller", "巨型反应堆容器主控台");
             pair("block.nucleolab.vessel_hull", "Reactor Pressure Vessel Hull", "反应堆压力容器外壳");
             pair("block.nucleolab.vessel_window", "Armored Vessel Observation Window", "压力容器装甲观察窗");

@@ -79,9 +79,9 @@ public final class Feed extends BlockEntity {
 
     /** Prefer a turbine and DEMO, then a direct isotope dock. Neither an
      * anonymous buffer nor externally pushed FE proves an energy source. */
-    private void draw(ServerLevel world, int target) {
-        if (stored >= target || external) return;
-        record Tap(IEnergyStorage port, Supply origin) {}
+    private boolean draw(ServerLevel world, int target) {
+        if (stored >= requested || external) return false;
+        record Tap(IEnergyStorage port, Supply origin, boolean outpost) {}
         var taps = new ArrayList<Tap>();
         for (var d : Direction.values()) {
             var near = worldPosition.relative(d);
@@ -94,7 +94,7 @@ public final class Feed extends BlockEntity {
             var origin = be instanceof com.nucleolab.field.ProcessUnit demo && demo.generator() ? Supply.FUSION :
                     turbine != null ? Supply.TURBINE : be instanceof SourceBench ? Supply.CELL :
                     be instanceof ClimateUnit ? Supply.GENERATOR : Supply.GRID;
-            taps.add(new Tap(port, origin));
+            taps.add(new Tap(port, origin, be instanceof com.nucleolab.expedition.Outpost));
         }
         taps.sort(Comparator.comparingInt(tap -> switch (tap.origin()) {
             case TURBINE -> 0;
@@ -103,6 +103,12 @@ public final class Feed extends BlockEntity {
             case GENERATOR -> 4;
             default -> 3;
         }));
+        // A single outpost port can pay only 64 FE per tick. A high-bay
+        // lamp needs an 80 FE payment. Start its next instalment in the
+        // same reservation window used by the grid, including after reload.
+        boolean station = taps.size() == 1 && taps.getFirst().outpost();
+        if (station) target = requested;
+        int before = stored;
         drawing = true;
         try {
             for (var tap : taps) {
@@ -112,6 +118,7 @@ public final class Feed extends BlockEntity {
                 if (got > 0) accept(got, tap.origin);
             }
         } finally { drawing = false; }
+        return station && stored > before && stored < target;
     }
 
     private record Circuit(int length, List<LightPoint> loads, boolean exceeded) {}
@@ -173,8 +180,9 @@ public final class Feed extends BlockEntity {
         }
         status = open ? Status.OPEN : locked(world) ? Status.SIGNAL : circuit.exceeded ? Status.LIMIT :
                 lamps == 0 ? Status.UNWIRED : enabled == 0 ? Status.SWITCHED : Status.ONLINE;
+        boolean instalment = false;
         if (status == Status.ONLINE) {
-            draw(world, target);
+            instalment = draw(world, target);
             int start = Math.floorMod(cursor, lamps);
             for (int j=0;j<lamps;j++) {
                 var point = points.get((start+j) % lamps);
@@ -204,7 +212,7 @@ public final class Feed extends BlockEntity {
             signal = value;
             world.updateNeighbourForOutputSignal(worldPosition, state.getBlock());
         }
-        world.scheduleTick(worldPosition, state.getBlock(), CHECK);
+        world.scheduleTick(worldPosition, state.getBlock(), instalment ? CHECK/2 : CHECK);
     }
 
     public void open(ServerPlayer user) {

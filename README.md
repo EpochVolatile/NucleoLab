@@ -28,6 +28,17 @@
 
 你可以在主世界从零起步。跟着手札完成 **128 项实验**，从村庄教室一路走到聚变大厅。喜欢自己摸索？带上寻矿仪，沿着读数升高的方向去找第一条矿脉。
 
+## 源码版 25.2.0 · 开车去测一条线
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/traverse-rover.png" alt="恶地里，玩家站在装有储能抽屉的巡迹号旁"><br><b>从电网拔下一个抽屉</b><br>把充好电的抽屉装到车头，车尾留给同位素电池。你来开车，搭档负责记录。一个人也能轮流做这两件事。</td>
+<td width="50%"><img src="docs/images/traverse-dome.png" alt="晨光下的双层圆顶营地与拱形入口"><br><b>带着三个读数回到圆顶</b><br>对照站、校准源、加了铅屏的同一类源，哪一站读数最高？把测线插入终端，再切断外送，看看本站还能记录多少天。</td>
+</tr>
+</table>
+
+跟着手札蓝图第 20–23 页，从[同位素工坊](docs/RELEASE-24.31.0.md)做到[工作照明](docs/RELEASE-25.0.0.md)、[孤网储能](docs/RELEASE-25.1.0.md)和[远征营地](docs/RELEASE-25.2.0.md)。想先试车？在开阔平地使用 `/nucleolab demo lunar_outpost`。上方 24.5.0 下载包还没有这条路线。
+
 <table>
 <tr>
 <td width="50%"><img src="docs/images/village-school.png" alt="圆顶学校内，导师站在黑板与云室旁"><br><b>01 / 村庄课堂</b><br>在盖革桌上先读本底，再空手蹲下右键。加上铅屏蔽后，计数变了多少？</td>

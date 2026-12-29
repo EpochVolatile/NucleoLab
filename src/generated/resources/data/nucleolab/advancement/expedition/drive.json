@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "expedition.nucleolab.goal.drive"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:rover_kit"
+    },
+    "title": {
+      "translate": "expedition.nucleolab.ach.drive"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:outpost_terminal"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "ingredients": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:power_trunk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ingredients"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:outpost_terminal"
+    ]
+  }
+}

@@ -57,6 +57,8 @@ class SurvivalGraphTest {
         processes("field_torch", "minecraft:torch");
         processes("@lit", "@power light_feeder light_conduit work_strip charcoal_wick field_torch");
         processes("@lighting", "@lit @clean high_bay yard_flood");
+        processes("minecraft:minecart", "minecraft:iron_ingot");
+        processes("@expedition", "@microgrid @isotopes rover_kit field_slate outpost_terminal");
         processes("@microgrid", "@lighting island_inverter storage_frame reserve_pack power_trunk priority_tap load_bank");
         processes("@course", "science_lectern mist_lab geiger_desk science_board village_boiler carbon_analyzer");
         processes("nuclear_graphite", "@clean graphite_kiln minecraft:coal");
@@ -133,7 +135,7 @@ class SurvivalGraphTest {
     @Test void standaloneOverworldClosure() throws IOException {
         Set<String> items = ids(ASSETS.resolve("models/item"));
         Set<String> goals = new TreeSet<>(items);
-        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes","@lighting","@microgrid"));
+        goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes","@lighting","@microgrid","@expedition"));
         Set<String> known = new TreeSet<>();
         // Explicit vanilla supply. Quartz blocks and brewing stands come from villages.
         for (String id : ("""
@@ -142,7 +144,7 @@ class SurvivalGraphTest {
                 cyan_dye deepslate deepslate_bricks diamond diamond_block dispenser emerald ender_pearl furnace glass glass_bottle
                 glass_pane glow_ink_sac glowstone glowstone_dust gold_block gold_ingot gold_nugget golden_apple granite gravel gray_dye
                 green_dye honeycomb hopper ice ink_sac iron_axe iron_bars iron_block iron_door iron_ingot iron_nugget iron_pickaxe
-                iron_trapdoor kelp lantern lapis_lazuli lectern lever light_blue_dye light_gray_dye lightning_rod lime_dye magenta_dye
+                iron_trapdoor kelp lantern lapis_lazuli leather lectern lever light_blue_dye light_gray_dye lightning_rod lime_dye magenta_dye
                 oak_planks obsidian orange_dye packed_ice painting paper pink_dye piston potato prismarine_shard purple_dye quartz_block
                 rail red_dye redstone redstone_block redstone_lamp redstone_torch repeater sand sandstone slime_ball snow_block snowball
                 spyglass sticky_piston stonecutter string sugar tinted_glass tripwire_hook water_bucket wheat_seeds white_concrete

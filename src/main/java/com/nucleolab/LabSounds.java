@@ -21,6 +21,8 @@ public final class LabSounds {
     public static final Supplier<SoundEvent> BEAM = sound("beam_pulse");
     public static final Supplier<SoundEvent> CALIBRATED = sound("calibration_chime");
 
+    public static final Supplier<SoundEvent> MOTOR = sound("rover_drive");
+
     private LabSounds() {}
     static void register(IEventBus bus) { EVENTS.register(bus); }
 

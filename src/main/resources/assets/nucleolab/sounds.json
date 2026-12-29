@@ -46,5 +46,11 @@
     "sounds": [
       "nucleolab:calibration_chime"
     ]
+  },
+  "rover_drive": {
+    "subtitle": "subtitles.nucleolab.rover_drive",
+    "sounds": [
+      "nucleolab:rover_drive"
+    ]
   }
 }

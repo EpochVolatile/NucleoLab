@@ -372,6 +372,14 @@ public final class FieldMeshes {
         raster(out,"metriccounter",1,0,0,2,(x,y,z)->ReferenceSections.counter(x*16,y*16,z*16));
         raster(out,"metricsample",1,0,0,2,(x,y,z)->ReferenceSections.sample(x*16,y*16,z*16));
         raster(out,"metricsightglass",1,0,0,2,(x,y,z)->ReferenceSections.sightGlass(x*16,y*16,z*16));
+        while(SLOTS.size()%16!=0)SLOTS.add(SLOTS.getFirst());
+        raster(out,"analog",2,7,1,9,TraverseSections::habitat);
+        raster(out,"reception",2,2,0,5,TraverseSections::dish);
+        raster(out,"exposure",2,1,0,3,TraverseSections::cradle);
+        for (int i=0;i<3;i++) {
+            final int letter=i;
+            raster(out,"trail"+i,1,0,0,2,(x,y,z)->TraverseSections.marker(letter,x,y,z));
+        }
     }
     private static String eyeId(int style,int i,int j,int k) {
         return "pmt"+style+"_"+(i+1)+(j+1)+(k+1);

@@ -17,6 +17,14 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 24.5.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v24.5.0/nucleolab-24.5.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## Source version 25.2.0 · Take the long way home
+
+| ![Survey rover beside a standing player in the badlands](images/traverse-rover.png) | ![Sunrise at the analogue field station](images/traverse-dome.png) |
+| --- | --- |
+| **Take a drawer off the grid.** Fit the charged drawer up front and a sealed cell at the rear. Drive solo or bring a second player to take readings. | **Return with three measurements.** Compare the control, exposed source and shielded source. Switch off export and see how long the recorder will last. |
+
+Blueprint pages 20–23 connect the [isotope workshop](RELEASE-24.31.0.md), [lighting](RELEASE-25.0.0.md), [island grid](RELEASE-25.1.0.md) and [field camp](RELEASE-25.2.0.md). To try the trip first, use `/nucleolab demo lunar_outpost` on open, level ground. The linked 24.5.0 download predates this route.
+
 ## 24.5.0 · Name that instrument
 
 Cover the captions. Which scanner has a thin ring and which has a deep bore? Which beamline station has a detector off to one side?

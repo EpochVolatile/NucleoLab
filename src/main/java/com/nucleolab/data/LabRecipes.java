@@ -35,6 +35,7 @@ import net.minecraft.data.PackOutput;
 import com.nucleolab.isotope.Isotopes;
 import com.nucleolab.light.Lighting;
 import com.nucleolab.grid.Grid;
+import com.nucleolab.expedition.Expedition;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -63,6 +64,7 @@ final class LabRecipes extends RecipeProvider {
         isotopes(out);
         lighting(out);
         grid(out);
+        expedition(out);
         climate(out);
         mix(out,com.nucleolab.oncology.Clinic.MONITOR,1,Items.COPPER_INGOT,Items.REDSTONE,Items.GLASS_PANE,Items.COMPASS);
         mix(out,com.nucleolab.oncology.Clinic.FAN,1,Items.IRON_INGOT,Items.IRON_INGOT,Items.COPPER_INGOT,Items.PISTON,Items.REDSTONE);
@@ -1807,6 +1809,18 @@ final class LabRecipes extends RecipeProvider {
         var recipe=ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,result,count);
         for(var item:materials)recipe.requires(item);
         recipe.unlockedBy("material",has(materials[0])).save(out,com.nucleolab.NucleoLab.id("field/"+id));
+    }
+
+    private static void expedition(RecipeOutput out) {
+        mix(out, Expedition.KIT, 1, Items.MINECART, Items.IRON_BARS, Items.IRON_BARS, Items.LEATHER, Items.LEATHER,
+                Items.COPPER_INGOT, Grid.BUS, Items.COMPASS, Items.REDSTONE);
+        mix(out, Expedition.SLATE, 1, Items.BOOK, Items.COPPER_INGOT, Items.REDSTONE,
+                Items.GLASS_PANE, com.nucleolab.radiation.RadiationContent.GEIGER);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Expedition.SLATE)
+                .requires(Expedition.SLATE).requires(Items.PAPER)
+                .unlockedBy("slate", has(Expedition.SLATE)).save(out, NucleoLab.id("renew_field_slate"));
+        mix(out, Expedition.HUB, 1, Grid.BUS, Items.IRON_BARS, Items.IRON_INGOT, Items.COMPARATOR,
+                Items.COPPER_INGOT, Items.CLOCK, Items.REDSTONE, Items.GLASS_PANE);
     }
 
     private static void grid(RecipeOutput out) {

@@ -1167,3 +1167,17 @@ A torch has 12,000 world ticks of fuel. Each accounting step spends the lesser o
 面板用至多八轮关键请求的平均值向上取整为每刻需求 p。按 20 刻每秒，关键续航约为 ⌊储能 / (20p)⌋ 秒。没有样本负荷、没有抽屉或平均需求超过放电上限时显示横线。该读数只估算关键用电，不预测脉冲峰值、普通支路消耗、停服时间或未来来电。参照[设备尺寸与接线说明](RELEASE-25.1.0.md)。
 
 An island dispatches at most 1,200 FE every ten world ticks. Only actual receipts count. Essential loads may use the entire rack, ordinary loads draw above the selected reserve and surplus taps cannot discharge storage. A single interval can spend up to 480 FE from the rack or send up to 360 FE into the charging stage. Conversion saves nine tenths on average by carrying the rounding remainder. The estimate considers recent essential demand alone at 20 ticks per second. These are game units and a scheduling exercise. They do not represent physical battery ratings or engineering protection settings.
+
+### 25.2.0 · 远征与离站结算 / Field power
+
+[巡迹号与长夜值守](RELEASE-25.2.0.md)使用工坊已有的密封电源批次。下列 FE、游戏半衰期、制动和攀爬费用都是玩法参数。每格按一米比较外形。行驶模型在主世界重力环境中运行，未模拟月壤、真空散热或真实月球车的制动性能。
+
+**同一笔发电只计一次。** 设区间开始时的游戏电功率为 P，单位 FE/t，游戏半衰期 H 的单位为秒。每秒按 20 刻，令 λ = ln(2)/(20H)。经过 n 刻的发电量为 G(n) = P · expm1(−λn) / expm1(−λ)。每刻取该刻开始时的输出。无模块时 G(n) = 0。模块换槽仍沿用原始时间和活度份额。记录仪每刻需要 c = 0.02 FE，车辆待机取 c = 0。装着抽屉时容量 C = 24,000 FE，未装抽屉时 C = 0。
+
+**区间内也会充满。** 在第 i 刻的收入首次低于 c 之前，净余额只升不降。找到这个分界并夹在 [0, n] 内得到 m，扣除溢出量 max(0, S + G(m) − mc − C)。S 为起始余额。这样即使离站时半空、期间充满、返回前又耗尽，也不会把溢出量当成储能。若余电不足，二分确定能足额值守的最后一刻，连续时间归零，已完成的记录时长保留。微小余数保存在当前设备，取出的抽屉只带走整 FE。车与记录仪同样按世界刻补算。停服、离站期间的下游用电、遥测点和驾驶里程都不补记。
+
+两面外送合计限 64 FE/t。内置记录仪先结算，外送可用余额再减去用户选择的保留量。仅由一台远征站直接供电时，配电箱会为将到期的灯提前预留下一次费用，实际取到一部分但还未付足时，五刻后再次核对连线和余量。灯仍按完整的 40 刻时段记账。四盏工作灯与一盏工矿灯每轮分别共需 160 和 80 FE。若已断开支路或无余额，未付的下一轮不会点亮。
+
+**移动与测量。** 前进上限 0.30 格/刻，倒车上限 0.13 格/刻。速度表按 |v| × 20 × 3.6 换算 km/h。车轮转角由实际路程除以 π × 0.818 m 换算，前后转向节采用相反的 14° 偏角。起步时若靠墙一端的轮胎转动会切入障碍，先保持直轮，用实际直行费用驶离，再尝试转向。动力请求按车速、转向与乘员人数收取整 FE，一格上坡另需 12 FE。服务器按座位与输入时效判定驾驶权限。每个有效测点消耗 24 FE，探头位于车辆中心上方 1.5 格。剂量率由共用辐射场计算，车载源与周围实验源同时参与。测点间距只比较方块的 X 和 Z 坐标。记录板的三点值以 µSv/h 表示，供游戏内相对比较。
+
+The game samples the existing cell output at the start of each world tick. It sums the declining rates, clips at the interior peak and counts only fully funded recorder ticks. Returning after a long absence therefore agrees with stepping through the same interval, including spill and later depletion. The forecast assumes a 0.02 FE/t local load and zero export. The recorder and vehicle store actual items. Replacing a module preserves its original game clock. The shared field includes the rover source and any nearby emitters. All rates and endurance estimates are for gameplay.

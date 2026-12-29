@@ -1,0 +1,396 @@
+package com.nucleolab.expedition;
+
+import com.nucleolab.physics.expedition.*;
+import com.nucleolab.physics.radiation.*;
+import com.nucleolab.radiation.RadiationEmitter;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.*;
+import net.minecraft.server.level.*;
+import net.minecraft.util.Mth;
+import net.minecraft.world.*;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.DismountHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.*;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.entity.PartEntity;
+import static com.nucleolab.expedition.Expedition.*;
+import static com.nucleolab.expedition.RunningGear.*;
+
+/** Server drives the whole chassis. The first rider sends controls, never a vehicle transform. */
+public final class Rover extends Entity implements RadiationEmitter {
+    public enum Status { READY, MOVING, LOW, OBSTACLE, BORDER, BRAKE, AIR, WATER }
+    private static final EntityDataAccessor<Integer> POWER=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> FIT=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> STATE=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> TRIP=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> RATE=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> SPEED=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> STEER=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
+    private final Part[] parts=Arrays.stream(PARTS).map(b->new Part(this,b)).toArray(Part[]::new);
+    private final Cells cells=new Cells();
+    private Status mode=Status.READY;
+    private DriveInput controls;
+    private UUID operator;
+    private long lastInput;
+    private double speed,fall,travel,journey;
+    private int steering, hurt;
+    private boolean recovered;
+    private int remaining;
+    private double tx,ty,tz;
+    private float targetYaw,roll,previousRoll;
+
+    Rover(EntityType<? extends Rover> type,Level level) {
+        super(type,level);
+        blocksBuilding=true;
+        setId(ENTITY_COUNTER.getAndAdd(parts.length+1)+1);
+        updateParts();
+    }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) {
+        b.define(POWER,0).define(FIT,0).define(STATE,0).define(TRIP,0)
+                .define(RATE,0).define(SPEED,0f).define(STEER,0);
+    }
+    @Override public void setId(int id) {
+        super.setId(id);
+        if (parts!=null) for (int i=0;i<parts.length;i++) parts[i].setId(id+1+i);
+    }
+    @Override public boolean isMultipartEntity() { return true; }
+    @Override public PartEntity<?>[] getParts() { return parts; }
+    private void updateParts() { if (parts!=null) for (var part:parts) part.follow(); }
+    @Override public void setPos(double x,double y,double z) {
+        super.setPos(x,y,z);
+        updateParts();
+    }
+    @Override public void setYRot(float yaw) {
+        super.setYRot(yaw);
+        updateParts();
+    }
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (FIT.equals(key) || STEER.equals(key)) updateParts();
+    }
+    @Override protected AABB makeBoundingBox() { return body(position()); }
+    @Override public AABB getBoundingBoxForCulling() { return bounds(position()); }
+    @Override public boolean isPickable() { return !isRemoved(); }
+    @Override public boolean canBeCollidedWith() { return !isRemoved(); }
+    @Override public boolean canCollideWith(Entity e) {
+        return e!=this && e.getRootVehicle()!=this && !e.isSpectator()
+                && (e.canBeCollidedWith() || e instanceof LivingEntity);
+    }
+    @Override public ItemStack getPickResult() { return KIT.toStack(); }
+    @Override public boolean isControlledByLocalInstance() { return !level().isClientSide; }
+    public int charge() { return level().isClientSide ? entityData.get(POWER) : cells.charge(); }
+    public int module() { return level().isClientSide ? entityData.get(FIT)&15 : cells.type(); }
+    public boolean equipped() { return level().isClientSide ? entityData.get(FIT)>=16 : cells.hasDrawer(); }
+    public Status status() { return level().isClientSide ? Status.values()[entityData.get(STATE)] : mode; }
+    public int steering() { return level().isClientSide?entityData.get(STEER):steering; }
+    public int millife() { return entityData.get(RATE); }
+    public double distance() { return level().isClientSide ? entityData.get(TRIP)/10.0 : travel; }
+    public double speed() { return level().isClientSide ? entityData.get(SPEED) : speed; }
+    public float wheelRotation(float alpha) { return Mth.lerp(alpha,previousRoll,roll); }
+    public boolean stationary() { return !isRemoved() && onGround() && Math.abs(speed)<.00001; }
+    @Override public Optional<PointRadiationSource> emission() {
+        if (isRemoved() || !cells.hasModule()) return Optional.empty();
+        var tail=position().add(offset(0,.74,-1.13,getYRot()));
+        return cells.emission(level().getGameTime(),new Vec3d(tail.x,tail.y,tail.z));
+    }
+
+    public static Rover place(ServerLevel world,Vec3 pos,float yaw) {
+        var car=ROVER.get().create(world);
+        if (car==null) return null;
+        car.moveTo(pos,yaw,0);
+        car.updateParts();
+        if (!loaded(car,pos) || !supports(car,pos,yaw)) return null;
+        var parts=envelope(car,pos,yaw,0);
+        if (!fits(car,parts) || parts.stream().anyMatch(world::containsAnyLiquid)) return null;
+        car.setOnGround(true);
+        car.cells.advance(world.getGameTime(),false);
+        return world.addFreshEntity(car) ? car : null;
+    }
+    private void instruments() {
+        entityData.set(POWER,cells.charge());
+        entityData.set(FIT,cells.type()|(cells.hasDrawer()?16:0));
+        entityData.set(STATE,mode.ordinal());
+        entityData.set(TRIP,(int)Math.min(Integer.MAX_VALUE,travel*10));
+        entityData.set(RATE,(int)Math.round(cells.output(level().getGameTime())*1000));
+        entityData.set(SPEED,(float)speed);
+        entityData.set(STEER,steering);
+    }
+    public boolean install(ItemStack stack) {
+        if (level().isClientSide || isRemoved() || !stationary() || isVehicle()) return false;
+        long now=level().getGameTime();
+        cells.advance(now,false);
+        var lot=com.nucleolab.isotope.SourceLot.read(stack);
+        if (lot!=null && (!loaded(this,position()) || !level().noCollision(this,
+                transform(generator(lot.isotope().ordinal()+1),position(),getYRot()).deflate(1e-5)))) return false;
+        if (!cells.insert(stack,now)) return false;
+        instruments();
+        return true;
+    }
+    boolean observe() {
+        if (!stationary() || cells.charge()<FieldPower.READING) return false;
+        cells.pay(FieldPower.READING);
+        instruments();
+        return true;
+    }
+
+    @Override public InteractionResult interact(Player p,InteractionHand hand) {
+        if (isRemoved() || p.isSpectator()) return InteractionResult.PASS;
+        var held=p.getItemInHand(hand);
+        if (held.is(SLATE.get()) && p.getVehicle()==this) return InteractionResult.PASS;
+        if (!held.isEmpty() && !Cells.fits(held)) return InteractionResult.PASS;
+        if (hand==InteractionHand.MAIN_HAND && held.isEmpty() && Cells.fits(p.getOffhandItem())) return InteractionResult.PASS;
+        if (!(p instanceof ServerPlayer user)) return InteractionResult.SUCCESS;
+        if (p.isPassenger()) return InteractionResult.PASS;
+        if (!held.isEmpty() || p.isShiftKeyDown()) {
+            if (!p.mayBuild() || !user.serverLevel().mayInteract(user,blockPosition())) return InteractionResult.FAIL;
+            if (!stationary() || isVehicle()) {
+                p.displayClientMessage(say("vacate"),true);
+            } else if (!held.isEmpty()) {
+                p.displayClientMessage(install(held)?say("installed",cells.charge()):say("busy"),true);
+            } else if (!cells.empty()) {
+                cells.advance(level().getGameTime(),false);
+                var stack=cells.eject(!cells.hasDrawer());
+                if (!p.addItem(stack)) p.drop(stack,false);
+                instruments();
+            } else {
+                recovered=true;
+                discard();
+                var kit=KIT.toStack();
+                if (!p.addItem(kit)) p.drop(kit,false);
+            }
+        } else if (p.startRiding(this)) {
+            p.setYRot(getYRot());
+            p.setYHeadRot(getYRot());
+            p.displayClientMessage(say(getFirstPassenger()==p ? "drive" : "observe"),true);
+        } else p.displayClientMessage(say("seat"),true);
+        return InteractionResult.CONSUME;
+    }
+    @Override protected boolean canAddPassenger(Entity e) {
+        int count=getPassengers().size();
+        return e instanceof Player && count<2 && stationary() && !isInWater() && !isInLava()
+                && !level().getBlockCollisions(this,crew(position(),getYRot(),count)).iterator().hasNext();
+    }
+    @Override protected void removePassenger(Entity rider) {
+        if (getFirstPassenger()==rider) {
+            operator=null;
+            controls=null;
+            journey=0;
+            speed=0;
+            steering=0;
+        }
+        super.removePassenger(rider);
+        if (!level().isClientSide) instruments();
+    }
+    @Override protected Vec3 getPassengerAttachmentPoint(Entity rider,EntityDimensions size,float scale) {
+        return offset(rider==getFirstPassenger()?.37:-.37,.75,-.08,getYRot());
+    }
+    @Override protected void positionRider(Entity e,Entity.MoveFunction move) {
+        super.positionRider(e,move);
+        e.setYBodyRot(getYRot());
+    }
+    @Override public Vec3 getDismountLocationForPassenger(LivingEntity rider) {
+        int sideFirst=isVehicle() ? 1 : -1;
+        var occupied=envelope(this,position(),getYRot(),0);
+        for (int dy:new int[]{0,1,-1}) {
+            for (int side:new int[]{sideFirst,-sideFirst}) {
+                for (double ahead:new double[]{0,.8,-.8,1.8,-1.8}) {
+                    var safe=exitAt(rider,occupied,1.72*side,ahead,dy,false);
+                    if (safe!=null) return safe;
+                }
+            }
+            // In a three-wide tunnel the usual side blocks are walls. Look
+            // past either bumper, including the flanks if one end is closed.
+            for (int end:new int[]{sideFirst,-sideFirst}) {
+                for (double across:new double[]{.95*sideFirst,0,-.95*sideFirst}) {
+                    var safe=exitAt(rider,occupied,across,2.24*end,dy,false);
+                    if (safe!=null) return safe;
+                }
+            }
+            // In a short bay a player can stand between the tyres, just
+            // outside the chassis. Snapping to a block centre loses that gap.
+            for (int side:new int[]{sideFirst,-sideFirst}) {
+                var safe=exitAt(rider,occupied,1.125*side,0,dy,true);
+                if (safe!=null) return safe;
+            }
+        }
+        return super.getDismountLocationForPassenger(rider);
+    }
+
+    private Vec3 exitAt(LivingEntity rider,List<AABB> occupied,double across,double ahead,int dy,boolean precise) {
+        var out=position().add(offset(across,0,ahead,getYRot()));
+        var next=BlockPos.containing(out).above(dy);
+        if (!level().hasChunksAt(blockPosition(),next)) return null;
+        var floor=DismountHelper.findSafeDismountLocation(rider.getType(),level(),next,true);
+        if (floor==null) return null;
+        var feet=precise ? new Vec3(out.x,floor.y,out.z) : floor;
+        var space=rider.getDimensions(Pose.STANDING).makeBoundingBox(feet);
+        if (!level().getWorldBorder().isWithinBounds(space) || level().containsAnyLiquid(space)
+                || !level().noCollision(rider,space) || occupied.stream().anyMatch(space::intersects)
+                || !level().getEntitiesOfClass(LivingEntity.class,space,e->e!=rider && !e.isSpectator()).isEmpty())
+            return null;
+        if (precise && !level().getBlockCollisions(rider,space.move(0,-.01,0)).iterator().hasNext()) return null;
+        var path=new ClipContext(position().add(0,1.4,0),feet.add(0,1.4,0),ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE,rider);
+        return level().clip(path).getType()==HitResult.Type.MISS ? feet : null;
+    }
+    void drive(ServerPlayer user,DriveInput value) {
+        operator=user.getUUID();
+        lastInput=level().getGameTime();
+        controls=value;
+    }
+    private void stop(Status reason) {
+        mode=reason;
+        speed=0;
+        steering=0;
+    }
+    @Override public void tick() {
+        super.tick();
+        if (isRemoved()) return;
+        if (level().isClientSide) {
+            interpolate();
+            return;
+        }
+        long now=level().getGameTime();
+        if (hurt>0) hurt--;
+        if (isVehicle() || tickCount%10==1 || speed!=0 || !onGround()) {
+            cells.advance(now,false);
+            travel(now);
+            if (tickCount%4==1 || entityData.get(STATE)!=mode.ordinal() || entityData.get(STEER)!=steering) instruments();
+        }
+    }
+    private void travel(long now) {
+        if (!loaded(this,position())) { stop(Status.BORDER); return; }
+        fall=Math.max(-1.45,fall-.08);
+        double dy=RunningGear.fall(this,fall);
+        setOnGround(dy>fall+.000001);
+        if (onGround()) fall=0;
+        if (dy<0) setPos(position().add(0,dy,0));
+        if (!onGround()) { stop(Status.AIR); return; }
+        if (isInWater() || isInLava()) { stop(Status.WATER); return; }
+        if (!(getFirstPassenger() instanceof ServerPlayer driver)) { stop(Status.READY); return; }
+        boolean trusted=controls!=null && driver.getUUID().equals(operator) && driver.isAlive()
+                && !driver.isSpectator() && driver.containerMenu==driver.inventoryMenu
+                && lastInput<=now && now-lastInput<=Traverse.TIMEOUT;
+        int forward=trusted?controls.forward():0;
+        steering=trusted?RunningGear.steering(this,controls.left(),forward):0;
+        boolean brake=!trusted || controls.brake();
+        var command=Traverse.command(speed,forward,steering,brake,getPassengers().size(),cells.charge());
+        if (command.stalled()) { stop(Status.LOW); return; }
+        if (command.speed()==0) { stop(brake?Status.BRAKE:Status.READY); return; }
+        float yaw=Mth.wrapDegrees(getYRot()+command.yaw());
+        var next=position().add(offset(0,0,command.speed(),yaw));
+        if (!loaded(this,next)) { stop(Status.BORDER); return; }
+        // Test an intermediate orientation as well as both endpoints on turns.
+        if (command.yaw()!=0 && clearance(this,position().lerp(next,.5),getYRot()+command.yaw()*.5f)<0) {
+            stop(Status.OBSTACLE);
+            return;
+        }
+        double rise=clearance(this,next,yaw);
+        if (rise<0) {
+            // Clip a straight approach to the contact point. Repeated throttle
+            // against a wall must not cause a fresh lurch or draw each tick.
+            if (command.yaw()==0 && mode!=Status.OBSTACLE) {
+                double near=0,far=1;
+                for (int i=0;i<9;i++) {
+                    double t=(near+far)*.5;
+                    if (clearance(this,position().lerp(next,t),yaw)==0) near=t;
+                    else far=t;
+                }
+                if (near>0) {
+                    cells.pay(command.energy());
+                    travel+=Math.abs(command.speed())*near;
+                    setPos(position().lerp(next,near));
+                }
+            }
+            stop(Status.OBSTACLE);
+            return;
+        }
+        int cost=command.cost(rise);
+        if (cost>cells.charge()) { stop(Status.LOW); return; }
+        cells.pay(cost);
+        speed=command.speed();
+        mode=Status.MOVING;
+        setYRot(yaw);
+        setPos(next.add(0,rise,0));
+        double distance=Math.abs(speed);
+        travel+=distance;
+        if (cells.output(now)>0 && cost>0 && journey<Traverse.FIRST_TRIP) {
+            journey+=distance;
+            if (journey>=Traverse.FIRST_TRIP) award(driver,"drive");
+        }
+    }
+
+    @Override public void lerpTo(double x,double y,double z,float yaw,float pitch,int steps) {
+        tx=x; ty=y; tz=z; targetYaw=yaw;
+        remaining=Math.clamp(steps,1,4);
+    }
+    @Override public double lerpTargetX() { return remaining>0?tx:getX(); }
+    @Override public double lerpTargetY() { return remaining>0?ty:getY(); }
+    @Override public double lerpTargetZ() { return remaining>0?tz:getZ(); }
+    @Override public float lerpTargetYRot() { return remaining>0?targetYaw:getYRot(); }
+    private void interpolate() {
+        previousRoll=roll;
+        if (remaining<=0) return;
+        var before=position();
+        float initial=getYRot();
+        lerpPositionAndRotationStep(remaining--,tx,ty,tz,targetYaw,0);
+        float turn=Mth.wrapDegrees(getYRot()-initial);
+        for (var e:getPassengers()) {
+            if (e instanceof Player p && p.isLocalPlayer()) {
+                e.setYRot(e.getYRot()+turn);
+                e.setYHeadRot(e.getYRot());
+            }
+        }
+        var moved=position().subtract(before);
+        if (moved.lengthSqr()<4) {
+            roll+=(float)Traverse.wheelDegrees(moved.dot(offset(0,0,1,getYRot())));
+            if (Math.abs(roll)>720) {
+                float shift=Math.copySign(720,roll);
+                roll-=shift;
+                previousRoll-=shift;
+            }
+        }
+    }
+
+    @Override public boolean hurt(DamageSource src,float damage) {
+        if (isRemoved() || isInvulnerableTo(src) || damage<=0 || src.getEntity()!=null && hasPassenger(src.getEntity()))
+            return false;
+        if (level().isClientSide) return true;
+        hurt+=Math.max(1,Math.round(10*damage));
+        if (src.getEntity() instanceof Player user && user.isCreative()) dismantle(false);
+        else if (hurt>40) dismantle(true);
+        return true;
+    }
+    private void dismantle(boolean kit) {
+        if (isRemoved() || recovered) return;
+        recovered=true;
+        cells.advance(level().getGameTime(),false);
+        if (level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
+            for (var stack:List.of(cells.eject(true),cells.eject(false)))
+                if (!stack.isEmpty()) spawnAtLocation(stack);
+            if (kit) spawnAtLocation(KIT.get());
+        }
+        super.kill();
+    }
+    @Override public void kill() {
+        if (!level().isClientSide) dismantle(true);
+        else super.kill();
+    }
+    @Override protected void addAdditionalSaveData(CompoundTag tag) {
+        cells.save(tag,registryAccess());
+        tag.putDouble("odometer",travel);
+    }
+    @Override protected void readAdditionalSaveData(CompoundTag tag) {
+        cells.load(tag,registryAccess());
+        double d=tag.getDouble("odometer");
+        travel=Double.isFinite(d)?Math.max(0,d):0;
+        stop(Status.READY);
+        instruments();
+        updateParts();
+    }
+}

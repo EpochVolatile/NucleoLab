@@ -5518,7 +5518,97 @@ def microgrid():
         write("block/grid_"+("sine" if lit else "idle"),p)
 
 
+def expedition():
+    paint={
+        "k":"111d2e","d":"2b3c51","s":"547493","m":"9db5bb","w":"d9e3db","h":"fff5d9",
+        "a":"d46421","g":"f3ad40","y":"ffda75","r":"a63230","t":"108c95","c":"62e4df"
+    }
+    sprite("item/rover_kit",[
+        "................",
+        "...........m....",
+        "..........mwm...",
+        ".....km...dg....",
+        "....dsmd..d.....",
+        "...dkkdm.dsd.wd.",
+        ".kdmaagd.dgdhwk.",
+        "dskaawwhwmmmaakk",
+        "kkkgmmmddkkkkddk",
+        "dskkkkggggdkksdk",
+        ".ddksdkgggkgksdk",
+        "...kmdskkkkdkdk.",
+        "....ksdk..kkdk..",
+        ".....kk.........",
+        "................",
+        "................"
+    ],paint)
+    sprite("item/field_slate",[
+        "................",
+        "....kkkkkkkkk...",
+        "...khwwwwwmmkd..",
+        "...kwkkkkkkmkd..",
+        "...kwkctttkmkd..",
+        "...kwktktckmkd..",
+        "...kwkcttckmkd..",
+        "...kwkkkkkkmkd..",
+        "...kwkggggkmkd..",
+        "...kwkkkkkkmkd..",
+        "...kwkggtckmkd..",
+        "...kwkkkkkkmkd..",
+        "...ktattgggtkd..",
+        "...kdddsdsddkd..",
+        "....kkkkkkkkk...",
+        "................"
+    ],paint)
+    # One 16x16 texel atlas. Each swatch is a distinct material, e.g. woven
+    # upholstery, the bright rim, tyre cleats and the fins of the power unit.
+    palette=[
+      ("0b1421","192333","263345"),("1c282f","344453","54667a"),
+      ("44586b","768ca0","a3b6c8"),("748795","a9bec6","d6e1e4"),
+      ("b4bbb7","e2e4d4","fbfaf2"),("9e401d","ec6f2b","ffad41"),
+      ("995414","d99932","ffda67"),("713125","b94031","f36441"),
+      ("153a57","1d6282","3988ab"),("142331","203544","314958"),
+      ("436f73","4ec3ca","a8ffec"),("db923b","f4cf80","fff0b5"),
+      ("493a2b","8e6242","c6925d"),("2a4647","358784","62d4c0"),
+      ("303647","515678","7b81a8"),("6b583e","c69e65","ebca85")
+    ]
+    img=canvas()
+    for i,cols in enumerate(palette):
+        for x in range(4):
+            for y in range(4):
+                k=2 if y==0 and x!=3 else 0 if y==3 or x==3 and y==2 else 1
+                if i in (0,1,8,9,12,14): k=1 if (x+y)%2==0 else 0
+                if i in (10,11): k=2 if 0<x<3 and 0<y<3 else 1
+                img[(i//4)*4+y][(i%4)*4+x]=rgba(cols[k])
+    write("entity/survey_rover",img)
+    page=canvas(rgba("10323e"))
+    box(page,1,1,14,1,"c3ebe5")
+    for at in [4,8,12]:
+        box(page,1,at,2,at+1,"ffb744")
+        box(page,4,at,13-(at//4),at+1,"77cbd3")
+    write("block/field_record",page)
+    view=canvas(rgba("081726"))
+    for x in [3,7,11]:
+        box(view,x,0,x,15,"15404c")
+        box(view,0,x,15,x,"15404c")
+    for x,y in enumerate([11,11,9,8,9,7,5,2,6,7,9,9,7,4,6,7]):
+        box(view,x,y,x,y+1,"6bf0da")
+    box(view,2,13,10,14,"ffbb43")
+    write("block/field_trace",view)
+    for name, low, mid, high in (
+            ("fabric","c3cbcc","e1e6df","f5f5e7"),
+            ("seam","667988","7c8e9e","afbfca")):
+        surface=canvas(rgba(mid))
+        for y in range(16):
+            for x in range(16):
+                if (x*47+y*19+(x*y)%7)%17==0:
+                    surface[y][x]=rgba(low if (x+y)%2 else high)
+                if name=="seam" and (x%8==0 or y==0):
+                    surface[y][x]=rgba(high if (x+y)%4==0 else low)
+        write("block/field_"+name,surface)
+
+
 def generate():
+    expedition()
     microgrid()
     lighting()
     isotope_art()

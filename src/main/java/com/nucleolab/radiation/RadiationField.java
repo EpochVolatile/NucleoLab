@@ -120,6 +120,12 @@ public final class RadiationField {
                 }
             }
         }
+        // Only tracked entities in this level. The rear socket is offset from the centre.
+        double edge=range+2;
+        var around=new net.minecraft.world.phys.AABB(detector.x()-edge, detector.y()-edge, detector.z()-edge,
+                detector.x()+edge, detector.y()+edge, detector.z()+edge);
+        for (var car:level.getEntitiesOfClass(com.nucleolab.expedition.Rover.class,around))
+            car.emission().filter(s->s.position().distanceSquared(detector)<=range*range).ifPresent(nearby::add);
         nearby.sort(Comparator.comparingDouble((PointRadiationSource s) -> s.position().x())
                 .thenComparingDouble(s -> s.position().y()).thenComparingDouble(s -> s.position().z()));
         return nearby;

@@ -50,6 +50,7 @@ public final class ClientEvents {
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             NeoForge.EVENT_BUS.addListener(RadiationHud::tick);
+            NeoForge.EVENT_BUS.addListener(ExpeditionHud::tick);
             NeoForge.EVENT_BUS.addListener(FacilityEffects::tick);
             NeoForge.EVENT_BUS.addListener(FacilityEffects::volume);
             NeoForge.EVENT_BUS.addListener(LabNotebookScreen::receive);
@@ -83,6 +84,7 @@ public final class ClientEvents {
         event.register(com.nucleolab.climate.ClimateContent.MENU.get(), ClimateScreen::new);
         event.register(com.nucleolab.light.Lighting.MENU.get(), FeedScreen::new);
         event.register(com.nucleolab.grid.Grid.MENU.get(), GridScreen::new);
+        event.register(com.nucleolab.expedition.Expedition.MENU.get(), OutpostScreen::new);
         event.register(SampleContent.MENU.get(), NuclideAnalyzerScreen::new);
         event.register(ReactorContent.MENU.get(), PoolReactorScreen::new);
         event.register(AppsContent.MEDICAL_MENU.type.get(), MedicalGeneratorScreen::new);
@@ -193,6 +195,7 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(com.nucleolab.expedition.Expedition.ROVER.get(), RoverRenderer::new);
         event.registerBlockEntityRenderer(com.nucleolab.climate.ClimateContent.TYPE.get(), SchoolRenderer::new);
         event.registerBlockEntityRenderer(ReactorContent.ENTITY.get(), CherenkovPoolRenderer::new);
         event.registerBlockEntityRenderer(FuelContent.RACK_ENTITY.get(), ctx -> (rack,partial,poses,buffers,light,overlay) -> {
@@ -294,5 +297,6 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void layers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(NucleoLab.id("radiation"), RadiationHud::draw);
+        event.registerAboveAll(NucleoLab.id("traverse"), ExpeditionHud::draw);
     }
 }

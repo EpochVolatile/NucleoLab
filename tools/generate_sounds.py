@@ -46,6 +46,12 @@ def signal(name, t, noise, low):
     if name == "beam_pulse":
         return sum(hit(t - d, .09) for d in (0, .076, .136, .18)) * (
             sin(540 + 2200 * t, t) + .32 * noise + .3 * sin(109, t))
+    if name == "rover_drive":
+        # Cabin perspective. A soft inverter whir over staggered tyre contact.
+        ripple = 0.84 + .10 * sin(13, t) + .06 * sin(26, t)
+        brush = hit(t % (1/13), .059) + .55 * hit((t+.027) % (1/13), .041)
+        shaft = .22 * sin(96, t) + .105 * sin(192, t) + .04 * sin(576, t)
+        return shaft * ripple + low * (.47 + brush * .33) + .039 * noise * brush
     if name == "calibration_chime":
         return hit(t, .52) * (sin(1040, t) + .32 * sin(2117, t) + .13 * sin(3151, t))
     raise ValueError(name)
@@ -76,7 +82,8 @@ def generate():
         "geiger_click": (.045, .42), "reactor_scram_alarm": (1.6, .64),
         "mri_larmor_pulse": (1.05, .50), "turbine_hum": (2.0, .44),
         "tokamak_ignite": (1.25, .56), "cryo_ln2_hiss": (1.28, .35),
-        "beam_pulse": (.31, .46), "calibration_chime": (.54, .40)
+        "beam_pulse": (.31, .46), "calibration_chime": (.54, .40),
+        "rover_drive": (2.0, .38)
     }
     catalog = {}
     for serial, (name, (seconds, peak)) in enumerate(clips.items(), 1):
@@ -88,6 +95,9 @@ def generate():
             noise = rng.uniform(-1, 1)
             low += .105 * (noise - low)
             env = min(1, t / fade, (seconds - t) / min(.12, seconds / 4))
+            if name == "rover_drive":
+                # A very short join prevents clicks without a long dip every loop.
+                env = min(1, t / .003, (seconds - t) / .003)
             samples.append(env * signal(name, t, noise, low))
         gain = peak / max(map(abs, samples))
         buf = BytesIO()

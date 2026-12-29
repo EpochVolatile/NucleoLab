@@ -50,9 +50,9 @@ import static com.nucleolab.client.LabUi.*;
 final class BlueprintView {
     private static final String[] PAGES = {"floor", "core", "water", "power", "apps", "cloud", "beam", "fuel",
             "fusion_floor", "fusion_ring", "fusion_roof", "collider",
-            "mono1", "mono2", "mono3", "mono4", "mono5", "mono6", "mono7", "isotopes", "lights", "microgrid"};
-    private static final int ISOTOPES = 19, LIGHTS = 20, MICROGRID = 21;
-    private int process, lightingStep, gridStep;
+            "mono1", "mono2", "mono3", "mono4", "mono5", "mono6", "mono7", "isotopes", "lights", "microgrid", "expedition"};
+    private static final int ISOTOPES = 19, LIGHTS = 20, MICROGRID = 21, TRAVERSE = 22;
+    private int process, lightingStep, gridStep, roverStep;
     private static final String[] STEPS = {"return", "assay", "press", "power", "measure"};
     private static final int MONO_START = 12;
     private static final int MONO_PER_PAGE = 6;
@@ -93,6 +93,14 @@ final class BlueprintView {
             pool = List.of();
             extension = List.of();
             parts.clear();
+        }
+        if (page == TRAVERSE) {
+            for (int i=0;i<5;i++) {
+                int part = i;
+                owner.button(x + i * width / 5, y, width / 5 - 2, 20,
+                        com.nucleolab.expedition.Expedition.say("step." + i), () -> roverStep = part)
+                        .selected(i == roverStep);
+            }
         }
         if (page == MICROGRID) {
             for (int i=0;i<5;i++) {
@@ -187,6 +195,10 @@ final class BlueprintView {
 
     void draw(GuiGraphics g, Font font, int mx, int my) {
         int bottom = y + height - 27;
+        if (page == TRAVERSE) {
+            drawRover(g, font, bottom);
+            return;
+        }
         if (page == MICROGRID) {
             drawGrid(g, font, bottom);
             return;
@@ -291,6 +303,28 @@ final class BlueprintView {
             g.fill(x,top,x+2,top+row-3,i == 2 ? GOLD : CYAN);
             g.renderItem(new ItemStack(icon),x+8,top+row/2-9);
             paragraph(g,font,com.nucleolab.grid.Grid.say("plan."+n),
+                    x+32,top+6,width-40,row-9,i == 2 ? GOLD : PAPER);
+        }
+    }
+
+    private void drawRover(GuiGraphics g, Font font, int bottom) {
+        int row = (bottom - y - 24) / 3;
+        for (int i = 0; i < 3; i++) {
+            int top = y + 24 + i * row;
+            int n = roverStep * 3 + i;
+            net.minecraft.world.level.ItemLike icon = switch (n) {
+                case 0, 1, 3, 4, 5 -> com.nucleolab.expedition.Expedition.KIT;
+                case 2, 10 -> com.nucleolab.grid.Grid.PACK;
+                case 6, 7, 8 -> com.nucleolab.expedition.Expedition.SLATE;
+                case 9, 12 -> com.nucleolab.expedition.Expedition.HUB;
+                case 11 -> com.nucleolab.light.Lighting.FEED;
+                case 13 -> Items.COMPARATOR;
+                default -> Items.CLOCK;
+            };
+            g.fill(x,top,x+width,top+row-3,INK);
+            g.fill(x,top,x+2,top+row-3,i == 2 ? GOLD : CYAN);
+            g.renderItem(new ItemStack(icon),x+8,top+row/2-9);
+            paragraph(g,font,com.nucleolab.expedition.Expedition.say("plan."+n),
                     x+32,top+6,width-40,row-9,i == 2 ? GOLD : PAPER);
         }
     }

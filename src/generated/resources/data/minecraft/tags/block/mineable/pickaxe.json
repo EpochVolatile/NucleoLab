@@ -63,6 +63,7 @@
     "nucleolab:priority_tap",
     "nucleolab:load_bank",
     "nucleolab:power_trunk",
+    "nucleolab:outpost_terminal",
     "nucleolab:galena_ore",
     "nucleolab:uraninite_ore",
     "nucleolab:borax_ore",
