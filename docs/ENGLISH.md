@@ -15,33 +15,33 @@ Smoke still curls out of the village boiler. Can you replace its coal supply wit
 
 Start from scratch in the Overworld. Follow the notebook through **128 experiments**, from a village classroom to a fusion hall. Prefer to explore? Follow a rising gamma signal into the hills, log the layers beneath your feet and turn your first haul into electricity.
 
-**[Download 24.5.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v24.5.0/nucleolab-24.5.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
+**[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
-## Source version 25.2.0 · Take the long way home
+## 25.2.0 · Traverse and the night shift
 
-| ![Survey rover beside a standing player in the badlands](images/traverse-rover.png) | ![Sunrise at the analogue field station](images/traverse-dome.png) |
-| --- | --- |
-| **Take a drawer off the grid.** Fit the charged drawer up front and a sealed cell at the rear. Drive solo or bring a second player to take readings. | **Return with three measurements.** Compare the control, exposed source and shielded source. Switch off export and see how long the recorder will last. |
+![A driver aboard Traverse with the arched entrance and two-storey dome behind the rover](images/traverse-rover.png)
 
-Blueprint pages 20–23 connect the [isotope workshop](RELEASE-24.31.0.md), [lighting](RELEASE-25.0.0.md), [island grid](RELEASE-25.1.0.md) and [field camp](RELEASE-25.2.0.md). To try the trip first, use `/nucleolab demo lunar_outpost` on open, level ground. The linked 24.5.0 download predates this route.
+**Two seats, two slates, three stops.** Take a slate from the barrel and record a reading at A. Follow the white parking strips to B and C. Both riders can sample the field while the rover is stationary. Bring the slates back to the dome and see which stop gave the highest reading. You can also do the entire trip solo.
 
-## 24.5.0 · Name that instrument
-
-Cover the captions. Which scanner has a thin ring and which has a deep bore? Which beamline station has a detector off to one side?
-
-| ![A player beside a thin, segmented PET ring](images/pet-ring.png) | ![A deep MRI bore from the same angle](images/mri-bore.png) |
+| ![The driver and observer riding together](images/traverse-crew.png) | ![A dome, a power station and three parking strips in the badlands](images/traverse-line.png) |
 |:---|:---|
-| **PET detector ring** · Follow the individual crystal segments around the opening. The two feet leave room for the patient bed. | **MRI magnet bore** · Look past the teal rim to see how far the barrel extends. |
-| ![A bridge over the HEPS nanoprobe sample stage](images/nano-probe.png) | ![A curved frame and an offset detector on the HEPS diffraction station](images/diffractometer.png) |
-| **HEPS nanoprobe** · Look straight down from the bridge to find the objective and sample stage. | **HEPS coherent diffraction** · Spot the teal detector beside the arc. Bring a sealed case to either station to locate its hidden lock. |
+| **Swap drivers.** Board empty-handed. The first rider steers. Use the movement keys to drive, jump to brake and sneak to get out. When the driver leaves, the observer can take over. | **Stay another night.** Turn off power export at the terminal. The lights go out as their prepaid time expires. A full drawer alone can keep the recorder running for 50 game days. |
 
-All [18 instruments and components](RELEASE-24.5.0.md) now have distinct models. The top row shows parts of larger scanners. The bottom row shows the sample end of each beamline. [Try the two coils next →](GALLERY.md#instruments)
+To try the rover with command permissions, face a stretch of flat, open ground. Leave 45 blocks ahead, 16 to your left, 6 to your right and 9 blocks of vertical clearance.
+
+```mcfunction
+/nucleolab demo lunar_outpost
+```
+
+For a survival build, open blueprint pages 20–23 in the notebook. Fit a sealed cell from the [isotope workshop](RELEASE-24.31.0.md) at the rear to recharge the drawer up front. Connect the [lights](RELEASE-25.0.0.md) to an [island grid](RELEASE-25.1.0.md) and take a charged drawer from its storage rack when you leave.
+
+[**Rover recipes and survey rules →**](RELEASE-25.2.0.md) · [**Compare two players’ results →**](GALLERY.md#expedition) · [**Upgrading from 24.5.0**](WHATS-NEW.md)
 
 ## Install
 
-Use Minecraft Java **1.21.1**, [NeoForge **21.1.215**](https://neoforged.net/) and **Java 21**. Put the JAR in your instance’s `mods/` folder. Use the same version on clients and servers. Create, AE2 and Tinkers’ Construct are optional. Both English and Simplified Chinese are built in.
+Use Minecraft Java **1.21.1**, [NeoForge **21.1.215**](https://neoforged.net/) and **Java 21**. Put `nucleolab-25.2.0.jar` in your instance’s `mods/` folder. Use the same version on clients and servers. Create, AE2 and Tinkers’ Construct are optional. Both English and Simplified Chinese are built in.
 
-Back up existing worlds before replacing the old JAR. Existing equipment takes on its new shape in place. You can leave your builds intact. Collision and selection now follow the new contours, including the openings in the coils.
+Back up existing worlds before replacing the old JAR. Existing builds keep their layouts. Use a new site for the redesigned halls. **New ordinary torches placed in survival** burn for 12,000 ticks by default (about 10 minutes at normal speed) and count towards simulated emissions. Torches already in place are unaffected. Server owners can set [`finiteTorches = false`](RELEASE-25.0.0.md) to leave future placements unchanged.
 
 ## Your first expedition
 
@@ -53,7 +53,7 @@ Back up existing worlds before replacing the old JAR. Existing equipment takes o
 | ![The FLASH treatment gantry](images/flash-suite.png) | ![Copper arches along the gallery](images/fusion-gallery.png) |
 | Escort a villager to the clinic. Read the scan report and check the treatment room before starting the next step. | Walk through the copper arches and climb the stairs behind ITER to reach its five service levels. |
 
-[**See all 18 in-game captures →**](GALLERY.md) Compare the boiler room before and after electrification, then stand under ITER’s plasma ring.
+[**See all 30 in-game captures →**](GALLERY.md) Compare the boiler room before and after electrification, stand under ITER’s plasma ring and [compare two coils and four instruments](GALLERY.md#instruments).
 
 No school nearby? Craft a portable gamma spectrometer with one copper ingot, an amethyst shard, a compass and redstone dust. Hold it in your main hand and follow the stronger signal. A logging rig will show you how far down to dig.
 
@@ -70,6 +70,8 @@ No school nearby? Craft a portable gamma spectrometer with one copper ingot, an 
 [Wiring, power sources and classroom rewards →](RELEASE-24.0.0.md)
 
 ## Pick a mission with friends
+
+**Keep the mine lit.** One charcoal and one string make four wicks. Relight a spent torch, then try a longer shift. Place a lighting panel next to the turbine and hang a task light under a conduit. Add the island inverter and rack, then ask a friend to disconnect the main supply at the inverter. Which circuit stays on using the storage drawers? [Lamp recipes](RELEASE-25.0.0.md) · [Backup priorities](RELEASE-25.1.0.md)
 
 **Open a sealed case.** Look in a hilltop observatory or the underground Oklo ruins. Use the case at a neutron imaging chamber or either HEPS station to locate the lock. Use the marked case again to recover a blueprint, a rare element core and two diamonds. Bring broken monitors home, too. The neutron chamber can repair them. [Field guide →](RELEASE-24.3.0.md#english-walkthrough)
 
@@ -94,6 +96,6 @@ The notebook covers 128 experiments across 24 stages. The [physics guide](PHYSIC
 
 Generative AI assisted with code, art and writing. The icon and banner are illustrations. The gallery uses unedited game screenshots, some captured with shaders.
 
-[Build locally](DEVELOPMENT.md) · [Java physics](../src/main/java/com/nucleolab/physics) · [Historical guide](ARCHIVE.md) · [MIT](../LICENSE)
+[Build locally](DEVELOPMENT.md) · [Java physics](../src/main/java/com/nucleolab/physics) · [New facilities and recipes](WHATS-NEW.md) · [Historical guide](ARCHIVE.md) · [MIT](../LICENSE)
 
 An independent Minecraft mod. Unaffiliated with Mojang or Microsoft.

@@ -1,7 +1,9 @@
-[中文首页](../README.md)　·　[English](ENGLISH.md)　·　[Download 24.5.0](https://github.com/EpochVolatile/NucleoLab/releases/tag/v24.5.0)
+[中文首页](../README.md)　·　[English](ENGLISH.md)　·　[Download 25.2.0](https://github.com/EpochVolatile/NucleoLab/releases/tag/v25.2.0)
 
 # 核理视界 · 走进实验现场
-**NucleoLab / A field trip in 18 frames**　·　[EpochVolatile](https://github.com/EpochVolatile)
+**NucleoLab / A field trip in 30 frames**　·　[EpochVolatile](https://github.com/EpochVolatile)
+
+[直接看新机房与双人勘测 / Jump to the new halls and rover →](#expedition)
 
 ![玩家站在 ITER 下方的控制台旁，粉色等离子体环悬在检修层上方](images/iter-deck.png)
 
@@ -84,9 +86,55 @@ The player and camera stay in place. Find the axis of each winding, then compare
 
 [18 件设备的比例与实物参考 / Scale and references](RELEASE-24.5.0.md) · [24.5.0](https://github.com/EpochVolatile/NucleoLab/releases/tag/v24.5.0)
 
+<a id="expedition"></a>
+
+## 19 — 20　认一认两条长廊 / Two long halls
+
+| 19　钠冷快堆汽机厅 / Sodium plant | 20　FLASH1 波荡器 / FLASH1 undulator |
+|:---|:---|
+| ![钠冷快堆汽机厅里两排并列的机组和检修道](images/sfr-twins.png) | ![波荡器磁阵列沿着束流方向延伸，玩家站在一旁](images/flash1-undulator.png) |
+| 从端面看两排橙色机组。沿中间走道往里走，两条轴系各延伸多少格？ | 这里的 FLASH 是自由电子激光器。沿紫色地面前进 85 格，调好轨道后再读波长。 |
+| Walk between the orange turbine trains. How many blocks does each one span? | This FLASH is a free-electron laser. Follow the purple path for 85 blocks, align the orbit and check the wavelength. |
+
+[汽机厅 / Turbine halls](RELEASE-24.24.0.md)　·　[FLASH1、HFRS 和 LHAASO](RELEASE-24.26.0.md)　·　[医学 FLASH / Medical FLASH](RELEASE-24.21.0.md)
+
+## 21 — 24　把电带出门 / Take power with you
+
+| 21　同位素电源 / Isotope power | 22　灯芯和线管 / Wick or wire? |
+|:---|:---|
+| ![电源底座上带有蓝色散热片的模块和身旁的玩家](images/isotope-dock.png) | ![夜间的照明大厅，火把和线形工作灯照亮工作区](images/workshop-after-dark.png) |
+| 把一枚密封电池放在底座上，观察旁边的储能器。换一个批次再读一次。 | 走近火把，空手点一下，读出余时。再去配电箱看看工作灯用了多少电。 |
+| Place a sealed cell on its dock and watch the adjacent buffer charge. Compare a second batch. | Inspect the torch with an empty hand. Then check how much electricity the task light used. |
+| **23　储能架 / Storage rack** | **24　野外测线 / Survey route** |
+| ![玩家身旁的孤网逆变器和插入两只储能抽屉的架子](images/grid-drawers.png) | ![从恶地上空俯视圆顶、独立天线和三处停车带](images/traverse-line.png) |
+| 潜行空手取下最上面的抽屉，把它装进停稳的空车。 | 从圆顶前的 A 点出发。B、C 两站都有校准源，C 站在车道旁加了铅屏。 |
+| Sneak with an empty hand to take the top drawer. Install it in the parked, unoccupied rover. | Start at A by the dome. Both B and C have calibration sources. Look for the lead screen beside the road at C. |
+
+[同位素工坊 / Workshop](RELEASE-24.31.0.md)　·　[照明 / Lighting](RELEASE-25.0.0.md)　·　[分级供电 / Island grid](RELEASE-25.1.0.md)
+
+## 25 — 30　两个人的一趟测量 / One survey, two players
+
+| 25　驾驶席 / Driver’s seat | 26　两人同乘 / Two aboard |
+|:---|:---|
+| ![侧面看巡迹号的前后轮、座椅和坐着的玩家](images/traverse-rover.png) | ![驾驶员和观测员并排坐在双座勘测车上](images/traverse-crew.png) |
+| 先上车的人驾驶。跳跃键刹车，潜行离座。 | 一人一板。等车轮着地并停稳，拿记录板对空使用。两个人都能采样。 |
+| The first rider steers. Jump to brake and sneak to get out. | Take one slate each. Once the wheels are on the ground and the rover has stopped, both riders can use their slates in the air. |
+| **27　B 点 / Stop B** | **28　回到圆顶 / Back at camp** |
+| ![环形校准源外壳与路旁的 B 站牌](images/traverse-b.png) | ![玩家站在晨光里的拱形入口，背后是双层圆顶](images/traverse-dome.png) |
+| B 的读数一定最高吗？停车位置也会影响结果。 | 把满板插进有电的记录终端，空手查看。让搭档同时打开同一块屏幕。 |
+| Does B always give the highest reading? Try changing where you park. | Insert the filled slate into a powered recorder and open it empty-handed. Ask your partner to open it too. |
+| **29　中文端 / Chinese client** | **30　英文端 / English client** |
+| ![中文界面中 A、B、C 三站的坐标、剂量率与比较条](images/traverse-slate-zh.png) | ![英文界面中同一块记录板的三站结果](images/traverse-slate-en.png) |
+
+两个客户端正在看同一块记录板。这趟测线的 A、B、C 分别为 **0.517、5.011、0.812 μSv/h**。拍摄有先后，右上角的值守时长会继续走。停车位置、本底和车载电池都会影响游戏读数，不能用这三个数字推算实际屏蔽性能。
+
+Both clients are looking at the same slate. This run recorded **0.517, 5.011 and 0.812 μSv/h** at A, B and C. The clock keeps running between captures. Parking position, background and the onboard cell all contribute to these simulated readings. They cannot establish real shielding performance.
+
+[从空车到满板 / Drive the route](RELEASE-25.2.0.md)　·　[版本导览 / What changed](WHATS-NEW.md)
+
 [23 个园区 / Campus directory](RELEASE-23.15.0.md)　·　[物理模型与教学简化 / Models and approximations](PHYSICS.md)
 
 ---
 
-**实机图源 / Capture notes**　Minecraft Java 1.21.1，1440 × 900。第 10 张来自 23.15，第 3、4 张来自 24.0，第 1、5、11、12 张来自 24.1，第 2、6–9 张来自 24.4，第 13–18 张来自 24.5.0。部分画面启用光影。点击图片查看原图。<br>
-All 18 images are unedited in-game captures. Frames 13–18 use Complementary Reimagined r5.10.1 in 24.5.0. Click a frame for the full-size PNG.
+**实机图源 / Capture notes**　Minecraft Java 1.21.1，1440 × 900。第 10 张来自 23.15，第 3、4 张来自 24.0，第 1、5、11、12 张来自 24.1，第 2、6–9 张来自 24.4，第 13–18 张来自 24.5.0。第 19–23 张依次来自 24.24.0、24.26.0、24.31.0、25.0.0 和 25.1.0。第 24–30 张来自 25.2.0。部分画面启用光影。点击图片查看原图。<br>
+All 30 images are unedited in-game captures. Frames 13–18 use Complementary Reimagined r5.10.1 in 24.5.0. Frames 19–23 come from 24.24.0, 24.26.0, 24.31.0, 25.0.0 and 25.1.0 respectively. Frames 24–30 use 25.2.0. Click a frame for the full-size PNG.

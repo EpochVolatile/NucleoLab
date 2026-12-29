@@ -1,20 +1,23 @@
 # Development / 开发说明
 
-Use JDK 21 and the checked-in wrapper. Python 3 is only needed when changing pixel art. Build outputs, game worlds and Gradle caches stay out of source control. On Windows, use `./gradlew.bat` from PowerShell if extension lookup is disabled.
+Use JDK 21 and the checked-in wrapper. The first Gradle run downloads the development dependencies and game assets. You can build with the checked-in textures and sound effects. Build outputs, game worlds and Gradle caches stay out of source control. On Windows, use `./gradlew.bat` from PowerShell if extension lookup is disabled.
 
-使用 JDK 21 和仓库中的 Gradle Wrapper。仅在修改像素画时需要 Python 3。首次运行需联网下载开发依赖和游戏资源。请从项目根目录依次执行以下命令。
+使用 JDK 21 和仓库中的 Gradle Wrapper。仓库已包含贴图和音效，常规构建可以直接使用。首次运行需联网下载开发依赖和游戏资源。请从项目根目录依次执行以下命令。
 
 ```sh
-python tools/generate_textures.py
 ./gradlew runData
 ./gradlew test
 ./gradlew runGameTestServer
 ./gradlew build
 ```
 
-The texture generator uses only the Python standard library. Commit its PNG outputs with the source. The data run writes to `src/generated/resources`, including the bilingual language files and the test structure compiled from `src/main/templates`. Commit those outputs too. Regenerate before running a combined clean build so Gradle's resource processing sees the current files on its first pass.
+For pixel art changes, run `python tools/generate_textures.py` before `runData`. It uses only the Python standard library. Commit its PNG outputs with the source. The data run writes to `src/generated/resources`, including the bilingual language files and the test structure compiled from `src/main/templates`. Commit those outputs too. Regenerate before running a combined clean build so Gradle's resource processing sees the current files on its first pass.
 
-贴图脚本只依赖 Python 标准库。修改后请连同 PNG 一起提交。`runData` 生成的双语语言包、测试结构等资源也纳入 Git 管理。合并执行清理与构建之前，先单独生成并核对资源，确保首次处理资源时读到最新版本。
+修改像素画时，先运行 `python tools/generate_textures.py`，再执行 `runData`。贴图脚本只依赖 Python 标准库。修改后请连同 PNG 一起提交。`runData` 生成的双语语言包、测试结构等资源也纳入 Git 管理。合并执行清理与构建之前，先单独生成并核对资源，确保首次处理资源时读到最新版本。
+
+Only sound designers regenerating the effects need to run `python tools/generate_sounds.py`. Use Python 3.11+, NumPy and SoundFile 0.13.1 (libsndfile 1.2.2).
+
+仅在重新生成音效时需要运行 `python tools/generate_sounds.py`。脚本使用 Python 3.11 及以上版本、NumPy 和 SoundFile 0.13.1（libsndfile 1.2.2）。
 
 The development client uses `run/`. The data run and the self-terminating GameTest server use separate directories `run-data/` and `run-gametest/`. Only the `nucleolab` GameTest namespace is selected. For a repeat JUnit measurement with unchanged sources use `./gradlew test --rerun`.
 
@@ -33,7 +36,7 @@ $assets = "$dev/artifacts/neoforge-21.1.215-client-extra-aka-minecraft-resources
 $dir = New-Item -ItemType Directory -Path ("run-jar-" + (Get-Date -Format yyyyMMdd-HHmmss))
 New-Item -ItemType Directory -Path "$dir/mods" | Out-Null
 New-Item -ItemType File -Path "$dir/server.properties" | Out-Null
-Copy-Item -LiteralPath 'build/libs/nucleolab-1.0.0.jar' -Destination "$dir/mods/"
+Copy-Item -LiteralPath 'build/libs/nucleolab-25.2.0.jar' -Destination "$dir/mods/"
 Push-Location -LiteralPath $dir
 try {
     java "-Xlog:class+load=info:file=classes.log" "@$dev/gameTestServerRunVmArgs.txt" `
@@ -56,7 +59,7 @@ From a committed release, export the repository with the Gradle wrapper and all 
 从发布提交导出带 Wrapper、贴图、数据和说明文档的源码包，解压到空目录。使用 JDK 21 和已有的 Gradle 用户缓存。离线环境需提前缓存 Gradle 发行包、Minecraft 资源与 NeoForge 依赖。源码包无需原工程的编译结果、世界存档或 Git 历史。
 
 ```sh
-git archive --format=zip --prefix=nucleolab-1.0.0/ --output=nucleolab-1.0.0-source.zip HEAD
+git archive --format=zip --prefix=nucleolab-25.2.0/ --output=nucleolab-25.2.0-source.zip v25.2.0
 ```
 
 From the extracted project root / 在解压后的项目根目录执行

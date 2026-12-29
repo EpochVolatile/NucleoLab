@@ -6,7 +6,7 @@
 <p align="center">Trace a particle. Power a village. Walk the beamline.</p>
 
 <p align="center">
-  <a href="https://github.com/EpochVolatile/NucleoLab/releases/download/v24.5.0/nucleolab-24.5.0.jar"><strong>↓ 下载 24.5.0 JAR</strong></a>　·　
+  <a href="https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar"><strong>↓ 下载 25.2.0 JAR</strong></a>　·　
   <a href="docs/ENGLISH.md">English</a>　·　
   <a href="docs/GALLERY.md">实机图册</a>　·　
   <a href="docs/RELEASE-24.4.0.md">生存指南</a>　·　
@@ -28,16 +28,27 @@
 
 你可以在主世界从零起步。跟着手札完成 **128 项实验**，从村庄教室一路走到聚变大厅。喜欢自己摸索？带上寻矿仪，沿着读数升高的方向去找第一条矿脉。
 
-## 源码版 25.2.0 · 开车去测一条线
+## 25.2.0 · 巡迹号与长夜值守
 
-<table>
-<tr>
-<td width="50%"><img src="docs/images/traverse-rover.png" alt="恶地里，玩家站在装有储能抽屉的巡迹号旁"><br><b>从电网拔下一个抽屉</b><br>把充好电的抽屉装到车头，车尾留给同位素电池。你来开车，搭档负责记录。一个人也能轮流做这两件事。</td>
-<td width="50%"><img src="docs/images/traverse-dome.png" alt="晨光下的双层圆顶营地与拱形入口"><br><b>带着三个读数回到圆顶</b><br>对照站、校准源、加了铅屏的同一类源，哪一站读数最高？把测线插入终端，再切断外送，看看本站还能记录多少天。</td>
-</tr>
-</table>
+![驾驶员坐在巡迹号上，身后是双层圆顶和拱形入口](docs/images/traverse-rover.png)
 
-跟着手札蓝图第 20–23 页，从[同位素工坊](docs/RELEASE-24.31.0.md)做到[工作照明](docs/RELEASE-25.0.0.md)、[孤网储能](docs/RELEASE-25.1.0.md)和[远征营地](docs/RELEASE-25.2.0.md)。想先试车？在开阔平地使用 `/nucleolab demo lunar_outpost`。上方 24.5.0 下载包还没有这条路线。
+**车里有两把椅子，木桶里有两块记录板。** 从 A 点出发，沿白色停车带开到 B 和 C。车停稳后，两个人都能测量。回到圆顶，把记录板交给终端，看看哪一站的读数最高。一个人也能跑完全程。
+
+| ![两名玩家分坐驾驶席和观测席](docs/images/traverse-crew.png) | ![恶地里的双层圆顶、电源和三处停车带](docs/images/traverse-line.png) |
+|:---|:---|
+| **换人开车。** 空手点击上车，先上车的人驾驶。用移动键开车，跳跃键刹车，潜行下车。驾驶员离座后，搭档可以接手。 | **再留一晚。** 试着切断终端对外供电。屋里的灯会陆续熄灭，记录仪还能靠满电抽屉独立工作 50 个游戏日。 |
+
+想直接试车？在有命令权限的世界里，找一片开阔平地。面向测线方向，前方留 45 格，左侧 16 格，右侧 6 格，圆顶上方留 9 格。
+
+```mcfunction
+/nucleolab demo lunar_outpost
+```
+
+生存自建从手札蓝图第 20–23 页开始。把[同位素工坊](docs/RELEASE-24.31.0.md)产出的密封电池装在车尾，给车头的储能抽屉慢慢回充。给[照明线路](docs/RELEASE-25.0.0.md)接上[孤网储能架](docs/RELEASE-25.1.0.md)，抽屉充好就能带上车。
+
+[**勘测车配方与测点规则 →**](docs/RELEASE-25.2.0.md)　·　[**看两名玩家的实测结果 →**](docs/GALLERY.md#expedition)　·　[**从 24.5.0 升级**](docs/WHATS-NEW.md)
+
+## 四个地方，四件能上手的事
 
 <table>
 <tr>
@@ -50,27 +61,15 @@
 </tr>
 </table>
 
-[**看全部 18 张实机图 →**](docs/GALLERY.md)　从同一扇拱门看锅炉改造前后，再站到 ITER 的检修层下，看看玩家和等离子体环相差多大。
-
-## 24.5.0 · 看轮廓，猜仪器
-
-先遮住图注。哪一件看起来像薄环，哪一件有深长的内壁？哪台线站把探测器伸到了样品侧面？
-
-| ![玩家身旁的薄型 PET 分段探测环](docs/images/pet-ring.png) | ![同一机位下的深筒 MRI 磁体孔](docs/images/mri-bore.png) |
-|:---|:---|
-| **PET 探测环** · 一段段晶体围成薄环，两侧支脚之间留出床位。 | **MRI 磁体孔** · 顺着青色入口往里看，能看到一整段筒壁。 |
-| ![HEPS 纳米成像线站的桥架和样品台](docs/images/nano-probe.png) | ![HEPS 相干衍射线站的测角弧架和侧置探测器](docs/images/diffractometer.png) |
-| **HEPS 纳米成像** · 从横梁正中往下找，物镜下方就是样品台。 | **HEPS 相干衍射** · 看弧架旁的青色探测面。带上封闭古匣，两座线站都能帮你找暗锁。 |
-
-本次为 [18 件设备](docs/RELEASE-24.5.0.md) 分别建模。前两张展示的是多方块装置的部件，后两张展示的是线站的样品端。再去[图册里认一认两种线圈](docs/GALLERY.md#instruments)。
+[**看全部 30 张实机图 →**](docs/GALLERY.md)　从同一扇拱门看锅炉改造前后，站到 ITER 的检修层下比较人和磁体的高度。还可以对照[两种线圈与四件仪器](docs/GALLERY.md#instruments)。
 
 ## 第一次进世界
 
-1. **装好模组。** 安装 [NeoForge](https://neoforged.net/)，把 [`nucleolab-24.5.0.jar`](https://github.com/EpochVolatile/NucleoLab/releases/download/v24.5.0/nucleolab-24.5.0.jar) 放进实例的 `mods/`。联机时，客户端与服务端使用相同版本。无需其他前置模组。
+1. **装好模组。** 安装 [NeoForge](https://neoforged.net/)，把 [`nucleolab-25.2.0.jar`](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar) 放进实例的 `mods/`。联机时，客户端与服务端使用相同版本。无需其他前置模组。
 2. **找玻璃圆顶。** 新生成的村庄有机会出现科学学校。空手右键青色制服的导师，领取手札和检测仪。[完成第一堂课 →](docs/RELEASE-24.0.0.md)
 3. **没遇见学校也能先找矿。** 铜锭、紫水晶碎片、指南针、红石粉各一份，合成便携 γ 能谱寻矿仪。主手拿稳，沿计数升高的方向走，再用钻机看矿层深度。[从矿脉到电网 →](docs/RELEASE-24.3.0.md)
 
-> **老玩家升级**　先备份存档，再替换旧 JAR。24.5.0 保留原有安装位置，旧世界里的设备会直接换上新造型，无需拆装。瞄准线圈和支架时，选取框与碰撞范围都跟随新轮廓。
+> **老玩家升级**　先备份存档，再替换旧 JAR。原有建筑保留布局。想看新版展厅，请另找空地。**新放置的普通火把**在生存模式下默认燃烧 12,000 刻（正常速度约 10 分钟），并计入模拟排放。原来放好的火把不受影响。服务器可用 [`finiteTorches = false`](docs/RELEASE-25.0.0.md) 关闭后续转换。
 
 ## 第一座电站，先给谁供电？
 
@@ -85,6 +84,8 @@
 [接线距离、供电方式与课堂奖励 →](docs/RELEASE-24.0.0.md)
 
 ## 带上朋友，挑一项任务
+
+**给矿井留一盏灯。** 一个木炭加一根线能做四份灯芯，等火把熄灭再换。想一直照亮井口，就在汽轮机旁安装照明配电箱，沿线管挂一盏工作灯。加装孤网逆变器和储能架后，让搭档在逆变器上断开主线，看看哪条支路还能用抽屉供电。[灯具配方](docs/RELEASE-25.0.0.md) · [分级备电](docs/RELEASE-25.1.0.md)
 
 **开一只古匣。** 去高地观测亭或深洞里的奥克洛遗迹找封闭古匣。带到中子照相室或 HEPS 任一线站，第一次定位暗锁，再拿着已定位的古匣操作一次。里面有蓝图、稀有元素核心和两颗钻石。一路找到的损坏监测仪也值得带回去，中子照相室能修好它。[野外发现与探伤 →](docs/RELEASE-24.3.0.md)
 
@@ -107,7 +108,7 @@
 
 | 想做什么 | 从这里开始 |
 |---|---|
-| 在主世界串起 24 个阶段、128 项引导实验 | [生存路线](docs/RELEASE-24.4.0.md) · [核医学](docs/RELEASE-24.2.0.md) · [历版配方与操作手册](docs/ARCHIVE.md) |
+| 在主世界串起 24 个阶段、128 项引导实验 | [生存路线](docs/RELEASE-24.4.0.md) · [核医学](docs/RELEASE-24.2.0.md) · [新版设施与配方](docs/WHATS-NEW.md) · [历史手册](docs/ARCHIVE.md) |
 | 参观 23 个园区，搭建 42 套大型装置蓝图 | [园区导览](docs/RELEASE-23.15.0.md) · [反应堆](docs/RELEASE-23.12.0.md) · [聚变大厅](docs/RELEASE-24.1.0.md) |
 | 查 80 种核素背后的模型、单位和简化条件 | [物理说明](docs/PHYSICS.md) · [纯 Java 内核](src/main/java/com/nucleolab/physics) |
 | 提交问题或参与开发 | [反馈问题](https://github.com/EpochVolatile/NucleoLab/issues) · [构建指南](docs/DEVELOPMENT.md) · [开发记录](PROGRESS.md) |
