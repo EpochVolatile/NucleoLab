@@ -1,6 +1,8 @@
 package com.nucleolab.grand20;
 
 import com.nucleolab.guide.GuideProgress;
+import com.nucleolab.team.Access;
+import com.nucleolab.team.AccessPolicy;
 import com.nucleolab.machine.LabMachine;
 import com.nucleolab.nobel.BlueprintScaleInspectorItem;
 import com.nucleolab.radiation.RadiationContent;
@@ -35,16 +37,23 @@ public final class FacilitySurveyTabletItem extends Item {
             BlockPos origin = player.blockPosition();
             int monuments = 0;
             int machines = 0;
-            var cursor = new BlockPos.MutableBlockPos();
-            for (int dx = -16; dx <= 16; dx++) {
-                for (int dy = -6; dy <= 10; dy++) {
-                    for (int dz = -16; dz <= 16; dz++) {
-                        cursor.set(origin.getX() + dx, origin.getY() + dy, origin.getZ() + dz);
-                        if (!level.isLoaded(cursor)) continue;
-                        var be = level.getBlockEntity(cursor);
-                        if (be == null) continue;
-                        if (BlueprintScaleInspectorItem.kindFor(be) != null) monuments++;
-                        if (be instanceof LabMachine) machines++;
+            // Visit only already-loaded block entities. A private controller must not be
+            // detectable by subtracting two nearby surveys. Never request a chunk ticket.
+            if(player instanceof ServerPlayer viewer){
+                var source=viewer.serverLevel().getChunkSource();
+                for(int x=(origin.getX()-16)>>4;x<=(origin.getX()+16)>>4;x++){
+                    for(int z=(origin.getZ()-16)>>4;z<=(origin.getZ()+16)>>4;z++){
+                        var chunk=source.getChunkNow(x,z);
+                        if(chunk==null)continue;
+                        for(var be:List.copyOf(chunk.getBlockEntities().values())){
+                            var at=be.getBlockPos();
+                            if(be.isRemoved() || Math.abs(origin.getX()-at.getX())>16 || Math.abs(origin.getZ()-at.getZ())>16
+                                    || at.getY()<origin.getY()-6 || at.getY()>origin.getY()+10)continue;
+                            if(!Access.equipment(be)
+                                    || Access.right(viewer,at)==AccessPolicy.Right.HIDDEN)continue;
+                            if(BlueprintScaleInspectorItem.kindFor(be)!=null)monuments++;
+                            if(be instanceof LabMachine)machines++;
+                        }
                     }
                 }
             }

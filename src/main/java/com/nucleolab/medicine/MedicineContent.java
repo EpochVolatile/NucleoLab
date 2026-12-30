@@ -62,16 +62,16 @@ public final class MedicineContent {
                     .of(EmergencyDrillBlockEntity::new, EMERGENCY_DRILL_CONSOLE.get()).build(null));
 
     // Machine Menu Layouts
+    private static boolean tracer(net.minecraft.world.item.ItemStack s) {
+        return s.is(AcceleratorContent.FDG_F18_VIAL.get()) || s.is(AppsContent.TRACER.get())
+                || s.is(AcceleratorContent.LU177_PSMA_VIAL.get()) || s.is(SampleContent.SAMPLE.get())
+                || s.is(AC225_TAT_VIAL.get()) || s.is(AcceleratorContent.AT211_TAT_VIAL.get());
+    }
+
     public static final MachineMenu.Layout PET_CT_MENU = MachineMenu.Layout.hall(
             "pet_ct_scanner_console", 5,
-            new Port(18, 191, s -> s.is(AcceleratorContent.FDG_F18_VIAL.get())
-                    || s.is(AppsContent.TRACER.get())
-                    || s.is(AcceleratorContent.LU177_PSMA_VIAL.get())
-                    || s.is(AC225_TAT_VIAL.get())
-                    || s.is(SampleContent.SAMPLE.get())),
-            new Port(44, 191, s -> s.is(SampleContent.SAMPLE.get())
-                    || s.is(AppsContent.TRACER.get())
-                    || s.is(AcceleratorContent.FDG_F18_VIAL.get())));
+            new Port(18, 191, MedicineContent::tracer),
+            new Port(44, 191, MedicineContent::tracer));
 
     public static final MachineMenu.Layout CROSS_SECTION_MENU = MachineMenu.Layout.sideBySide(
             "neutron_cross_section_bench", 4,

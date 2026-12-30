@@ -27,6 +27,11 @@ public final class MachineMenu extends FacilityMenu {
     }
 
     public static final class Layout {
+        private static final java.util.Map<String,List<Port>> INPUTS=new java.util.HashMap<>();
+        public static List<Port> portsFor(String block){
+            // The two imaging consoles share a menu, but each opens in its own modality.
+            return INPUTS.getOrDefault(block.equals("spect_camera_console")?"pet_ct_scanner_console":block,List.of());
+        }
         public final Supplier<MenuType<MachineMenu>> type;
         final List<Port> ports;
         final int readings;
@@ -59,6 +64,7 @@ public final class MachineMenu extends FacilityMenu {
 
         private Layout(String id, int readings, int inventoryLeft, Port... ports) {
             this.ports = List.of(ports);
+            INPUTS.put(id,this.ports);
             this.readings = readings;
             this.inventoryLeft = inventoryLeft;
             type = NucleoLab.MENUS.register(id, () -> IMenuTypeExtension.create(

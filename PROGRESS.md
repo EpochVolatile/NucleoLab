@@ -1,6 +1,15 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.6.0 · MIT · [WP-246](#wp-246)** · 353 JUnit tests · 515 GameTests · 7,445 bilingual keys · 80 machine processes · 176 optional recipes
+**27.7.0 · MIT · [WP-247](#wp-247)** · 355 JUnit tests · 525 GameTests · 7,695 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-247"></a>
+## WP-247 · Instruments in the field / 从台架到矿洞
+
+* [27.7.0](docs/RELEASE-27.7.0.md) adds bilingual operating notes to process lookup for 184 instrument blocks. Slot examples, construction materials and actual server recipes have separate labels.
+* Inspect local storage, the analyzer, heat transfer, individual reactor parts and linked science hardware. Keep tablet counts private and distinguish visible lab benches from active machines.
+* Display germanium and badge measurements above 32,000 without clipping. Show quantity-specific units on stored data cards.
+* Take a calibrated detector into the field. Bring flight germanium back for a four-point measurement, assemble fuel columns from recovered pellets, and compare a therapy reference with a legitimate scan.
+* Display paper originals without issuing fresh archive credits or medals. The museum drawing and previous exhibit IDs are unchanged. The QA archive includes the in-world probe and input tables for [the offline audit](tools/usage_survey.py).
 
 <a id="wp-246"></a>
 ## WP-246 · Across the river / 把电送过河

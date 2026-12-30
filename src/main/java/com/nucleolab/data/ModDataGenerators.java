@@ -1274,6 +1274,7 @@ public final class ModDataGenerators {
             OceanText.add(this::pair);
             WorksText.add(this::pair);
             MuseumText.add(this::pair);
+            BenchText.add(this::pair);
             XfelText.add(this::pair);
             OrbitText.add(this::pair);
             OperationsText.add(this::pair);
@@ -2425,9 +2426,9 @@ public final class ModDataGenerators {
             pair("adv.nucleolab.opto.status.pmt_low_dynode_gain", "Need >= 10 Dynode Stages!", "请装足 ≥10 级打拿极倍增链！");
             pair("adv.nucleolab.opto.hint_pmt", "Load Dynode Chain + Glass Bottle. Air leak instantly poisons the bialkali photocathode!", "放入打拿极链与玻璃瓶。超高真空封接稍有漏气，双碱光电阴极即刻氧化中毒！");
             pair("adv.nucleolab.opto.hint_sipm", "Load SPAD Wafer. Raising overvoltage boosts PDE, but >4.5 V spikes optical crosstalk & heat doubles DCR every +8 °C!", "放入 SPAD 晶圆：提高过偏压提升 PDE，但 >4.5 V 光学串扰飙升且温度每升 8 °C 暗计数率翻倍！");
-            pair("adv.nucleolab.qa.mode_0", "QA: C-V Full Depletion (1/C²) ↻", "表征：C-V 全耗尽拐点 (1/C²) ↻");
-            pair("adv.nucleolab.qa.mode_1", "QA: 4-Point Resistivity Sorter ↻", "表征：四探针硅片电阻率分选 ↻");
-            pair("adv.nucleolab.qa.mode_2", "QA: Helium Mass-Spec Leak ↻", "表征：氦质谱超高真空检漏 ↻");
+            pair("adv.nucleolab.qa.mode_0", "C–V sweep ↻", "C–V 耗尽曲线 ↻");
+            pair("adv.nucleolab.qa.mode_1", "Four-point ρ ↻", "四探针电阻率 ↻");
+            pair("adv.nucleolab.qa.mode_2", "Helium leak ↻", "氦质谱检漏 ↻");
             pair("adv.nucleolab.qa.btn_export", "Run QA & Export Card", "质检并导出 QA 数据卡");
             pair("adv.nucleolab.qa.insert", "Insert Silicon Wafer (CZ vs FZ), 12N Ge Ingot, or Vacuum Seal/PMT/Gas Tube to characterize.", "放入硅片（对比 CZ 与 FZ）、12N 锗锭或真空封接管件进行 C-V、四探针或氦质谱检漏！");
             pair("adv.nucleolab.qa.hint_cv", "1/C² rises linearly with reverse bias until full depletion knee V_fd, then flattens cleanly!", "1/C² 随反偏压线性上升，到达全耗尽电压拐点 V_fd 后立即拉平进入饱和平台！");

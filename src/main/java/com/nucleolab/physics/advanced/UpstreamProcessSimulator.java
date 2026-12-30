@@ -164,7 +164,12 @@ public final class UpstreamProcessSimulator {
 
     /** 4-Point Silicon Resistivity Sorter: distinguishes CZ (<100 Ohm*cm) from FZ (>2000 Ohm*cm). */
     public static FourPointResult evaluateFourPoint(double sampleResistivityOhmCm) {
+        return evaluateFourPoint(sampleResistivityOhmCm, false);
+    }
+
+    public static FourPointResult evaluateFourPoint(double sampleResistivityOhmCm, boolean germanium) {
         requireFinite(sampleResistivityOhmCm);
+        if (germanium) return new FourPointResult(sampleResistivityOhmCm, false, "hpge_grade");
         boolean fz = sampleResistivityOhmCm >= 2_000.0;
         return new FourPointResult(sampleResistivityOhmCm, fz, fz ? "fz_pin_grade" : "cz_sbd_grade");
     }

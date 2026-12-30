@@ -192,6 +192,10 @@ final class LabRecipes extends RecipeProvider {
         mix(out, PlantContent.COOLANT_PORT, 4, PlantContent.VESSEL_HULL, Items.COPPER_BLOCK);
         mix(out, PlantContent.REACTOR_CONTROLLER, 1, CONTROLLER, PlantContent.VESSEL_HULL, Items.COMPARATOR);
         mix(out, PlantContent.FUEL_LEU, 4, FUEL, Items.IRON_BARS);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, PlantContent.FUEL_MOX, 2)
+                .requires(AdvancedEngContent.RECYCLED_MOX_PELLET).requires(Items.IRON_BARS)
+                .unlockedBy("recycled", has(AdvancedEngContent.RECYCLED_MOX_PELLET))
+                .save(out, NucleoLab.id("mox_from_recovered_pellet"));
         mix(out, PlantContent.FUEL_MOX, 4, FuelContent.PELLET, FuelContent.DEPLETED, Items.REDSTONE);
         mix(out, PlantContent.FUEL_THORIUM_SALT, 4, URANINITE, BORAX, Items.MAGMA_CREAM);
         mix(out, PlantContent.FUEL_NATURAL_U, 4, URANINITE, Items.IRON_BARS);

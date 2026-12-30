@@ -44,11 +44,15 @@ public final class MetrologyBenchBlockEntity extends LabMachine {
         setChanged();
     }
 
+    private static boolean isGermanium(ItemStack s) {
+        return s.is(HPGE_12N_INGOT.get()) || s.is(com.nucleolab.orbital.Orbit.GE.get());
+    }
+
     public static boolean isValidSample(ItemStack s) {
         if (s.isEmpty()) return false;
         return s.is(DetectorContent.N_TYPE_SILICON_WAFER.get())
                 || s.is(DetectorContent.HIGH_RESISTIVITY_SILICON_WAFER.get())
-                || s.is(HPGE_12N_INGOT.get())
+                || isGermanium(s)
                 || s.is(DetectorContent.PMT_TUBE.get())
                 || s.is(DetectorContent.HERMETIC_WINDOW_SEAL.get())
                 || s.is(DetectorContent.GAS_DETECTOR_ASSEMBLY.get())
@@ -58,7 +62,7 @@ public final class MetrologyBenchBlockEntity extends LabMachine {
     public double sampleResistivityOhmCm() {
         var s = stack(0);
         if (s.is(DetectorContent.HIGH_RESISTIVITY_SILICON_WAFER.get())) return 12_000.0;
-        if (s.is(HPGE_12N_INGOT.get())) return 50_000.0;
+        if (isGermanium(s)) return 50_000.0;
         if (s.is(DetectorContent.N_TYPE_SILICON_WAFER.get())) return 15.0;
         return 0.0;
     }
@@ -69,7 +73,7 @@ public final class MetrologyBenchBlockEntity extends LabMachine {
     }
 
     public FourPointResult evaluateFourPoint() {
-        return UpstreamProcessSimulator.evaluateFourPoint(Math.max(15.0, sampleResistivityOhmCm()));
+        return UpstreamProcessSimulator.evaluateFourPoint(Math.max(15.0, sampleResistivityOhmCm()), isGermanium(stack(0)));
     }
 
     public HeLeakResult evaluateHeLeak() {
@@ -77,7 +81,7 @@ public final class MetrologyBenchBlockEntity extends LabMachine {
     }
 
     public boolean exportQaReport(ServerPlayer player) {
-        if (stack(0).isEmpty()) return false;
+        if (stack(0).isEmpty() || (mode != 2 && sampleResistivityOhmCm() == 0)) return false;
         boolean pass = switch (mode) {
             case 0 -> sampleResistivityOhmCm() > 0 && evaluateCv().fullyDepletedAtTestV();
             case 1 -> sampleResistivityOhmCm() > 0;
@@ -119,8 +123,9 @@ public final class MetrologyBenchBlockEntity extends LabMachine {
             case 1 -> sweepMaxV;
             case 2 -> simulateSealBreach ? 1 : 0;
             case 3 -> ceramicCleaned ? 1 : 0;
-            case 4 -> (int) Math.min(32000, Math.round(sampleResistivityOhmCm()));
+            case 4 -> (int) Math.round(sampleResistivityOhmCm());
             case 5 -> stack(0).isEmpty() ? 0 : 1;
+            case 6 -> isGermanium(stack(0)) ? 1 : 0;
             default -> 0;
         };
     }

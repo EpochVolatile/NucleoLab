@@ -97,8 +97,8 @@ public final class DosimetryReaderBlockEntity extends LabMachine {
             case 0 -> annealTempC;
             case 1 -> 1;
             case 2 -> st.kind().ordinal();
-            case 3 -> (int) Math.min(32000, Math.round(st.accumulatedMicroSv() * 10.0));
-            case 4 -> (int) Math.min(32000, Math.round(st.residualBackgroundMicroSv() * 10.0));
+            case 3 -> (int) Math.min(Integer.MAX_VALUE, Math.round(st.accumulatedMicroSv() * 10.0));
+            case 4 -> (int) Math.min(Integer.MAX_VALUE, Math.round(st.residualBackgroundMicroSv() * 10.0));
             case 5 -> (st.thermalCenterDamaged() ? 1 : 0) | (st.reuseCycles() << 1);
             default -> 0;
         };

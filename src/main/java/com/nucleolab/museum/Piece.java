@@ -13,14 +13,18 @@ public enum Piece {
     MUON_NEUTRINO(0x67F4D9), TAU_NEUTRINO(0xAAA1FF),
     PHOTON(0xFFDC67), GLUON(0xFFA363), W_BOSON(0xBB90FF), Z_BOSON(0x7E9CFF), HIGGS_BOSON(0xFFE5AA),
     CLOUD(0x96EDFF), BUBBLE(0xFFCE8A), OKLO(0xF7B565), HONOUR(0xFFE586), HEALER(0xFF7764),
-    TOWN(0x49D7AE), POLAR(0xA8BEFF), ABYSS(0x58B0FF), MOVIE(0x72E6F7), BURST(0xFFAD68), BOULE(0xA2ADFF);
+    TOWN(0x49D7AE), POLAR(0xA8BEFF), ABYSS(0x58B0FF), MOVIE(0x72E6F7), BURST(0xFFAD68), BOULE(0xA2ADFF),
+    LICENSE(0x80DFEA), COMMISSION(0xFFC45A), LOG(0x84AFFE), JOURNAL(0xFF9A72);
 
     public final int color;
     Piece(int color){this.color=color;}
-    public static final List<Piece> ALL=List.of(values());
+    // Collectible studies in the permanent exhibition. Personal paperwork can only be mounted
+    // as an original, never printed from the archive or distributed as a tour sample.
+    public static final List<Piece> ALL=Arrays.stream(values()).filter(p->!p.originalOnly()).toList();
+    private boolean originalOnly(){return this==LICENSE || this==COMMISSION || this==LOG || this==JOURNAL;}
     public String id(){return name().toLowerCase(Locale.ROOT);}
     public static Piece find(String key){
-        for(var entry:ALL)if(entry.id().equals(key))return entry;
+        for(var entry:values())if(entry.id().equals(key))return entry;
         return null;
     }
     public Component title(){return text("piece."+id());}
@@ -33,6 +37,10 @@ public enum Piece {
     }
     /** Unlabelled artefacts from existing saves have no evidence about their finder. */
     public static Piece original(ItemStack stack){
+        if(stack.is(com.nucleolab.medicine.MedicineContent.OPERATOR_LICENSE_BADGE.get()))return LICENSE;
+        if(stack.is(com.nucleolab.engineering.Engineering.PROOF.get()))return COMMISSION;
+        if(stack.is(com.nucleolab.field.Field.LOG.get()))return LOG;
+        if(stack.is(com.nucleolab.field.Field.NOTES.get()))return JOURNAL;
         if(stack.is(com.nucleolab.history.HistoryContent.GABON_URANINITE_CORE.get()))return OKLO;
         if(stack.is(com.nucleolab.oncology.Clinic.PENNANT.get().asItem()))return HEALER;
         if(stack.is(com.nucleolab.town.Town.ORBIT.get().asItem()))return TOWN;

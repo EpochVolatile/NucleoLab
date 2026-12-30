@@ -57,6 +57,7 @@ public final class PetCtScannerBlockEntity extends HallConsole {
     public boolean hasSinglePhotonTracer() {
         return stack(0).is(AppsContent.TRACER.get()) || stack(1).is(AppsContent.TRACER.get())
                 || stack(0).is(AcceleratorContent.LU177_PSMA_VIAL.get())
+                || stack(1).is(AcceleratorContent.LU177_PSMA_VIAL.get())
                 || acceptsSample(stack(0), "tc99m", "lu177", "i131")
                 || acceptsSample(stack(1), "tc99m", "lu177", "i131");
     }
@@ -92,6 +93,11 @@ public final class PetCtScannerBlockEntity extends HallConsole {
             GuideProgress.observeMedicineLab(player, isTofPet ? 0 : (isSpect ? 1 : 0));
             if (stack(0).is(AC225_TAT_VIAL.get()) || stack(1).is(AC225_TAT_VIAL.get())) {
                 GuideProgress.discoverNuclide(player, "ac225");
+            }
+            // A therapy reference is compared only after a qualified scan with a separate tracer.
+            if (stack(0).is(AcceleratorContent.AT211_TAT_VIAL.get()) || stack(1).is(AcceleratorContent.AT211_TAT_VIAL.get())) {
+                GuideProgress.discoverNuclide(player, "at211");
+                player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("bench.nucleolab.tat"));
             }
             if (monumentalScale) GuideProgress.observeMonumental1to1(player);
         }

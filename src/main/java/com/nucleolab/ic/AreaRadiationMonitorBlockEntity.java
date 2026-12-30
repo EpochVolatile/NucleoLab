@@ -128,9 +128,9 @@ public final class AreaRadiationMonitorBlockEntity extends LabMachine implements
     @Override protected int reading(int index) {
         return switch (index) {
             case 0 -> alarmThresholdMicroSvH;
-            case 1 -> (int) Math.min(32000, Math.round(measuredTotalMicroSvH * 10.0));
-            case 2 -> (int) Math.min(32000, Math.round(measuredGammaMicroSvH * 10.0));
-            case 3 -> (int) Math.min(32000, Math.round(measuredNeutronMicroSvH * 10.0));
+            case 1 -> (int) Math.min(Integer.MAX_VALUE, Math.round(measuredTotalMicroSvH * 10.0));
+            case 2 -> (int) Math.min(Integer.MAX_VALUE, Math.round(measuredGammaMicroSvH * 10.0));
+            case 3 -> (int) Math.min(Integer.MAX_VALUE, Math.round(measuredNeutronMicroSvH * 10.0));
             case 4 -> redstoneSignal;
             case 5 -> (detectorHealthy ? 1 : 0) | (harshBeamTestMode ? 2 : 0)
                     | (mountedArchetype() != null ? 4 : 0);

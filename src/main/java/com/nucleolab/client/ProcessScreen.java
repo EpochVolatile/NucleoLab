@@ -110,7 +110,7 @@ final class ProcessScreen extends Screen {
         String query=search==null?"":search.getValue();
         int prevChoice=current;
         reload();
-        if(!opened && catalogue.stream().anyMatch(e->e.job().machine()==context)){
+        if(!opened && catalogue.stream().anyMatch(e->e.machine()==context)){
             filter=ProcessIndex.Field.MACHINE;
             query=context.getDescription().getString();
         }
@@ -205,9 +205,9 @@ final class ProcessScreen extends Screen {
         for(int i=0;i<rowCount && first+i<visible.size();i++){
             var e=visible.get(first+i);
             var job=e.job();
-            var result=job.products().getFirst();
+            var result=e.note()!=null?e.machine().getDefaultInstance():job.products().getFirst();
             // Random rolls and radiopharmacy batches often share a result; distinguish their feeds.
-            boolean byInput=(job.mode()==Mode.PGNA || job.mode()==Mode.CHECKED) && !job.inputs().isEmpty();
+            boolean byInput=job!=null && (job.mode()==Mode.PGNA || job.mode()==Mode.CHECKED) && !job.inputs().isEmpty();
             if(byInput && job.inputs().getFirst().getItems().length>0)result=job.inputs().getFirst().getItems()[0];
             var name=label(result);
             if(byInput && !job.nuclide().isEmpty())name=Component.literal(nuclide(job.nuclide())+" · ").append(name);
@@ -218,8 +218,9 @@ final class ProcessScreen extends Screen {
             if(selected)g.fill(x,yy,x+2,yy+ROW-1,CYAN);
             g.renderItem(result,x+5,yy+5);
             fit(g,font,name,x+25,yy+3,list-28,selected?CYAN:PAPER);
-            fit(g,font,job.machine().getDescription(),x+25,yy+15,list-28,MUTED);
-            if(over)full=name.copy().append(" · ").append(job.machine().getDescription());
+            var kind=e.note()!=null?msg("note"):e.machine().getDescription();
+            fit(g,font,kind,x+25,yy+15,list-28,e.note()!=null?GOLD:MUTED);
+            if(over)full=name.copy().append(" · ").append(kind);
         }
         String page=(visible.isEmpty()?0:current+1)+" / "+visible.size();
         g.drawCenteredString(font,page,x+list/2,top+h-20,MUTED);
@@ -233,7 +234,7 @@ final class ProcessScreen extends Screen {
     }
     private void details(GuiGraphics g,Entry entry,int x,int y,int width,int mx,int my){
         var r=entry.job();
-        var machine=r.machine().getDefaultInstance();
+        var machine=entry.machine().getDefaultInstance();
         g.fill(x,y,x+width,y+24,0xff1b3e4e);
         if(machine.getItem() instanceof net.minecraft.world.item.BlockItem bi
                 && com.nucleolab.oncology.StationTop.needed(bi.getBlock().defaultBlockState())){
@@ -245,6 +246,36 @@ final class ProcessScreen extends Screen {
         }else g.renderItem(machine,x+5,y+4);
         fit(g,font,machine.getHoverName(),x+25,y+8,width-30,PAPER);
         if(inside(mx,my,x,y,width,24))tooltip=machine;
+        if(entry.note()!=null){
+            var note=entry.note();
+            var text=Component.translatable(note.key());
+            int bottom=top+h-13;
+            if(!note.materials().isEmpty()){
+                int count=note.materials().size();
+                int cell=Math.min(26,(width-10)/count);
+                fit(g,font,msg("build"),x+6,bottom-34,width-12,CYAN);
+                for(int i=0;i<count;i++){
+                    var choices=note.materials().get(i).getItems();
+                    if(choices.length!=0)renderItem(g,choices[(cycle/40)%choices.length],x+5+i*cell,bottom-22,cell-1,mx,my,null);
+                }
+                bottom-=38;
+            }
+            if(!note.examples().isEmpty()){
+                int cells=Math.min(note.examples().size(),(width-10)/20);
+                int offset=cycle/40*cells;
+                for(int i=0;i<cells;i++){
+                    var example=note.examples().get((offset+i)%note.examples().size());
+                    int px=x+6+i*20;
+                    g.fill(px-1,bottom-19,px+17,bottom-1,INK);
+                    g.renderItem(example,px,bottom-18);
+                    if(inside(mx,my,px-1,bottom-19,18,18))tooltip=example;
+                }
+                fit(g,font,msg("examples"),x+6,bottom-32,width-12,GOLD);
+                bottom-=36;
+            }
+            paragraph(g,font,text,x+6,y+29,width-12,bottom-y-30,PAPER);
+            return;
+        }
         String costs=r.fe()+" FE   ·   "+r.ticks()+" t"+(r.water()>0?"   ·   "+r.water()+" mB":"");
         if(!r.nuclide().isEmpty())costs+="   ·   "+nuclide(r.nuclide());
         fit(g,font,Component.literal(costs),x+6,y+29,width-10,GOLD);

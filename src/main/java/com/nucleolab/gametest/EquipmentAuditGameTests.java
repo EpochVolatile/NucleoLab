@@ -19,6 +19,34 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public class EquipmentAuditGameTests {
     @GameTest(template="lab")
+    public static void surveyCountsOnlyVisibleBenches(GameTestHelper h) {
+        var l=h.getLevel();
+        var pos=h.absolutePos(new BlockPos(4,2,4));
+        try(var p=new LabTestPlayer(l);var visitor=new LabTestPlayer(l)){
+            p.setPos(pos.getCenter().add(0,0,2));
+            visitor.setPos(pos.getCenter().add(0,0,-2));
+            var tablet=com.nucleolab.grand20.Grand20Content.RADIATION_SURVEY_TABLET;
+            visitor.setItemInHand(InteractionHand.MAIN_HAND,tablet.toStack());
+            tablet.get().use(l,visitor,InteractionHand.MAIN_HAND);
+            int before=visitor.tabletMachines();
+            h.assertTrue(before>=0,"Survey response not delivered");
+            l.setBlock(pos,com.nucleolab.advanced.AdvancedContent.METROLOGY_BENCH.get().defaultBlockState(),18);
+            com.nucleolab.team.Access.placed(l.getBlockEntity(pos),p);
+            p.setShiftKeyDown(true);
+            h.assertTrue(com.nucleolab.team.Access.key(p,pos),"Read-only lock");
+            tablet.get().use(l,visitor,InteractionHand.MAIN_HAND);
+            h.assertTrue(visitor.tabletMachines()==before+1,"Readable instrument missing");
+            h.assertTrue(com.nucleolab.team.Access.key(p,pos),"Private lock");
+            tablet.get().use(l,visitor,InteractionHand.MAIN_HAND);
+            h.assertTrue(visitor.tabletMachines()==before,"Private bench disclosed by tablet");
+            p.setItemInHand(InteractionHand.MAIN_HAND,tablet.toStack());
+            tablet.get().use(l,p,InteractionHand.MAIN_HAND);
+            h.assertTrue(p.tabletMachines()==before+1,"Owner should see own instrument");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab")
     public static void oreRecovery(GameTestHelper h) {
         var level = h.getLevel();
         var pos = h.absolutePos(new BlockPos(4,2,4));

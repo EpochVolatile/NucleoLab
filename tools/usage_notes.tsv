@@ -1,0 +1,66 @@
+assayed_source	按源批次与用途匹配封装工位，裸物品缺批次时不能投料。
+at211_tat_vial	合格成像后对照砹-211 的 α 治疗用途，不能代替示踪剂。
+beam_pipe	对撞机束线结构判定，见 ColliderStructure。
+central_solenoid_block	聚变堆中心螺线管，参与装置校验。
+commissioning_certificate	施工炮竣工原件，保留项目说明，可取回。
+community_plan	科研小镇交易与规划凭证，查看印记。
+conductor_spool	依次点选端点架设高压导线。
+copper_tf_coil	聚变磁场装置环向线圈，参与结构检查。
+crystal_puller_head	拉晶炉组件，见 CrystalFurnaceScanner。
+defence_medal	安全演练纪念物，可作为博物馆原件展示。
+exosuit_boots	外骨骼防护装备 · boots，穿戴生效。
+exosuit_chestplate	外骨骼防护装备 · chestplate，穿戴生效。
+exosuit_helmet	外骨骼防护装备 · helmet，穿戴生效。
+exosuit_leggings	外骨骼防护装备 · leggings，穿戴生效。
+facility_card	配置设备访问策略、队友协作与访客只读。
+femtosecond_target_map	XFEL 产出，交由治疗设施使用。
+field_journal	野外站的损坏仪表调查线索，可作为博物馆原件展示。
+flight_specimen	轨道再生长产生的展晶，安装展柜。
+fusion_aux_cooler	低温系统联锁子件，FusionInstallation 计入冷端。
+gamma_radiography_camera	手持射线照相交互，见 GammaRadiographyCameraItem。
+handheld_gamma_spectrometer	装入校准闪烁探头测能谱，换探头需重检。
+hardy_carrot	辐射育种胡萝卜，支持草地、泥土。
+hardy_oak	育种橡木，见 Field 和 HardyCrop。
+hardy_potato	辐射育种马铃薯，支持草地、泥土。
+hardy_wheat	辐射育种小麦，支持草地、泥土。
+healer_pennant	诊疗纪念锦旗，可陈列原件。
+lab_boots	实验室个人防护装备 · boots，穿戴生效。
+lab_chestplate	实验室个人防护装备 · chestplate，穿戴生效。
+lab_helmet	实验室个人防护装备 · helmet，穿戴生效。
+lab_leggings	实验室个人防护装备 · leggings，穿戴生效。
+lamp_access_cover	齐平线槽盖，仅上下导通，可行走。
+long_life_fuel	池堆或工业堆燃料维护，见 IndustrialService。
+molecular_movie	飞秒电影，作为博物馆原件展示。
+muon_pocket_scanner	手持观察上覆岩层与 μ 子通量。
+muon_record	高山站观测记录，引导古匣照相，可作为博物馆原件展示。
+museum_specimen	带展签的馆藏复制件。
+neutron_spin_compass	手持测磁场并查看拉莫尔频率。
+nuclear_emergency_kit	游戏内应急恢复消耗品，有冷却时间，非真实治疗。
+oklo_geochron_hammer	野外地质与测年交互，见 OkloGeochronHammerItem。
+oklo_seam	自然矿带，可在能谱寻矿中形成信号。
+operator_license_badge	操纵员考核原件可在博物馆陈列，不等价于演练奖章。
+orbital_germanium	轨道探头、微重力展晶、四探针材料表征。
+orbital_hpge_head	高纯锗谱仪头的飞行级替代件。
+orbital_sky_chart	带有效巡天数据可入博物馆。
+ore_compass	切换七矿目标，野外定位，计量校验可减少漂移。
+particle_core	标准模型粒子全息陈列底材，按展签区分粒子。
+power_blueprint	启蒙用电力路线提示，手持查看。
+radiation_survey_tablet	统计可见台架、大装置主控和当前位置剂量率。
+recycled_mox_pellet	搭配铁栏杆制成 MOX 燃料柱。
+reference_bath	基准装置联锁 · 球形硫酸锰浴槽。
+reference_coincidence	基准装置联锁 · 符合计数升降探头。
+reference_free_air	基准装置联锁 · 平行板自由空气室。
+reference_graphite	基准装置联锁 · 石墨空腔电离室。
+reference_hpge	基准装置联锁 · 锗谱仪屏蔽室。
+reference_tdcr	基准装置联锁 · 三路液闪光室。
+reference_water	基准装置联锁 · 密封水量热计。
+reference_well	基准装置联锁 · 井型电离室。
+return_capsule	同位素回收追踪与封存，见 LotItem、SourceBench。
+science_memorial	小镇纪念陈列，可展示原件。
+screened_cladding	经筛选的包壳可用于反应堆。
+screened_rebco	用于聚变线圈强化，见 FusionFacilityControllerBlock。
+selected_seeds	可在耕地种植，见 SelectedSeedsItem。
+standard_model_display	右键打开标准模型图鉴。
+town_plinth	小镇纪念设施底座。
+track_portrait	云室、气泡室等带展签的径迹底片。
+twisted_stellarator_coil	仿星器扭曲线圈，参与结构校验。

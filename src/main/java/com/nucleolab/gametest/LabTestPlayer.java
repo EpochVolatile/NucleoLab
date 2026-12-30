@@ -37,6 +37,17 @@ final class LabTestPlayer extends ServerPlayer implements AutoCloseable {
         return menu;
     }
 
+    int tabletMachines() {
+        channel.runPendingTasks();
+        int machines=-1;
+        for(var message:channel.outboundMessages()){
+            if(message instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket packet
+                    && packet.content().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tr
+                    && tr.getKey().equals("g20.nucleolab.tablet.read"))machines=(Integer)tr.getArgs()[1];
+        }
+        return machines;
+    }
+
     SyncDiscoveryPayload lastDiscoveryPacket() {
         channel.runPendingTasks();
         SyncDiscoveryPayload last = null;

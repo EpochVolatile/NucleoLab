@@ -61,6 +61,7 @@ final class CabinetRenderer implements BlockEntityRenderer<Cabinet> {
                 case MOVIE->molecule(time);
                 case BURST->burst(time);
                 case BOULE->boule(time);
+                case LICENSE,COMMISSION,LOG,JOURNAL->document(kind);
                 default->{}
             }
         }
@@ -188,6 +189,19 @@ final class CabinetRenderer implements BlockEntityRenderer<Cabinet> {
             box(IVORY,0,3.78,0,3.75,.54,3.4);
             pose.popPose();
             bead(IVORY,2.5,Math.sin(time)*2,-1,.34);
+        }
+        void document(Piece kind){
+            boolean pass=kind==Piece.LICENSE;
+            box(IVORY,0,0,0,pass?8:6,pass?5:8,.6);
+            box(kind.color,0,pass?1.85:3.1,-.36,pass?8:6,.95,.18);
+            if(pass)box(0x275785,-2.3,-.45,-.36,2,2.5,.18);
+            for(int i=0;i<3;i++)box(0x354458,pass?1.2:0,(pass?.4:1.7)-i*.92,-.36,3.5,.32,.18);
+            if(kind==Piece.LOG || kind==Piece.JOURNAL){
+                box(kind.color,-2.75,0,-.36,.55,8,.24);
+                for(int i=0;i<4;i++)box(0x354458,-2.8,i*1.4-2,-.55,1,.3,.24);
+                if(kind==Piece.LOG)for(int i=0;i<5;i++)box(kind.color,-1.3+i*.75,-2.7+i*.22,-.38,.63,.4+i*.44,.15);
+                else box(kind.color,1,-2.45,-.36,2,.42,.18);
+            }else if(!pass)box(RED,1.2,-2.35,-.36,1.4,1.4,.18);
         }
         void medal(float time){
             for(int i:new int[]{-1,1}){

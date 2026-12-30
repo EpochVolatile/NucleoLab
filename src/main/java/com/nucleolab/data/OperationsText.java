@@ -119,8 +119,8 @@ final class OperationsText {
         t.accept("ops.nucleolab.lookup.scope.machine", "Station", "机台");
         t.accept("ops.nucleolab.lookup.scope.input", "Input", "原料");
         t.accept("ops.nucleolab.lookup.scope.output", "Output", "产物");
-        t.accept("ops.nucleolab.lookup.count", "%1$s / %2$s routes", "%1$s / %2$s 道工序");
-        t.accept("ops.nucleolab.lookup.empty", "No matches. Clear the search or change the filter.", "没有匹配的工序。请清空关键词或切换查询范围。");
+        t.accept("ops.nucleolab.lookup.count", "%1$s / %2$s entries", "%1$s / %2$s 条记录");
+        t.accept("ops.nucleolab.lookup.empty", "No matches. Clear the search or change the filter.", "没有匹配的记录。请清空关键词或切换查询范围。");
         t.accept("ops.nucleolab.lookup.inputs", "Inputs per batch", "每批投入");
         t.accept("ops.nucleolab.lookup.outputs", "Products and side streams", "产物与副产物");
         t.accept("ops.nucleolab.lookup.roll", "One result per batch", "每批随机产出一种");

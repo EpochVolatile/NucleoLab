@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nucleolab:mox_from_recovered_pellet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "recycled": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nucleolab:recycled_mox_pellet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "recycled"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nucleolab:mox_from_recovered_pellet"
+    ]
+  }
+}

@@ -155,6 +155,10 @@ public final class HandTorch extends Block implements EntityBlock {
             }
             if (remaining > 0) server.scheduleTick(worldPosition, state.getBlock(), pulse.untilNext());
         }
+        public int secondsLeft() {
+            long elapsed = level == null || last < 0 ? 0 : Math.max(0, level.getGameTime() - last);
+            return LightCycle.burn(remaining, elapsed).seconds();
+        }
         private void read(ServerPlayer user) {
             var pulse = LightCycle.burn(remaining, 0);
             var grams = String.format(java.util.Locale.ROOT, "%.2f", emitted);

@@ -46,8 +46,8 @@ final class Grand20Translations {
         pair("ui2.nucleolab.mono.spi_mitigator_1to1", "ITER SPI Disruption Mitigator", "ITER 碎裂弹丸破裂缓解炮");
 
         // Survival Nuclear Facility Diagnostics Survey Tablet
-        pair("g20.nucleolab.tablet.tip", "Right-Click to run a chunk-safe ±16 m facility audit: counts nearby 1:1 Monument Consoles, NucleoLab Machines, and live µSv/h!", "右键执行 ±16 米区块安全核设施巡检：实时统计附近 1:1 巨型设施、运行机器数与环境剂量率 µSv/h！");
-        pair("g20.nucleolab.tablet.read", "Facility Survey (±16 m): %s Monument Consoles · %s Active Machines · Ambient %s µSv/h", "核设施巡检平板（±16 m）：1:1 巨型主控台 %s 座 · 运行仪器 %s 台 · 环境剂量 %s µSv/h");
+        pair("g20.nucleolab.tablet.tip", "Survey visible instruments in loaded chunks within ±16 m horizontally and −6 to +10 m vertically.", "右键统计已加载区域内可查看的仪器。水平各 ±16 格，向下 6 格，向上 10 格。");
+        pair("g20.nucleolab.tablet.read", "Facility Survey (±16 m): %s Monument Consoles · %s Visible lab benches · Ambient %s µSv/h", "核设施巡检平板（±16 m）：1:1 巨型主控台 %s 座 · 可查看实验台 %s 台 · 环境剂量 %s µSv/h");
 
         // 1. LEGEND-1000 / CDEX-1T 0vbb Cryostat Console
         pair("g20.nucleolab.bb.btn_ge76", "88% ⁷⁶Ge / Nat", "88% ⁷⁶Ge/天然");

@@ -32,7 +32,7 @@ final class MetrologyBenchScreen extends MachineScreen {
         vUp.active = m == 0;
         leakBtn.active = m == 2;
         leakBtn.setMessage(Component.translatable(v(2) != 0 ? "ui2.nucleolab.breach" : "ui2.nucleolab.intact"));
-        exportBtn.active = v(5) != 0;
+        exportBtn.active = v(5) != 0 && (m == 2 || v(4) > 0);
     }
 
     @Override protected void instrument(GuiGraphics g, float partial) {
@@ -57,9 +57,13 @@ final class MetrologyBenchScreen extends MachineScreen {
             return;
         }
 
+        if (m != 2 && rho == 0) {
+            paragraph(g, font, Component.translatable("bench.nucleolab.resistive"), 12, 96, 124, 70, GOLD);
+            return;
+        }
         if (m == 0) {
             var cv = UpstreamProcessSimulator.evaluateCvCurve(Math.max(15, rho), 300.0, maxV);
-            label(g, fmt("V_fd Knee: %.0f V  (Max %d V)", cv.fullDepletionVoltageV(), maxV),
+            label(g, fmt("V_fd %.0f V / %d V", cv.fullDepletionVoltageV(), maxV),
                     12, 94, 124, cv.fullyDepletedAtTestV() ? GREEN : ALERT);
             label(g, fmt("C_min: %.1f pF  ·  ρ: %d Ω·cm", cv.minCapacitancePf(), rho), 12, 108, 124, CYAN);
             paragraph(g, font, Component.translatable("adv.nucleolab.qa.hint_cv"), 12, 124, 124, 50, MUTED);
@@ -76,16 +80,19 @@ final class MetrologyBenchScreen extends MachineScreen {
             label(g, Component.translatable(cv.fullyDepletedAtTestV() ? "ui2.nucleolab.cv_flat" : "ui2.nucleolab.cv_rising"),
                     px, py + ph + 4, pw, cv.fullyDepletedAtTestV() ? GREEN : ALERT);
         } else if (m == 1) {
-            var fp = UpstreamProcessSimulator.evaluateFourPoint(Math.max(15, rho));
-            label(g, fmt("4-Point ρ: %.0f Ω·cm", fp.measuredResistivityOhmCm()), 12, 94, 124, fp.highResistivityFz() ? GREEN : GOLD);
-            label(g, Component.translatable(fp.highResistivityFz() ? "ui2.nucleolab.grade_fz" : "ui2.nucleolab.grade_cz"),
-                    12, 110, 124, fp.highResistivityFz() ? GREEN : GOLD);
+            boolean ge = v(6) != 0;
+            var fp = UpstreamProcessSimulator.evaluateFourPoint(rho, ge);
+            int color = ge || fp.highResistivityFz() ? GREEN : GOLD;
+            label(g, fmt("ρ = %.0f Ω·cm", fp.measuredResistivityOhmCm()), 12, 94, 124, color);
+            label(g, Component.translatable(ge ? "bench.nucleolab.germanium" :
+                    fp.highResistivityFz() ? "ui2.nucleolab.grade_fz" : "ui2.nucleolab.grade_cz"), 12, 110, 124, color);
             label(g, Component.translatable("ui.nucleolab.four_point_probe"), px, 29, pw, GOLD);
-            center(g, Component.translatable(fp.highResistivityFz() ? "ui2.nucleolab.fz_pass" : "ui2.nucleolab.cz_low"),
-                    px + pw / 2, py + 32, pw - 8, fp.highResistivityFz() ? GREEN : GOLD);
+            center(g, Component.translatable(ge ? "bench.nucleolab.hpge" :
+                    fp.highResistivityFz() ? "ui2.nucleolab.fz_pass" : "ui2.nucleolab.cz_low"),
+                    px + pw / 2, py + 32, pw - 8, color);
         } else {
             var he = UpstreamProcessSimulator.evaluateHeLeak(!breach, cleanCer);
-            label(g, fmt("He Leak: %.1e mbar·L/s", he.leakRateMbarLs()), 12, 94, 124, he.uhvPass() ? GREEN : ALERT);
+            label(g, fmt("He %.1e mbar·L/s", he.leakRateMbarLs()), 12, 94, 124, he.uhvPass() ? GREEN : ALERT);
             label(g, Component.translatable(he.uhvPass() ? "ui2.nucleolab.uhv_pass" : "ui2.nucleolab.uhv_fail"),
                     12, 110, 124, he.uhvPass() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.he_leak_log"), px, 29, pw, CYAN);

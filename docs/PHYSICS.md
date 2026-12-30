@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.7.0 · 现场测量 / Field measurements
+
+寻矿仪的三轴分量描述游戏矿脉场随位置变化的趋势。对称矿体可以让方向相消，同时提高计数。半导体探头的近距矿物名称来自视线命中的裸露矿石，不能推断岩层背后成分。气体探头复用玩家所在位置的剂量率。三个通道均为教学简化。航天锗与区熔锗在四探针实验中采用相同的参考电阻率，数值不代表真实样品验收标准。表征台电阻率用 Ω·cm，剂量计累计量用 µSv，监测站剂量率用 µSv/h。数据卡按报告类型解释字段，仅在能谱场景使用峰位与能量分辨率。
+
+The secondary field probe does not certify the main meter. The SPECT exercise uses a separate imaging tracer to illustrate a comparison with an astatine-211 therapy reference. No therapeutic vial substitutes for an imaging tracer in that exercise. The game gives no clinical dose recommendations. Fuel-column crafting counts represent gameplay inventory units.
+
 ### 27.6.0 · 输电与排盐 / Transmission and salt drainage
 
 The long-distance circuit still pays its existing line loss. The short trunk passes only the unused part of a turbine payment. An open segment breaks the circuit. No cached FE is re-labelled as fresh generation. Trunk length and the supply receipt are gameplay rules.

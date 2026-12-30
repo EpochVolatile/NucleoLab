@@ -219,7 +219,7 @@ public final class ControlRoomConsoleBlockEntity extends LabMachine implements I
                 "control_room_scada",
                 rpsScram ? "rps_2of3_scram" : pidActive ? "auto_crdm_pid" : "scada_monitor",
                 true,
-                Math.max(0.1, facilityPowerMW),
+                Math.max(0.0, facilityPowerMW),
                 summaryId,
                 maxArmMicroSvH,
                 !anyArmDamaged);
@@ -270,11 +270,11 @@ public final class ControlRoomConsoleBlockEntity extends LabMachine implements I
     @Override protected int reading(int index) {
         return switch (index) {
             case 0 -> facilityKind;
-            case 1 -> (int) Math.min(32000, Math.round(facilityPowerMW * 10.0));
-            case 2 -> (int) Math.min(32000, Math.round(facilityKeffOrQ * 1000.0));
+            case 1 -> (int) Math.min(Integer.MAX_VALUE, Math.round(facilityPowerMW * 10.0));
+            case 2 -> (int) Math.min(Integer.MAX_VALUE, Math.round(facilityKeffOrQ * 1000.0));
             case 3 -> rpsTrippedCount;
             case 4 -> pidTargetMW;
-            case 5 -> (int) Math.min(32000, Math.round(maxArmMicroSvH * 10.0));
+            case 5 -> (int) Math.min(Integer.MAX_VALUE, Math.round(maxArmMicroSvH * 10.0));
             case 6 -> linkedArms.size();
             case 7 -> (facilityRunning ? 1 : 0) | (facilityTripped ? 2 : 0)
                     | (linkedRps != null ? 4 : 0) | (rpsScram ? 8 : 0)

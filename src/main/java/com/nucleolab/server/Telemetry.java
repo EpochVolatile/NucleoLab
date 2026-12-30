@@ -15,7 +15,7 @@ import com.nucleolab.machine.LabMachine;
 import com.nucleolab.oncology.*;
 import com.nucleolab.physics.climate.Dispatch;
 import com.nucleolab.physics.expedition.Traverse;
-import com.nucleolab.plant.PlantReactorControllerBlockEntity;
+import com.nucleolab.plant.*;
 import com.nucleolab.power.SteamTurbineBlock;
 import com.nucleolab.radiation.RadiationContent;
 import com.nucleolab.reactor.PoolReactorControllerBlockEntity;
@@ -169,6 +169,41 @@ public final class Telemetry {
         var block=level.getBlockState(pos);
         var standby=Component.translatable("ops.nucleolab.standby");
         var dose=msg("dose",format("%.2f",player.getData(RadiationContent.RADIATION).rate().total()));
+        if(be instanceof com.nucleolab.sample.NuclideAnalyzerBlockEntity analyzer){
+            var sample=analyzer.samples().getStackInSlot(0).get(com.nucleolab.sample.SampleContent.COMPONENT.get());
+            var first=msg(sample==null?"load_sample":sample.identified()?"identified":"assay");
+            return new Lines(first,com.nucleolab.team.Progression.calibration.getAsBoolean()
+                    ?Collective.text(com.nucleolab.metrology.InstrumentService.current(analyzer)?"checked":"analyzer"):dose);
+        }
+        if(be instanceof com.nucleolab.light.HandTorch.Clock clock)
+            return new Lines(format("%d s",clock.secondsLeft()),msg(clock.secondsLeft()>0?"wick":"out"));
+        if(be instanceof com.nucleolab.orbital.Beacon b)return new Lines(status(b.active()),msg("bridge"));
+        if(be instanceof com.nucleolab.xfel.Stage s)return new Lines(status(s.recent()),s.recent()?format("%d fs",s.fs()):msg("pulse"));
+        if(be instanceof com.nucleolab.expedition.Outpost o)return new Lines(status(o.active()),format("%d FE",o.charge()));
+        if(be instanceof com.nucleolab.power.EnergyBufferBlock.Entity buffer){
+            var storage=buffer.storage();
+            return new Lines(format("%d / %d FE",storage.getEnergyStored(),storage.getMaxEnergyStored()),msg("buffer"));
+        }
+        if(be instanceof com.nucleolab.power.HeatExchangerBlock.Entity exchanger){
+            var tank=exchanger.tank();
+            return new Lines(format("%d / %d mB",tank.getFluidAmount(),tank.getCapacity()),msg(tank.isEmpty()?"fill":"steam"));
+        }
+        if(be instanceof com.nucleolab.particle.ElectromagnetCoilBlock.Entity coil)
+            return new Lines(msg("field",coil.signedPower()),msg("coil"));
+        if(be instanceof com.nucleolab.frontier.NuclearTrophyBlockEntity trophy)
+            return new Lines(msg("display",trophy.hologramMode()),msg("cycle"));
+        if(be instanceof com.nucleolab.radiation.CalibrationSourceBlock.Emitter)
+            return new Lines(dose,msg(block.is(RadiationContent.GAMMA.get())?"standard":"attenuate"));
+        if(be instanceof com.nucleolab.fuel.VitrifiedWasteBlock.Sealed)return new Lines(dose,msg("waste"));
+        if(be instanceof PressurizerBlockEntity pr)return new Lines(format("%.2f MPa",pr.pressureMPa()),msg("level",Math.round(pr.levelFraction()*100)));
+        if(be instanceof CrdmDriveBlockEntity drive)return new Lines(msg("rods",Math.round(drive.insertion()*100)),drive.scrammed()?msg("scram"):dose);
+        if(be instanceof ProcessHeatReformerBlockEntity heat)return new Lines(format("%.0f K · %.1f MW",heat.outletK(),heat.processHeatMW()),
+                heat.storedHydrogen()>=heat.inventory().getSlotLimit(0)?msg("collect"):format("H₂ × %d",heat.storedHydrogen()));
+        if(be instanceof CoolantPipeBlockEntity pipe)return new Lines(status(pipe.flowSpeed()>0),msg("flow_index",format("%.2f",pipe.flowSpeed())));
+        if(be instanceof CoolantPumpBlockEntity pump)return new Lines(status(pump.rpm()>0),format("%.0f rpm",pump.rpm()));
+        if(be instanceof OnlineRefuelMachineBlockEntity fuel)return new Lines(msg("reload",fuel.refuelCount()),msg("spent",Math.round(fuel.fuelDepletion()*100)));
+        if(be instanceof FreezePlugBlockEntity plug)return new Lines(msg(plug.melted()?"melted":"solid"),msg("level",Math.round(plug.drainFill()*100)));
+        if(be instanceof CondenserBasinBlockEntity basin)return new Lines(status(basin.plumeIntensity()>0),msg("plume",Math.round(basin.plumeIntensity()*100)));
         if(be instanceof ClimateUnit unit&&unit.kind==com.nucleolab.climate.ClimateContent.Kind.PODIUM){
             var observation=com.nucleolab.town.TownBook.get(level).reading(level,pos);
             return new Lines(observation.first(),observation.second());
@@ -284,8 +319,15 @@ public final class Telemetry {
             if(c.hallReading(0)==HallConsole.INCOMPLETE)return new Lines(msg("incomplete"),dose);
             return new Lines(status(c.running()),dose);
         }
-        if(be instanceof LabMachine || be instanceof Station.Unit || block.is(Clinic.DESK.get())
-                || block.is(Clinic.FLASH.get()))return new Lines(dose,msg("console"));
+        if(be instanceof LabMachine || be instanceof Station.Unit || block.is(Clinic.DESK.get()) || block.is(Clinic.FLASH.get())){
+            int filled=0;
+            if(be instanceof LabMachine m && m.inventory().getSlots()>0){
+                var slots=m.inventory();
+                for(int i=0;i<slots.getSlots();i++)if(!slots.getStackInSlot(i).isEmpty())filled++;
+                return new Lines(msg("trays",filled,slots.getSlots()),msg("guide"));
+            }
+            return new Lines(dose,msg("guide"));
+        }
         if(block.is(Grid.BUS.get()))return new Lines(msg("bus"),dose);
         return null;
     }
