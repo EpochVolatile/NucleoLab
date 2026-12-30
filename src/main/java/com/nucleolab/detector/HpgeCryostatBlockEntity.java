@@ -105,6 +105,11 @@ public final class HpgeCryostatBlockEntity extends LabMachine {
     public HpgeCryostatScanner.ScanResult inspect() {
         if (level instanceof ServerLevel server) {
             scan = HpgeCryostatScanner.scan(server, worldPosition, front());
+            if (!scan.valid() && !"unloaded".equals(scan.fault()) && hvBiasEnabled) {
+                hvBiasEnabled = false;
+                syncVisuals();
+                setChanged();
+            }
         }
         return scan;
     }
@@ -122,10 +127,19 @@ public final class HpgeCryostatBlockEntity extends LabMachine {
         var sampleComp = sample(1);
         Map<String, Double> comp = sampleComp != null ? sampleComp.composition() : Map.of();
         return HpgeDetectorSimulator.simulate(crystalTempK, hvBiasEnabled && scan.valid(),
-                scan.leadShielded(), dewarConfig(), comp);
+                scan.leadShielded(), dewarConfig(), comp, flightHead());
+    }
+
+    private boolean flightHead(){
+        var p=scan.dewarPos().above();
+        return scan.valid() && level!=null && level.isLoaded(p)
+                && level.getBlockState(p).is(com.nucleolab.orbital.Orbit.HEAD.get());
     }
 
     public String identifyAndExport(ServerPlayer player) {
+        // The head may have been swapped since the last periodic scan. Recheck
+        // before touching a report card, even in the same tick as removal.
+        inspect();
         var res = acquireSpectrum();
         if (!res.hvBiasEngaged() || res.identifiedNuclideId().isEmpty()) {
             lastIdentified = "";
@@ -140,7 +154,7 @@ public final class HpgeCryostatBlockEntity extends LabMachine {
             if (player != null) GuideProgress.identified(player, idComp);
         }
         if (player != null) {
-            GuideProgress.observeHpgeMeasurement(player, true, res.doubletResolved());
+            if (res.hvBiasEngaged()) GuideProgress.observeHpgeMeasurement(player, true, res.doubletResolved());
             if ("au198".equals(lastIdentified)) {
                 GuideProgress.observeHpgeAu198(player);
             }
@@ -149,7 +163,7 @@ public final class HpgeCryostatBlockEntity extends LabMachine {
             double pk = res.peaks().isEmpty() ? 0.0 : res.peaks().get(0).energyKeV();
             var report = new SpectrumReportComponent(
                     DetectorArchetype.HPGE_SEMICONDUCTOR.id,
-                    "cryo_jfet_77k",
+                    flightHead()?"orbit_jfet_77k":"cryo_jfet_77k",
                     true,
                     res.fwhmPercentAt662(),
                     lastIdentified,
@@ -168,9 +182,10 @@ public final class HpgeCryostatBlockEntity extends LabMachine {
 
     @Override protected void tick(ServerLevel level) {
         // An unfinished instrument may stand idle indefinitely. Manual inspection still refreshes immediately.
-        if (firstStructureCheck || level.getGameTime() % 20 == 0) {
+        if (firstStructureCheck || level.getGameTime() % 20 == 0
+                || scan.valid() && hvBiasEnabled && !HpgeCryostatScanner.headPresent(level,scan.dewarPos().above())) {
             firstStructureCheck = false;
-            scan = HpgeCryostatScanner.scan(level, worldPosition, front());
+            inspect();
         }
         // Refill Dewar from liquid_nitrogen_canister in slot 0 or external fluid tank
         if (stack(0).is(LIQUID_NITROGEN_CANISTER.get()) && ln2LevelMb <= MAX_LN2_MB - 1000) {
@@ -210,14 +225,14 @@ public final class HpgeCryostatBlockEntity extends LabMachine {
     @Override protected void observe(ServerPlayer player) {
         if (scan.valid() && hvBiasEnabled && crystalTempK <= HpgeDetectorSimulator.MAX_OPERATING_TEMP_K) {
             var res = acquireSpectrum();
-            GuideProgress.observeHpgeMeasurement(player, true, res.doubletResolved());
+            if (res.hvBiasEngaged()) GuideProgress.observeHpgeMeasurement(player, true, res.doubletResolved());
         }
     }
 
     @Override protected boolean press(ServerPlayer player, int button) {
         return switch (button) {
             case 0 -> {
-                if (!scan.valid() || !vacuumIntact || crystalTempK > HpgeDetectorSimulator.MAX_OPERATING_TEMP_K) yield false;
+                if (!inspect().valid() || !vacuumIntact || crystalTempK > HpgeDetectorSimulator.MAX_OPERATING_TEMP_K) yield false;
                 hvBiasEnabled = !hvBiasEnabled;
                 syncVisuals();
                 setChanged();
@@ -265,6 +280,7 @@ public final class HpgeCryostatBlockEntity extends LabMachine {
             case 6 -> vacuumIntact ? 1 : 0;
             case 7 -> crystalType.ordinal();
             case 8 -> cryoMode.ordinal();
+            case 9 -> flightHead() ? 1 : 0;
             default -> 0;
         };
     }

@@ -17,6 +17,17 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 27.3.0 · Asteria · a laboratory above the clouds
+
+**Bring a new detector home from an observing run.** Watch the two broad gamma bands under the cupola. Pick an incoming positron candidate from a separate cosmic-ray event. Take the vibration-isolation plans to your germanium lab or install the original sky chart on a museum wall. Visitors can replay the original, inspect the six count channels and scrub the light curve.
+
+1. Select **Asteria** in the notebook. Commission a level 3 chief engineer and reserve a site 77 blocks wide, 18 high and 73 long. Put the bridge at Y ≥ 180 in the Overworld, or clear of the vertical axis of the exit fountain in the End. Operators can preview the site with `/nucleolab scale orbital_station size`.
+2. Follow the spine 26 blocks from the berth. Right-click the bridge with a reserve drawer, a carbide fuel element and a liquid xenon bottle in turn. Feed an archive slide and an amethyst shard, then open the panel empty-handed and choose **Run**. Compare track direction, signed rigidity, shower and transition radiation. Collect a sky chart and two isolation plans.
+3. Grow crystals between ion burns. The raw NaI(Tl) travels inside a dry ampoule. Fit a window seal in the glovebox promptly after polishing. The flight Ge head fits the existing cold Dewar, so you can compare widths at 662 keV in the same instrument.
+4. Park a refitted rover between the side couplers. Either authorised rider can use a coupler empty-handed. Before restarting a damaged station, follow the bridge to the reported cell, restore the indicated orientation and clear both radiator faces.
+
+[Commissioning, recipes and recovery](RELEASE-27.3.0.md) · [Thermal control, propulsion and observations](PHYSICS.md)
+
 ## 27.2.0 · Inside the pulse
 
 **Take opposite ends of a single exposure.** Tune the beam at the aisle console while a second player watches the pump and detector in the dome. Use the film to step through delays with the arrow keys. Compare the lattice of a tape coupon with a vacancy in cladding, then mount an original in the museum.

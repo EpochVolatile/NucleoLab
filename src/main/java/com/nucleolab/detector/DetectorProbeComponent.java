@@ -109,7 +109,7 @@ public record DetectorProbeComponent(
                 photodetector(),
                 hvOffset,
                 hvRipple,
-                ambientLight
+                ambientLight, crystal.orbital()
         );
     }
 

@@ -70,6 +70,8 @@ public record ProcessRecipe(Item machine, List<Ingredient> inputs, List<ItemStac
         if((specification().machine().equals("gas_centrifuge") || mode==Mode.COOLED || mode==Mode.CHECKED)
                 && products.stream().anyMatch(s->s.getCount()!=1))
             return DataResult.error(()->"This machine has single-item output ports");
+        if(machine==com.nucleolab.orbital.Orbit.BRIDGE.asItem() && com.nucleolab.orbital.Mission.of(products)==null)
+            return DataResult.error(()->"Orbital processing requires a flight crystal, exhibition crystal or chart with drawings");
         if(machine==com.nucleolab.xfel.Xfel.CONSOLE.asItem()){
             var result=products.getFirst();
             if(!products.get(1).is(com.nucleolab.xfel.Xfel.MOVIE.get()) ||

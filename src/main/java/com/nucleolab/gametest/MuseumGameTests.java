@@ -221,10 +221,15 @@ public final class MuseumGameTests {
                 var drawing=paper.layout(facing);
                 if(scale==0)scale=drawing.total;
                 h.assertTrue(scale==drawing.total && drawing.cells.stream()
-                        .filter(c->c.state().getBlock() instanceof Showcase && !c.state().getValue(LIT)).count()==27,"Plan "+facing);
+                        .filter(c->c.state().getBlock() instanceof Showcase && !c.state().getValue(LIT)).count()==29,"Plan "+facing);
                 var movie=BlockPos.ZERO.relative(facing,24).relative(facing.getClockWise(),-7).above(2);
+                var burst=movie.relative(facing.getClockWise(),14);
+                var gem=movie.relative(facing.getOpposite(),12);
+                h.assertTrue(drawing.at(burst)!=null && drawing.at(burst).state().is(Museum.PEDESTAL.get())
+                        && drawing.at(gem)!=null && drawing.at(gem).state().is(Museum.PEDESTAL.get()),"Space gallery "+facing);
                 h.assertTrue(drawing.at(movie)!=null && drawing.at(movie).state().is(Museum.PEDESTAL.get())
-                        && drawing.cells.stream().filter(c->!c.pos().equals(movie) && c.state().getBlock() instanceof Showcase
+                        && drawing.cells.stream().filter(c->!c.pos().equals(movie) && !c.pos().equals(burst)
+                        && !c.pos().equals(gem) && c.state().getBlock() instanceof Showcase
                         && !c.state().getValue(LIT)).count()==26,"Original 26 plus one movie pedestal "+facing);
                 var walk=BlockPos.ZERO;
                 for(int i=1;i<14;i++){

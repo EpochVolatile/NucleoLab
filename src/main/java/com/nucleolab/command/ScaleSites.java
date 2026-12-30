@@ -127,6 +127,8 @@ public final class ScaleSites {
 
     static LiteralArgumentBuilder<CommandSourceStack> commands() {
         var root = literal("scale").requires(s -> s.hasPermission(2));
+        root.then(literal("orbital_station").executes(c->ResearchSites.orbit(c.getSource(),false))
+                .then(literal("size").executes(c->ResearchSites.orbit(c.getSource(),true))));
         root.then(literal("xfel_facility").executes(c->ResearchSites.beam(c.getSource(),false))
                 .then(literal("size").executes(c->ResearchSites.beam(c.getSource(),true))));
         root.then(literal("nuclear_apps").executes(c->DemoStructures.applicationsHall(c.getSource(),false))

@@ -64,6 +64,7 @@ class SurvivalGraphTest {
         assertNull(spec.error(),path.toString());
         var needs=new ArrayList<>(List.of(machine));
         if(com.nucleolab.engineering.Precision.kits().containsKey(machine))needs.add("@installed/"+machine);
+        if(machine.equals("orbital_console"))needs.add("@orbit");
         if(machine.equals("xfel_console"))needs.add("@xfel");
         if(spec.fe()>0)needs.add("@power");
         if(spec.water()>0)needs.add("minecraft:water_bucket");
@@ -126,6 +127,18 @@ class SurvivalGraphTest {
         processes("@observed/particle_core @observed/track_portrait","cloud_chamber @power");
         processes("@observed/museum_specimen","@ocean coincidence_film");
         processes("defence_medal","defence_journal @installed/plant_reactor_controller @installed/salt_accumulator @power");
+        processes("minecraft:cyan_stained_glass","minecraft:glass minecraft:cyan_dye");
+        processes("minecraft:smooth_quartz_stairs","minecraft:smooth_quartz");
+        processes("minecraft:gray_dye","minecraft:black_dye minecraft:white_dye");
+        processes("minecraft:light_gray_dye","minecraft:gray_dye minecraft:white_dye");
+        for(var shade:List.of("gray","light_gray"))
+            processes("minecraft:"+shade+"_concrete","minecraft:sand minecraft:gravel minecraft:"+shade+"_dye minecraft:water_bucket");
+        processes("@orbit","@installed/orbital_console @power reserve_pack carbide_ntr_fuel_rod liquid_xenon_bottle "
+                +"orbital_heat_pipe titanium_leaf radiator_spar radiator_manifold docking_bearing spin_hub rover_coupler "
+                +"xenon_ion_optics burst_monitor orbital_crucible minecraft:cyan_stained_glass minecraft:smooth_quartz_stairs "
+                +"minecraft:polished_deepslate minecraft:smooth_quartz_slab minecraft:polished_andesite minecraft:sea_lantern "
+                +"minecraft:blue_terracotta minecraft:gray_concrete minecraft:light_blue_stained_glass minecraft:waxed_cut_copper "
+                +"minecraft:smooth_quartz minecraft:light_gray_concrete");
         processes("@xfel","@installed/xfel_console niobium_cavity sc_undulator beam_bellows xfel_lens pump_optics xfel_sensor pump_probe_stage @power "
                 +"minecraft:blue_terracotta minecraft:cyan_concrete minecraft:dark_prismarine_slab minecraft:iron_bars "
                 +"minecraft:light_blue_stained_glass minecraft:polished_andesite minecraft:polished_andesite_slab "

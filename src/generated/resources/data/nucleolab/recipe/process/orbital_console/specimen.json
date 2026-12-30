@@ -1,0 +1,20 @@
+{
+  "type": "nucleolab:process",
+  "fe": 38400,
+  "inputs": [
+    {
+      "item": "nucleolab:orbital_germanium"
+    },
+    {
+      "item": "nucleolab:isolation_blueprint"
+    }
+  ],
+  "machine": "nucleolab:orbital_console",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:flight_specimen"
+    }
+  ],
+  "ticks": 240
+}

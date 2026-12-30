@@ -1,6 +1,10 @@
 package com.nucleolab.data;
 
 import com.nucleolab.NucleoLab;
+import com.nucleolab.orbital.Orbit;
+import com.nucleolab.detector.ScintillatorIngotItem;
+import com.nucleolab.detector.ScintillatorCrystalComponent;
+import com.nucleolab.physics.detector.DetectorArchetype;
 import com.nucleolab.advanced.AdvancedContent;
 import com.nucleolab.climate.ClimateContent;
 import com.nucleolab.detector.DetectorContent;
@@ -43,6 +47,18 @@ final class ProcessData {
         add(machine,id,Mode.DIRECT,fe,duration,0,"",List.of(input),products);
     }
     void generate(){
+        add(Orbit.BRIDGE,"lyso",Mode.DIRECT,43200,240,0,"",
+                List.of(item(DetectorContent.RARE_EARTH_OXIDE),item(DetectorContent.CERIUM_DOPANT)),
+                ScintillatorIngotItem.of(ScintillatorCrystalComponent.flight(DetectorArchetype.LYSO_CE,0)));
+        add(Orbit.BRIDGE,"nai",Mode.DIRECT,28800,200,0,"",
+                List.of(item(DetectorContent.PURIFIED_HALIDE_SALT),item(DetectorContent.THALLIUM_DOPANT)),
+                ScintillatorIngotItem.of(ScintillatorCrystalComponent.flight(DetectorArchetype.NAI_TL,0)));
+        add(Orbit.BRIDGE,"germanium",Mode.DIRECT,61600,280,0,"",
+                List.of(item(AdvancedContent.HPGE_12N_INGOT),item(DetectorContent.INERT_GAS_CYLINDER)),Orbit.GE.toStack());
+        add(Orbit.BRIDGE,"watch",Mode.DIRECT,21600,180,0,"",
+                List.of(item(com.nucleolab.museum.Museum.BLANK),item(Items.AMETHYST_SHARD)),Orbit.CHART.toStack(),Orbit.DRAWING.toStack(2));
+        add(Orbit.BRIDGE,"specimen",Mode.DIRECT,38400,240,0,"",
+                List.of(item(Orbit.GE),item(Orbit.DRAWING)),Orbit.GEM.toStack());
         var line=com.nucleolab.xfel.Xfel.CONSOLE;
         var movie=com.nucleolab.xfel.Xfel.MOVIE;
         add(line,"target",Mode.DIRECT,36000,200,0,"",List.of(item(com.nucleolab.xfel.Xfel.SPECIMEN)),

@@ -20,6 +20,12 @@ public final class HpgeCryostatScanner {
 
     public record ScanResult(boolean valid, boolean leadShielded, String fault, BlockPos dewarPos) {}
 
+    static boolean headPresent(ServerLevel level, BlockPos pos) {
+        if (!level.isLoaded(pos)) return false;
+        var head = level.getBlockState(pos);
+        return head.is(HPGE_DETECTOR_HEAD.get()) || head.is(com.nucleolab.orbital.Orbit.HEAD.get());
+    }
+
     public static ScanResult scan(ServerLevel level, BlockPos controllerPos, Direction front) {
         Direction back = front.getOpposite();
         Direction right = front.getClockWise();
@@ -31,7 +37,7 @@ public final class HpgeCryostatScanner {
         if (!level.getBlockState(center).is(LN2_DEWAR_TANK.get())) {
             return new ScanResult(false, false, "need_dewar", center);
         }
-        if (!level.getBlockState(center.above()).is(HPGE_DETECTOR_HEAD.get())) {
+        if (!headPresent(level, center.above())) {
             return new ScanResult(false, false, "need_head", center);
         }
         if (!level.getBlockState(center.above(2)).isAir()) {

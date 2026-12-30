@@ -32,10 +32,23 @@ public final class ScintillatorIngotItem extends Item {
                 ScintillatorCrystalComponent.ideal(DetectorArchetype.PLASTIC_SCINTILLATOR));
     }
 
+    // A raw flight boule travels inside its dry growth ampoule. This is a
+    // property of the uncut ingot, never a hermetic seal on an assembled probe.
+    static boolean inReturnTube(ScintillatorCrystalComponent c) {
+        return c.orbital() && !c.polished() && c.archetype() == DetectorArchetype.NAI_TL;
+    }
+
+    /** First cut or direct assembly opens the return tube. Preserve any prior
+     * damage. Re-polishing an exposed crystal must not restart its moisture clock. */
+    public static ScintillatorCrystalComponent unpack(ItemStack stack, long gameTime) {
+        var c = data(stack);
+        return inReturnTube(c) ? c.withTick(gameTime) : c;
+    }
+
     @Override public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if (!(level instanceof ServerLevel server) || server.getGameTime() % 40 != 0) return;
         var c = stack.get(DetectorContent.CRYSTAL_DATA.get());
-        if (c == null || c.hermeticSealed() || c.archetype().hygroscopicity <= 0.0) return;
+        if (c == null || inReturnTube(c) || c.hermeticSealed() || c.archetype().hygroscopicity <= 0.0) return;
         boolean wet = entity.isInWaterRainOrBubble() || server.isRainingAt(entity.blockPosition().above());
         var next = c.advanceMoisture(server.getGameTime(), wet);
         if (next != c) stack.set(DetectorContent.CRYSTAL_DATA.get(), next);
@@ -59,6 +72,7 @@ public final class ScintillatorIngotItem extends Item {
     @Override public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tips, TooltipFlag flag) {
         var c = stack.get(DetectorContent.CRYSTAL_DATA.get());
         if (c == null) return;
+        if(c.orbital())tips.add(com.nucleolab.orbital.Orbit.text("boule").withStyle(ChatFormatting.AQUA));
         var arch = c.archetype();
         tips.add(Component.translatable("detector.nucleolab.tip.quality",
                 String.format(Locale.ROOT, "%.0f%%", c.crystalQuality() * 100.0),
@@ -82,6 +96,9 @@ public final class ScintillatorIngotItem extends Item {
         }
         if (c.deliquescedRuined()) {
             tips.add(Component.translatable("detector.nucleolab.fault.deliquesced").withStyle(ChatFormatting.RED));
+        } else if (inReturnTube(c)) {
+            tips.add(com.nucleolab.orbital.Orbit.text("ampoule").withStyle(ChatFormatting.GREEN));
+            tips.add(com.nucleolab.orbital.Orbit.text("ampouleOpen").withStyle(ChatFormatting.GOLD));
         } else if (arch.hygroscopicity >= 0.8 && !c.hermeticSealed()) {
             tips.add(Component.translatable("detector.nucleolab.tip.hygroscopic_warn",
                     String.format(Locale.ROOT, "%.0f%%", c.moistureDamage() * 100.0)).withStyle(ChatFormatting.YELLOW));

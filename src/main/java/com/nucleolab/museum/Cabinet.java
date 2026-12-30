@@ -44,6 +44,11 @@ public final class Cabinet extends BlockEntity {
         var shot=object.get(com.nucleolab.xfel.Xfel.SHOT.get());
         return shot==null?filmShape:shot.material().ordinal();
     }
+    // Only the protected page of a mounted original carries a replay. Study prints
+    // retain catalogue data but cannot reconstruct or grant the observation.
+    com.nucleolab.physics.orbital.SkySurvey.Watch watch(){
+        return Piece.original(object)==Piece.BURST?object.get(com.nucleolab.orbital.Orbit.SKY.get()):null;
+    }
     public Stamp label(){return presentation;}
     public boolean occupied(){return !object.isEmpty();}
     public boolean outgoing(){return outgoing;}

@@ -56,6 +56,8 @@ public final class DetectorProbeItem extends Item {
         var p = stack.get(DetectorContent.PROBE_DATA.get());
         if (p == null) return;
         var report = OpticalChainModel.evaluate(p.toAssemblyInput(0.0, 0.0, 12));
+        if(p.crystal().orbital())tips.add(com.nucleolab.orbital.Orbit.text("probe",
+                Math.round(report.effectiveLightYieldPhPerMeV())).withStyle(ChatFormatting.AQUA));
         tips.add(Component.translatable("detector.nucleolab.tip.fwhm",
                 report.fwhmPercentAt662KeV() >= 99.0
                         ? "--" : String.format(Locale.ROOT, "%.1f%%", report.fwhmPercentAt662KeV()),

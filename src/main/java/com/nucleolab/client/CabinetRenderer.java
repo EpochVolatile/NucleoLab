@@ -59,6 +59,8 @@ final class CabinetRenderer implements BlockEntityRenderer<Cabinet> {
                 case POLAR->crystal(time);
                 case ABYSS->sphere(time);
                 case MOVIE->molecule(time);
+                case BURST->burst(time);
+                case BOULE->boule(time);
                 default->{}
             }
         }
@@ -237,6 +239,33 @@ final class CabinetRenderer implements BlockEntityRenderer<Cabinet> {
                 bead(i==Math.floor(time*4)%14?IVORY:ICE,-1+y*.54,y,-.74,.39);
             }
             band(0xc495ff,1.7,.21,16,-time,2.4,1.32);
+        }
+        void burst(float time){
+            PlantMeshHelper.globe(v,pose.last(),-3,-3,-3,3,3,3,0x4275d4,88);
+            for(int i=0;i<42;i++){
+                double a=i*2.4+time*.3,y=(i-20.5)*.14,r=Math.sqrt(9-y*y);
+                bead(i%4==0?ICE:IVORY,r*Math.sin(a),y,r*Math.cos(a),.18);
+            }
+            band(ICE,3.45,.18,42,.0,0,1.4);
+            double x=1.2,y=1.42,z=2.5;
+            bead(GOLD,x,y,z,.7+.22*Math.sin(4*time));
+            for(int k=-2;k<=2;k++){
+                bead(GOLD,x+k*.5,y,z,.22);
+                bead(IVORY,x,y+k*.63,z,.22);
+            }
+        }
+        void boule(float time){
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotation(time*.74f));
+            PlantMeshHelper.drum(v,pose.last(),-2.36f,-3.1f,-2.36f,2.36f,-2.55f,2.36f,GOLD,255);
+            for(int i=0;i<6;i++){
+                float radius=i<4?1.73f:1.73f-.54f*(i-3);
+                float y=i*.98f-2.55f;
+                PlantMeshHelper.drum(v,pose.last(),-radius,y,-radius,radius,y+.97f,radius,
+                        i%2==0?0x978beb:0xb7d3ff,228);
+                box(IVORY,.31,y+.45,radius,.2,.94,.06);
+            }
+            pose.popPose();
         }
         void molecule(float time){
             int frame=(int)(time*8)%com.nucleolab.physics.xfel.Diffraction.FRAMES;

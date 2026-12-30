@@ -14,9 +14,11 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 public class Sculpture extends com.nucleolab.machine.InstrumentBlock {
     private final LightMesh[] meshes=new LightMesh[4];
 
-    public Sculpture(LightMesh.Build part){
+    public Sculpture(LightMesh.Build part){this(part,0);}
+    /** Static marker lamps use a crafted sea lantern. No light updates on a timer. */
+    public Sculpture(LightMesh.Build part,int marker){
         super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2.5f,8).noOcclusion()
-                .pushReaction(PushReaction.BLOCK).lightLevel(s->s.getValue(LIT)?10:0));
+                .pushReaction(PushReaction.BLOCK).lightLevel(s->s.getValue(LIT)?Math.max(marker,10):marker));
         for(int i=0;i<4;i++)meshes[i]=part.draw(i);
         registerDefaultState(defaultBlockState().setValue(HORIZONTAL_FACING,Direction.NORTH).setValue(LIT,false));
     }

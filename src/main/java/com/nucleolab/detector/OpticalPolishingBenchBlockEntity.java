@@ -24,7 +24,7 @@ public final class OpticalPolishingBenchBlockEntity extends LabMachine {
     public boolean processNow() {
         var in = stack(0);
         if (!in.is(SCINTILLATOR_INGOT.get()) || !stack(2).isEmpty()) return false;
-        var data = ScintillatorIngotItem.data(in);
+        var data = ScintillatorIngotItem.unpack(in, level.getGameTime());
         boolean coat = stack(1).is(BARIUM_SULFATE_COATING.get());
         items.extractItem(0, 1, false);
         if (coat) items.extractItem(1, 1, false);

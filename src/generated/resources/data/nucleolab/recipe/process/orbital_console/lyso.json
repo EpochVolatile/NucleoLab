@@ -1,0 +1,36 @@
+{
+  "type": "nucleolab:process",
+  "fe": 43200,
+  "inputs": [
+    {
+      "item": "nucleolab:rare_earth_oxide"
+    },
+    {
+      "item": "nucleolab:cerium_dopant"
+    }
+  ],
+  "machine": "nucleolab:orbital_console",
+  "products": [
+    {
+      "components": {
+        "nucleolab:scintillator_crystal": {
+          "annealed": true,
+          "archetype": "lyso_ce",
+          "cracked": false,
+          "dopant_eff": 1.0,
+          "dopant_ppm": 1500.0,
+          "hermetic": false,
+          "moisture": 0.0,
+          "orbital": true,
+          "oxygen_quenched": false,
+          "polished": false,
+          "quality": 1.0,
+          "reflector": false
+        }
+      },
+      "count": 1,
+      "id": "nucleolab:scintillator_ingot"
+    }
+  ],
+  "ticks": 240
+}

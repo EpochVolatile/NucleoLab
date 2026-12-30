@@ -1,5 +1,7 @@
 package com.nucleolab.physics.detector;
 
+import com.nucleolab.physics.orbital.FlightCrystal;
+
 import static com.nucleolab.physics.Quantities.requireFinite;
 
 import java.util.ArrayList;
@@ -32,8 +34,19 @@ public final class OpticalChainModel {
             PhotodetectorType photodetector,
             double hvVoltageOffsetFraction,
             double hvRippleFraction,
-            int ambientLightLevel
+            int ambientLightLevel,
+            boolean orbital
     ) {
+        public AssemblyInput(DetectorArchetype archetype, double crystalQuality, double dopantEfficiency, boolean cracked,
+            boolean oxygenQuenched, boolean annealed, boolean polished, boolean reflectorCoated,
+            boolean opticalCoupled, boolean hermeticSealed, double moistureDamage, boolean lightTightHousing,
+            PhotodetectorType photodetector, double hvVoltageOffsetFraction, double hvRippleFraction,
+            int ambientLightLevel){
+            this(archetype, crystalQuality, dopantEfficiency, cracked, oxygenQuenched, annealed, polished,
+            reflectorCoated, opticalCoupled, hermeticSealed, moistureDamage, lightTightHousing, photodetector,
+            hvVoltageOffsetFraction, hvRippleFraction, ambientLightLevel, false);
+        }
+
         public static AssemblyInput ideal(DetectorArchetype archetype, PhotodetectorType sensor) {
             return new AssemblyInput(archetype, 1.0, 1.0, false, false, true, true, true, true,
                     true, 0.0, true, sensor, 0.0, 0.0, 15);
@@ -137,7 +150,11 @@ public final class OpticalChainModel {
         }
 
         double moistureFactor = deliquescedRuined ? 0.0 : Math.max(0.05, 1.0 - 0.92 * moisture);
+        var flight = !in.orbital() ? null : arch==DetectorArchetype.NAI_TL ? FlightCrystal.Kind.NAI :
+                arch==DetectorArchetype.LYSO_CE ? FlightCrystal.Kind.LYSO : null;
+        double intrinsic = arch.intrinsicFwhm662Percent * (flight==null ? 1 : FlightCrystal.intrinsicMultiplier(flight));
         double effectiveYield = arch.nominalLightYieldPhPerMeV
+                * (flight==null ? 1 : FlightCrystal.yieldMultiplier(flight))
                 * Math.max(0.05, Math.min(1.0, in.crystalQuality()))
                 * Math.max(0.08, Math.min(1.0, in.dopantEfficiency()))
                 * (in.oxygenQuenched() ? 0.55 : 1.0)
@@ -168,7 +185,7 @@ public final class OpticalChainModel {
             double hvRipplePercent = in.hvRippleFraction() * in.photodetector().hvGainExponent * 100.0 * 1.2;
             double elecPercent = in.photodetector().electronicNoisePercent;
             fwhm = Math.sqrt(statPercent * statPercent
-                    + arch.intrinsicFwhm662Percent * arch.intrinsicFwhm662Percent
+                    + intrinsic * intrinsic
                     + defectPercent * defectPercent
                     + hvRipplePercent * hvRipplePercent
                     + elecPercent * elecPercent);

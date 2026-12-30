@@ -30,7 +30,7 @@ public final class SpectrumDataCardItem extends Item {
                 Component.translatable("detector.nucleolab.arch." + r.detectorId()),
                 Component.translatable("detector.nucleolab.sensor." + r.photodetectorId())).withStyle(ChatFormatting.AQUA));
         tips.add(Component.translatable("detector.nucleolab.tip.card_cal",
-                r.calibrated() ? String.format(Locale.ROOT, "%.1f%%", r.fwhm662()) : "--")
+                r.calibrated() ? String.format(Locale.ROOT, r.fwhm662() < 1 ? "%.3f%%" : "%.1f%%", r.fwhm662()) : "--")
                 .withStyle(r.calibrated() ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
         if (!r.identifiedNuclideId().isEmpty()) {
             tips.add(Component.translatable("detector.nucleolab.tip.card_id",

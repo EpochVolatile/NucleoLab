@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:sipm_sensor"
+    },
+    {
+      "item": "minecraft:spyglass"
+    },
+    {
+      "item": "nucleolab:hermetic_window_seal"
+    },
+    {
+      "item": "nucleolab:n_type_silicon_wafer"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "nucleolab:burst_monitor"
+  }
+}

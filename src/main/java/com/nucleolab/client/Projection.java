@@ -58,6 +58,9 @@ final class Projection {
             level=Minecraft.getInstance().level;
             mesh=origin==null?null:new GhostBlocks(plan,origin);
             if(origin!=null){
+                var user=Minecraft.getInstance().player;
+                if(user!=null && sheet.key().equals("orbital_station"))
+                    com.nucleolab.orbital.FlightPlan.of(plan.bearing).advise(user,origin);
                 for(int i=0;i<plan.cells.size();i++)if(plan.cells.get(i).socket())sockets.add(i);
                 scan();
             }

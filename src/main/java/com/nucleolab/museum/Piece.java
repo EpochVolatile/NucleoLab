@@ -13,7 +13,7 @@ public enum Piece {
     MUON_NEUTRINO(0x67F4D9), TAU_NEUTRINO(0xAAA1FF),
     PHOTON(0xFFDC67), GLUON(0xFFA363), W_BOSON(0xBB90FF), Z_BOSON(0x7E9CFF), HIGGS_BOSON(0xFFE5AA),
     CLOUD(0x96EDFF), BUBBLE(0xFFCE8A), OKLO(0xF7B565), HONOUR(0xFFE586), HEALER(0xFF7764),
-    TOWN(0x49D7AE), POLAR(0xA8BEFF), ABYSS(0x58B0FF), MOVIE(0x72E6F7);
+    TOWN(0x49D7AE), POLAR(0xA8BEFF), ABYSS(0x58B0FF), MOVIE(0x72E6F7), BURST(0xFFAD68), BOULE(0xA2ADFF);
 
     public final int color;
     Piece(int color){this.color=color;}
@@ -38,6 +38,8 @@ public enum Piece {
         if(stack.is(com.nucleolab.town.Town.ORBIT.get().asItem()))return TOWN;
         if(stack.is(com.nucleolab.expedition.Polar.PLATE.get().asItem()) && com.nucleolab.expedition.Polar.full(stack))return POLAR;
         if(stack.is(com.nucleolab.ocean.SeaLab.TRACE.get()))return ABYSS;
+        if(stack.is(com.nucleolab.orbital.Orbit.CHART.get()) && stack.has(com.nucleolab.orbital.Orbit.SKY.get()))return BURST;
+        if(stack.is(com.nucleolab.orbital.Orbit.GEM.get()))return BOULE;
         if(stack.is(com.nucleolab.xfel.Xfel.MOVIE.get()))return MOVIE;
         return null;
     }

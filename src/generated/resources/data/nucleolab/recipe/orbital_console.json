@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:orbital_heat_pipe"
+    },
+    {
+      "item": "minecraft:spyglass"
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "nucleolab:sipm_sensor"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:orbital_console"
+  }
+}

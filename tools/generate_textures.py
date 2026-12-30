@@ -6145,7 +6145,68 @@ def beam_art():
         sprite("item/"+key,[s.ljust(16,".") for s in rows+[""]*(16-len(rows))],palette)
 
 
+def orbital_art():
+    # Matte vacuum panels, rolled alloy, thermal seams, foil and dark blue gauges.
+    for key,lo,mid,hi in [
+        ("radiant","102337","284965","48849b"),("sky","147583","22bacc","affbf7"),
+        ("titanium","526073","a3b4c7","e0eeee"),("midnight","0c1929","142c46","35526c"),
+        ("blanket","9e532a","da8540","ffca6d"),("foil","6e5234","cdb399","fbe8c3"),
+        ("scope","08132a","163559","65fff1")]:
+        p=canvas()
+        for y in range(16):
+            for x in range(16):
+                v=noise(x,y,27)
+                c=mid
+                if key=="radiant":
+                    c=(lo,mid,mid,hi,mid,mid,mid,lo)[x%8]
+                    if y==0 or y==15:c=lo
+                    if y==1 and 2<x<13:c="699fa9"
+                    if x in (1,14) and y in (1,14):c="f0d8a8"
+                elif key=="scope":
+                    c=mid if x%4==0 or y%4==0 else lo
+                    if 13<(x-7)**2+(y-8)**2<=21 or x==7 and 2<=y<=13:c=hi
+                    if (x,y) in ((4,3),(12,12),(5,7),(11,6)):c="ffb453"
+                    if y==14 and x<10:c=hi
+                elif key=="sky":
+                    c=(lo,mid,hi,mid)[(x+y//8)%4] if 1<y<14 else lo
+                    if y in (3,10):c=hi
+                elif key in ("blanket","foil"):
+                    c=hi if (x+y)%8==0 or v>87 else lo if (x-y)%8==0 or v<14 else mid
+                    if x in (0,15):c=lo
+                else:
+                    c=lo if y==15 or x==15 else hi if y==0 or x==0 or v>95 else mid
+                    if x in (2,13) and y in (2,13):c=lo
+                p[y][x]=rgba(c)
+        write("block/station_"+key,p)
+    palette={"k":"0d1429","n":"192645","b":"2b4f7f","c":"2182a0","f":"35d8e2","w":"e0fcff",
+             "v":"a696ff","p":"7057b4","z":"563e82","a":"ffb059","y":"ffe49b","s":"ae6033",
+             "h":"ccdced","l":"8295a9","m":"3d546d","r":"ed735b"}
+    icons={
+        "orbital_germanium":[
+            ".......kkkkk",".....kkwwwhlk","....kwwhhllllk","...kwhllllmmmk","...kwllmmmnmnk",
+            "...kkmmnnbnnnk","...khknnbnnbbk","...klkkkkbbbnk","...klbmmlllnnk","...khhmmmlnnnk",
+            "...kkwhhllnnnk","...kmbnnbbbmnk","....kmmmbmmnk",".....kkkkkkk"],
+        "flight_specimen":[
+            "........k",".......kwk","......kwwvk",".....kwwvvpk","....kkfwvvppk",
+            "...kvkfwvvppk","..kwvkwfvppzk.k","..kfvkffvvpzkkwk","..kfppcfvvpzkwvk",
+            "...kppcfvpzpvppk","....kpcvvzzppzk","...kkkzppzzzzkk","..kyaakzzkkaaaak",
+            "..kssayyyyyyaask","...kkssssssskkk",".....kkkkkkk"],
+        "orbital_sky_chart":[
+            "...........k",".......k..kwk","......kwk..k","....knkwfk..kkkk","...kffkwk.kkfcck",
+            "..kfnnckkkffnck","..knbkffwfnnbfk",".kfnkkfywafnnfk","kffknnrfafknnfk",
+            "kcknncfwwcknfk","kkccffknknnfk","..kkknncnnfk","...knkkkkkk","..kkhhllllkk",
+            ".kknmbffffbnkk","..kkkkkkkkkkk"],
+        "isolation_blueprint":[
+            "....kkkkkkkkk","...kwhhhhhhhhk","..kwkkkkkkkkhlk","..kfbnbnnnbnklk",
+            "..kbbfybbbbnkk","..kfbywybbbnk","..kbbfybbbbnk","..kffcffccbnk","..kbbbnbbfank",
+            "..kbcwwfbbynk","..kbbcfbbcbnk","..kffbbfffcnk",".kkkkkkkkkkk",
+            "kwwwlhhhhhhlk","kllmmlmmlllmk",".kkkkkkkkkkk"]}
+    for key,rows in icons.items():
+        sprite("item/"+key,[s.ljust(16,".") for s in rows+[""]*(16-len(rows))],palette)
+
+
 def generate():
+    orbital_art()
     beam_art()
     gallery()
     engineering()

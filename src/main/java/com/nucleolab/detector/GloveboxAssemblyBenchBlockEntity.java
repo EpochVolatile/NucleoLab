@@ -44,7 +44,7 @@ public final class GloveboxAssemblyBenchBlockEntity extends LabMachine {
     public boolean assembleNow() {
         if (!stack(0).is(SCINTILLATOR_INGOT.get()) || selectedSensor() == PhotodetectorType.NONE) return false;
         if (!stack(5).isEmpty()) return false;
-        var crystal = ScintillatorIngotItem.data(stack(0));
+        var crystal = ScintillatorIngotItem.unpack(stack(0), level.getGameTime());
         var sensor = selectedSensor();
         boolean coupled = stack(2).is(OPTICAL_SILICONE_GREASE.get());
         boolean sealed = stack(3).is(HERMETIC_WINDOW_SEAL.get());

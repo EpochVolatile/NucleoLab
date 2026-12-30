@@ -1,5 +1,6 @@
 package com.nucleolab.museum;
 
+import com.nucleolab.physics.orbital.SkySurvey.Watch;
 import com.nucleolab.team.Access;
 import com.nucleolab.team.AccessPolicy;
 import com.nucleolab.team.FacilityMenu;
@@ -13,11 +14,22 @@ import static com.nucleolab.museum.Museum.*;
 
 public final class ExhibitMenu extends FacilityMenu {
     public static final int PRICE=8, TAKE=0, RELEASE=1, GLASS=2, GRANT=2+64;
-    public record Page(boolean mounted,boolean outgoing,boolean curator,boolean copying,int credits,int plates,List<Stamp> items){
+    public record Page(boolean mounted,boolean outgoing,boolean curator,boolean copying,int credits,int plates,
+                       List<Stamp> items,Watch watch){
+        public Page(boolean mounted,boolean outgoing,boolean curator,boolean copying,int credits,int plates,List<Stamp> items){
+            this(mounted,outgoing,curator,copying,credits,plates,items,null);
+        }
+        private static boolean chart(boolean mounted,List<Stamp> items){
+            return mounted && items.size()==1 && items.getFirst().piece()==Piece.BURST;
+        }
         void write(RegistryFriendlyByteBuf b){
             b.writeBoolean(mounted);b.writeBoolean(outgoing);b.writeBoolean(curator);b.writeBoolean(copying);
             b.writeVarInt(credits);b.writeVarInt(plates);b.writeVarInt(items.size());
             for(var item:items)Stamp.STREAM.encode(b,item);
+            if(chart(mounted,items)){
+                b.writeBoolean(watch!=null);
+                if(watch!=null){b.writeVarInt(watch.number());b.writeBoolean(watch.deep());}
+            }
         }
         static Page read(RegistryFriendlyByteBuf b){
             boolean mounted=b.readBoolean(), outgoing=b.readBoolean(), curator=b.readBoolean(), copying=b.readBoolean();
@@ -28,7 +40,8 @@ public final class ExhibitMenu extends FacilityMenu {
                 var record=Stamp.STREAM.decode(b);
                 if(record.valid())items.add(record);
             }
-            return new Page(mounted,outgoing,curator,copying,credits,plates,List.copyOf(items));
+            var watch=chart(mounted,items) && b.readBoolean()?new Watch(b.readVarInt(),b.readBoolean()):null;
+            return new Page(mounted,outgoing,curator,copying,credits,plates,List.copyOf(items),watch);
         }
     }
     public final Page page;
@@ -58,7 +71,7 @@ public final class ExhibitMenu extends FacilityMenu {
         boolean curator=!p.isSpectator() && Access.right(p,c.getBlockPos())==AccessPolicy.Right.WRITE;
         var entries=c.label()!=null?List.of(c.label()):curator?Archive.list(p):List.<Stamp>of();
         var page=new Page(c.occupied(),c.outgoing(),curator,collect.getAsBoolean(),Archive.balance(p),
-                suitable(p,c),entries);
+                suitable(p,c),entries,c.watch());
         p.openMenu(new SimpleMenuProvider((id,inv,who)->new ExhibitMenu(id,inv,c,page),
                 c.dais()?text("dais"):c.getBlockState().getBlock().getName()),page::write);
     }

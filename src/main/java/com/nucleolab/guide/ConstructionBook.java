@@ -123,6 +123,7 @@ public final class ConstructionBook {
         com.nucleolab.engineering.Precision.drawings(list);
         list.add(simple("science_museum",Shelf.SITE,"museum",com.nucleolab.command.ScienceMuseum::draw));
         list.add(simple("xfel_facility",Shelf.SITE,"xfel",com.nucleolab.xfel.PhotonHall::draw));
+        list.add(simple("orbital_station",Shelf.SITE,"orbit",com.nucleolab.orbital.FlightPlan::draw));
         return List.copyOf(list);
     }
     public static Sheet get(String key){

@@ -20,6 +20,7 @@ final class LightModels {
     static boolean has(Block b) { return b instanceof com.nucleolab.facility.Sculpture || b instanceof com.nucleolab.museum.Showcase || b instanceof com.nucleolab.expedition.BayBlock || b instanceof Walkover || b instanceof com.nucleolab.town.Memorial || b instanceof HandTorch || b instanceof Wire || b instanceof LightBlock; }
     private String surface(String k, String face, int glow, boolean torch) {
         return switch (face) {
+            case "radiant","sky","titanium","midnight","blanket","foil","scope" -> "station_"+face;
             case "trail","alloy","wing" -> "polar_"+face;
             case "rf","pole","sapphire","platinum","phase","wave" -> "beam_"+face;
             case "cabinet","velvet","caption","crystal" -> "gallery_"+face;

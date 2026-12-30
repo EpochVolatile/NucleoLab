@@ -27,7 +27,7 @@ public final class Precision {
                 "stirling_dock","kilopower_space_reactor","vehicle_assembly_dock","ads_transmutation_console","containment_safety_console");
         require(3,"fusion_facility_controller","laser_icf_controller","z_pinch_controller","craft_platform_controller",
                 "aneutronic_frc_console","demo_grid","heps_nano","heps_diffraction","spallation_neutron_source",
-                "deep_underground_lab","solar_neutrino_observatory","onion_collider_hall","collider_controller","xfel_console");
+                "deep_underground_lab","solar_neutrino_observatory","onion_collider_hall","collider_controller","xfel_console","orbital_console");
     }
     private static void require(int tier, String... ids) {
         for (String id:ids) TIERS.put(id,tier);

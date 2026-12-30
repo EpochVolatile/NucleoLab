@@ -165,6 +165,8 @@ public final class ScienceMuseum {
         display(-3,6,forward.getOpposite(),Piece.TOWN,false);
         display(3,6,forward.getOpposite(),Piece.HONOUR,false);
         display(-7,6,forward.getOpposite(),Piece.MOVIE,false);
+        display(7,6,forward.getOpposite(),Piece.BURST,false);
+        display(-7,-6,right,Piece.BOULE,false);
     }
     public static void draw(Direction d,Map<BlockPos,BlockState> out){new ScienceMuseum(BlockPos.ZERO,d,out);}
     static int build(CommandSourceStack source,boolean preview)throws CommandSyntaxException{

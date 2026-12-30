@@ -153,6 +153,16 @@ public final class Rover extends Entity implements RadiationEmitter {
         entityData.set(SPEED,(float)speed);
         entityData.set(STEER,steering);
     }
+    /** Paid transfer from the nearby docking cradle. Passengers and inventory stay aboard. */
+    public int acceptShorePower(ServerPlayer p,int allowance){
+        if(level()!=p.level() || !stationary() || drilling() || !cells.hasDrawer() || allowance<=0
+                || p.distanceToSqr(this)>64 || !Access.ride(p,this,false))return 0;
+        cells.advance(level().getGameTime(),false);
+        int paid=Math.min(allowance,cells.intake());
+        cells.topUp(paid);
+        instruments();
+        return paid;
+    }
     public boolean install(ItemStack stack) {
         if (level().isClientSide || isRemoved() || !stationary() || isVehicle()) return false;
         long now=level().getGameTime();

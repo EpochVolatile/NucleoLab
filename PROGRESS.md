@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.2.0 · MIT · [WP-242](#wp-242)** · 332 JUnit tests · 483 GameTests · 7,230 bilingual keys · 75 machine processes · 176 optional recipes
+**27.3.0 · MIT · [WP-243](#wp-243)** · 343 JUnit tests · 495 GameTests · 7,414 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-243"></a>
+## WP-243 · 27.3.0 · 星海核舟 / Asteria
+
+- 新增星海核舟及高空、末地两处选址。总师施工炮安装 5,883 份材料。20 格半径的环廊、透明穹顶、对接泊位、双面散热翼与热管舱共用可检修的四向图纸。
+- Five data-driven jobs connect orbital observations, crystal growth, museum displays and working detector chains. A time-resolved six-head gamma survey and an independent charged track can be replayed from the original chart by a read-only visitor.
+- 主控按热平衡和氙耗结算。停电时仍可散热，缺区块时整机休眠。保留旧探头和杜瓦结构，航天探头可在原机上复测。新增两种随站演练，真实故障优先。
+- [玩法与升级 / Release notes](docs/RELEASE-27.3.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
 
 <a id="wp-242"></a>
 ## WP-242 · 27.2.0 · 飞秒之光 / Inside the pulse

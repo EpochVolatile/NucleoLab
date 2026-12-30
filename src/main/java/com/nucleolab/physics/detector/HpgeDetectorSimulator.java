@@ -115,9 +115,12 @@ public final class HpgeDetectorSimulator {
 
     /** Resolution FWHM in keV at photon energy E (keV): Fano statistical + cooled JFET preamp + thermal leakage noise. */
     public static double fwhmKeV(double energyKeV, double tempK) {
+        return width(energyKeV,tempK,false);
+    }
+    private static double width(double energyKeV,double tempK,boolean flight){
         requireFinite(energyKeV, tempK);
         double fanoKeV = 2.35482 * Math.sqrt(FANO_FACTOR * GE_W_EV * Math.max(10.0, energyKeV) * 1000.0) / 1000.0;
-        double preampKeV = 0.68;
+        double preampKeV = com.nucleolab.physics.orbital.FlightCrystal.noiseKeV(flight);
         double leakNoiseKeV = Math.min(80.0, Math.sqrt(Math.max(0.0, thermalLeakageNanoAmps(tempK) - 0.02)) * 2.2);
         return Math.sqrt(fanoKeV * fanoKeV + preampKeV * preampKeV + leakNoiseKeV * leakNoiseKeV);
     }
@@ -129,6 +132,11 @@ public final class HpgeDetectorSimulator {
 
     public static HpgeResult simulate(double crystalTempK, boolean hvBiasRequested, boolean leadShielded,
                                       HpgeDewarConfig config, Map<String, Double> sampleComposition) {
+        return simulate(crystalTempK,hvBiasRequested,leadShielded,config,sampleComposition,false);
+    }
+
+    public static HpgeResult simulate(double crystalTempK,boolean hvBiasRequested,boolean leadShielded,
+                                      HpgeDewarConfig config,Map<String,Double> sampleComposition,boolean flight) {
         requireFinite(crystalTempK);
         var cfg = config == null ? HpgeDewarConfig.defaultPType() : config;
         double effectiveTemp = cfg.vacuumIntact() ? crystalTempK : Math.max(crystalTempK, 220.0);
@@ -138,8 +146,8 @@ public final class HpgeDetectorSimulator {
         boolean cryoOk = cfg.vacuumIntact() && effectiveTemp <= MAX_OPERATING_TEMP_K;
         boolean hvActive = cryoOk && hvBiasRequested;
         double microKeV = cfg.cryoMode().microphonicNoiseKeV + (cfg.coldPreampHealthy() ? 0.0 : 3.5);
-        double base662 = fwhmKeV(661.657, effectiveTemp);
-        double base186 = fwhmKeV(186.0, effectiveTemp);
+        double base662 = width(661.657,effectiveTemp,flight);
+        double base186 = width(186.0,effectiveTemp,flight);
         double guardPenalty = cfg.guardRingInstalled() ? 0.0 : 2.8;
         double fwhm662KeV = Math.sqrt(base662 * base662 + microKeV * microKeV + guardPenalty * guardPenalty);
         double fwhm662Pct = (fwhm662KeV / 661.657) * 100.0;

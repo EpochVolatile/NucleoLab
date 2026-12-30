@@ -63,6 +63,28 @@ final class LabRecipes extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput out) {
+        var radiator=com.nucleolab.orbital.Orbit.PANEL;
+        mix(out,radiator,16,FrontierContent.SPACE_RADIATOR_PANEL,Items.COPPER_INGOT,Items.IRON_NUGGET);
+        mix(out,com.nucleolab.orbital.Orbit.SPAR,8,Items.IRON_BARS,Items.COPPER_INGOT,Items.IRON_INGOT,Items.GOLD_NUGGET);
+        mix(out,com.nucleolab.orbital.Orbit.BEARING,4,Items.IRON_BLOCK,Items.IRON_NUGGET,Items.COMPARATOR,Items.COPPER_INGOT,Items.SEA_LANTERN);
+        mix(out,com.nucleolab.orbital.Orbit.MANIFOLD,2,com.nucleolab.orbital.Orbit.SPAR,Items.COPPER_INGOT,
+                Items.LIGHT_BLUE_STAINED_GLASS,Items.SEA_LANTERN);
+        mix(out,com.nucleolab.orbital.Orbit.REACTOR,4,FrontierContent.SPACE_RADIATOR_PANEL,Items.GOLD_INGOT,
+                Items.IRON_BLOCK,Items.COPPER_BLOCK);
+        mix(out,com.nucleolab.orbital.Orbit.BRIDGE,1,com.nucleolab.orbital.Orbit.REACTOR,
+                Items.SPYGLASS,Items.CLOCK,Items.COMPARATOR,Items.DIAMOND,DetectorContent.SIPM_SENSOR);
+        mix(out,com.nucleolab.orbital.Orbit.SENSOR,2,DetectorContent.SIPM_SENSOR,Items.SPYGLASS,
+                DetectorContent.HERMETIC_WINDOW_SEAL,DetectorContent.N_TYPE_SILICON_WAFER);
+        mix(out,com.nucleolab.orbital.Orbit.HUB,1,com.nucleolab.orbital.Orbit.BEARING,Items.COMPARATOR,
+                Items.AMETHYST_SHARD,Items.SEA_LANTERN);
+        mix(out,com.nucleolab.orbital.Orbit.DRIVE,2,Grand20Content.XENON_HALL_THRUSTER_RING,Items.IRON_BARS,
+                Items.GOLD_INGOT,Items.QUARTZ,Items.REDSTONE);
+        mix(out,com.nucleolab.orbital.Orbit.DOCK,1,Items.GOLD_INGOT,Items.COMPARATOR,Items.COPPER_BLOCK,Items.IRON_BLOCK);
+        mix(out,com.nucleolab.orbital.Orbit.GROWER,1,DetectorContent.INERT_GAS_CYLINDER,Items.QUARTZ_BLOCK,
+                Items.GOLD_INGOT,Items.BLUE_ICE,Items.DIAMOND);
+        mix(out,com.nucleolab.orbital.Orbit.HEAD,1,com.nucleolab.orbital.Orbit.GE,
+                com.nucleolab.orbital.Orbit.DRAWING,DetectorContent.CERAMIC_FEEDTHROUGH,
+                DetectorContent.CHARGE_SENSITIVE_PREAMP,DetectorContent.COAXIAL_SIGNAL_CABLE);
         var optics=com.nucleolab.megascience.MegascienceContent.UNDULATOR_MAGNET_ARRAY;
         var coil=com.nucleolab.fusionlab.FusionLabContent.HTS_COIL;
         mix(out,com.nucleolab.xfel.Xfel.CONSOLE,1,optics,coil,Items.COMPARATOR,Items.SPYGLASS,Items.DIAMOND_BLOCK);

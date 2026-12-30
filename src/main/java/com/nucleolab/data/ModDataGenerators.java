@@ -1246,6 +1246,7 @@ public final class ModDataGenerators {
             WorksText.add(this::pair);
             MuseumText.add(this::pair);
             XfelText.add(this::pair);
+            OrbitText.add(this::pair);
             OperationsText.add(this::pair);
             LineText.add(this::pair);
             TownText.add(this::pair);
@@ -2164,17 +2165,17 @@ public final class ModDataGenerators {
             pair("detector.nucleolab.hpge.slot_ln2", "LN₂", "液氮");
             pair("detector.nucleolab.hpge.hv_on", "+3500 V HV Bias: ON", "+3500 V 偏压：已接通");
             pair("detector.nucleolab.hpge.hv_off", "Engage +3500 V HV Bias", "接通 +3500 V 反偏高压");
-            pair("detector.nucleolab.hpge.hv_locked", "HV Locked (Cool to 77 K!)", "高压联锁（须先冷至 77 K！）");
-            pair("detector.nucleolab.hpge.status.ready_77k", "77.4 K Cryo Ready (0.19% FWHM)", "77.4 K 深冷就绪 (0.19% 超高分辨)");
-            pair("detector.nucleolab.hpge.status.cooling", "LN₂ Cooling Germanium Core…", "液氮深冷高纯锗晶体中…");
-            pair("detector.nucleolab.hpge.status.warm_interlock", "WARM INTERLOCK: Add 77 K LN₂!", "常温联锁保护：请灌注 77 K 液氮！");
-            pair("detector.nucleolab.hpge.status.vacuum_lost", "DEWAR VACUUM LOST: Pump Vacuum!", "杜瓦真空失效结霜：请重新抽真空！");
-            pair("detector.nucleolab.hpge.status.need_dewar", "Place LN₂ Dewar Tank Behind Console", "主控台后方底格需放液氮杜瓦罐");
-            pair("detector.nucleolab.hpge.status.need_head", "Mount HPGe Detector Head on Dewar", "杜瓦罐正上方需装同轴高纯锗探头");
-            pair("detector.nucleolab.hpge.status.cavity_blocked", "Keep Sample Cavity (y+2) Open", "探头上方样品测量腔请保持中空");
-            pair("detector.nucleolab.hpge.status.unloaded", "Cryostat Chunk Unloaded", "低温铅室区块未加载");
-            pair("detector.nucleolab.hpge.engage_hv", "77 K Ready — Engage +3500 V Bias!", "77 K 已达标 — 请接通 +3500 V 偏压！");
-            pair("detector.nucleolab.hpge.cool_first", "Ge 0.67 eV Bandgap: Cool to 77 K First!", "锗禁带仅 0.67 eV：常温暗电流极大，须先液氮深冷！");
+            pair("detector.nucleolab.hpge.hv_locked", "HV locked · ≤105 K", "高压联锁 · 需≤105 K");
+            pair("detector.nucleolab.hpge.status.ready_77k", "HPGe · cold", "高纯锗 · 深冷就绪");
+            pair("detector.nucleolab.hpge.status.cooling", "Cooling crystal", "锗晶体降温中");
+            pair("detector.nucleolab.hpge.status.warm_interlock", "Start cooling", "请启用制冷");
+            pair("detector.nucleolab.hpge.status.vacuum_lost", "Restore vacuum", "请恢复杜瓦真空");
+            pair("detector.nucleolab.hpge.status.need_dewar", "Dewar behind console", "在主控后安装杜瓦");
+            pair("detector.nucleolab.hpge.status.need_head", "Fit head atop Dewar", "在杜瓦上安装探头");
+            pair("detector.nucleolab.hpge.status.cavity_blocked", "Clear sample cavity", "清空探头上方样品腔");
+            pair("detector.nucleolab.hpge.status.unloaded", "Chunk asleep", "低温铅室区块休眠");
+            pair("detector.nucleolab.hpge.engage_hv", "Enable +3500 V bias", "请接通 +3500 V 偏压");
+            pair("detector.nucleolab.hpge.cool_first", "Cool to ≤105 K", "冷却至 105 K 或以下");
             pair("command.nucleolab.detector_park",
                     "Three-Generation Detector Park (13/13 Live) built! Explore Gas Hall (left), Scintillation Foundry (back), Semiconductor SBD/PIN/CVD Vault (back-right) and NaI vs 77 K HPGe at %s, %s, %s.",
                     "三代辐射探测器科普展厅（13/13 全实装）已建成！左翼气体厅、后厅闪烁体洁净线、右后方半导体 SBD/PIN/CVD 展区，右翼 %s，%s，%s 处直面对比 NaI 与 77 K 高纯锗 HPGe！");

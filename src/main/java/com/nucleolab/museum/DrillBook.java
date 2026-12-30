@@ -42,6 +42,10 @@ public final class DrillBook extends Item {
         if(ctx.getHand()!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;
         if(world instanceof ServerLevel l)pos=Access.base(l,pos);
         var at=world.getBlockEntity(pos);
+        if(at instanceof com.nucleolab.orbital.Helm bridge){
+            if(ctx.getPlayer() instanceof ServerPlayer p)bridge.practice(p);
+            return InteractionResult.sidedSuccess(world.isClientSide);
+        }
         if(!(at instanceof PlantReactorControllerBlockEntity || at instanceof EmergencyDrillBlockEntity
                 || at instanceof LineEntity salt && salt.kind()==LineShape.Kind.STORE)
                 && !(world.getBlockState(pos).getBlock() instanceof com.nucleolab.hv.LineSection))

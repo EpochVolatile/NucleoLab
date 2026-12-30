@@ -89,6 +89,7 @@ public final class NucleoLab {
         com.nucleolab.engineering.Engineering.register(bus);
         com.nucleolab.museum.Museum.register(bus);
         com.nucleolab.xfel.Xfel.register(bus);
+        com.nucleolab.orbital.Orbit.register(bus);
         com.nucleolab.field.Field.register(bus);
         com.nucleolab.process.Materials.register();
         com.nucleolab.process.ProcessRecipe.register(bus);

@@ -1,0 +1,24 @@
+{
+  "type": "nucleolab:process",
+  "fe": 21600,
+  "inputs": [
+    {
+      "item": "nucleolab:archive_glass"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "machine": "nucleolab:orbital_console",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:orbital_sky_chart"
+    },
+    {
+      "count": 2,
+      "id": "nucleolab:isolation_blueprint"
+    }
+  ],
+  "ticks": 180
+}

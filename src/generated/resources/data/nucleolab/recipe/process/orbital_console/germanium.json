@@ -1,0 +1,20 @@
+{
+  "type": "nucleolab:process",
+  "fe": 61600,
+  "inputs": [
+    {
+      "item": "nucleolab:hpge_12n_ingot"
+    },
+    {
+      "item": "nucleolab:inert_gas_cylinder"
+    }
+  ],
+  "machine": "nucleolab:orbital_console",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:orbital_germanium"
+    }
+  ],
+  "ticks": 280
+}

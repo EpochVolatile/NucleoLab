@@ -61,6 +61,8 @@ public abstract class SitePlan {
         for(var cell:inspection)mark.accept(root.offset(cell.getKey()));
         return true;
     }
+    /** For a repair instruction, use the drawing, including the required orientation. */
+    protected final BlockState specification(BlockPos local){return hardware.get(local);}
     public final int components(){return inspection.size();}
     public final BlockPos outside(ServerLevel level,BlockPos root){
         var p=new BlockPos.MutableBlockPos();

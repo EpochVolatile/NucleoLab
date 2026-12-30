@@ -77,26 +77,29 @@ final class HpgeSpectrometerScreen extends MachineScreen {
 
         // Cryo telemetry on left pane
         boolean cold = vac && tempK <= HpgeDetectorSimulator.MAX_OPERATING_TEMP_K;
-        label(g, Component.translatable("detector.nucleolab.hpge.status." + status),
-                12, 31, 124, cold ? GREEN : ALERT);
+        boolean flight = v(9) != 0;
+        label(g, Component.translatable("detector.nucleolab.hpge.status." +
+                        (flight && "ready_77k".equals(status) ? "orbital" : status)),
+                12, 31, 124, cold && valid ? (flight ? VIOLET : GREEN) : ALERT);
         label(g, fmt("Ge: %.1f K · %s", tempK, vac ? "Vac OK" : "VAC LOST!"), 12, 44, 124, cold ? CYAN : ALERT);
         bar(g, 12, 56, 124, ln2 / (double) HpgeCryostatBlockEntity.MAX_LN2_MB, CYAN);
 
         var sampleComp = menu.getSlot(1).getItem().get(SampleContent.COMPONENT.get());
         Map<String, Double> comp = sampleComp != null ? sampleComp.composition() : Map.of();
-        var res = HpgeDetectorSimulator.simulate(tempK, hv && valid, shielded, cfg, comp);
+        var res = HpgeDetectorSimulator.simulate(tempK, hv && valid, shielded, cfg, comp, flight);
 
         Component leakText = res.thermalLeakageNanoAmps() > 999.0
                 ? fmt("Leak: %.1e nA!", res.thermalLeakageNanoAmps())
                 : fmt("Leak: %.2f nA", res.thermalLeakageNanoAmps());
         label(g, leakText, 12, 64, 124, cold ? GREEN : ALERT);
-        label(g, fmt("FWHM: %.2f keV (%.2f%%)", res.fwhmKeVAt662(), res.fwhmPercentAt662()),
-                12, 76, 124, cold ? VIOLET : MUTED);
+        label(g, cold && valid ? fmt("662 · %.2f keV / %.3f%%", res.fwhmKeVAt662(), res.fwhmPercentAt662())
+                        : Component.literal("ΔE (662 keV)  —"),
+                12, 76, 124, cold && valid ? VIOLET : MUTED);
         label(g, Component.translatable(shielded
-                ? "detector.nucleolab.mca.shield_ok" : "detector.nucleolab.mca.shield_open"),
+                ? "detector.nucleolab.hpge.vault" : "detector.nucleolab.hpge.bare"),
                 12, 88, 124, shielded ? GREEN : GOLD);
         String idStr = res.identifiedNuclideId().isEmpty()
-                ? (cold ? "--" : "77 K LN2 REQUIRED")
+                ? "ID  —"
                 : "ID: " + res.identifiedNuclideId().toUpperCase(Locale.ROOT);
         label(g, Component.literal(idStr), 12, 100, 124,
                 !res.identifiedNuclideId().isEmpty() ? GREEN : (cold ? CYAN : ALERT));
@@ -111,7 +114,7 @@ final class HpgeSpectrometerScreen extends MachineScreen {
                 px, 30, 98, VIOLET);
 
         if (!res.hvBiasEngaged()) {
-            center(g, Component.translatable(cold
+            center(g, Component.translatable(!valid ? "detector.nucleolab.hpge.status." + status : cold
                     ? "detector.nucleolab.hpge.engage_hv" : "detector.nucleolab.hpge.cool_first"),
                     px + pw / 2, py + 32, pw - 8, cold ? GOLD : ALERT);
             return;
@@ -140,8 +143,8 @@ final class HpgeSpectrometerScreen extends MachineScreen {
             g.fill(ux, py + 2, ux + 1, py + ph - 2, 0x6655ffaa);
             g.fill(rx, py + 2, rx + 1, py + ph - 2, 0x66ff6688);
             label(g, Component.literal("U235:185.7  Ra226:186.2"), px + 4, py + 3, pw - 8, GOLD);
-            label(g, Component.translatable("ui.nucleolab.hpge_vs_nai_legend"),
-                    px, py + ph + 4, pw, MUTED);
+            label(g, Component.translatable("ui.nucleolab.hpge_vs_nai_legend",
+                    String.format(Locale.ROOT, "%.2f", res.fwhmKeVAt186())), px, py + ph + 4, pw, MUTED);
         } else {
             double maxVal = 40.0;
             for (double c : res.fullSpectrum256()) if (c > maxVal) maxVal = c;
@@ -155,7 +158,7 @@ final class HpgeSpectrometerScreen extends MachineScreen {
             }
             if (!res.peaks().isEmpty()) {
                 var top = res.peaks().get(0);
-                label(g, fmt("Sharp Peak: %.2f keV (0.19%% FWHM)", top.energyKeV()),
+                label(g, fmt("%.2f keV · R662 %.3f%%", top.energyKeV(), res.fwhmPercentAt662()),
                         px, py + ph + 4, pw, GREEN);
             } else {
                 label(g, Component.translatable("ui.nucleolab.hpge_77k_baseline"), px, py + ph + 4, pw, CYAN);

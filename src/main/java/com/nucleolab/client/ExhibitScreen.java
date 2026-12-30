@@ -30,6 +30,12 @@ final class ExhibitScreen extends AbstractContainerScreen<ExhibitMenu> {
         right=addRenderableWidget(new LabButton(leftPos+157,topPos+184,143,20,
                 menu.page.mounted()?text(menu.page.outgoing()?"cancel":"release.item"):text("grant",PRICE),
                 false,b->send(menu.page.mounted()?RELEASE:GRANT+page)));
+        if(menu.page.watch()!=null){
+            addRenderableWidget(new LabButton(leftPos+10,topPos+144,76,18,text("replay.sky"),false,b->{
+                onClose();
+                minecraft.setScreen(new SkyChartScreen(menu.page.watch()));
+            }));
+        }
     }
     @Override public boolean keyPressed(int key,int scan,int mods){
         if(count()>1 && (key==263 || key==262)){slide(key==262?1:-1);return true;}
@@ -72,7 +78,7 @@ final class ExhibitScreen extends AbstractContainerScreen<ExhibitMenu> {
         g.pose().pushPose();
         g.pose().translate(x+28,y+52,0);
         g.pose().scale(2.5f,2.5f,1);
-        g.renderItem(entry.item(),0,0);
+        g.renderItem(card.watch()==null?entry.item():com.nucleolab.orbital.Orbit.CHART.toStack(),0,0);
         g.pose().popPose();
         String mark=kind.particle()?com.nucleolab.physics.collider.StandardModelParticle.valueOf(kind.name()).symbol:
                 String.format(java.util.Locale.ROOT,"%02d",kind.ordinal()+1);

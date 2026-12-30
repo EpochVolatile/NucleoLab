@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nucleolab:orbital_germanium"
+    },
+    {
+      "item": "nucleolab:isolation_blueprint"
+    },
+    {
+      "item": "nucleolab:ceramic_feedthrough"
+    },
+    {
+      "item": "nucleolab:charge_sensitive_preamp"
+    },
+    {
+      "item": "nucleolab:coaxial_signal_cable"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:orbital_hpge_head"
+  }
+}

@@ -47,8 +47,8 @@ final class ScreenUiTranslations {
         pair("ui.nucleolab.repo_granite", "500 m Deep Granite Vault", "500 米深地花岗岩高放处置库");
         pair("ui.nucleolab.repo_barriers", "Glass + Cu + Bentonite + Rock", "玻璃固化 + 铜罐 + 膨润土 + 围岩");
         pair("ui.nucleolab.hotcell_qc", "Hot Cell Tele-Manipulator QC", "负压铅玻璃热室机械手核药质控");
-        pair("ui.nucleolab.hpge_vs_nai_legend", "Violet=HPGe (0.8keV) · Amber=NaI (22keV)", "紫线=HPGe (0.8keV) · 琥珀=NaI (22keV)");
-        pair("ui.nucleolab.hpge_77k_baseline", "77.4 K Ultra-Low-Noise Baseline", "77.4 K 液氮深冷超低噪声基线");
+        pair("ui.nucleolab.hpge_vs_nai_legend", "Ge %s · NaI 22 keV (FWHM)", "紫锗 %s · 橙 NaI 22 keV (半高宽)");
+        pair("ui.nucleolab.hpge_77k_baseline", "Cryogenic baseline", "深冷本底");
         pair("ui.nucleolab.kilopower_t4", "Vacuum Heat Rejection: εσAT⁴", "真空热辐射散热：P = εσAT⁴");
         pair("ui.nucleolab.pie_dpa_title", "Neutron Displacement (dpa)", "快中子晶格离位损伤 (dpa)");
         pair("ui.nucleolab.insert_wafer_tube", "Insert Wafer or Vacuum Tube", "请放入半导体晶圆或待检真空腔");

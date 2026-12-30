@@ -24,8 +24,16 @@ public record ScintillatorCrystalComponent(
         boolean reflectorCoated,
         boolean hermeticSealed,
         double moistureDamage,
-        long lastMoistureTick
+        long lastMoistureTick,
+        boolean orbital
 ) {
+    public ScintillatorCrystalComponent(String archetypeId, double crystalQuality, double dopantEfficiency, double dopantPpm,
+        boolean cracked, boolean oxygenQuenched, boolean annealed, boolean polished,
+        boolean reflectorCoated, boolean hermeticSealed, double moistureDamage, long lastMoistureTick){
+        this(archetypeId, crystalQuality, dopantEfficiency, dopantPpm, cracked, oxygenQuenched, annealed,
+        polished, reflectorCoated, hermeticSealed, moistureDamage, lastMoistureTick, false);
+    }
+
     public static final Codec<ScintillatorCrystalComponent> CODEC = RecordCodecBuilder.create(b -> b.group(
             Codec.STRING.fieldOf("archetype").forGetter(ScintillatorCrystalComponent::archetypeId),
             Codec.DOUBLE.fieldOf("quality").forGetter(ScintillatorCrystalComponent::crystalQuality),
@@ -38,7 +46,8 @@ public record ScintillatorCrystalComponent(
             Codec.BOOL.fieldOf("reflector").forGetter(ScintillatorCrystalComponent::reflectorCoated),
             Codec.BOOL.fieldOf("hermetic").forGetter(ScintillatorCrystalComponent::hermeticSealed),
             Codec.DOUBLE.fieldOf("moisture").forGetter(ScintillatorCrystalComponent::moistureDamage),
-            Codec.LONG.optionalFieldOf("moisture_tick", 0L).forGetter(ScintillatorCrystalComponent::lastMoistureTick)
+            Codec.LONG.optionalFieldOf("moisture_tick", 0L).forGetter(ScintillatorCrystalComponent::lastMoistureTick),
+            Codec.BOOL.optionalFieldOf("orbital",false).forGetter(ScintillatorCrystalComponent::orbital)
     ).apply(b, ScintillatorCrystalComponent::new));
 
     public static final StreamCodec<ByteBuf, ScintillatorCrystalComponent> STREAM_CODEC = new StreamCodec<>() {
@@ -56,7 +65,7 @@ public record ScintillatorCrystalComponent(
             return new ScintillatorCrystalComponent(arch, quality, dopEff, dopPpm,
                     (flags & 1) != 0, (flags & 2) != 0, (flags & 4) != 0,
                     (flags & 8) != 0, (flags & 16) != 0, (flags & 32) != 0,
-                    moisture, tick);
+                    moisture, tick, (flags & 64) != 0);
         }
 
         @Override public void encode(ByteBuf buf, ScintillatorCrystalComponent v) {
@@ -67,7 +76,7 @@ public record ScintillatorCrystalComponent(
             buf.writeDouble(v.dopantEfficiency);
             buf.writeDouble(v.dopantPpm);
             int flags = (v.cracked ? 1 : 0) | (v.oxygenQuenched ? 2 : 0) | (v.annealed ? 4 : 0)
-                    | (v.polished ? 8 : 0) | (v.reflectorCoated ? 16 : 0) | (v.hermeticSealed ? 32 : 0);
+                    | (v.polished ? 8 : 0) | (v.reflectorCoated ? 16 : 0) | (v.hermeticSealed ? 32 : 0) | (v.orbital ? 64 : 0);
             buf.writeByte(flags);
             buf.writeDouble(v.moistureDamage);
             buf.writeLong(v.lastMoistureTick);
@@ -95,6 +104,14 @@ public record ScintillatorCrystalComponent(
         );
     }
 
+    /** The furnace anneals the boule. Polish, coat and encapsulate it on Earth as usual. */
+    public static ScintillatorCrystalComponent flight(DetectorArchetype type,long tick){
+        if(type!=DetectorArchetype.NAI_TL && type!=DetectorArchetype.LYSO_CE)
+            throw new IllegalArgumentException("Orbital growth route");
+        return new ScintillatorCrystalComponent(type.id,1,1,type.optimalDopantPpm,false,false,true,
+                false,false,false,0,tick,true);
+    }
+
     public static ScintillatorCrystalComponent ideal(DetectorArchetype archetype) {
         return new ScintillatorCrystalComponent(
                 archetype.id, 1.0, 1.0, archetype.optimalDopantPpm,
@@ -105,12 +122,12 @@ public record ScintillatorCrystalComponent(
     public ScintillatorCrystalComponent withOpticalFinish(boolean polished, boolean reflectorCoated) {
         return new ScintillatorCrystalComponent(archetypeId, crystalQuality, dopantEfficiency, dopantPpm,
                 cracked, oxygenQuenched, annealed, this.polished || polished,
-                this.reflectorCoated || reflectorCoated, hermeticSealed, moistureDamage, lastMoistureTick);
+                this.reflectorCoated || reflectorCoated, hermeticSealed, moistureDamage, lastMoistureTick, orbital);
     }
 
     public ScintillatorCrystalComponent withHermeticSeal(boolean sealed) {
         return new ScintillatorCrystalComponent(archetypeId, crystalQuality, dopantEfficiency, dopantPpm,
-                cracked, oxygenQuenched, annealed, polished, reflectorCoated, sealed, moistureDamage, lastMoistureTick);
+                cracked, oxygenQuenched, annealed, polished, reflectorCoated, sealed, moistureDamage, lastMoistureTick, orbital);
     }
 
     public ScintillatorCrystalComponent advanceMoisture(long currentTick, boolean inRain) {
@@ -124,12 +141,12 @@ public record ScintillatorCrystalComponent(
         double dtSeconds = Math.min(180.0, (currentTick - lastMoistureTick) / 20.0);
         double next = OpticalChainModel.advanceMoisture(arch, false, moistureDamage, inRain, dtSeconds);
         return new ScintillatorCrystalComponent(archetypeId, crystalQuality, dopantEfficiency, dopantPpm,
-                cracked, oxygenQuenched, annealed, polished, reflectorCoated, false, next, currentTick);
+                cracked, oxygenQuenched, annealed, polished, reflectorCoated, false, next, currentTick, orbital);
     }
 
-    private ScintillatorCrystalComponent withTick(long tick) {
+    ScintillatorCrystalComponent withTick(long tick) {
         return new ScintillatorCrystalComponent(archetypeId, crystalQuality, dopantEfficiency, dopantPpm,
-                cracked, oxygenQuenched, annealed, polished, reflectorCoated, hermeticSealed, moistureDamage, tick);
+                cracked, oxygenQuenched, annealed, polished, reflectorCoated, hermeticSealed, moistureDamage, tick, orbital);
     }
 
     public boolean deliquescedRuined() {

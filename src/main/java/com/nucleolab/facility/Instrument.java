@@ -70,8 +70,11 @@ public abstract class Instrument extends BlockEntity implements MenuProvider {
                 && p.canInteractWithBlock(worldPosition,1) && level.getBlockEntity(worldPosition)==this
                 && !com.nucleolab.command.PlannedPlacement.reserved(p.serverLevel(),worldPosition);
     }
+    protected boolean loadSupply(ItemStack hand){return false;}
+    protected void dropSupplies(){}
     public final boolean offer(ServerPlayer p,ItemStack hand){
         if(!near(p) || !Access.write(p,this) || hand.isEmpty() || hand!=p.getMainHandItem())return false;
+        if(loadSupply(hand))return true;
         for(int i=0;i<2;i++)if(bins.isItemValid(i,hand) && bins.insertItem(i,hand.copyWithCount(1),false).isEmpty()){
             hand.shrink(1);return true;
         }
@@ -86,6 +89,7 @@ public abstract class Instrument extends BlockEntity implements MenuProvider {
         }
     }
     public final void eject(){
+        dropSupplies();
         for(int i=0;i<4;i++){
             var drop=bins.extractItem(i,64,false);
             if(!drop.isEmpty())Containers.dropItemStack(level,worldPosition.getX()+.5,worldPosition.getY()+.5,

@@ -39,7 +39,7 @@ public final class ExtremeOutpostGameTests {
         Pack.set(pack,n);
         return pack;
     }
-    private static class Garage implements AutoCloseable {
+    static class Garage implements AutoCloseable {
         final ServerLevel l;
         final LabTestPlayer owner;
         final KiloDock dock;

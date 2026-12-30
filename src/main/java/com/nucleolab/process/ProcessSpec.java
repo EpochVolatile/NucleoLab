@@ -15,6 +15,8 @@ public record ProcessSpec(String machine, Mode mode, int inputs, int outputs, in
         if (inputs<0 || inputs>3 || outputs<1 || outputs>5) return "ports";
         if ((mode==Mode.WELL || mode==Mode.HYDROGEN)!=(water>0)) return "water";
         boolean valid=switch(machine) {
+            case "orbital_console" -> mode==Mode.DIRECT && inputs==2 && outputs<=2 && fe>0
+                    && fe<=400L*ticks && nuclide.isEmpty();
             case "xfel_console" -> mode==Mode.DIRECT && inputs>0 && inputs<=2 && outputs==2 && fe>0 && nuclide.isEmpty();
             case "holographic_pedestal","museum_exhibit_wall" -> mode==Mode.EXHIBIT && inputs==1 && outputs==1
                     && fe==0 && ticks==1 && nuclide.isEmpty();

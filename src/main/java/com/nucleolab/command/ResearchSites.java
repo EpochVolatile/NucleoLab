@@ -15,6 +15,17 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 /** The same footprint is previewed, surveyed by the work queue and commissioned. */
 final class ResearchSites {
     private ResearchSites(){}
+    static int orbit(CommandSourceStack source,boolean preview)throws CommandSyntaxException{
+        var p=source.getPlayerOrException();
+        var plan=com.nucleolab.orbital.FlightPlan.of(p.getDirection());
+        if(p.level().dimension()==net.minecraft.world.level.Level.END)
+            plan.advise(p,p.blockPosition().relative(plan.forward,2));
+        return place(source,p,preview,plan,plan.desk(),pos->{
+            if(!(p.serverLevel().getBlockEntity(pos) instanceof com.nucleolab.orbital.Helm station))return false;
+            station.demonstrate();
+            return true;
+        });
+    }
     static int beam(CommandSourceStack source,boolean preview)throws CommandSyntaxException{
         var p=source.getPlayerOrException();
         var d=p.getDirection();
