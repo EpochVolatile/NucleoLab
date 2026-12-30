@@ -1245,6 +1245,7 @@ public final class ModDataGenerators {
             OceanText.add(this::pair);
             WorksText.add(this::pair);
             MuseumText.add(this::pair);
+            XfelText.add(this::pair);
             OperationsText.add(this::pair);
             LineText.add(this::pair);
             TownText.add(this::pair);

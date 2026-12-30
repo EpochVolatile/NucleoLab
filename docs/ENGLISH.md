@@ -17,6 +17,16 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 27.2.0 · Inside the pulse
+
+**Take opposite ends of a single exposure.** Tune the beam at the aisle console while a second player watches the pump and detector in the dome. Use the film to step through delays with the arrow keys. Compare the lattice of a tape coupon with a vacancy in cladding, then mount an original in the museum.
+
+- Open the notebook and select **SHINE**. Reserve 33 blocks across, 18 high and 137 along the beam. Assign a level 3 chief engineer to the cannon. The console is 54 blocks in and four to the right. For an operator preview, run `/nucleolab scale xfel_facility size`.
+- At the GMP bench, hold archive glass in the main hand and either a reference apple or a current clinical report in the other. Insert the microcrystal at the beam console, open it empty-handed and select the preset. Allow 38,400 FE for a first exposure including cooldown.
+- Feed one of the three maps into the pharmacy before a compatible batch. Other exposures qualify upgraded cladding and REBCO tape for a stopped teaching pool reactor or an idle high-field HTS fusion plant.
+
+[Operators’ guide and presets](RELEASE-27.2.0.md) · [Science and scaling](PHYSICS.md)
+
 ## 27.1.0 · A hall of discovery
 
 Two operators can practise at the same working plant and compare their pressure traces. Power still reaches the village. A better recovery earns the difference in research credits. Each of the five scenarios has one S medal per player.

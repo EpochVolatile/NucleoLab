@@ -6089,7 +6089,64 @@ def gallery():
     write("block/gallery_caption",plaque)
 
 
+def beam_art():
+    # Deep niobium, ceramic and opposing enamel pole tips. Each texture tiles.
+    for key,lo,mid,hi in [
+            ("rf","173d64","286395","69acd1"),("sapphire","112942","184360","3883a5"),
+            ("pole","882d2e","d85637","ffac6e"),("phase","0d697e","0cabc4","89f3ed"),
+            ("platinum","768b99","b2c6d2","f0fbff"),("wave","082033","103249","76ede8")]:
+        p=canvas()
+        for y in range(16):
+            for x in range(16):
+                f=noise(x,y,8)
+                shade=hi if y==0 or x==0 or f>96 else lo if x==15 or y==15 or f<8 else mid
+                if key in ("pole","phase"):
+                    shade=hi if y in (0,4,8,12) else lo if y%4==3 else mid
+                elif key=="wave":
+                    curve=[10,11,10,9,10,10,8,4,12,7,8,9,9,9,8,7]
+                    shade=hi if y==curve[x] else mid if x%4==0 or y%4==0 else lo
+                elif key=="platinum":
+                    shade=(mid,hi,hi,mid,mid,mid,mid,lo,lo,mid,mid,mid,mid,hi,mid,lo)[x]
+                    if y in (0,15):shade=mid
+                elif x in (2,13) and y in (2,13):shade="bac8c7"
+                p[y][x]=rgba(shade)
+        write("block/beam_"+key,p)
+    palette={"k":"0c192c","n":"193857","r":"af3d57","s":"ff7c76","p":"ffb9ce","d":"684632",
+             "c":"1996ab","b":"4477a2","v":"a481f2","q":"6d54ba","l":"45e4e2","w":"eaffff",
+             "a":"faa546","y":"ffe79a","m":"9aafbe","x":"47556c"}
+    icons={
+        "clinical_microcrystal":[
+            "......kkkkkk",".....kmwwwmmk",".....kxmxxmxk","......kppxmk",".....kwcxpxmk",
+            "....kwcpsspxmk","....kwbpwwpxmk","....kwcpppsxmk","....kwbsrsrxmk","....kwwbssrxmk",
+            "....kwlwwlllmk","....kwlvwvlcmk","....kxcccccbmk",".....kmmmmmmk","......kkkkkk"],
+        "femtosecond_target_map":[
+            "....kkkkkkkkk","...kwwwwwwmmk","..kwlnnnnmnxk",".kwcnklwnnnmk",".kmbnllcnnkmk",
+            ".kmbnncnkkcmk",".kmbnnkkllwmk",".kmbyysnclcmk",".kmbaysnncnmk",".kmbdnnkvncmk",
+            ".kmbnnnqvvnmk",".kmwnnnnnnnmk",".kmwwmwwmwmmk","..kxxxxxxxxxk","...kkkkkkkkk"],
+        "rebco_tape":[
+            "......kkkkkk","....kkwwwwmmkk","...kwwmmmmmmxbk","..kwmkkkkkkmxbk",
+            "..kmkbcccbbkxnk","..kxklwwwcbkxnk","..kxbkkkkkkbxnk","..kxbbccccbbnnk",
+            "..kaxwwwwmmxxak","..kyaadbbdadaak","..kyaaaaaaaadk","..kccbbbbbbkk",".kwlkkkkkkk",
+            "kwdcak","kkdak","..kk"],
+        "screened_rebco":[
+            ".......kkkk",".....kkwwwwkk","....kwccccccwk","...klckkkkkkclk",".kkllkvqvvvvkck",
+            "kawlkvlwwllvknk","kylbkvqvvqvvknk","kyccckkkkkkkcck","kyqcllwwllccnkk","kaccbcccccbbkyk",
+            ".kavqbbnnbqywk","..kayyaaaaaqk","...kkqqqqqkk",".....kkkkk","...........kyk","............k"],
+        "screened_cladding":[
+            ".........kkkk","........kwlwmk",".......kwkknxmk","......kwlwxmxkk",".....kwlmllck",
+            "....kwlmwcck","...kwlmmbck","..kwwwmxbk","..kwxmxak..k",".kwbklak..kwk",".knbnak..klylk",
+            ".kaccnk...kwk","..kyyk.....k","...kk"],
+        "molecular_movie":[
+            "","..kkkkkkkkkkkk",".kwwbwwbwwbwwmk",".kbbbbbbbbbbbxk",".knnllnnnnnnnnk",
+            ".knlwwcnnyannnk",".knclcnnywynnck",".knnnmlnnaannnk",".knnnnmyannllnk",".knrrnnnmnclwnk",
+            ".kpsspnnnvclcnk",".knrrnnnnnvnnnk",".kbbbbbbbbbbbxk",".kmmbmmbmmbmmxk","..kkkkkkkkkkkk"]
+    }
+    for key,rows in icons.items():
+        sprite("item/"+key,[s.ljust(16,".") for s in rows+[""]*(16-len(rows))],palette)
+
+
 def generate():
+    beam_art()
     gallery()
     engineering()
     polar_equipment()

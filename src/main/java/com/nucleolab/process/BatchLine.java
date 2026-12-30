@@ -21,15 +21,20 @@ public final class BatchLine {
     private final ItemStackHandler storage;
     private final int outputs;
     private final int auxiliary;
+    private final int chart;
     private int progress,water;
     private ProcessRecipe running;
     private boolean completing;
 
     public BatchLine(BlockEntity owner,int outputs,boolean secondInput) {
+        this(owner,outputs,secondInput,false);
+    }
+    public BatchLine(BlockEntity owner,int outputs,boolean secondInput,boolean pharmacy) {
         this.owner=owner;
         this.outputs=outputs;
         auxiliary=secondInput?outputs+1:-1;
-        storage=new ItemStackHandler(1+outputs+(secondInput?1:0)){
+        chart=pharmacy?outputs+2:-1;
+        storage=new ItemStackHandler(1+outputs+(secondInput?1:0)+(pharmacy?1:0)){
             @Override protected void onContentsChanged(int slot){owner.setChanged();}
         };
     }
@@ -37,7 +42,23 @@ public final class BatchLine {
     private boolean available(){return !completing && Access.exposed(owner);}
     private ItemStack feed(int port){return port==0?storage.getStackInSlot(0):
             auxiliary<0?ItemStack.EMPTY:storage.getStackInSlot(auxiliary);}
+    public int maps(){return chart<0?0:storage.getStackInSlot(chart).getCount();}
+    private boolean guides(ProcessRecipe r){
+        if(maps()==0 || !com.nucleolab.xfel.Xfel.benefits.getAsBoolean())return false;
+        var product=r.products().getFirst();
+        return product.is(com.nucleolab.oncology.Clinic.LUTETIUM.get())
+                || product.is(com.nucleolab.oncology.Clinic.ACTINIUM.get())
+                || product.is(com.nucleolab.oncology.Clinic.BPA.get());
+    }
+    private void apply(ItemStack s){
+        storage.extractItem(chart,1,false);
+        s.set(com.nucleolab.xfel.Xfel.GUIDED.get(),true);
+    }
+    public void stamp(ServerPlayer p,ProcessRecipe r,ItemStack drug){
+        if(!completing && guides(r) && Access.write(p,owner) && p.canInteractWithBlock(owner.getBlockPos(),1))apply(drug);
+    }
     private boolean accepts(int index,ItemStack s){
+        if(index>=0 && index==chart)return s.is(com.nucleolab.xfel.Xfel.MAP.get()) && com.nucleolab.xfel.Xfel.benefits.getAsBoolean();
         if(s.isEmpty() || index<0 || index!=0 && index!=auxiliary || !(owner.getLevel() instanceof ServerLevel l))return false;
         int input=index==0?0:1;
         var other=feed(1-input);
@@ -101,10 +122,16 @@ public final class BatchLine {
         var station=owner.getBlockState();
         int cost=station.is(com.nucleolab.field.Field.NANO.get())||station.is(com.nucleolab.field.Field.CDI.get())
                 ?com.nucleolab.expedition.Polar.cost(owner,r.fe()):r.fe();
+        boolean guided=guides(r);
+        int duration=r.ticks();
+        if(guided){
+            cost=com.nucleolab.physics.xfel.Materials.optimized(cost);
+            duration=com.nucleolab.physics.xfel.Materials.optimized(duration);
+        }
         if(energy<cost)return false;
         if(running!=null && running!=r)progress=0;
         running=r;
-        if(progress<r.ticks()-1){
+        if(progress<duration-1){
             progress++;
             owner.setChanged();
             return false;
@@ -114,6 +141,7 @@ public final class BatchLine {
         try{
             if(!site.test(r) || owner.isRemoved())return false;
             var out=r.produce(feed(0),level.random.nextDouble(),1);
+            if(guided)apply(out.getFirst());
             for(int i=0;i<r.inputs().size();i++)storage.extractItem(i==0?0:auxiliary,1,false);
             debit.accept(cost);
             water-=r.water();
@@ -132,7 +160,7 @@ public final class BatchLine {
     public boolean feedByHand(ServerPlayer user,ItemStack hand){
         if(completing || !Access.write(user,owner)||!user.canInteractWithBlock(owner.getBlockPos(),1)
                 || hand!=user.getMainHandItem() || hand.isEmpty())return false;
-        for(int i:new int[]{0,auxiliary}){
+        for(int i:new int[]{0,auxiliary,chart}){
             if(i<0 || !accepts(i,hand))continue;
             if(!storage.insertItem(i,hand.copyWithCount(1),false).isEmpty())continue;
             hand.shrink(1);return true;
@@ -142,7 +170,7 @@ public final class BatchLine {
     public void collect(ServerPlayer user,boolean returnInputs){
         if(completing || !Access.write(user,owner))return;
         for(int i=0;i<storage.getSlots();i++){
-            if((i==0 || i==auxiliary)!=returnInputs)continue;
+            if((i==0 || i==auxiliary || i==chart)!=returnInputs)continue;
             var s=storage.extractItem(i,64,false);
             if(!s.isEmpty())ItemHandlerHelper.giveItemToPlayer(user,s);
         }
@@ -157,6 +185,8 @@ public final class BatchLine {
     }
     public void save(CompoundTag tag,HolderLookup.Provider registries){
         var data=storage.serializeNBT(registries);
+        // Leave the three original ports and their on-disk layout unchanged without an atlas.
+        if(chart>=0 && maps()==0)data.putInt("Size",chart);
         if(progress>0)data.putInt("Ticks",progress);
         if(water>0)data.putInt("Water",water);
         if(!data.getList("Items",10).isEmpty() || progress>0 || water>0)tag.put("BatchLine",data);
@@ -166,6 +196,7 @@ public final class BatchLine {
             var data=tag.getCompound("BatchLine");
             progress=Math.clamp(data.getInt("Ticks"),0,71999);
             water=Math.clamp(data.getInt("Water"),0,4000);
+            if(chart>=0){data=data.copy();data.putInt("Size",chart+1);}
             storage.deserializeNBT(registries,data);
         }else if(legacySorter && tag.contains("slots")){
             storage.deserializeNBT(registries,tag.getCompound("slots"));

@@ -1,0 +1,21 @@
+{
+  "type": "nucleolab:process",
+  "fe": 42000,
+  "inputs": [
+    {
+      "item": "nucleolab:rebco_tape"
+    }
+  ],
+  "machine": "nucleolab:xfel_console",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:screened_rebco"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:molecular_movie"
+    }
+  ],
+  "ticks": 220
+}

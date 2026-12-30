@@ -1,5 +1,21 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.2.0 · 飞秒之光 / Inside the pulse
+
+**What is being represented.** The hall uses a SHINE FEL-III design option. [The superconducting undulator study](https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2023.1172368/full) specifies a 16 mm period, 4 m segments and a 10–25 keV goal. The [IPAC cryomodule paper](https://proceedings.jacow.org/ipac2024/pdf/WEPS42.pdf#page=1) describes about 75 modules for an 8 GeV beam and eight 1.3 GHz cavities in a standard module. The [SRF report](https://proceedings.jacow.org/srf2023/talks/moixa01_talk.pdf#page=4) discusses 2 K performance. These are design references. The [Shanghai first-light report](https://stcsm.sh.gov.cn/xwzx/mtjj/20261026/72e6709b750e4dddbc7e6c0e507d9271.html) describes another operating point, 4 GeV with 55 mm periods.
+
+**取舍。** 一米一格，束轴距走道 1.5 米，主控和光学件可伸手操作。三串各八个九单元腔代表全长超导直线加速器，冷却后折算为 75 个等效模组。12 段各 4 米，段间留出连接件。模型每格显示四对放大的交错极，物理内核始终用 16 毫米周期。圆顶、支撑、光路色彩及检测屏均为可进入的教学剖面。没有模拟真实场址的全长、束流屏蔽或安全许可。
+
+**Energy and gain.** `physics.xfel.FreeElectronLaser` takes total beam energy in GeV. The RF ramp interpolates from the 0.1 GeV injector to 8 GeV. In game a warm bath inhibits RF. With γ = E/(0.00051099895 GeV), the on-axis planar fundamental is λ = λᵤ(1 + K²/2)/(2γ²). Photon energy in keV is 1239.841984332 divided by λ in pm.
+
+At fixed transverse size the lesson uses an effective Pierce parameter ρ = 0.00046 (8/E) [(I/1500)(K/1.6)²]^(1/3), with current in A. The power gain length is 1.23 λᵤ/(4π√3 ρ). This estimate omits the planar coupling correction and a full 3D beam solution. The power envelope in GW is (E − 0.00051099895) I ρ / [1 + exp(20 − z/Lg)/19]. Early power increases exponentially and reaches 95% of the limiting power at 20 Lg. This smooth educational curve uses the scale discussed in the [LCLS design report, chapter 4](https://www-ssrl.slac.stanford.edu/lcls/cdr/lcls_cdr-ch04.pdf#page=8). It does not predict shot noise, taper performance or measured saturation length.
+
+For a Gaussian pulse of intensity FWHM τ the photon count is Pₚₑₐₖ τ √(π/(4 ln 2)) / Eγ, using watts, seconds and joules. Peak brightness is the peak photon rate divided by (2π σₓ σₓ′)² and multiplied by min(1, 0.001/(2ρ)). The display assumes a round Gaussian phase space with 26 μm rms size and 2 μrad rms divergence, a uniform spectrum of relative width 2ρ, and reports photons s⁻¹ mm⁻² mrad⁻² per 0.1% bandwidth. These parameters are illustrations.
+
+**电影与工艺。** [泵浦探测实验](https://dataanalysis.pages.xfel.eu/techniques-docs/sqs/pump-probe/)按激发与探测的延迟组合多次曝光。游戏以 15 fs 为步长，从 −60 到 +450 fs 各算一次，共 35 帧。负延迟作对照。激发后用有阻尼的位移模式和高斯脉宽平滑生成二维散射点。三个模型的 155、215、105 fs 周期为游戏参数。每个像素的相对强度为 |Σ fⱼ exp(i q·rⱼ)|² / (Σ fⱼ)²，fⱼ 是示意权重，固定角度下 q 随光子能量变化。画面显示强度的四次方根。现场屏幕抽样同一算法，回放从原片重新计算。展柜公开样品轮廓，具体参数与署名留在展签和原片。
+
+图谱使指定自动化工序的 FE 和刻数分别减半，奇数向上取整。游戏治疗评分中的靶区项乘 1.12、正常组织项乘 0.60，质控、适应路径和有效性检查照常。池堆改性包壳把教学燃耗增量变为 0.55 × 0.70 倍，碘氙演化保持不变。改性带材在工作刻把墙端负载减去其八分之一的整数部分，仍需燃料和供电。材料、时间与药效均为玩法数值，不能据此推断实际诊疗效果或设备寿命。
+
 ### 27.1.0 · 纵深防御与科学展签 / Defence in depth and specimen records
 
 **用途。** [IAEA SSR-2/1 (Rev. 1)](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1715web-46541668.pdf#page=38) 讨论不同防护层次。本作把预防、控制和缓解做成有反馈的课堂选择。B、A、S 是游戏的恢复成绩。[INES](https://www-news.iaea.org/InesScale.aspx) 用来沟通核与辐射事件的安全意义，不给操作员授勋。模型不提供真实机组限值、规程、事故后果或排放预测。

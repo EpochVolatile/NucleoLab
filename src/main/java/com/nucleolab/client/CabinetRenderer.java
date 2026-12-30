@@ -33,7 +33,7 @@ final class CabinetRenderer implements BlockEntityRenderer<Cabinet> {
         boolean wall=stand.wall();
         float time=LabClientConfig.MOTION.getAsBoolean()?
                 (float)((stand.getLevel().getGameTime()%7200+sub)*Math.PI/90):0;
-        var foil=new LightBox(PlantMeshHelper.buffer(buffers),pose);
+        var foil=new LightBox(PlantMeshHelper.buffer(buffers),pose,kind==Piece.MOVIE?stand.filmShape():0);
         pose.pushPose();
         pose.translate(.5,wall?.484375:.53125,.5);
         if(stage)foil.project(kind,time);
@@ -47,7 +47,7 @@ final class CabinetRenderer implements BlockEntityRenderer<Cabinet> {
         }
         pose.popPose();
     }
-    private record LightBox(VertexConsumer v,PoseStack pose){
+    private record LightBox(VertexConsumer v,PoseStack pose,int filmShape){
         void show(Piece kind,float time){
             if(kind.particle())particle(kind,time);
             else switch(kind){
@@ -58,6 +58,7 @@ final class CabinetRenderer implements BlockEntityRenderer<Cabinet> {
                 case TOWN->town(time);
                 case POLAR->crystal(time);
                 case ABYSS->sphere(time);
+                case MOVIE->molecule(time);
                 default->{}
             }
         }
@@ -236,6 +237,27 @@ final class CabinetRenderer implements BlockEntityRenderer<Cabinet> {
                 bead(i==Math.floor(time*4)%14?IVORY:ICE,-1+y*.54,y,-.74,.39);
             }
             band(0xc495ff,1.7,.21,16,-time,2.4,1.32);
+        }
+        void molecule(float time){
+            int frame=(int)(time*8)%com.nucleolab.physics.xfel.Diffraction.FRAMES;
+            var sample=com.nucleolab.physics.xfel.FreeElectronLaser.Sample.values()[filmShape];
+            var atoms=com.nucleolab.physics.xfel.Diffraction.atoms(sample,frame,sample.fs);
+            for(int i=0;i<atoms.size();i++){
+                var a=atoms.get(i);
+                for(int j=0;j<i;j++){
+                    var b=atoms.get(j);
+                    if(Math.hypot(a.x()-b.x(),a.y()-b.y())<1.35)
+                        for(double q=.18;q<.86;q+=filmShape==0?.16:.25)
+                            bead(IVORY,1.68*(q*a.x()+(1-q)*b.x()),1.68*(q*a.y()+(1-q)*b.y()),
+                                    (q*a.species()+(1-q)*b.species())*.72-.72,.28);
+                }
+            }
+            for(var a:atoms)bead(a.species()==0?ICE:a.species()==1?GOLD:0xff7881,
+                    1.68*a.x(),1.68*a.y(),(a.species()-1)*.72,1.06);
+            for(int side:new int[]{-1,1}){
+                box(BLUE,0,3.37*side,0,8,.55,1.25);
+                for(int i=-3;i<=3;i++)box(IVORY,i,3.37*side,-.68,.52,.28,.2);
+            }
         }
         void sphere(float time){
             PlantMeshHelper.globe(v,pose.last(),-3.5f,-3.5f,-3.5f,3.5f,3.5f,3.5f,0x15549c,210);

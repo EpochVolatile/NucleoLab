@@ -1,0 +1,20 @@
+{
+  "type": "nucleolab:process",
+  "fe": 200,
+  "inputs": [
+    {
+      "item": "nucleolab:archive_glass"
+    },
+    {
+      "item": "minecraft:apple"
+    }
+  ],
+  "machine": "nucleolab:radiopharmacy_qc",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:clinical_microcrystal"
+    }
+  ],
+  "ticks": 20
+}

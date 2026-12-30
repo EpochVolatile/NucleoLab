@@ -59,6 +59,19 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
     private int mirrorDeci = 60;     // 6.0 R_m
     private double breeding;
     private boolean enabled, powerOutage;
+    private int screenedTicks;
+    public int screenedTicks(){return screenedTicks;}
+    public boolean installTape(net.minecraft.server.level.ServerPlayer user){
+        var s=user.getMainHandItem();
+        if(!s.is(com.nucleolab.xfel.Xfel.COIL.get()) || screenedTicks!=0 || enabled
+                || !com.nucleolab.xfel.Xfel.benefits.getAsBoolean()
+                || !user.canInteractWithBlock(worldPosition,1) || !com.nucleolab.team.Access.write(user,this))return false;
+        var spec=inspect();
+        if(standby() || !spec.ready() || spec.magnetTech()!=com.nucleolab.physics.fusionlab.MagnetTechnology.HTS_HIGH_FIELD)return false;
+        screenedTicks=24000;
+        s.shrink(1);setChanged();
+        return true;
+    }
     private int steadyTicks;
 
     // Client-synced 3D visual fields
@@ -232,11 +245,15 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
         }
         if (enabled && next.auxHeatingMW() > 0.0) {
             int wallFe = McfFacilitySimulator.wallPlugFePerTick(next);
+            boolean shield=screenedTicks>0 && com.nucleolab.xfel.Xfel.benefits.getAsBoolean()
+                    && scan.spec().magnetTech()==com.nucleolab.physics.fusionlab.MagnetTechnology.HTS_HIGH_FIELD;
+            if(shield)wallFe=com.nucleolab.physics.xfel.Materials.coilLoad(wallFe);
             if (!power.consumeFromGrid(world, com.nucleolab.expedition.Polar.cost(this,wallFe))) {
                 enabled = false;
                 powerOutage = true;
                 next = McfFacilitySimulator.step(old, scan.spec(), controls(false), 0.05);
             } else {
+                if(shield){screenedTicks--;setChanged();}
                 int idx = fuel.ordinal();
                 if (fuelReserve[idx] <= 0) {
                     items.extractItem(0, 1, false);
@@ -417,6 +434,7 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.saveAdditional(tag, lookup);
+        if(screenedTicks>0)tag.putInt("xfelTape",screenedTicks);
         tag.putString("fuel", fuel.id);
         tag.putInt("fieldDeci", fieldDeciTesla);
         tag.putInt("heatMW", heatingMW);
@@ -451,6 +469,7 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
+        screenedTicks=Math.clamp(tag.getInt("xfelTape"),0,24000);
         fuel = FusionPlasmaFuel.byId(tag.getString("fuel"));
         fieldDeciTesla = tag.contains("fieldDeci") ? tag.getInt("fieldDeci") : 50;
         heatingMW = tag.contains("heatMW") ? tag.getInt("heatMW") : 30;

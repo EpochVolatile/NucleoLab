@@ -70,6 +70,13 @@ public record ProcessRecipe(Item machine, List<Ingredient> inputs, List<ItemStac
         if((specification().machine().equals("gas_centrifuge") || mode==Mode.COOLED || mode==Mode.CHECKED)
                 && products.stream().anyMatch(s->s.getCount()!=1))
             return DataResult.error(()->"This machine has single-item output ports");
+        if(machine==com.nucleolab.xfel.Xfel.CONSOLE.asItem()){
+            var result=products.getFirst();
+            if(!products.get(1).is(com.nucleolab.xfel.Xfel.MOVIE.get()) ||
+                    !(result.is(com.nucleolab.xfel.Xfel.MAP.get()) || result.is(com.nucleolab.xfel.Xfel.ARMOUR.get())
+                            || result.is(com.nucleolab.xfel.Xfel.COIL.get())))
+                return DataResult.error(()->"XFEL expects one research product and a movie");
+        }
         if(mode==Mode.EXHIBIT && (!(products.getFirst().getItem() instanceof com.nucleolab.museum.Specimen)
                 || products.getFirst().is(com.nucleolab.museum.Museum.MEDAL.get()) || products.getFirst().getCount()!=1))
             return DataResult.error(()->"Use a single exhibition template. Medals are issued only after drills.");

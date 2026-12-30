@@ -65,10 +65,15 @@ public final class XenonPoisonModel {
         }
 
         public Lesson advance(double flux,boolean scram,double seconds,boolean clad){
+            return advance(flux,scram,seconds,clad,false);
+        }
+
+        public Lesson advance(double flux,boolean scram,double seconds,boolean clad,boolean screened){
             var next = step(state, flux, seconds);
             // Residual flux after a swap or a late opt-in cannot stand in for prior operation.
             double high = scram ? highFlux : Math.max(highFlux, flux);
-            double used = scram ? exposure : Math.min(FULL_EXPOSURE, com.nucleolab.physics.field.FieldPhysics.exposure(exposure,flux*seconds,clad));
+            double used = scram ? exposure : Math.min(FULL_EXPOSURE, com.nucleolab.physics.field.FieldPhysics.exposure(exposure,
+                    screened?com.nucleolab.physics.xfel.Materials.cladWear(Math.max(0,flux*seconds)):flux*seconds,clad));
             Phase stage = phase;
             double start = atDrop, max = peak;
             if (stage != Phase.BUILDING && !scram && flux >= .85 * high) {

@@ -96,7 +96,8 @@ public final class Access {
                 pos=controlled(be);
                 continue;
             }
-            return be instanceof com.nucleolab.hv.LineEntity unit && unit.standby()
+            return be instanceof com.nucleolab.facility.Instrument station && station.asleep()
+                    || be instanceof com.nucleolab.hv.LineEntity unit && unit.standby()
                     || be instanceof HallConsole h && h.standby()
                     || be instanceof PlantReactorControllerBlockEntity plant && plant.standby()
                     || be instanceof PoolReactorControllerBlockEntity pool && pool.standby()
@@ -272,13 +273,15 @@ public final class Access {
         }
         var next=new ResearchData.Lock(ResearchData.dimension(l),pos.asLong(),holder(be),
                 be.getPersistentData().getString(LABEL),policy,coverage.members());
-        if(!operator(p) && policy!=AccessPolicy.PUBLIC && (be instanceof Inverter || be instanceof com.nucleolab.expedition.KiloDock)){
+        if(!operator(p) && policy!=AccessPolicy.PUBLIC && (be instanceof Inverter || be instanceof com.nucleolab.expedition.KiloDock
+                || be instanceof com.nucleolab.facility.Instrument)){
             // A board placed beside another player's independent rack is not a claim on that rack.
             for(long member:next.members()){
                 var pt=BlockPos.of(member);
                 if(!l.isLoaded(pt))continue;
                 var device=l.getBlockEntity(pt);
-                if(!(be instanceof com.nucleolab.expedition.KiloDock || device instanceof Frame || device instanceof Branch))continue;
+                if(!(be instanceof com.nucleolab.expedition.KiloDock || be instanceof com.nucleolab.facility.Instrument
+                        || device instanceof Frame || device instanceof Branch))continue;
                 if(!equipment(device))continue;
                 var owner=holder(device);
                 if(owner!=null && !owner.equals(p.getUUID()) && !ResearchData.get(l).roster.together(owner,p.getUUID())){
@@ -312,6 +315,7 @@ public final class Access {
         var set=new LongOpenHashSet();
         var p=be.getBlockPos();
         java.util.function.Consumer<BlockPos> mark=pt->set.add(pt.asLong());
+        if(be instanceof com.nucleolab.facility.Instrument lab)complete=lab.protect(l,mark);
         if(be instanceof com.nucleolab.expedition.KiloDock dock){
             var map=new java.util.LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
             var plan=com.nucleolab.expedition.DockPlan.of(dock.getBlockState().getValue(

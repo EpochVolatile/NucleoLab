@@ -105,11 +105,16 @@ public final class ReactorSimulator {
 
     public Coupled stepWithXenon(ReactorState core, ReactorControlInput control, boolean covered, double seconds,
                                 XenonPoisonModel.Lesson lesson, boolean clad) {
+        return stepWithXenon(core,control,covered,seconds,lesson,clad,false);
+    }
+
+    public Coupled stepWithXenon(ReactorState core, ReactorControlInput control, boolean covered, double seconds,
+                                XenonPoisonModel.Lesson lesson, boolean clad, boolean screened) {
         if (!Double.isFinite(seconds) || seconds < 0) throw new IllegalArgumentException("Invalid step");
         int count = Math.max(1, (int) Math.ceil(seconds / .25));
         double dt = seconds / count;
         for (int i = 0; i < count; i++) {
-            lesson = lesson.advance(core.neutronFlux(), core.scramActive() || control.scramRequested(), dt,clad);
+            lesson = lesson.advance(core.neutronFlux(), core.scramActive() || control.scramRequested(),dt,clad,screened);
             core = step(core, control, covered, dt, lesson.state().deltaK());
         }
         return new Coupled(core, lesson);

@@ -38,6 +38,12 @@ public final class Cabinet extends BlockEntity {
         }
         return true;
     }
+    // A film changes the public silhouette only. Do not broadcast per-shot settings or attribution.
+    private int filmShape;
+    public int filmShape(){
+        var shot=object.get(com.nucleolab.xfel.Xfel.SHOT.get());
+        return shot==null?filmShape:shot.material().ordinal();
+    }
     public Stamp label(){return presentation;}
     public boolean occupied(){return !object.isEmpty();}
     public boolean outgoing(){return outgoing;}
@@ -127,12 +133,16 @@ public final class Cabinet extends BlockEntity {
     }
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider r){
         var t=new CompoundTag();
-        if(presentation!=null)t.putString("Silhouette",presentation.kind());
+        if(presentation!=null){
+            t.putString("Silhouette",presentation.kind());
+            if(presentation.piece()==Piece.MOVIE)t.putByte("Model",(byte)filmShape());
+        }
         return t;
     }
     @Override public void handleUpdateTag(CompoundTag t,HolderLookup.Provider r){
         var piece=Piece.find(t.getString("Silhouette"));
         presentation=piece==null?null:Stamp.study(piece);
+        filmShape=piece==Piece.MOVIE?Math.clamp(t.getByte("Model"),0,2):0;
     }
     @Override public void onDataPacket(net.minecraft.network.Connection c,ClientboundBlockEntityDataPacket packet,
                                         HolderLookup.Provider r){handleUpdateTag(packet.getTag(),r);}

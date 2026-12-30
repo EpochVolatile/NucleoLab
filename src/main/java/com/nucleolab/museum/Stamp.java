@@ -48,6 +48,7 @@ public record Stamp(String kind, String source, String author, long acquired, do
     }
     public Component credit(){
         if(acquired<0)return text(source.equals("study")?"sample":"unrecorded");
+        if(author.isEmpty())return text("automated",acquired/24000+1);
         return text("credit",author,acquired/24000+1,
                 String.format(Locale.ROOT,"%02d:%02d",(acquired/1000+6)%24,acquired%1000*60/1000));
     }

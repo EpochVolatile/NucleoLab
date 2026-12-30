@@ -161,6 +161,9 @@ public final class Telemetry {
     }
     private record Lines(Component first,Component second){}
     private static Lines lines(ServerPlayer player,BlockPos pos,BlockEntity be){
+        if(be instanceof com.nucleolab.oncology.Station.Unit bench && bench.getBlockState().is(com.nucleolab.oncology.Clinic.BENCH.get()))
+            return new Lines(com.nucleolab.xfel.Xfel.text("charts",bench.charts()),com.nucleolab.xfel.Xfel.text("qc"));
+        if(be instanceof com.nucleolab.facility.Instrument lab)return new Lines(lab.first(),lab.second());
         if(be instanceof com.nucleolab.ocean.OpticalLine sensor)return new Lines(sensor.status(),sensor.detail());
         var level=player.serverLevel();
         var block=level.getBlockState(pos);
@@ -181,7 +184,9 @@ public final class Telemetry {
         if(be instanceof com.nucleolab.hv.LineEntity line)return new Lines(line.first(),line.second());
         if(be instanceof PoolReactorControllerBlockEntity core){
             var s=core.state();
-            return new Lines(format("%.2f MW   ·   %.1f K",s.thermalPowerMW(),s.coreTempKelvin()),
+            var heat=format("%.2f MW   ·   %.1f K",s.thermalPowerMW(),s.coreTempKelvin());
+            if(core.screened())heat=heat.copy().append(com.nucleolab.xfel.Xfel.text("clad"));
+            return new Lines(heat,
                     core.standby()?standby:!core.assembled() && core.structure()!=null?core.structure().diagnosis():
                             s.scramActive()?msg("scram"):format("k_eff  %.4f",s.keff()));
         }
@@ -213,7 +218,9 @@ public final class Telemetry {
             }
             if(panel instanceof FusionFacilityControllerBlockEntity magnetic){
                 var s=magnetic.state();
-                return new Lines(format("%.2f MW   ·   %.1f keV",s.fusionPowerMW(),s.temperatureKeV()),
+                var plasma=format("%.2f MW   ·   %.1f keV",s.fusionPowerMW(),s.temperatureKeV());
+                if(magnetic.screenedTicks()>0)plasma=plasma.copy().append(com.nucleolab.xfel.Xfel.text("hts",(magnetic.screenedTicks()+19)/20));
+                return new Lines(plasma,
                         format("Q plasma %.2f   ·   Q wall %.2f",s.qPlasma(),s.qWall()));
             }
             if(panel instanceof LaserIcfControllerBlockEntity laser){

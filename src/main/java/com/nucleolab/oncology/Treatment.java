@@ -67,13 +67,30 @@ public final class Treatment {
         return true;
     }
     public static boolean synthesize(ServerPlayer p,ItemStack input){
+        return synthesize(p,input,null);
+    }
+    static boolean synthesize(ServerPlayer p,ItemStack input,com.nucleolab.process.BatchLine bench){
+        // Copy an anonymised slide from a current finding. The medical report never leaves its owner.
+        if(bench!=null && input.is(com.nucleolab.museum.Museum.BLANK.get()) && p.getOffhandItem().is(REPORT.get())){
+            var record=p.getOffhandItem().get(RECORD.get());
+            if(record==null)return false;
+            var patient=patient(p,record.patient());
+            if(patient==null || !record.current(patient)){say(p,"stale");return false;}
+            input.shrink(1);
+            ItemHandlerHelper.giveItemToPlayer(p,com.nucleolab.xfel.Xfel.SPECIMEN.toStack());
+            p.displayClientMessage(com.nucleolab.xfel.Xfel.text("aliquot"),true);
+            return true;
+        }
         var recipe=com.nucleolab.process.ProcessRecipe.find(p.level(),BENCH.get(),input,p.getOffhandItem());
         if(recipe==null){say(p,"qc");return false;}
         var drug=recipe.produce(input,0,1).getFirst();
+        if(bench!=null)bench.stamp(p,recipe,drug);
         if(recipe.inputs().size()==2)p.getOffhandItem().shrink(1);
         input.shrink(1);
         ItemHandlerHelper.giveItemToPlayer(p,drug);
-        say(p,"release",drug.getHoverName());
+        if(drug.getOrDefault(com.nucleolab.xfel.Xfel.GUIDED.get(),false))
+            p.displayClientMessage(com.nucleolab.xfel.Xfel.text("targeted"),true);
+        else say(p,"release",drug.getHoverName());
         return true;
     }
     private record Case(LivingEntity entity,Report report) {}
@@ -94,17 +111,26 @@ public final class Treatment {
         if(c==null)return false;
         if(route==Route.BNCT){
             var h=c.entity.getData(HEALTH);
-            if(!h.boron()){c.entity.setData(HEALTH,h.infuse());stack.shrink(1);}
+            if(!h.boron()){
+                if(guided(stack))c.entity.setData(com.nucleolab.xfel.Xfel.INFUSION,h.episode());
+                else c.entity.removeData(com.nucleolab.xfel.Xfel.INFUSION);
+                c.entity.setData(HEALTH,h.infuse());stack.shrink(1);
+            }
             say(p,"infused");return true;
         }
         var lot=ClinicalBatch.read(stack);
         if(lot==null || lot.stage()!=ClinicalBatch.CHECKED || !lot.isotope().equalsIgnoreCase(route.name())
                 || !(lot.activity(p.level().getGameTime())>=1)){say(p,"expired");return false;}
         var response=Theranostics.uptake(Isotope.valueOf(route.name()),lot.activity(p.level().getGameTime())/lot.mbq());
+        if(route!=Route.I131 && guided(stack))response=com.nucleolab.physics.xfel.Materials.mapped(response);
         if(!complete(p,c,route,response))return false;
         stack.shrink(1);
         if(route==Route.I131)say(p,"distance");
         return true;
+    }
+    private static boolean guided(ItemStack stack){
+        return stack.getOrDefault(com.nucleolab.xfel.Xfel.GUIDED.get(),false)
+                && com.nucleolab.xfel.Xfel.benefits.getAsBoolean();
     }
     public static boolean loadedBoron(ServerPlayer p,ItemStack reportStack){
         var report=reportStack.get(RECORD.get());
@@ -120,7 +146,11 @@ public final class Treatment {
         if(route==Route.BNCT){
             var h=c.entity.getData(HEALTH);
             if(!h.boron()){say(p,"need_bpa");return false;}
-            return complete(p,c,route,Theranostics.capture(true,epithermal,1));
+            var capture=Theranostics.capture(true,epithermal,1);
+            if(c.entity.hasData(com.nucleolab.xfel.Xfel.INFUSION)
+                    && c.entity.getData(com.nucleolab.xfel.Xfel.INFUSION)==h.episode()
+                    && com.nucleolab.xfel.Xfel.benefits.getAsBoolean())capture=com.nucleolab.physics.xfel.Materials.mapped(capture);
+            return complete(p,c,route,capture);
         }
         return complete(p,c,route,Theranostics.beam(gantry.evaluateBragg(),15));
     }
@@ -134,6 +164,7 @@ public final class Treatment {
         var e=c.entity;
         var h=e.getData(HEALTH);
         if(!response.clears(h.stage())){say(p,"weak");return false;}
+        e.removeData(com.nucleolab.xfel.Xfel.INFUSION);
         e.setData(HEALTH,h.recover());
         Screening.symptoms(e,0);
         var cert=FOLLOWUP.toStack();

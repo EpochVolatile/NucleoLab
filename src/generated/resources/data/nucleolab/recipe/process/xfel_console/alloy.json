@@ -1,0 +1,24 @@
+{
+  "type": "nucleolab:process",
+  "fe": 48000,
+  "inputs": [
+    {
+      "item": "nucleolab:zircon_cladding"
+    },
+    {
+      "item": "nucleolab:mapped_fuel"
+    }
+  ],
+  "machine": "nucleolab:xfel_console",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:screened_cladding"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:molecular_movie"
+    }
+  ],
+  "ticks": 240
+}

@@ -64,6 +64,7 @@ class SurvivalGraphTest {
         assertNull(spec.error(),path.toString());
         var needs=new ArrayList<>(List.of(machine));
         if(com.nucleolab.engineering.Precision.kits().containsKey(machine))needs.add("@installed/"+machine);
+        if(machine.equals("xfel_console"))needs.add("@xfel");
         if(spec.fe()>0)needs.add("@power");
         if(spec.water()>0)needs.add("minecraft:water_bucket");
         if(!nuclide.isEmpty())needs.add("@"+nuclide);
@@ -125,6 +126,25 @@ class SurvivalGraphTest {
         processes("@observed/particle_core @observed/track_portrait","cloud_chamber @power");
         processes("@observed/museum_specimen","@ocean coincidence_film");
         processes("defence_medal","defence_journal @installed/plant_reactor_controller @installed/salt_accumulator @power");
+        processes("@xfel","@installed/xfel_console niobium_cavity sc_undulator beam_bellows xfel_lens pump_optics xfel_sensor pump_probe_stage @power "
+                +"minecraft:blue_terracotta minecraft:cyan_concrete minecraft:dark_prismarine_slab minecraft:iron_bars "
+                +"minecraft:light_blue_stained_glass minecraft:polished_andesite minecraft:polished_andesite_slab "
+                +"minecraft:polished_deepslate minecraft:sea_lantern minecraft:smooth_quartz minecraft:smooth_quartz_slab "
+                +"minecraft:smooth_stone minecraft:smooth_stone_slab minecraft:waxed_cut_copper minecraft:waxed_cut_copper_slab "
+                +"minecraft:waxed_oxidized_cut_copper");
+        processes("minecraft:daylight_detector","minecraft:oak_slab minecraft:glass minecraft:quartz");
+        processes("minecraft:blue_terracotta","minecraft:clay_ball minecraft:blue_dye minecraft:furnace");
+        processes("minecraft:light_blue_stained_glass","minecraft:glass minecraft:light_blue_dye");
+        processes("minecraft:dark_prismarine_slab","minecraft:prismarine_shard minecraft:black_dye");
+        processes("minecraft:polished_andesite minecraft:polished_andesite_slab","minecraft:cobblestone minecraft:quartz");
+        processes("minecraft:polished_deepslate","minecraft:deepslate");
+        processes("minecraft:smooth_stone minecraft:smooth_stone_slab","minecraft:cobblestone minecraft:furnace");
+        processes("minecraft:smooth_quartz minecraft:smooth_quartz_slab","minecraft:quartz_block minecraft:furnace");
+        processes("minecraft:waxed_cut_copper minecraft:waxed_cut_copper_slab minecraft:waxed_oxidized_cut_copper",
+                "minecraft:cut_copper minecraft:honeycomb");
+        processes("minecraft:sea_lantern","minecraft:prismarine_shard minecraft:prismarine_crystals");
+        processes("minecraft:cyan_concrete","minecraft:sand minecraft:gravel minecraft:cyan_dye minecraft:water_bucket");
+        processes("minecraft:cut_copper","minecraft:copper_block");
         processes("commissioning_certificate","@installed/pgna_sorter");
         for(var entry:com.nucleolab.engineering.Precision.kits().entrySet()){
             var key=entry.getKey();
@@ -237,7 +257,7 @@ class SurvivalGraphTest {
                 glass_pane glow_ink_sac glowstone glowstone_dust gold_block gold_ingot gold_nugget golden_apple granite gravel gray_dye
                 green_dye honeycomb hopper ice ink_sac iron_axe iron_bars iron_block iron_door iron_ingot iron_nugget iron_pickaxe
                 iron_trapdoor kelp lantern lapis_lazuli leather lectern lever light_blue_dye light_gray_dye lightning_rod lime_dye magenta_dye
-                oak_planks obsidian orange_dye packed_ice painting paper pink_dye piston potato prismarine_shard purple_dye quartz_block
+                oak_planks obsidian orange_dye packed_ice painting paper pink_dye piston potato prismarine_shard prismarine_crystals purple_dye quartz_block
                 rail red_dye redstone redstone_block redstone_lamp redstone_torch repeater sand sandstone slime_ball snow_block snowball
                 spyglass sticky_piston stonecutter string sugar tinted_glass tripwire_hook water_bucket wheat_seeds white_concrete
                 white_dye white_wool yellow_dye bread carrot oak_sapling feather

@@ -28,6 +28,8 @@ public final class ClinicalItem extends Item {
         return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
     }
     @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
+        if(stack.getOrDefault(com.nucleolab.xfel.Xfel.GUIDED.get(),false))
+            lines.add(com.nucleolab.xfel.Xfel.text("targeted").withStyle(net.minecraft.ChatFormatting.AQUA));
         var record=stack.get(RECORD.get());
         if(record!=null){
             lines.add(Component.literal(record.name()));

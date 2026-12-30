@@ -19,6 +19,16 @@ public final class FusionFacilityControllerBlock extends MachineBlock {
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }
 
+    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack s,BlockState state,
+            net.minecraft.world.level.Level l,net.minecraft.core.BlockPos pos,net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand,net.minecraft.world.phys.BlockHitResult hit){
+        if(hand==net.minecraft.world.InteractionHand.MAIN_HAND && s.is(com.nucleolab.xfel.Xfel.COIL.get())){
+            if(player instanceof net.minecraft.server.level.ServerPlayer p && l.getBlockEntity(pos) instanceof FusionFacilityControllerBlockEntity unit)
+                p.displayClientMessage(com.nucleolab.xfel.Xfel.text(unit.installTape(p)?"retrofit":"cold",unit.screenedTicks()),true);
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(l.isClientSide);
+        }
+        return super.useItemOn(s,state,l,pos,player,hand,hit);
+    }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }

@@ -1,12 +1,11 @@
 # NucleoLab / 核理视界 — Engineering plan
 
-## 27.1.0 之后 / After 27.1.0
+## 27.2.0 之后 / After 27.2.0
 
 27.0.0 用于建造师与现场施工，原定发布整合单独排期。各版的已验收范围见[进度记录](../PROGRESS.md)。Commercial distribution and platform review remain separate from local delivery.
 
 | 版本 / Version | 工作与实测 / Scope and demonstration |
 | --- | --- |
-| 27.2.0 | 硬 X 射线自由电子激光。核查共振、飞秒诊断、材料和核药路径。An XFEL with ultrafast diagnostics. |
 | 27.3.0 | 轨道实验站。对照热平衡、单晶与天文事件记录。An orbital laboratory with thermal control, crystals and transient astronomy. |
 | 待排 / Backlog | 生存数值、可选整合包、长稳联机与商店素材。独立记录手动与加速实验用时。公开发行前核实授权和平台要求。Balance, compatibility, long-run testing and distribution materials. |
 

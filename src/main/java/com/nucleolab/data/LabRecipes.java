@@ -63,6 +63,17 @@ final class LabRecipes extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput out) {
+        var optics=com.nucleolab.megascience.MegascienceContent.UNDULATOR_MAGNET_ARRAY;
+        var coil=com.nucleolab.fusionlab.FusionLabContent.HTS_COIL;
+        mix(out,com.nucleolab.xfel.Xfel.CONSOLE,1,optics,coil,Items.COMPARATOR,Items.SPYGLASS,Items.DIAMOND_BLOCK);
+        mix(out,com.nucleolab.xfel.Xfel.CAVITY,4,coil,Items.IRON_BLOCK,Items.BLUE_ICE,Items.COPPER_INGOT);
+        mix(out,com.nucleolab.xfel.Xfel.POLES,8,optics,Items.IRON_BLOCK,Items.BLUE_ICE,Items.GOLD_INGOT);
+        mix(out,com.nucleolab.xfel.Xfel.PIPE,12,Items.IRON_BARS,Items.COPPER_INGOT,Items.IRON_NUGGET);
+        mix(out,com.nucleolab.xfel.Xfel.LENS,3,Items.SPYGLASS,Items.AMETHYST_SHARD,Items.IRON_INGOT);
+        mix(out,com.nucleolab.xfel.Xfel.PIXEL,4,Items.DAYLIGHT_DETECTOR,Items.QUARTZ,Items.COPPER_INGOT);
+        mix(out,com.nucleolab.xfel.Xfel.PUMP,2,Items.AMETHYST_SHARD,Items.REDSTONE_TORCH,Items.GOLD_INGOT);
+        mix(out,com.nucleolab.xfel.Xfel.STAGE,1,com.nucleolab.xfel.Xfel.LENS,Items.CLOCK,Items.COMPARATOR,Items.DIAMOND);
+        mix(out,com.nucleolab.xfel.Xfel.TAPE,2,coil,Items.PAPER,Items.COPPER_INGOT);
         new ProcessData(out).generate();
         mix(out,com.nucleolab.museum.Museum.JOURNAL,1,Items.BOOK,Items.COMPASS,Items.REDSTONE,Items.CYAN_DYE);
         mix(out,com.nucleolab.museum.Museum.BLANK,4,Items.GLASS_PANE,Items.AMETHYST_SHARD,Items.PAPER,Items.GOLD_NUGGET);

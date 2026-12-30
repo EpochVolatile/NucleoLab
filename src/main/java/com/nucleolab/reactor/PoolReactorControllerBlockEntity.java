@@ -40,7 +40,8 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
     private double fePerTick;
     private int criticalTicks;
     private boolean xenonEnabled;
-    private boolean clad,hafnium;
+    private boolean clad,hafnium,screened;
+    public boolean screened(){return screened;}
     /** Teaching rabbit, one sealed return capsule per nickel target. Never changes core control or safety state. */
     public boolean activateNickel(ServerPlayer player){
         var target=player.getMainHandItem();
@@ -53,7 +54,9 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
     public boolean retrofit(net.minecraft.world.item.ItemStack s){
         if(!state.scramActive() || !inspect().valid())return false;
         if(!hafnium && s.is(com.nucleolab.field.Field.HAF.get()))hafnium=true;
-        else if(!clad && s.is(com.nucleolab.field.Field.REPAIRED.get()) && !xenon.spent())clad=true;
+        else if(!screened && !xenon.spent() && s.is(com.nucleolab.xfel.Xfel.ARMOUR.get())
+                && com.nucleolab.xfel.Xfel.benefits.getAsBoolean())screened=true;
+        else if(!clad && !screened && s.is(com.nucleolab.field.Field.REPAIRED.get()) && !xenon.spent())clad=true;
         else return false;
         s.shrink(1);setChanged();return true;
     }
@@ -154,7 +157,8 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
             state = simulator.step(state, input, assembled(), seconds);
             return;
         }
-        var next = simulator.stepWithXenon(state, input, assembled(), seconds, xenon,clad);
+        boolean improved=screened && com.nucleolab.xfel.Xfel.benefits.getAsBoolean();
+        var next = simulator.stepWithXenon(state,input,assembled(),seconds,xenon,clad || improved,improved);
         xenon = next.lesson();
         state = next.reactor();
     }
@@ -178,7 +182,7 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
             return false;
         }
         inventory.removeItem(slot, 1);
-        clad=false;
+        clad=false;screened=false;
         inventory.placeItemBackInInventory(FuelContent.SPENT.toStack());
         xenon = Lesson.EMPTY;
         advance(0);
@@ -244,6 +248,7 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.saveAdditional(tag, lookup);
+        if(screened)tag.putBoolean("xfelClad",true);
         if(clad)tag.putBoolean("clad",true);
         if(hafnium)tag.putBoolean("hafnium",true);
         tag.putDouble("insertion", insertion);
@@ -273,6 +278,7 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
+        screened=tag.getBoolean("xfelClad");
         clad=tag.getBoolean("clad");hafnium=tag.getBoolean("hafnium");
         xenonEnabled = tag.contains("xenonLesson", CompoundTag.TAG_COMPOUND);
         xenon = Lesson.EMPTY;

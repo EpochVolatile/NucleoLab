@@ -1,0 +1,21 @@
+{
+  "type": "nucleolab:process",
+  "fe": 36000,
+  "inputs": [
+    {
+      "item": "nucleolab:clinical_microcrystal"
+    }
+  ],
+  "machine": "nucleolab:xfel_console",
+  "products": [
+    {
+      "count": 3,
+      "id": "nucleolab:femtosecond_target_map"
+    },
+    {
+      "count": 1,
+      "id": "nucleolab:molecular_movie"
+    }
+  ],
+  "ticks": 200
+}

@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.1.0 · MIT · [WP-241](#wp-241)** · 325 JUnit tests · 475 GameTests · 7,143 bilingual keys · 71 machine processes · 176 optional recipes
+**27.2.0 · MIT · [WP-242](#wp-242)** · 332 JUnit tests · 483 GameTests · 7,230 bilingual keys · 75 machine processes · 176 optional recipes
+
+<a id="wp-242"></a>
+## WP-242 · 27.2.0 · 飞秒之光 / Inside the pulse
+
+- 3 级总师建造 SHINE 教学束线。两侧开放的九单元铌腔、48 米磁段、泵浦探测仪和分片探测屏共享四朝向图纸。主控对 163 个运行位置做联锁，休眠保留进度，缺件须复位。
+- New pure Java resonance, gain, brightness and pump–probe kernels. Three acquisitions produce replayable films. GMP target maps, screened sleeves and superconducting tape return the results to working equipment. The legacy three pharmacy slots retain their indices.
+- 内置工序增加四条，成就标识、存档和已有装置保持兼容。保留既有 SSRF 和 HEPS 玩法。
+- [玩法与升级 / Release notes](docs/RELEASE-27.2.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
 
 <a id="wp-241"></a>
 ## WP-241 · 27.1.0 · 纵深防御与荣光殿堂 / A hall of discovery

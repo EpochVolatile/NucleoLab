@@ -157,7 +157,12 @@ public class Station extends Block {
             if(s.is(BENCH.get())){
                 if(stack.isEmpty() && l.getBlockEntity(pos) instanceof Unit u && u.line!=null)
                     u.line.collect(p,p.isShiftKeyDown());
-                else Treatment.synthesize(p,stack);
+                else if(l.getBlockEntity(pos) instanceof Unit u && u.line!=null && com.nucleolab.team.Access.write(p,u)){
+                    if(stack.is(com.nucleolab.xfel.Xfel.MAP.get())){
+                        boolean ok=u.line.feedByHand(p,stack);
+                        p.displayClientMessage(com.nucleolab.xfel.Xfel.text(ok?"charts":"refused",u.line.maps()),true);
+                    }else Treatment.synthesize(p,stack,u.line);
+                }
             }
             else if(s.is(DESK.get())){
                 Screening.consult(p,pos);
@@ -206,9 +211,10 @@ public class Station extends Block {
         private long until;
         public Unit(BlockPos pos,BlockState s){
             super(UNIT.get(),pos,s);
-            line=s.is(BENCH.get())?new com.nucleolab.process.BatchLine(this,1,true):null;
+            line=s.is(BENCH.get())?new com.nucleolab.process.BatchLine(this,1,true,true):null;
             motor=line!=null?new Motor():null;
         }
+        public int charts(){return line==null?0:line.maps();}
         public void invite(){invite=true;setChanged();}
         public boolean powered(){return level.hasNeighborSignal(worldPosition) || until>level.getGameTime();}
         void tick(ServerLevel l){

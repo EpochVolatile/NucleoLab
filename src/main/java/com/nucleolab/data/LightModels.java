@@ -17,10 +17,11 @@ final class LightModels {
     private final HashMap<String,BlockModelBuilder> made = new HashMap<>();
     LightModels(BlockModelProvider models) { this.models = models; }
 
-    static boolean has(Block b) { return b instanceof com.nucleolab.museum.Showcase || b instanceof com.nucleolab.expedition.BayBlock || b instanceof Walkover || b instanceof com.nucleolab.town.Memorial || b instanceof HandTorch || b instanceof Wire || b instanceof LightBlock; }
+    static boolean has(Block b) { return b instanceof com.nucleolab.facility.Sculpture || b instanceof com.nucleolab.museum.Showcase || b instanceof com.nucleolab.expedition.BayBlock || b instanceof Walkover || b instanceof com.nucleolab.town.Memorial || b instanceof HandTorch || b instanceof Wire || b instanceof LightBlock; }
     private String surface(String k, String face, int glow, boolean torch) {
         return switch (face) {
             case "trail","alloy","wing" -> "polar_"+face;
+            case "rf","pole","sapphire","platinum","phase","wave" -> "beam_"+face;
             case "cabinet","velvet","caption","crystal" -> "gallery_"+face;
             case "pool" -> glow>0?"gallery_beacon":"lab_teal";
             case "patina" -> "civic_patina";
@@ -82,6 +83,11 @@ final class LightModels {
             boolean live=s.getValue(LIT);
             return made.computeIfAbsent(key+(live?"_on":"_off"),n->
                     bake(key,n,bay.mesh(live,Direction.NORTH),live?8:0,false));
+        }
+        if(s.getBlock() instanceof com.nucleolab.facility.Sculpture instrument){
+            boolean lit=s.getValue(LIT);
+            return made.computeIfAbsent(key+(lit?"_on":"_off"),n->
+                    bake(key,n,instrument.mesh(Direction.NORTH),lit?11:0,false).renderType("minecraft:cutout"));
         }
         if(s.getBlock() instanceof com.nucleolab.museum.Showcase glass){
             boolean lit=s.getValue(LIT);

@@ -43,6 +43,16 @@ final class ProcessData {
         add(machine,id,Mode.DIRECT,fe,duration,0,"",List.of(input),products);
     }
     void generate(){
+        var line=com.nucleolab.xfel.Xfel.CONSOLE;
+        var movie=com.nucleolab.xfel.Xfel.MOVIE;
+        add(line,"target",Mode.DIRECT,36000,200,0,"",List.of(item(com.nucleolab.xfel.Xfel.SPECIMEN)),
+                com.nucleolab.xfel.Xfel.MAP.toStack(3),movie.toStack());
+        add(line,"alloy",Mode.DIRECT,48000,240,0,"",List.of(item(CLAD),item(SCANNED)),
+                com.nucleolab.xfel.Xfel.ARMOUR.toStack(),movie.toStack());
+        add(line,"flux",Mode.DIRECT,42000,220,0,"",List.of(item(com.nucleolab.xfel.Xfel.TAPE)),
+                com.nucleolab.xfel.Xfel.COIL.toStack(),movie.toStack());
+        add(Clinic.BENCH,"reference",Mode.DIRECT,200,20,0,"",List.of(item(com.nucleolab.museum.Museum.BLANK),item(Items.APPLE)),
+                com.nucleolab.xfel.Xfel.SPECIMEN.toStack());
         for(var showcase:List.of(com.nucleolab.museum.Museum.PEDESTAL,com.nucleolab.museum.Museum.WALL)){
             for(var item:List.of(com.nucleolab.museum.Museum.PARTICLE,com.nucleolab.museum.Museum.FRAME,com.nucleolab.museum.Museum.STUDY)){
                 add(showcase,item.getId().getPath(),Mode.EXHIBIT,0,1,0,"",List.of(item(com.nucleolab.museum.Museum.BLANK)),item.toStack());
