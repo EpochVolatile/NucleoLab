@@ -7321,7 +7321,7 @@
   "works.nucleolab.release_first": "请先下车、撤单，再由雇主解除委派。",
   "works.nucleolab.resident": "绘图台没有可指派的居民。检查工作站和附近村民。",
   "works.nucleolab.ride": "%s 已上副驾。请靠干燥、宽敞的落脚点停稳再下车。",
-  "works.nucleolab.ride_fail": "请停稳，留出两个座位和头顶净空，让选中的建造师靠近到 6 格内。",
+  "works.nucleolab.ride_fail": "停稳并留出双座和净空，建造师靠近至 6 格内。两人下车后等 3 秒再上。",
   "works.nucleolab.role": "%s 级",
   "works.nucleolab.sealed": "%s 级套件 · 用手札投影，再派建造师操炮安装。",
   "works.nucleolab.selected": "%s · %s",

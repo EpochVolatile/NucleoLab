@@ -8,7 +8,13 @@
 - 矿道只剩一条通风路径时，壁挂火把不再让排氡风机误判为封堵。课堂上拿着刚领到的盖革计数器潜行操作实验桌也能记分。
 - 手札按每个页签的文字宽度排版。施工炮能直接处理单层雪和指定小型植被。作物、容器和已有建筑仍受保护。把建造师的操作位和需要留空的检修位腾出来。
 
+## 长途护送
+
+主手拿着绑定该建造师的委派板带路。过桥或爬坡后回头等队友，保持在 32 格以内。有效引导会自动续期。离开太久后，重新右键选中建造师即可，履历仍在。靠岸时给两位乘员都留出干燥的落脚点。等两人都下车约 3 秒后再登车。副驾被拒时，驾驶员会留在原位。
+
 ## Field notes
+
+Keep the matching work order in your main hand and stay within 32 blocks. The one-minute timeout applies to interruptions. Select the engineer again after a long break. Leave enough dry space for both passengers when docking. Allow about three seconds after both exit. If the second seat is refused, the driver stays at the original boarding point.
 
 Start with charcoal and a notebook in a forest. Try the compass on natural deposits in loaded chunks, then check depth with the logging rig. Save flint and sticks for spare wicks. A spent torch keeps its mount when relit.
 

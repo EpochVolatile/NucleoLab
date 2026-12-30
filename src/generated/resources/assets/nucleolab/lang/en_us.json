@@ -7321,7 +7321,7 @@
   "works.nucleolab.release_first": "The supervisor may release the contract after dismounting and cancelling the order.",
   "works.nucleolab.resident": "This table has no available resident. Check the job site and nearby villagers.",
   "works.nucleolab.ride": "%s is aboard. Park by a clear, dry exit before dismounting.",
-  "works.nucleolab.ride_fail": "Stop with two free seats. Keep the selected engineer within 6 blocks and clear the roof.",
+  "works.nucleolab.ride_fail": "Stop, clear both seats and the roof, and keep the engineer within 6 blocks. After both exit, wait 3 s.",
   "works.nucleolab.role": "Lv.%s",
   "works.nucleolab.sealed": "Lv.%s kit · Pin a drawing in the guide. Ask an engineer to install it with the cannon.",
   "works.nucleolab.selected": "%s · %s",

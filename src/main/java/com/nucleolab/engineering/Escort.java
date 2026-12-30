@@ -74,9 +74,18 @@ public final class Escort {
         if(v.isPassenger() || v.isTrading() || vehicle.getPassengers().size()>1
                 ||vehicle.isVehicle()&&vehicle.getFirstPassenger()!=p || p.isPassenger() && p.getVehicle()!=vehicle)return false;
         boolean drive=p.getVehicle()==vehicle;
+        // ServerPlayer.startRiding immediately sends the driver's seat position.
+        // The passenger may still be on cooldown or another mod can veto entry.
+        // Undo only our own mount and explicitly correct the client as well.
+        var before=p.position();
+        float yaw=p.getYRot(),pitch=p.getXRot();
         if(!drive && !p.startRiding(vehicle))return false;
         if(!v.startRiding(vehicle)){
-            if(!drive)p.stopRiding();
+            if(!drive && p.getVehicle()==vehicle){
+                p.stopRiding();
+                if(!p.isPassenger() && p.isAlive() && p.level()==vehicle.level())
+                    p.connection.teleport(before.x,before.y,before.z,yaw,pitch);
+            }
             return false;
         }
         Crew.standDown(v);
@@ -189,6 +198,9 @@ public final class Escort {
                 ||!driver.isAlive()||driver.isSpectator()||!Crew.allowed(driver,v)||v.distanceTo(driver)>32||driver.isPassenger())return;
         if(!driver.getMainHandItem().is(BOARD.get())||!v.getUUID().equals(driver.getMainHandItem().get(EMPLOYEE.get()))
                 || n.getBoolean("Hazard"))return;
+        // The original minute is a grace period for an interruption. A long
+        // supervised walk must not silently turn into an unsupervised one.
+        n.putLong("EscortUntil",l.getGameTime()+1200);
         // Hold the bound board for the trip back. Do not let a work/rest
         // schedule immediately carry a newly discharged specialist away.
         if(v.distanceTo(driver)<2.45)waitAtStop(v,l);

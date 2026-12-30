@@ -2,6 +2,8 @@
 
 ### 27.5.0 · 矿道照明与通风 / Mine lighting and ventilation
 
+护送的 1,200 刻是游戏中的中断宽限期。主手持对应委派板、授权有效且距离不超过 32 格时，步行引导会续期。这个数值不代表病程或现实转运时限。
+
 火把的四档亮度与默认 12,000 游戏刻燃期属于玩法参数。点燃时由客户端引用原版模型。燃尽的灯芯仍占用原有支点。通风路径允许穿过普通火把、野外火把和红石粉，其他阻挡仍按原有规则判断。寻矿罗盘只检索已加载的天然矿点。96 格为游戏查询范围，不代表探测器物理量程。
 
 The duct check models connectivity, without fluid dynamics. Readings and compressed burn times serve classroom gameplay only.

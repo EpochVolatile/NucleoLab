@@ -493,6 +493,39 @@ public final class EngineeringGameTests {
     }
 
     @GameTest(template="campus",batch="dispatch")
+    public static void longWalkKeepsTheBoundEngineerOnlyWhileSupervised(GameTestHelper h){
+        try(var y=new Yard(h,Direction.SOUTH)){
+            y.l.addNewPlayer(y.p);
+            try{
+                var tag=y.v.getData(SERVICE);
+                var board=y.p.getMainHandItem();
+                h.assertTrue(Crew.bind(y.p,y.v),"Select engineer");
+                y.v.setPos(y.base.north(4).getBottomCenter());
+                y.p.setPos(y.base.north(4).east(4).getBottomCenter());
+                long now=y.l.getGameTime();
+                y.v.tickCount=100+Math.floorMod(-y.v.getId(),10);
+                var tick=new net.neoforged.neoforge.event.tick.EntityTickEvent.Post(y.v);
+                // Last steering sample before the original one-minute deadline.
+                tag.putLong("EscortUntil",now+1);
+                Crew.tick(tick);
+                h.assertTrue(tag.getLong("EscortUntil")>now+10,"Active walk expires before next steering sample");
+                for(boolean wrongBoard:new boolean[]{true,false}){
+                    y.p.setItemInHand(MAIN_HAND,wrongBoard?BOARD.toStack():board);
+                    if(!wrongBoard)y.p.setPos(y.base.east(36).getBottomCenter());
+                    tag.putLong("EscortUntil",now+1);
+                    Crew.tick(tick);
+                    h.assertTrue(tag.getLong("EscortUntil")==now+1,"Unattended walk extended");
+                }
+                y.p.setPos(y.base.north(4).east(4).getBottomCenter());
+                tag.putLong("EscortUntil",now-1);
+                Crew.tick(tick);
+                h.assertTrue(!tag.hasUUID("Escort")&&Crew.assigned(y.v),"Timeout should end walking, not employment");
+            }finally{y.l.removePlayerImmediately(y.p,Entity.RemovalReason.DISCARDED);}
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="campus",batch="dispatch")
     public static void escortHoldsAtTheKerbBetweenPathSamplesAndReleasesWithTheBoard(GameTestHelper h){
         try(var y=new Yard(h,Direction.SOUTH)){
             var curb=y.base.north(4);
@@ -594,6 +627,36 @@ public final class EngineeringGameTests {
                 h.assertTrue(!y.peer.startRiding(car),"Passenger hijack");
                 y.v.stopRiding();car.discard();
                 for(int i=0;i<=60;i++){y.p.baseTick();y.v.baseTick();}
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="campus",batch="dispatch")
+    public static void declinedSecondSeatLeavesDriverAtTheKerb(GameTestHelper h){
+        try(var y=new Yard(h,Direction.EAST)){
+            var parking=y.base.south(4).getBottomCenter();
+            for(boolean land:new boolean[]{true,false}){
+                Entity vehicle=land?com.nucleolab.expedition.Rover.place(y.l,parking,0):SeaLab.SHIP.get().create(y.l);
+                h.assertTrue(vehicle!=null,"Vehicle placement");
+                if(!land){vehicle.setPos(parking);y.l.addFreshEntity(vehicle);}
+                var door=parking.add(-2.25,0,.125);
+                var passenger=parking.add(-2,0,1);
+                y.p.setPos(door);y.v.setPos(passenger);
+                h.assertTrue(Escort.board(y.p,vehicle),"First trip");
+                y.p.stopRiding();
+                // The driver gets out first. A delayed crew exit leaves the
+                // second seat in cooldown when the driver can board again.
+                for(int i=0;i<=Entity.BOARDING_COOLDOWN;i++)y.p.baseTick();
+                y.v.stopRiding();
+                y.p.setPos(door);y.v.setPos(passenger);
+                h.assertTrue(!Escort.board(y.p,vehicle),"Passenger cooldown was bypassed");
+                h.assertTrue(!vehicle.isVehicle()&&!y.p.isPassenger()&&!y.v.isPassenger(),"Partial boarding");
+                h.assertTrue(y.p.position().distanceToSqr(door)<1e-8,"Driver moved on failed boarding "+vehicle+" "+y.p.position());
+                for(int i=0;i<=Entity.BOARDING_COOLDOWN;i++){y.p.baseTick();y.v.baseTick();}
+                h.assertTrue(Escort.board(y.p,vehicle),"Retry after cooldown");
+                y.p.stopRiding();y.v.stopRiding();vehicle.discard();
+                for(int i=0;i<=Entity.BOARDING_COOLDOWN;i++){y.p.baseTick();y.v.baseTick();}
             }
         }
         h.succeed();

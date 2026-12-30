@@ -1,9 +1,11 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.5.0 · MIT · [WP-245](#wp-245)** · 352 JUnit tests · 504 GameTests · 7,445 bilingual keys · 80 machine processes · 176 optional recipes
+**27.5.0 · MIT · [WP-245](#wp-245)** · 352 JUnit tests · 506 GameTests · 7,445 bilingual keys · 80 machine processes · 176 optional recipes
 
 <a id="wp-245"></a>
 ## WP-245 · First light / 第一支火把
+
+* Escort follow-up. A supervisor carrying the matching work order can keep walking past one minute. The original timeout still ends an interrupted escort without dismissing the engineer. Added a regression for active supervision, a different board, excessive distance and expiry. If a passenger cannot board, return the driver to the original position. Both vehicles have cooldown and retry coverage.
 
 * [27.5.0](docs/RELEASE-27.5.0.md) adds eight field recipes and four extra compass targets. Protect inventory blocks during construction and share the ground-cover rule across previews and installation.
 * Restore vanilla torch silhouettes and selection, let mine air pass lit fixtures, fit notebook tabs to rendered widths and fix the meter handling at school.

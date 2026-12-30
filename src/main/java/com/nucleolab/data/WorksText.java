@@ -47,7 +47,7 @@ final class WorksText {
         t.accept("works.nucleolab.release_first", "The supervisor may release the contract after dismounting and cancelling the order.", "请先下车、撤单，再由雇主解除委派。");
         t.accept("works.nucleolab.release", "Contract ended. The engineer keeps all prior experience.", "已解除委派。建造师保留履历。");
         t.accept("works.nucleolab.ride", "%s is aboard. Park by a clear, dry exit before dismounting.", "%s 已上副驾。请靠干燥、宽敞的落脚点停稳再下车。");
-        t.accept("works.nucleolab.ride_fail", "Stop with two free seats. Keep the selected engineer within 6 blocks and clear the roof.", "请停稳，留出两个座位和头顶净空，让选中的建造师靠近到 6 格内。");
+        t.accept("works.nucleolab.ride_fail", "Stop, clear both seats and the roof, and keep the engineer within 6 blocks. After both exit, wait 3 s.", "停稳并留出双座和净空，建造师靠近至 6 格内。两人下车后等 3 秒再上。");
         t.accept("works.nucleolab.arrived", "%s is ashore. Use the board to lead them to the job site.", "%s 已安全落地。可持委派板带路。");
         t.accept("works.nucleolab.referral", "Urgent consult · %s · stage %s · %s · last seen in %s at %s", "加急会诊 · %s · %s 期 · 建议 %s · 最近位置 %s 的 %s");
         t.accept("works.nucleolab.distress", "%s withdrew to shelter. Check enemies and shielding at %s.", "%s 已撤离操作席。请检查 %s 附近的敌对生物和屏蔽。");
