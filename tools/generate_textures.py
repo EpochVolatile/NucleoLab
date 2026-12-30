@@ -5393,6 +5393,12 @@ def isotope_art():
 
 
 def lighting():
+    # The vanilla templates sample the two centre columns and the cap at row six.
+    sprite("block/spent_wick", ["." * 16] * 6 + [
+        "......." + row + "......." for row in
+        ("ga", "ac", "cc", "db", "bh", "dh", "bb", "dh", "bh", "db")
+    ], {"g": "90897a", "a": "504a47", "c": "2d2522", "d": "623c23", "b": "986336", "h": "c78c4c"})
+
     # A coiled wick with charcoal chips tucked beneath the paper band.
     sprite("item/charcoal_wick", [
         "................",

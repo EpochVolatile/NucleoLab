@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.5.0 · 矿道照明与通风 / Mine lighting and ventilation
+
+火把的四档亮度与默认 12,000 游戏刻燃期属于玩法参数。点燃时由客户端引用原版模型。燃尽的灯芯仍占用原有支点。通风路径允许穿过普通火把、野外火把和红石粉，其他阻挡仍按原有规则判断。寻矿罗盘只检索已加载的天然矿点。96 格为游戏查询范围，不代表探测器物理量程。
+
+The duct check models connectivity, without fluid dynamics. Readings and compressed burn times serve classroom gameplay only.
+
 ### 27.4.0 · 团队与工业分工 / Shared research and industrial roles
 
 团队记录取并集。按学校实践、实验、核心核素、答对的问题、救治、工程、演练等级、馆藏、校准与工艺记录分别去重。实验分项可由不同成员完成。成员离开不扣除已经完成的团队成果，个人记录不吸收其他人的分项。游戏荣誉不兑换为辐射安全资质。

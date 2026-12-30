@@ -14,6 +14,28 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Supply / existence graph. Every ingredient on one edge is required.
  * Different edges to the same product are alternatives. Never seed a machine output. */
 class SurvivalGraphTest {
+    @Test void firstFieldWorkHasAnIndependentForestAndMineRoute() throws IOException {
+        var supplies=new HashSet<>(List.of(("minecraft:copper_ingot minecraft:stick minecraft:charcoal minecraft:iron_ingot "
+                +"minecraft:compass minecraft:redstone minecraft:glass minecraft:tripwire_hook minecraft:cauldron "
+                +"minecraft:copper_block minecraft:hopper minecraft:dispenser minecraft:repeater minecraft:lever "
+                +"minecraft:iron_nugget minecraft:redstone_torch minecraft:paper minecraft:flint").split(" ")));
+        // The two engineering recipes take a previously built trunk or a separation product.
+        supplies.addAll(List.of("nucleolab:power_trunk","nucleolab:rare_earth"));
+        for(String output:List.of("lab_notebook","ore_compass","gamma_prospector","neutron_logging_rig",
+                "separation_tower","priority_tap","pgna_sorter","charcoal_wick")){
+            var file=DATA.resolve("recipe/fieldwork/"+output+".json");
+            assertTrue(Files.isRegularFile(file),"No local fallback for "+output);
+            var json=read(file);
+            var parts=json.getAsJsonArray("ingredients");
+            assertTrue(parts.size()>1&&parts.size()<=(output.equals("lab_notebook")?4:9),output);
+            for(var part:parts)assertTrue(supplies.contains(part.getAsJsonObject().get("item").getAsString()),
+                    "Unexplained prerequisite in "+file+" "+part);
+            var product=json.getAsJsonObject("result").get("id").getAsString();
+            assertEquals("nucleolab:"+output,product);
+            supplies.add(product);
+        }
+    }
+
     private static final Path ROOT = Path.of(System.getProperty("nucleolab.projectRoot", "."));
     private static final Path GENERATED = ROOT.resolve("src/generated/resources");
     private static final Path DATA = GENERATED.resolve("data/nucleolab");

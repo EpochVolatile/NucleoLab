@@ -60,9 +60,11 @@ public final class LabNotebookScreen extends Screen {
 
     @Override protected void init() {
         w = Math.min(458, width - 12);
-        h = Math.min(262, height - 12);
+        // Leave the first vanilla notification row clear, even for a toast arriving mid-read.
+        int reserve = Math.min(32, Math.max(0, height - 168));
+        h = Math.min(262, height - 12 - reserve);
         left = (width - w) / 2;
-        top = (height - h) / 2;
+        top = Math.max(6 + reserve, (height - h) / 2);
         x = left + 8;
         y = top + 51;
         bw = w - 16;
@@ -71,12 +73,14 @@ public final class LabNotebookScreen extends Screen {
         addRenderableWidget(ProcessScreen.button(left+w/2-31, top+3, 62, null));
         addRenderableWidget(new LabButton(left+w/2+34,top+3,PlanLayout.BOOK_BUTTON,18,com.nucleolab.guide.ConstructionBook.text("button"),
                 false,b->Projection.open(tab==3?plans.suggest():null)));
+        int[] labels = java.util.Arrays.stream(TABS).mapToInt(id -> font.width(text("tab." + id))).toArray();
+        int[] edges = NotebookStrip.edges(bw, labels);
         for (int i = 0; i < TABS.length; i++) {
             int t = i;
-            int start = (bw + 3) * i / TABS.length;
-            int end = (bw + 3) * (i + 1) / TABS.length;
+            int start = edges[i];
+            int end = edges[i+1];
             button(x + start, top + 25, end - start - 3, 20, text("tab." + TABS[i]), () -> tab = t)
-                    .selected(i == tab);
+                    .scaled().selected(i == tab);
         }
         if (tab == 1) chart.init(this, x, y, bw, bh);
         else if (tab == 3) plans.init(this, x, y, bw, bh);

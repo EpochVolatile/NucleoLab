@@ -62,13 +62,14 @@ public final class SurveyTool extends Item {
             if(mode==0)report(p,pos);
             if(mode==2){say(p,"plan");say(p,"chapter2");}
             if(mode==1){
-                int i=Math.floorMod(stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("ore"),3);
-                if(p.isShiftKeyDown())CustomData.update(DataComponents.CUSTOM_DATA,stack,t->t.putInt("ore",(i+1)%3));
-                var target=switch(p.isShiftKeyDown()?(i+1)%3:i){case 1->RadiationContent.GALENA.get();case 2->RadiationContent.BORAX.get();default->RadiationContent.URANINITE.get();};
+                int i=Math.floorMod(stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("ore"),7);
+                int selected=p.isShiftKeyDown()?(i+1)%7:i;
+                if(p.isShiftKeyDown())CustomData.update(DataComponents.CUSTOM_DATA,stack,t->t.putInt("ore",selected));
+                var target=target(selected);
                 if(p.isShiftKeyDown())say(p,"select",target.getName());
                 else{
-                    var q=find(p.serverLevel(),pos,target);
-                    if(q==null)say(p,"missing",target.getName());
+                    var q=findNatural(p.serverLevel(),pos,target);
+                    if(q==null)say(p,missingHint(target),target.getName());
                     else{
                         if(com.nucleolab.team.Progression.calibration.getAsBoolean())
                             p.displayClientMessage(com.nucleolab.team.Collective.text(com.nucleolab.metrology.InstrumentService.current(stack,l.getGameTime())?"checked":"drift"),true);
@@ -83,9 +84,34 @@ public final class SurveyTool extends Item {
         }
         return InteractionResultHolder.sidedSuccess(stack,l.isClientSide);
     }
+    public static String missingHint(Block target){
+        if(target==com.nucleolab.field.Field.BRINE.get())return "missing_salt";
+        if(target==com.nucleolab.field.Field.MONAZITE.get())return "missing_shore";
+        return "missing";
+    }
+    public static Block target(int index){
+        return switch(Math.floorMod(index,7)){
+            case 1->RadiationContent.GALENA.get();
+            case 2->RadiationContent.BORAX.get();
+            case 3->com.nucleolab.field.Field.MONAZITE.get();
+            case 4->com.nucleolab.field.Field.ZIRCON.get();
+            case 5->com.nucleolab.field.Field.FLUOR.get();
+            case 6->com.nucleolab.field.Field.BRINE.get();
+            default->RadiationContent.URANINITE.get();
+        };
+    }
     public static BlockPos find(ServerLevel l,BlockPos pos,Block block){
+        return nearest(l,pos,block,false);
+    }
+    public static BlockPos findNatural(ServerLevel l,BlockPos pos,Block block){
+        return nearest(l,pos,block,true);
+    }
+    private static BlockPos nearest(ServerLevel l,BlockPos pos,Block block,boolean natural){
+        var origin=com.nucleolab.field.DepositBlock.NATURAL;
+        java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> candidate=
+                state->state.is(block)&&(!natural||state.hasProperty(origin)&&state.getValue(origin));
         BlockPos best=null;double dist=96*96+1;
-        for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++){
+        for(int dx=-6;dx<=6;dx++)for(int dz=-6;dz<=6;dz++){
             int x=(pos.getX()>>4)+dx,z=(pos.getZ()>>4)+dz;
             var chunk=l.getChunkSource().getChunkNow(x,z);
             if(chunk==null)continue;
@@ -93,9 +119,9 @@ public final class SurveyTool extends Item {
             for(int i=0;i<sections.length;i++){
                 var section=sections[i];
                 int y=l.getMinBuildHeight()+16*i;
-                if(section.hasOnlyAir() || y>pos.getY()+96 || y+15<pos.getY()-96 || !section.maybeHas(s->s.is(block)))continue;
+                if(section.hasOnlyAir() || y>pos.getY()+96 || y+15<pos.getY()-96 || !section.maybeHas(candidate))continue;
                 for(int a=0;a<16;a++)for(int b=0;b<16;b++)for(int c=0;c<16;c++){
-                    if(!section.getBlockState(a,b,c).is(block))continue;
+                    if(!candidate.test(section.getBlockState(a,b,c)))continue;
                     BlockPos p=new BlockPos((x<<4)+a,y+b,(z<<4)+c);
                     if(p.distSqr(pos)<dist){dist=p.distSqr(pos);best=p;}
                 }

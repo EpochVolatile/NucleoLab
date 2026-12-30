@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:hopper"
+    },
+    {
+      "item": "nucleolab:rare_earth"
+    },
+    {
+      "item": "minecraft:dispenser"
+    },
+    {
+      "item": "minecraft:repeater"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    },
+    {
+      "item": "nucleolab:gamma_prospector"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nucleolab:pgna_sorter"
+  }
+}

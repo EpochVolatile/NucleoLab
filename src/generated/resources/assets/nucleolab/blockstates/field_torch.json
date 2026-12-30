@@ -1,76 +1,76 @@
 {
   "variants": {
     "fire=0,mount=east": {
-      "model": "nucleolab:block/field_torch_wall_0",
-      "y": 90
+      "model": "nucleolab:block/field_torch_wall_0"
     },
     "fire=0,mount=north": {
-      "model": "nucleolab:block/field_torch_wall_0"
+      "model": "nucleolab:block/field_torch_wall_0",
+      "y": 270
     },
     "fire=0,mount=south": {
       "model": "nucleolab:block/field_torch_wall_0",
-      "y": 180
+      "y": 90
     },
     "fire=0,mount=up": {
       "model": "nucleolab:block/field_torch_up_0"
     },
     "fire=0,mount=west": {
       "model": "nucleolab:block/field_torch_wall_0",
-      "y": 270
+      "y": 180
     },
     "fire=1,mount=east": {
-      "model": "nucleolab:block/field_torch_wall_5",
-      "y": 90
+      "model": "nucleolab:block/field_torch_wall_5"
     },
     "fire=1,mount=north": {
-      "model": "nucleolab:block/field_torch_wall_5"
+      "model": "nucleolab:block/field_torch_wall_5",
+      "y": 270
     },
     "fire=1,mount=south": {
       "model": "nucleolab:block/field_torch_wall_5",
-      "y": 180
+      "y": 90
     },
     "fire=1,mount=up": {
       "model": "nucleolab:block/field_torch_up_5"
     },
     "fire=1,mount=west": {
       "model": "nucleolab:block/field_torch_wall_5",
-      "y": 270
+      "y": 180
     },
     "fire=2,mount=east": {
-      "model": "nucleolab:block/field_torch_wall_10",
-      "y": 90
+      "model": "nucleolab:block/field_torch_wall_10"
     },
     "fire=2,mount=north": {
-      "model": "nucleolab:block/field_torch_wall_10"
+      "model": "nucleolab:block/field_torch_wall_10",
+      "y": 270
     },
     "fire=2,mount=south": {
       "model": "nucleolab:block/field_torch_wall_10",
-      "y": 180
+      "y": 90
     },
     "fire=2,mount=up": {
       "model": "nucleolab:block/field_torch_up_10"
     },
     "fire=2,mount=west": {
       "model": "nucleolab:block/field_torch_wall_10",
-      "y": 270
+      "y": 180
     },
     "fire=3,mount=east": {
-      "model": "nucleolab:block/field_torch_wall_14",
-      "y": 90
+      "model": "nucleolab:block/field_torch_wall_14"
     },
     "fire=3,mount=north": {
-      "model": "nucleolab:block/field_torch_wall_14"
+      "model": "nucleolab:block/field_torch_wall_14",
+      "y": 270
     },
     "fire=3,mount=south": {
       "model": "nucleolab:block/field_torch_wall_14",
-      "y": 180
+      "y": 90
     },
     "fire=3,mount=up": {
       "model": "nucleolab:block/field_torch_up_14"
     },
     "fire=3,mount=west": {
       "model": "nucleolab:block/field_torch_wall_14",
-      "y": 270
+      "y": 180
     }
   }
 }

@@ -130,6 +130,7 @@ final class LabRecipes extends RecipeProvider {
         mix(out, NucleoLab.ARC_ITEM, 8, Items.IRON_INGOT, Items.QUARTZ, Items.CYAN_DYE);
         mix(out, NucleoLab.LAB_BADGE, 1, Items.IRON_NUGGET, Items.LIGHT_BLUE_DYE);
         mix(out, GuideContent.NOTEBOOK, 1, Items.BOOK, Items.BLUE_DYE);
+        fieldworkRecipes(out);
         mix(out, LEAD, 2, GALENA, Items.COAL);
         mix(out, LEAD_GLASS, 4, LEAD, Items.GLASS, Items.GLASS, Items.GLASS, Items.GLASS);
         mix(out, CONCRETE, 4, Items.GRAVEL, Items.SAND, Items.IRON_INGOT, Items.CLAY_BALL);
@@ -1976,6 +1977,30 @@ final class LabRecipes extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,com.nucleolab.field.Field.GAS)
                 .requires(fluorite).requires(com.nucleolab.field.Field.CAKE)
                 .unlockedBy("gem",has(fluorite)).save(out,NucleoLab.id("fluorite_feed"));
+    }
+
+    // Keep the village and geode recipes. A field team can instead spend extra local material.
+    private static void fieldworkRecipes(RecipeOutput out) {
+        fieldwork(out, GuideContent.NOTEBOOK, 1, Items.COPPER_INGOT, Items.CHARCOAL, Items.STICK, Items.STICK);
+        fieldwork(out, com.nucleolab.climate.ClimateContent.COMPASS, 1, Items.COMPASS,
+                Items.COPPER_INGOT, Items.GLASS, Items.FLINT);
+        fieldwork(out, Lighting.WICK, 2, Items.CHARCOAL, Items.FLINT, Items.STICK);
+        fieldwork(out, com.nucleolab.field.Field.PROBE, 1, Items.COMPASS, Items.GLASS, Items.GLASS,
+                Items.COPPER_INGOT, Items.COPPER_INGOT, Items.REDSTONE);
+        fieldwork(out, com.nucleolab.field.Field.RIG, 1, com.nucleolab.field.Field.PROBE, Items.IRON_INGOT,
+                Items.TRIPWIRE_HOOK, Items.GLASS, Items.COPPER_INGOT, Items.COPPER_INGOT, Items.REDSTONE);
+        fieldwork(out, com.nucleolab.field.Field.TOWER, 1, Items.CAULDRON, Items.COPPER_BLOCK, Items.HOPPER,
+                Items.GLASS, Items.GLASS, Items.REDSTONE);
+        fieldwork(out, Grid.TAP, 2, Grid.BUS, Items.REPEATER, Items.REDSTONE_TORCH, Items.LEVER, Items.IRON_NUGGET);
+        fieldwork(out, com.nucleolab.field.Field.PGNA, 1, Items.HOPPER, com.nucleolab.field.Field.RARE,
+                Items.DISPENSER, Items.REPEATER, Items.REDSTONE_TORCH, com.nucleolab.field.Field.PROBE);
+    }
+
+    private static void fieldwork(RecipeOutput out, ItemLike product, int count, ItemLike... parts) {
+        var builder=ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, product, count);
+        for(var part:parts)builder.requires(part);
+        var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(product.asItem());
+        builder.unlockedBy("field_material",has(parts[0])).save(out,NucleoLab.id("fieldwork/"+id.getPath()));
     }
 
     private static void mix(RecipeOutput out, ItemLike result, int count, ItemLike... ingredients) {

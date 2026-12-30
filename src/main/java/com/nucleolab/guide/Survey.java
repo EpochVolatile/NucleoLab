@@ -81,10 +81,27 @@ public final class Survey {
         if(s.hasProperty(SLAB_TYPE)&&s.getValue(SLAB_TYPE)!=actual.getValue(SLAB_TYPE))return false;
         return !s.hasProperty(HALF)||s.getValue(HALF)==actual.getValue(HALF);
     }
+    /** The same narrow rule for the preview and the paid placement. Do not
+     * infer permission from canBeReplaced (which includes player-built blocks). */
+    public static boolean meadow(BlockState s){
+        if(s.hasBlockEntity() || !s.getFluidState().isEmpty())return false;
+        return s.is(Blocks.SHORT_GRASS)||s.is(Blocks.FERN)||s.is(Blocks.VINE)
+                ||s.is(Blocks.SNOW)&&s.getValue(SnowLayerBlock.LAYERS)==1
+                ||s.is(Blocks.DANDELION)||s.is(Blocks.POPPY)||s.is(Blocks.BLUE_ORCHID)
+                ||s.is(Blocks.ALLIUM)||s.is(Blocks.AZURE_BLUET)||s.is(Blocks.CORNFLOWER)
+                ||s.is(Blocks.RED_TULIP)||s.is(Blocks.WHITE_TULIP)||s.is(Blocks.PINK_TULIP)
+                ||s.is(Blocks.ORANGE_TULIP)||s.is(Blocks.OXEYE_DAISY)||s.is(Blocks.LILY_OF_THE_VALLEY);
+    }
+    public static boolean placeable(BlockState target,BlockState actual){
+        if(actual.isAir())return true;
+        if(target.isAir())return false;
+        if(target.getBlock() instanceof LiquidBlock)
+            return actual.is(target.getBlock())&&!actual.getFluidState().isSource();
+        return meadow(actual);
+    }
     public static Mark assess(BlockState target,BlockState actual){
         if(matches(target,actual))return Mark.MATCH;
-        return actual.isAir() || (!target.isAir()&&actual.canBeReplaced()&&actual.getFluidState().isEmpty())
-                ? Mark.MISSING:Mark.WRONG;
+        return placeable(target,actual)?Mark.MISSING:Mark.WRONG;
     }
 
     /** Bookkeeping is differential. No second whole-hall scan for the inventory panel. */

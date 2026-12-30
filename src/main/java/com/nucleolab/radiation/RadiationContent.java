@@ -57,7 +57,15 @@ public final class RadiationContent {
             () -> AttachmentType.builder(DailyDose::empty).serialize(DailyDose.CODEC).copyOnDeath().build());
     public static final Supplier<AttachmentType<PlayerRadiation>> RADIATION = ATTACHMENTS.register("radiation",
             () -> AttachmentType.builder(PlayerRadiation::initial).serialize(PlayerRadiation.CODEC).copyOnDeath().build());
-    public static final DeferredItem<Item> GEIGER = ITEMS.registerSimpleItem("geiger_counter", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> GEIGER = ITEMS.register("geiger_counter", () ->
+            new Item(new Item.Properties().stacksTo(1)) {
+                // The desk can award the counter directly into the selected slot on the first click.
+                @Override public boolean doesSneakBypassUse(net.minecraft.world.item.ItemStack stack,
+                        net.minecraft.world.level.LevelReader level, net.minecraft.core.BlockPos pos,
+                        net.minecraft.world.entity.player.Player player) {
+                    return level.getBlockState(pos).is(com.nucleolab.climate.ClimateContent.Kind.METER.block.get());
+                }
+            });
     public static final DeferredItem<DosimeterItem> DOSIMETER = ITEMS.register("personal_dosimeter", DosimeterItem::new);
 
     private static final DeferredRegister<ArmorMaterial> MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, MODID);

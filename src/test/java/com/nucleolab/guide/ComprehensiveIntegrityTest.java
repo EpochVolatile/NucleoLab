@@ -33,6 +33,27 @@ final class ComprehensiveIntegrityTest {
             .resolve("src/generated/resources");
 
     @Test
+    void fieldTorchesFollowVanillaParentsAndWallRotations() throws IOException {
+        var assets=GEN.resolve("assets/nucleolab");
+        var states=JsonParser.parseString(Files.readString(assets.resolve("blockstates/field_torch.json")))
+                .getAsJsonObject().getAsJsonObject("variants");
+        var turns=Map.of("up",0,"east",0,"west",180,"north",270,"south",90);
+        for(var entry:turns.entrySet())for(int fire=0;fire<=3;fire++){
+            String mount=entry.getKey();
+            var variant=states.getAsJsonObject("fire="+fire+",mount="+mount);
+            assertEquals(entry.getValue().intValue(),variant.has("y")?variant.get("y").getAsInt():0);
+            String id=variant.get("model").getAsString().substring("nucleolab:".length());
+            var model=JsonParser.parseString(Files.readString(assets.resolve("models/"+id+".json"))).getAsJsonObject();
+            boolean up=mount.equals("up");
+            String parent=fire==0?(up?"template_torch":"template_torch_wall"):(up?"torch":"wall_torch");
+            assertEquals("minecraft:block/"+parent,model.get("parent").getAsString());
+            assertFalse(model.has("elements"),"Do not override the continuous vanilla shaft");
+            assertEquals("minecraft:cutout",model.get("render_type").getAsString());
+            if(fire==0)assertEquals("nucleolab:block/spent_wick",model.getAsJsonObject("textures").get("torch").getAsString());
+        }
+    }
+
+    @Test
     void bilingualLangFilesHaveExactKeyParityAndZeroBlankValues() throws IOException {
         JsonObject en = JsonParser.parseString(Files.readString(GEN.resolve("assets/nucleolab/lang/en_us.json"), StandardCharsets.UTF_8)).getAsJsonObject();
         JsonObject zh = JsonParser.parseString(Files.readString(GEN.resolve("assets/nucleolab/lang/zh_cn.json"), StandardCharsets.UTF_8)).getAsJsonObject();

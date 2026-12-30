@@ -2924,7 +2924,7 @@ public final class ModDataGenerators {
             pair("climate.nucleolab.quiz_q", "Which reactor part slows fast neutrons? Click for a control rod or sneak-click for a moderator.", "哪种堆件使快中子减速？右键选控制棒，潜行右键选慢化剂。");
             pair("climate.nucleolab.quiz_ok", "Moderators slow neutrons. Control rods mainly absorb them.", "慢化剂减慢中子，控制棒主要吸收中子。");
             pair("climate.nucleolab.meter_q", "Use the desk without shielding first.", "请先普通右键记录无遮挡读数。");
-            pair("climate.nucleolab.unshielded", "Model gamma counts · 100. Sneak-click to slide the lead shield in.", "γ 教学计数 100。空手潜行右键插入铅屏蔽板。");
+            pair("climate.nucleolab.unshielded", "Model count 100. Sneak-click the desk empty-handed or holding the counter to insert lead. Clear your offhand.", "γ 教学计数 100。副手留空，主手空手或拿计数器，潜行右键桌面插入铅板。");
             pair("climate.nucleolab.shielded", "With lead · %s of 100 counts remain. Model values only.", "加铅屏蔽后，100 个计数剩 %s 个。此为教学示值。");
             pair("climate.nucleolab.gift", "Village award · industrial supplies and 12 emeralds.", "村庄改造奖 · 工业补给和 12 颗绿宝石。");
             pair("climate.nucleolab.status", "%s ppm · +%s °C · %s (model)", "%s ppm · +%s °C · %s（教学模型）");
@@ -2939,7 +2939,9 @@ public final class ModDataGenerators {
             pair("climate.nucleolab.district", "District heat is on. Visit the mentor for your reward and check the lectern for village services.", "核能供热已启动。回访导师领奖，到讲台查看村庄其他服务。");
             pair("climate.nucleolab.no_boiler", "No loaded village boiler within 32 blocks.", "32 格内没有已加载的村庄锅炉。");
             pair("climate.nucleolab.select", "Seeking %s. Right-click to scan.", "切换至 %s，右键扫描矿脉。");
-            pair("climate.nucleolab.missing", "No %s found in loaded chunks. Move underground or change the target by sneaking.", "附近已加载区块未找到 %s。可下矿探索，潜行右键切换矿种。");
+            pair("climate.nucleolab.missing_salt", "No natural %s within 96 loaded blocks. Scan near the surface in a desert or badlands.", "已加载的 96 格内未找到天然%s。去沙漠或恶地，在地表附近扫描。");
+            pair("climate.nucleolab.missing_shore", "No natural %s within 96 loaded blocks. Scan the shallow beds of rivers or beaches.", "已加载的 96 格内未找到天然%s。到河道或海滩浅层扫描。");
+            pair("climate.nucleolab.missing", "No natural %s within 96 loaded blocks. Dig deeper or sneak-use to cycle seven ores.", "已加载的 96 格内未找到天然%s。向下探索，潜行右键切换七类矿。");
             pair("climate.nucleolab.ore", "%s · %s · %s blocks · turn %s° (+ right, − left)", "%s · %s · 距离 %s 格 · 转向 %s°（正右负左）");
             pair("climate.nucleolab.plan", "Shield the dry side with lead. See Notebook → Plans for the pool layers. On its heat exchanger place a steam turbine, then the furnace.", "干侧用铅屏蔽。在手札蓝图页对照池式堆分层图。换热器旁接蒸汽轮机，轮机旁放感应炉。");
             pair("climate.nucleolab.stage0", "Clear sky", "清净蓝天");

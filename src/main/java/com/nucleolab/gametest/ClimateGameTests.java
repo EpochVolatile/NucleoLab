@@ -31,6 +31,38 @@ public final class ClimateGameTests {
         return (ClimateUnit)l.getBlockEntity(p);
     }
 
+    @GameTest(template="campus",batch="surveyForest")
+    public static void compassFindsSevenNaturalLayersNotTheSampleShelf(GameTestHelper h){
+        var l=h.getLevel();
+        var p=h.absolutePos(new BlockPos(10,4,10));
+        var shelf=p.east(1);
+        var vein=p.east(84);
+        // Warm a remote chunk as a player would. The search must never generate chunks.
+        l.getChunkAt(vein);
+        var prior=l.getBlockState(vein);
+        var prop=com.nucleolab.field.DepositBlock.NATURAL;
+        var kinds=java.util.List.of(RadiationContent.URANINITE.get(),RadiationContent.GALENA.get(),RadiationContent.BORAX.get(),
+                com.nucleolab.field.Field.MONAZITE.get(),com.nucleolab.field.Field.ZIRCON.get(),
+                com.nucleolab.field.Field.FLUOR.get(),com.nucleolab.field.Field.BRINE.get());
+        try{
+            for(int n=0;n<kinds.size();n++){
+                var ore=kinds.get(n);
+                h.assertTrue(SurveyTool.missingHint(ore).equals(switch(n){
+                    case 3 -> "missing_shore"; case 6 -> "missing_salt"; default -> "missing";
+                }),"Surface deposits need biome hints "+n);
+                h.assertTrue(SurveyTool.target(n)==ore&&SurveyTool.target(n+7)==ore,"Compass order "+n);
+                l.setBlockAndUpdate(shelf,ore.defaultBlockState());
+                l.setBlockAndUpdate(vein,ore.defaultBlockState().setValue(prop,true));
+                h.assertTrue(vein.equals(SurveyTool.findNatural(l,p,ore)),"Natural layer past chunk four: "+ore);
+                h.assertTrue(SurveyTool.findNatural(l,p.west(13),ore)==null,"Outside 96 blocks");
+            }
+        }finally{
+            l.setBlockAndUpdate(vein,prior);
+            l.removeBlock(shelf,false);
+        }
+        h.succeed();
+    }
+
     @GameTest(template="megaplant",batch="campus24")
     public static void schoolAndEnergyCampusCheckEveryOrientation(GameTestHelper h){
         var l=h.getLevel();
@@ -86,7 +118,12 @@ public final class ClimateGameTests {
                 var board=machine(l,pos.south(2),Kind.BOARD);
                 mist.use(a,ItemStack.EMPTY);mist.use(a,ItemStack.EMPTY);
                 meter.use(a,ItemStack.EMPTY);board.use(a,ItemStack.EMPTY);
-                a.setShiftKeyDown(true);meter.use(a,ItemStack.EMPTY);
+                a.setShiftKeyDown(true);
+                var counter=RadiationContent.GEIGER.toStack();
+                h.assertTrue(counter.doesSneakBypassUse(l,pos.east(2),a),
+                        "New counter in the selected slot must not intercept the shielding lesson");
+                h.assertFalse(counter.doesSneakBypassUse(l,pos.south(2),a),"Only bypass the Geiger desk");
+                meter.use(a,ItemStack.EMPTY);
                 School.consult(a);
                 h.assertTrue(a.getInventory().countItem(COMPASS.get())==1,"Two credits unlock the compass");
                 board.use(a,ItemStack.EMPTY);a.setShiftKeyDown(false);

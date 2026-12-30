@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.4.0 · MIT · [WP-244](#wp-244)** · 349 JUnit tests · 501 GameTests · 7,443 bilingual keys · 80 machine processes · 176 optional recipes
+**27.5.0 · MIT · [WP-245](#wp-245)** · 352 JUnit tests · 504 GameTests · 7,445 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-245"></a>
+## WP-245 · First light / 第一支火把
+
+* [27.5.0](docs/RELEASE-27.5.0.md) adds eight field recipes and four extra compass targets. Protect inventory blocks during construction and share the ground-cover rule across previews and installation.
+* Restore vanilla torch silhouettes and selection, let mine air pass lit fixtures, fit notebook tabs to rendered widths and fix the meter handling at school.
+* Natural survival trials used two clients on seed 42 and a separate forest start on 43. The QA report distinguishes supplies between stages from actions performed by players.
 
 <a id="wp-244"></a>
 ## WP-244 · 27.4.0 · 同一间实验室 / One laboratory

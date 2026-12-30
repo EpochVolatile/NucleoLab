@@ -3,7 +3,6 @@ package com.nucleolab.light;
 import com.nucleolab.climate.ClimateData;
 import com.nucleolab.physics.climate.LightCycle;
 import net.minecraft.core.*;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
@@ -40,8 +39,14 @@ public final class HandTorch extends Block implements EntityBlock {
     @Override protected BlockState mirror(BlockState s, Mirror m) { return s.setValue(OUT, m.mirror(s.getValue(OUT))); }
     @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) { return new Clock(p, s); }
 
+    private static BlockState vanilla(BlockState state) {
+        var mount = state.getValue(OUT);
+        return mount == Direction.UP ? Blocks.TORCH.defaultBlockState()
+                : Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, mount);
+    }
+
     @Override protected VoxelShape getShape(BlockState s, BlockGetter world, BlockPos p, CollisionContext ctx) {
-        return LightMesh.torch(s.getValue(OUT)).shape();
+        return vanilla(s).getShape(world, p, ctx);
     }
     @Override protected boolean canSurvive(BlockState s, LevelReader world, BlockPos p) {
         var out = s.getValue(OUT);
@@ -70,14 +75,9 @@ public final class HandTorch extends Block implements EntityBlock {
         }
     }
     @Override public void animateTick(BlockState s, Level world, BlockPos p, RandomSource r) {
-        int stage = s.getValue(FIRE);
-        if (stage == 0) return;
-        var dir = s.getValue(OUT);
-        double x = p.getX() + .5 - dir.getStepX() * .2;
-        double z = p.getZ() + .5 - dir.getStepZ() * .2;
-        double y = p.getY() + (dir == Direction.UP ? .69 : .87);
-        world.addParticle(ParticleTypes.SMOKE, x, y, z, 0, 0, 0);
-        if (stage > 1 || r.nextBoolean()) world.addParticle(ParticleTypes.FLAME, x, y, z, 0, 0, 0);
+        if (s.getValue(FIRE) == 0) return;
+        var model = vanilla(s);
+        model.getBlock().animateTick(model, world, p, r);
     }
     @Override protected void tick(BlockState s, ServerLevel level, BlockPos p, RandomSource r) {
         if (level.getBlockEntity(p) instanceof Clock c) c.account(level, true);

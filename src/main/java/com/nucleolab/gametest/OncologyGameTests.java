@@ -50,6 +50,26 @@ public class OncologyGameTests {
     }
 
     @GameTest(template="megaplant",batch="clinicAir")
+    public static void litMineDuctDoesNotSealTheExhaust(GameTestHelper h){
+        var l=h.getLevel();
+        var p=h.absolutePos(new BlockPos(12,4,12));
+        var sim=new RoomAir();
+        for(var q:BlockPos.betweenClosed(p.offset(-1,-1,-1),p.offset(3,1,1)))
+            l.setBlock(q,Blocks.DEEPSLATE.defaultBlockState(),18);
+        l.setBlockAndUpdate(p,Blocks.AIR.defaultBlockState());
+        l.setBlockAndUpdate(p.east(2),FAN.get().defaultBlockState().setValue(Station.FACE,Direction.WEST));
+        l.setBlockAndUpdate(p.east(3),Blocks.REDSTONE_BLOCK.defaultBlockState());
+        h.assertFalse(sim.sample(l,p,0).exhaust(),"Solid divider");
+        for(var block:java.util.List.of(Blocks.AIR,Blocks.TORCH,com.nucleolab.light.Lighting.TORCH.get(),Blocks.REDSTONE_WIRE)){
+            l.setBlockAndUpdate(p.east(),block.defaultBlockState());
+            h.assertTrue(sim.sample(l,p,20).exhaust(),"Duct should pass air through "+block);
+        }
+        l.setBlockAndUpdate(p.east(),Blocks.WATER.defaultBlockState());
+        h.assertFalse(sim.sample(l,p,40).exhaust(),"Flooded duct");
+        h.succeed();
+    }
+
+    @GameTest(template="megaplant",batch="clinicAir")
     public static void sealedBasementOreAndPoweredVentilation(GameTestHelper h){
         var l=h.getLevel();
         var p=h.absolutePos(new BlockPos(15,4,15));

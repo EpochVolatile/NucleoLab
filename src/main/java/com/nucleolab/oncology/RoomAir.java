@@ -46,7 +46,9 @@ public final class RoomAir extends SavedData {
                 var q=at.relative(d);
                 if(!seen.add(q) || !level.isLoaded(q))continue;
                 var s=level.getBlockState(q);
-                if(s.isAir() || s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock
+                if(s.isAir() || s.is(Blocks.TORCH) || s.is(Blocks.WALL_TORCH)
+                        || s.is(com.nucleolab.light.Lighting.TORCH.get()) || s.is(Blocks.REDSTONE_WIRE)
+                        || s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock
                         &&s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN))air.add(q);
                 else if(s.is(RadiationContent.URANINITE.get()))ore++;
                 else if(s.is(Blocks.GRANITE)||s.is(Blocks.DEEPSLATE))rock++;

@@ -66,13 +66,13 @@ final class WorksText {
         t.accept("works.nucleolab.state.bounds", "Outside build limits", "超出建筑边界");
         t.accept("works.nucleolab.state.chunk", "Visit sleeping chunk", "区块休眠，请前往");
         t.accept("works.nucleolab.state.locked", "Permission or site reservation", "受保护或已被施工占用");
-        t.accept("works.nucleolab.state.occupied", "Clear the marked cell", "请清理占位方块");
+        t.accept("works.nucleolab.state.occupied", "Clear this cell for", "请腾空此格，预留给");
         t.accept("works.nucleolab.state.dry", "Water cannot be placed here", "当前维度无法放水");
         t.accept("works.nucleolab.state.quota", "Grid anchor limit", "区块锚额度已满");
         t.accept("works.nucleolab.state.people", "Move clear of the work area", "请生物和玩家让出工位");
         t.accept("works.nucleolab.state.partial", "Dismantle the incomplete kit", "请拆除残缺套件");
-        t.accept("works.nucleolab.state.power", "Waiting for FE", "等候供电");
-        t.accept("works.nucleolab.state.supply", "Supply", "请补充");
+        t.accept("works.nucleolab.state.power", "Connect FE to the cannon", "给施工炮接入 FE 电源");
+        t.accept("works.nucleolab.state.supply", "Stock the adjacent chest with", "请往相邻物料箱补充");
         t.accept("works.nucleolab.state.veto", "Placement rejected", "放置被拒绝");
         t.accept("works.nucleolab.state.inspect", "Checking installed members", "复核已装构件");
         t.accept("works.nucleolab.state.working", "Installing", "正在施工");

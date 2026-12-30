@@ -19,7 +19,7 @@ final class LabButton extends Button {
         var font = Minecraft.getInstance().font;
         int max = Math.max(1, width - (listing ? 18 : 6));
         Component shown = label;
-        if (font.width(label) > max && !wrap && !listing) {
+        if (font.width(label) > max && !wrap && !listing && !scaleLabel) {
             if (label.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tr) {
                 String key = "short." + tr.getKey();
                 if (net.minecraft.client.resources.language.I18n.exists(key))
@@ -47,6 +47,14 @@ final class LabButton extends Button {
         var text = fullLabel;
         fullLabel = null;
         setMessage(text);
+    }
+
+    private boolean scaleLabel;
+
+    LabButton scaled() {
+        scaleLabel = true;
+        reflow();
+        return this;
     }
 
     LabButton wrapped() {

@@ -12,7 +12,7 @@ final class LightingText {
         t.accept("guide.nucleolab.plan.lights", "Lighting", "照明");
         t.accept("lighting.nucleolab.tip.torch", "Timed torches last 10 game minutes by default. Inspect empty-handed. A spent torch takes a charcoal wick.", "生存新火把默认燃烧 10 分钟。空手查看余时，燃尽后可用木炭灯芯续燃。");
         t.accept("lighting.nucleolab.tip.handle", "Mount on a floor or wall, then use a charcoal wick. The handle stores no fuel.", "装到地面或墙上，用木炭灯芯点燃。拆下不保留燃料。");
-        t.accept("lighting.nucleolab.tip.wick", "Use on a spent torch. One charcoal and one string make four wicks.", "对熄灭的火把使用。一份木炭加一根线可做四份灯芯。");
+        t.accept("lighting.nucleolab.tip.wick", "Use on a spent torch. Charcoal + string makes four. Charcoal + flint + stick makes two.", "对熄灭的火把使用。木炭加线做四份，木炭加燧石和木棍做两份。");
         t.accept("lighting.nucleolab.tip.wire", "Join a panel socket to a lamp socket. The panel front stays clear.", "连接配电箱和灯具的接头。配电箱正面留给操作。");
         t.accept("lighting.nucleolab.tip.top", "Supply from above · %s FE/t · light %s. Empty hand toggles the lamp.", "从上方接线 · %s FE/t · 亮度 %s。空手右击开关。");
         t.accept("lighting.nucleolab.tip.bottom", "Supply from below · %s FE/t · light %s. Empty hand toggles the lamp.", "从下方接线 · %s FE/t · 亮度 %s。空手右击开关。");

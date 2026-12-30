@@ -202,6 +202,37 @@ public final class EngineeringGameTests {
     }
 
     @GameTest(template="campus",batch="dispatch")
+    public static void meadowGroundCoverClearsOnlyOnCommission(GameTestHelper h){
+        try(var rule=new PlacementRules(true);var yard=new Yard(h,Direction.NORTH)){
+            for(var protectedState:List.of(Blocks.WHEAT.defaultBlockState(),Blocks.BARREL.defaultBlockState(),
+                    Blocks.OAK_SAPLING.defaultBlockState(),Blocks.REDSTONE_WIRE.defaultBlockState(),
+                    Blocks.WATER.defaultBlockState(),Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS,2)))
+                h.assertTrue(Survey.assess(Blocks.STONE.defaultBlockState(),protectedState)==Survey.Mark.WRONG,
+                        "Preserve "+protectedState);
+            var name="commission_pgna_sorter";
+            var plan=yard.supply(name);
+            var plants=List.of(Blocks.SHORT_GRASS,Blocks.DANDELION,Blocks.SNOW,Blocks.VINE);
+            int n=0;
+            for(var cell:plan.cells)if(cell.quantity()>0 && n<plants.size()){
+                var q=yard.aim.offset(cell.pos());
+                yard.l.setBlock(q.below(),Blocks.GRASS_BLOCK.defaultBlockState(),18);
+                var brush=plants.get(n++).defaultBlockState();
+                yard.l.setBlock(q,brush,18);
+                h.assertTrue(Survey.assess(cell.state(),brush)==Survey.Mark.MISSING,"Replaceable at "+q+" "+brush);
+            }
+            h.assertTrue(n==4,"Full meadow fixture");
+            yard.begin(name);
+            yard.gun.work(yard.p);
+            h.assertTrue(yard.gun.status().equals("power")&&yard.gun.charge()==0,"No clearance without power "+yard.gun.status());
+            yard.feeder.receiveEnergy(64000,false);
+            yard.work();
+            yard.matches(plan);
+            h.assertTrue(Crew.service(yard.v).projects()==1,"First build once");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="campus",batch="dispatch")
     public static void fourBearingsDebitOneKitPerRootAndPromoteOnlyOnNewJobs(GameTestHelper h){
         try(var rule=new PlacementRules(true)){
             for(var dir:Direction.Plane.HORIZONTAL)try(var site=new Yard(h,dir)){

@@ -31,11 +31,7 @@ final class Installation {
     }
 
     static boolean vacant(Cell cell,net.minecraft.world.level.block.state.BlockState actual) {
-        if(actual.isAir())return true;
-        // Buckets may replace flow of the same liquid, never a source, a
-        // waterlogged player block, a plant, or a different fluid.
-        return cell.state().getBlock() instanceof net.minecraft.world.level.block.LiquidBlock
-                && actual.is(cell.state().getBlock()) && !actual.getFluidState().isSource();
+        return com.nucleolab.guide.Survey.placeable(cell.state(),actual);
     }
 
     // Signed only for the exact snapshots being posted. Nested unrelated block events
@@ -69,7 +65,7 @@ final class Installation {
             try{
                 for(Cell c:cells){
                     var pos=origin.offset(c.pos());
-                    if(!l.isLoaded(pos)||!vacant(c,l.getBlockState(pos)) ||
+                    if(!l.isLoaded(pos)||l.getBlockEntity(pos)!=null||!vacant(c,l.getBlockState(pos)) ||
                             !l.setBlock(pos,c.state(),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))return false;
                 }
             }finally{

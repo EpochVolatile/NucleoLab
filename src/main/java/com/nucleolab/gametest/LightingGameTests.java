@@ -67,6 +67,14 @@ public final class LightingGameTests {
                 h.assertTrue(state.is(TORCH.get()) && state.getValue(HandTorch.OUT)==d
                         && state.getLightEmission(level,p)==14 && user.getMainHandItem().getCount()==1,"Mount "+d+" "+state);
                 h.assertTrue(state.getCollisionShape(level,p).isEmpty() && !state.getShape(level,p).isEmpty(),"Torch collision "+d);
+                var vanilla=d==Direction.UP?Blocks.TORCH.defaultBlockState():Blocks.WALL_TORCH.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.WallTorchBlock.FACING,d);
+                for(int fire=0;fire<=3;fire++){
+                    var phase=state.setValue(HandTorch.FIRE,fire);
+                    h.assertTrue(phase.getCollisionShape(level,p).isEmpty() &&
+                            phase.getShape(level,p).toAabbs().equals(vanilla.getShape(level,p).toAabbs()),
+                            "Vanilla torch outline "+d+" phase "+fire);
+                }
                 var drops=Block.getDrops(state,level,p,level.getBlockEntity(p));
                 h.assertTrue(drops.size()==1 && drops.getFirst().is(TORCH.get().asItem()) && drops.getFirst().getCount()==1,"Reusable fuel "+d);
                 level.removeBlock(p.relative(d.getOpposite()),false);

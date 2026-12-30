@@ -43,21 +43,10 @@ public record LightMesh(List<Part> parts, VoxelShape shape) {
     public static int orientation(Direction face) {
         return switch (face) { case EAST -> 1; case SOUTH -> 2; case WEST -> 3; default -> 0; };
     }
-    private static final LightMesh[] TORCHES = new LightMesh[5], CABLES = new LightMesh[64];
+    private static final LightMesh[] CABLES = new LightMesh[64];
     private static final LightMesh[][] UNITS = new LightMesh[4][4];
     static {
-        var torch = new Build();
-        torch.box(7,0,7,9,7,9,"stem");
-        torch.box(6.75,7,6.75,9.25,8,9.25,"strap");
-        torch.box(7,8,7,9,10,9,"lens");
-        TORCHES[4] = torch.draw(0);
-        var bracket = new Build();
-        bracket.box(6.5,3,14,9.5,5,16,"strap");
-        for (int i=0;i<4;i++) bracket.box(7,4+i*1.75,13-i*.875,9,5.75+i*1.75,15-i*.875,"stem");
-        bracket.box(6.75,10.5,9.75,9.25,11.25,12.25,"strap");
-        bracket.box(7,11.25,10,9,13.25,12,"lens");
         for (int i=0;i<4;i++) {
-            TORCHES[i] = bracket.draw(i);
             UNITS[0][i] = strip().draw(i);
             UNITS[1][i] = bay().draw(i);
             UNITS[2][i] = flood().draw(i);
@@ -68,7 +57,6 @@ public record LightMesh(List<Part> parts, VoxelShape shape) {
     public static LightMesh unit(Fixture f, Direction d) {
         return UNITS[f == null ? 3 : f.ordinal()][orientation(d)];
     }
-    public static LightMesh torch(Direction d) { return TORCHES[d == Direction.UP ? 4 : orientation(d)]; }
     public static LightMesh cable(int mask) { return CABLES[mask]; }
 
     // L600 sealed linear fitting. 665 × 80 × 85 mm class, end clips, opal cover and ceiling socket.

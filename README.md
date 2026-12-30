@@ -28,6 +28,14 @@
 
 你可以在主世界从零起步。跟着手札完成 **128 项实验**，从村庄教室一路走到聚变大厅。喜欢自己摸索？带上寻矿仪，沿着读数升高的方向去找第一条矿脉。
 
+## 27.5.0 · 第一支火把
+
+附近找不到学校？先烧一炉木炭，做一本野外手札。罗盘现在能切换七种矿，找盐湖锂时记得回到地表。矿道里，刚插上墙的火把沿用原版造型。灯芯烧尽后，用木炭、燧石和木棍配两份备用灯芯。
+
+**First light.** Craft a field notebook before you find a school. Switch the compass between seven deposits, light a tunnel with vanilla-style torches and top up spent wicks. A wall torch no longer blocks the exhaust fan.
+
+[野外配方与施工提示 · Field notes](docs/RELEASE-27.5.0.md)
+
 ## 27.4.0 · 同一间实验室
 
 你在云室记录第一条径迹，队友把样品送进分析仪。打开手札，两个人都能看见这两份成果。三个人还可以各做一次屏蔽实验，合起来完成同一课。把鼠标移到手札左上角，看看队友在哪些领域出了力。
