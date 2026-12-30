@@ -68,6 +68,7 @@ class SurvivalGraphTest {
         if(spec.water()>0)needs.add("minecraft:water_bucket");
         if(!nuclide.isEmpty())needs.add("@"+nuclide);
         switch(mode){
+            case EXHIBIT -> needs.add("@observed/"+outputs.get(0).getAsJsonObject().get("id").getAsString().replace("nucleolab:",""));
             case WELL -> needs.addAll(List.of("uraninite_ore","injection_well"));
             case HYDROGEN -> needs.add("@helium");
             case COOLED -> needs.addAll(List.of("spent_fuel_rack","minecraft:water_bucket"));
@@ -121,6 +122,9 @@ class SurvivalGraphTest {
         processes("@builder1","@clean energy_buffer engineering_table builders_chest blueprint_cannon work_order");
         processes("@builder2","@builder1 separation_tower pgna_sorter");
         processes("@builder3","@builder2 vehicle_assembly_dock neutron_chamber flash_suite");
+        processes("@observed/particle_core @observed/track_portrait","cloud_chamber @power");
+        processes("@observed/museum_specimen","@ocean coincidence_film");
+        processes("defence_medal","defence_journal @installed/plant_reactor_controller @installed/salt_accumulator @power");
         processes("commissioning_certificate","@installed/pgna_sorter");
         for(var entry:com.nucleolab.engineering.Precision.kits().entrySet()){
             var key=entry.getKey();

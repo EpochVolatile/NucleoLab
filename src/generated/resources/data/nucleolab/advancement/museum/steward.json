@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "museum.nucleolab.goal.steward"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:defence_journal"
+    },
+    "title": {
+      "translate": "museum.nucleolab.ach.steward"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

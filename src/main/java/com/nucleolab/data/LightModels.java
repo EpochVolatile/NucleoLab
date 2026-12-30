@@ -17,10 +17,12 @@ final class LightModels {
     private final HashMap<String,BlockModelBuilder> made = new HashMap<>();
     LightModels(BlockModelProvider models) { this.models = models; }
 
-    static boolean has(Block b) { return b instanceof com.nucleolab.expedition.BayBlock || b instanceof Walkover || b instanceof com.nucleolab.town.Memorial || b instanceof HandTorch || b instanceof Wire || b instanceof LightBlock; }
+    static boolean has(Block b) { return b instanceof com.nucleolab.museum.Showcase || b instanceof com.nucleolab.expedition.BayBlock || b instanceof Walkover || b instanceof com.nucleolab.town.Memorial || b instanceof HandTorch || b instanceof Wire || b instanceof LightBlock; }
     private String surface(String k, String face, int glow, boolean torch) {
         return switch (face) {
             case "trail","alloy","wing" -> "polar_"+face;
+            case "cabinet","velvet","caption","crystal" -> "gallery_"+face;
+            case "pool" -> glow>0?"gallery_beacon":"lab_teal";
             case "patina" -> "civic_patina";
             case "pearl" -> glow>0?"civic_opal":"lab_ceramic";
             case "stem" -> "wick_stem";
@@ -49,7 +51,7 @@ final class LightModels {
             String face=p.material();
             m.texture(face,NucleoLab.id("block/"+surface(key,face,glow,torch)));
             var e=m.element().from(p.x(),p.y(),p.z()).to(p.x2(),p.y2(),p.z2());
-            if (glow>0 && (face.equals("lens") || face.equals("readout") || face.equals("pearl"))) e.shade(false).emissivity(glow,glow);
+            if (glow>0 && (face.equals("lens") || face.equals("readout") || face.equals("pearl") || face.equals("pool"))) e.shade(false).emissivity(glow,glow);
             e.allFaces((d,b)->b.texture("#"+face).uvs(0,0,16,16)).end();
         }
         return m;
@@ -80,6 +82,11 @@ final class LightModels {
             boolean live=s.getValue(LIT);
             return made.computeIfAbsent(key+(live?"_on":"_off"),n->
                     bake(key,n,bay.mesh(live,Direction.NORTH),live?8:0,false));
+        }
+        if(s.getBlock() instanceof com.nucleolab.museum.Showcase glass){
+            boolean lit=s.getValue(LIT);
+            return made.computeIfAbsent(key+(lit?"_on":"_off"),n->
+                    bake(key,n,glass.mesh(Direction.NORTH),lit?10:0,false).renderType("minecraft:cutout"));
         }
         var b=(LightBlock)s.getBlock();
         boolean active=s.getValue(LIT);

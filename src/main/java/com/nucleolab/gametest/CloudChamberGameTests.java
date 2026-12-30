@@ -1,5 +1,8 @@
 package com.nucleolab.gametest;
 
+import com.nucleolab.museum.Archive;
+import com.nucleolab.museum.Piece;
+
 import com.nucleolab.guide.GuideContent;
 import com.nucleolab.guide.GuideProgress;
 import com.nucleolab.particle.CloudChamberBlockEntity;
@@ -86,6 +89,8 @@ public final class CloudChamberGameTests {
             menu.broadcastChanges();
             h.assertTrue(earned(player, TRACKS) && player.lastDiscoveryPacket().data().discoveredParticles()
                     .equals(Set.of("alpha", "electron", "positron", "cosmic_muon")), "Missing cloud observations");
+            h.assertTrue(Archive.entry(player,Piece.CLOUD).primary()==.5 && Archive.entry(player,Piece.ELECTRON).source().equals("track")
+                    && Archive.entry(player,Piece.MUON).source().equals("track"),"Missing chamber plate, cosmic muon or electron");
             h.setBlock(POS.east().below(), Blocks.STONE);
         });
         h.runAfterDelay(94, () -> {

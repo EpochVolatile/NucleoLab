@@ -712,6 +712,18 @@ public final class ModDataGenerators {
                         .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                         .save(save,NucleoLab.id("expedition/"+key),files);
             }
+            for(String key:List.of("steward","five","curator")){
+                var icon=switch(key){
+                    case "steward"->com.nucleolab.museum.Museum.JOURNAL.toStack();
+                    case "five"->com.nucleolab.museum.Museum.MEDAL.toStack();
+                    default->com.nucleolab.museum.Museum.PEDESTAL.toStack();
+                };
+                new Advancement.Builder().parent(notebook)
+                        .display(icon,com.nucleolab.museum.Museum.text("ach."+key),com.nucleolab.museum.Museum.text("goal."+key),
+                                null,key.equals("five")?AdvancementType.CHALLENGE:AdvancementType.GOAL,true,false,false)
+                        .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                        .save(save,NucleoLab.id("museum/"+key),files);
+            }
             for(String key:List.of("apprentice","commission","escort","master")){
                 var icon=switch(key){
                     case "apprentice"->com.nucleolab.engineering.Engineering.TABLE.toStack();
@@ -1232,6 +1244,7 @@ public final class ModDataGenerators {
             PolarText.add(this::pair);
             OceanText.add(this::pair);
             WorksText.add(this::pair);
+            MuseumText.add(this::pair);
             OperationsText.add(this::pair);
             LineText.add(this::pair);
             TownText.add(this::pair);

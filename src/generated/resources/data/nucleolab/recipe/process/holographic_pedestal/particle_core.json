@@ -1,0 +1,18 @@
+{
+  "type": "nucleolab:process",
+  "fe": 0,
+  "inputs": [
+    {
+      "item": "nucleolab:archive_glass"
+    }
+  ],
+  "machine": "nucleolab:holographic_pedestal",
+  "mode": "exhibit",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:particle_core"
+    }
+  ],
+  "ticks": 1
+}

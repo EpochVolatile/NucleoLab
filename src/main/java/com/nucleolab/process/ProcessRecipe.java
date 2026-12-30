@@ -70,6 +70,9 @@ public record ProcessRecipe(Item machine, List<Ingredient> inputs, List<ItemStac
         if((specification().machine().equals("gas_centrifuge") || mode==Mode.COOLED || mode==Mode.CHECKED)
                 && products.stream().anyMatch(s->s.getCount()!=1))
             return DataResult.error(()->"This machine has single-item output ports");
+        if(mode==Mode.EXHIBIT && (!(products.getFirst().getItem() instanceof com.nucleolab.museum.Specimen)
+                || products.getFirst().is(com.nucleolab.museum.Museum.MEDAL.get()) || products.getFirst().getCount()!=1))
+            return DataResult.error(()->"Use a single exhibition template. Medals are issued only after drills.");
         return DataResult.success(this);
     }
 
@@ -103,6 +106,8 @@ public record ProcessRecipe(Item machine, List<Ingredient> inputs, List<ItemStac
     }
 
     public List<ItemStack> produce(ItemStack input,double roll,double relativeDose) {
+        // Exhibition templates need a matching personal record, checked by ExhibitMenu.
+        if(mode==Mode.EXHIBIT)return List.of();
         if(mode==Mode.PGNA) {
             var product=FieldPhysics.pgna(roll,input.is(com.nucleolab.field.Field.TAIL.get()));
             return List.of(products.get(product.ordinal()).copy());

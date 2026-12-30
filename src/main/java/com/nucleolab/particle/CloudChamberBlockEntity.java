@@ -115,7 +115,15 @@ public final class CloudChamberBlockEntity extends LabMachine {
     }
 
     @Override protected void observe(ServerPlayer player) {
-        for (var event : latest.emissions()) GuideProgress.observeParticle(player, event.species(), latest.halfTesla());
+        for (var event : latest.emissions()) {
+            GuideProgress.observeParticle(player,event.species(),latest.halfTesla());
+            if(!com.nucleolab.team.Access.view(player,this))continue;
+            com.nucleolab.museum.Archive.observe(player,com.nucleolab.museum.Piece.CLOUD,"cloud",tesla(),latest.emissions().size(),event.species().ordinal());
+            var species=event.species();
+            if(species==COSMIC_MUON || species==ELECTRON)
+                com.nucleolab.museum.Archive.particle(player,species==COSMIC_MUON?com.nucleolab.physics.collider.StandardModelParticle.MUON:com.nucleolab.physics.collider.StandardModelParticle.ELECTRON,
+                        "track",tesla(),species.kineticEnergyMeV);
+        }
     }
 
     @Override protected int reading(int index) {

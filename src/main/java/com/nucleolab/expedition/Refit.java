@@ -114,6 +114,7 @@ final class Refit {
                 return;
             }
             sample=seal(mount.split(1));
+            if(l.dimension()==Level.END)com.nucleolab.museum.Archive.signed(p,sample,com.nucleolab.museum.Piece.POLAR,"polar",tip.getY(),RadiantBus.DRILL_FE);
         }
         chunk.setData(SAMPLED,true);
         chunk.setUnsaved(true);

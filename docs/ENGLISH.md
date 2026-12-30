@@ -17,6 +17,14 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 27.1.0 · A hall of discovery
+
+Two operators can practise at the same working plant and compare their pressure traces. Power still reaches the village. A better recovery earns the difference in research credits. Each of the five scenarios has one S medal per player.
+
+Mount a bubble-chamber print on the wall or put a medal in the centre of the rotunda. Look up to see it enlarged inside three moving arcs. With visitor access enabled, friends can read the label, the collector’s name and the recorded measurements while your team keeps custody of the original.
+
+[Start a drill, collect 25 subjects and build the orbital projector](RELEASE-27.1.0.md#field-notes)
+
 ## 27.0.0 · The construction crew
 
 Recruit a villager at a drafting table, pin a plan and put a powered blueprint cannon next to a stocked site chest. Watch the head turn and follow the gold pulse to each new section. An occupied block or an unloaded chunk pauses the job and gives you a location to check.

@@ -43,6 +43,11 @@ final class ProcessData {
         add(machine,id,Mode.DIRECT,fe,duration,0,"",List.of(input),products);
     }
     void generate(){
+        for(var showcase:List.of(com.nucleolab.museum.Museum.PEDESTAL,com.nucleolab.museum.Museum.WALL)){
+            for(var item:List.of(com.nucleolab.museum.Museum.PARTICLE,com.nucleolab.museum.Museum.FRAME,com.nucleolab.museum.Museum.STUDY)){
+                add(showcase,item.getId().getPath(),Mode.EXHIBIT,0,1,0,"",List.of(item(com.nucleolab.museum.Museum.BLANK)),item.toStack());
+            }
+        }
         var dock=com.nucleolab.engineering.Engineering.SLIP;
         var chassis=com.nucleolab.expedition.Expedition.KIT;
         run(dock,"rover",1600,80,item(chassis),chassis.toStack());

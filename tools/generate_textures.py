@@ -6027,7 +6027,70 @@ def engineering():
     write("entity/works",grid)
 
 
+def gallery():
+    palette = dict(zip("kntblcwhmyadofvr", ["10192e", "223858", "064753", "307396",
+        "4ccdd8", "a2faf5", "ffe9bf", "ffffff", "7a9cbd", "ffd662", "ee9236", "9e4a2a",
+        "be7144", "5963b8", "be98ff", "de4858"]))
+    icons = {
+        "defence_journal": [
+            "....kkkkkkkkk", "...kyahhhhhwak", "..khotnnnnntadk", "..kwotttttttadk",
+            "..kwotcwhwctadk", "..kwotwwhwwtadk", "..kwotlwhwltadk", "..kwotlwwwltadk",
+            "..kwottlwlttadk", "..kwotttltttadk", "..kwotttttttadk", "..kwoyyyyyyyodk",
+            "..kdommmmmmmmdk", "..khwwwwwrrwwak", "...kddddkrrkkk", ".........r.r"],
+        "archive_glass": [
+            "............", "..kkkkkkkkkkkk", ".kmwcccccccclmk", ".kwhbbbbbbblctk",
+            ".kcbttttttlbbtk", ".kcbtttttlbbntk", ".kcbttttlbbnntk", ".kcbtttlbbnnntk",
+            ".kcbttbbbnntltk", ".kcbtbbbnntlctk", ".kclrbbnntlcctk", ".kclbbnntllcctk",
+            ".kmccccccccclmk", "..kkkkkkkkkkkk", "...", "..."],
+        "particle_core": [
+            "......kkk", "...kkkccclkk", "..kcckknnlhckk", ".klnnkkcckknlck",
+            ".klbktlbblknnbk", ".kmkblclllcknbk", "..kblchhwhlkcbk", "..kmllhhwhllbk",
+            ".klykblhhclbkk", ".klbkkbllbkkck", ".kcbbkkbbkkbck", "..kbbllllblck",
+            "...kkktllnkk", "..kkymccccmykk", ".kmdaaaaaaaadmk", "..kkkkkkkkkkkk"],
+        "track_portrait": [
+            "...kkkkkkkkkkkk", "..kwwyyyyyyyyyk", ".kymknnnnnnnkak", ".kykccnnnnlnkak",
+            ".kakablnclnlkak", ".kaknnllnnnlkak", ".kaknnbhnclnkak", ".kakccnylnnnkak",
+            ".kaklnlnnyankak", ".kaknnlnnanakak", ".kaknlnnnyykkak", ".kykllnnnnnmkak",
+            ".kwaaaaaaaaaydk", ".kmddddddddddk", "..kkkkkkkkkkk", "..."],
+        "museum_specimen": [
+            ".....kkkkkk", "....kccwwlck", "...kwbbbnmlck", "...klkkktkkck",
+            "...kcmwaoonck", "...kcyadddnck", "...kcoadomlck", "...klmakdbbck",
+            "...kllmakkbck", "...kcloaddbck", "...kcbdaoomck", "...klnnkkbnck",
+            "..kmllccccclmk", "..kyyyyyyyyyak", ".kmtbbbbbbbtmmk", "..kkkkkkkkkkkk"],
+        "defence_medal": [
+            "...kkkkkkkkkk", "..krwrblbbrwrk", "..korwblbrwrck", "...krwclbwrk",
+            "....kmwllwmk", "....kkyawwkk", "...kyhhhhyyak", "..kyyadyydayak",
+            ".khyaadyhdaayak", ".khyayhhhhwayak", ".khyadywhydaaak", ".kyyaawwhydayak",
+            "..kyaayyyaaydk", "...kyyyyyyadk", "....kdaaaadk", ".....kkkkkk"]
+    }
+    for name, rows in icons.items():
+        sprite("item/"+name,[line.ljust(16,".") for line in rows],palette)
+    for key,lo,mid,hi in [("cabinet","122437","213f59","34607a"),("velvet","140f24","1e1732","302449"),
+            ("beacon","16a9bd","43e6e8","d9ffef")]:
+        mat=canvas()
+        for y in range(16):
+            for x in range(16):
+                fleck=noise(x,y,29)
+                if key=="beacon":
+                    ring=(x-7.5)**2+(y-7.5)**2
+                    shade=hi if 24<=ring<=33 or ring<6 else mid if (x+y)%3==0 else lo
+                else:
+                    shade=hi if y==0 or fleck>96 else lo if y==15 or fleck<13 else mid
+                mat[y][x]=rgba(shade)
+        write("block/gallery_"+key,mat)
+    pane=canvas()
+    for x,y in [(1,4),(2,3),(3,2),(4,2),(2,5),(3,4),(12,13),(13,12)]:
+        pane[y][x]=rgba("c3f5fa" if x%2 else "6bb4c6")
+    write("block/gallery_crystal",pane)
+    plaque=canvas(rgba("c18a4e"))
+    box(plaque,1,1,14,14,"ffe398")
+    for y,end in [(3,12),(7,11),(9,13),(11,9)]:
+        box(plaque,3,y,end,y+int(y==3),"794634")
+    write("block/gallery_caption",plaque)
+
+
 def generate():
+    gallery()
     engineering()
     polar_equipment()
     expedition()

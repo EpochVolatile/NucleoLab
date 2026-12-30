@@ -263,6 +263,19 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
         return scan;
     }
 
+    /** Read-only walk for the training desk. Unlike inspect(), this cannot trip, bind, or advance a plant. */
+    public boolean intactForExercise() {
+        if (!(level instanceof ServerLevel l) || remote!=null || !isRunning() || standby()
+                || classified==null || !classified.operable() || scan==null) return false;
+        if (reference==null) {
+            var survey=new PlantTopologyScanner();
+            var candidate=survey.scan(l,worldPosition,front(),coolant);
+            return survey.waiting()==null && ReactorClassifier.classify(candidate.spec()).operable();
+        }
+        return (!modern?WorkingVessel.original(reference):longTrain?
+                WorkingVessel.of(reference):WorkingVessel.shortTrain(reference)).inspect(l,worldPosition,front()).fault()==null;
+    }
+
     public PlantTopologyScanner.ScanResult inspect() {
         if(remote!=null) {
             var p=target();

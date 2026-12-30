@@ -106,7 +106,10 @@ public final class CosmicRibBlockEntity extends LabMachine {
         if (!ribMode) {
             var r = evaluateLhaaso();
             if (!r.pevatronIdentified()) return false;
-            if (player != null) GuideProgress.observeMegascience(player, 5);
+            if (player != null) {
+                GuideProgress.observeMegascience(player, 5);
+                com.nucleolab.museum.Archive.particle(player,com.nucleolab.physics.collider.StandardModelParticle.PHOTON,"shower",r.angularResolutionDeg(),r.muonContentFraction());
+            }
             return true;
         } else {
             var r = evaluateRib();

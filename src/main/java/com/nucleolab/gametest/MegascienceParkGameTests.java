@@ -1,5 +1,8 @@
 package com.nucleolab.gametest;
 
+import com.nucleolab.museum.Archive;
+import com.nucleolab.museum.Piece;
+
 import com.nucleolab.NucleoLab;
 import com.nucleolab.guide.Experiment;
 import com.nucleolab.guide.GuideContent;
@@ -64,8 +67,10 @@ public final class MegascienceParkGameTests {
             h.assertTrue(ssrf != null, "SSRF missing");
             ssrf.configure(InsertionDevice.WIGGLER, 12, true);
             h.assertFalse(ssrf.resolveCrystal(player), "Broad Wiggler must ask for coherent Undulator");
+            h.assertTrue(Archive.entry(player,Piece.PHOTON)==null,"Unresolved crystal entered collection");
             ssrf.configure(InsertionDevice.UNDULATOR, 12, true);
             h.assertTrue(ssrf.resolveCrystal(player), "Undulator Si(111) Bragg must pass");
+            h.assertTrue(Archive.entry(player,Piece.PHOTON).source().equals("light"),"No diffraction record");
             h.assertTrue(earned(player, Experiment.SSRF_UNDULATOR_BRAGG), "Must earn exp_64");
 
             // 3. 6-Layer Onion Collider Hall (Exp 65)
@@ -102,6 +107,14 @@ public final class MegascienceParkGameTests {
             h.assertFalse(cr.observeFrontier(player), "Hadronic proton shower must be rejected by muon veto");
             cr.configureLhaaso(true, true);
             h.assertTrue(cr.observeFrontier(player), "Muon-poor PeV gamma shower must pass LHAASO");
+            try(var peer=new LabTestPlayer(level)){
+                peer.setPos(player.position());
+                cr.configureLhaaso(true,false);
+                h.assertTrue(!cr.observeFrontier(peer) && Archive.entry(peer,Piece.PHOTON)==null,"Vetoed shower");
+                cr.configureLhaaso(true,true);
+                h.assertTrue(cr.observeFrontier(peer) && Archive.entry(peer,Piece.PHOTON).source().equals("shower")
+                        && Archive.entry(player,Piece.PHOTON).source().equals("light"),"Lost first photon or wrong collector");
+            }
             h.assertTrue(earned(player, Experiment.LHAASO_PEV_COSMIC), "Must earn exp_68");
 
             double snBrho = CosmicAndRibSimulator.evaluateRib(new RibInput(RibTargetMode.DOUBLY_MAGIC_SN132, 0, false)).requiredBrhoTm();

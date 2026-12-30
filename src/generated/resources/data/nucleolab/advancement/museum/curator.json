@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "museum.nucleolab.goal.curator"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:holographic_pedestal"
+    },
+    "title": {
+      "translate": "museum.nucleolab.ach.curator"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

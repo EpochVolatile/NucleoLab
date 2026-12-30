@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.0.0 · MIT · [WP-240](#wp-240)** · 321 JUnit tests · 465 GameTests · 6,927 bilingual keys · 65 machine processes · 176 optional recipes
+**27.1.0 · MIT · [WP-241](#wp-241)** · 325 JUnit tests · 475 GameTests · 7,143 bilingual keys · 71 machine processes · 176 optional recipes
+
+<a id="wp-241"></a>
+## WP-241 · 27.1.0 · 纵深防御与荣光殿堂 / A hall of discovery
+
+- 在运主控和既有 EOP 演练台可打开五种独立演练。实时读取机组和已绑定的熔盐罐，结算个人最高分与工地建造师的演练履历。Two players at the same site have separate decisions, charts and scores.
+- 科学荣誉馆含 17 个粒子壁龛、8 座展柜和 1 座可换展的星轨投影台。教具、旧藏和当次测量分开标注。A 230th holographic drawing lets crews build the empty rotunda. An archival plate or eight credits makes a display copy. Medals remain unique physical objects.
+- 新增展具两种、工序六条、成就三项。覆盖四朝向外形、破拆归还、权限中途变更、旧收藏、实机测量归属与重复领奖。The S grade is local to the game. All three museum options default to on.
+- [玩法与升级 / Release notes](docs/RELEASE-27.1.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
 
 <a id="wp-240"></a>
 ## WP-240 · 27.0.0 · 核工匠心 / The construction crew

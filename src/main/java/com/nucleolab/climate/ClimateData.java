@@ -24,6 +24,7 @@ public final class ClimateData extends SavedData {
         com.nucleolab.light.Lighting.configure(b);
         com.nucleolab.server.Operations.configure(b);
         com.nucleolab.engineering.Engineering.configure(b);
+        com.nucleolab.museum.Museum.configure(b);
         CONFIG=b.build();
     }
     public static boolean enabled(){return ENABLED.getAsBoolean() && SPEED.get()>0;}

@@ -175,6 +175,7 @@ public final class Telemetry {
             return new Lines(com.nucleolab.town.Town.text(lamp.certified(now)?"verified":"ordinary"),
                     com.nucleolab.town.Town.text(lamp.street()&&!lamp.requested()?"wait":"credit",lamp.remaining(now)));
         }
+        if(be instanceof com.nucleolab.museum.Cabinet c)return new Lines(c.first(),c.second());
         if(be instanceof com.nucleolab.engineering.Works works)return new Lines(works.first(),works.second());
         if(be instanceof com.nucleolab.expedition.KiloDock dock)return new Lines(dock.first(),dock.second());
         if(be instanceof com.nucleolab.hv.LineEntity line)return new Lines(line.first(),line.second());

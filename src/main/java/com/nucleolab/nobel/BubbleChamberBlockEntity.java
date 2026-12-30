@@ -63,6 +63,8 @@ public final class BubbleChamberBlockEntity extends HallConsole {
         visualTracks = r.eventIdentified();
         eventEnd=visualTracks?level.getGameTime()+100:0;
         if (r.eventIdentified() && player != null) {
+            com.nucleolab.museum.Archive.observe(player,com.nucleolab.museum.Piece.BUBBLE,"bubble",
+                    r.gyroradiusMeters(),r.bubbleDensityPerCm(),eventKind.ordinal());
             GuideProgress.observeNobelHall(player, eventKind == BubbleEventKind.GARGAMELLE_NEUTRAL_CURRENT ? 1 : 0);
             if (monumentalScale) GuideProgress.observeMonumental1to1(player);
         }

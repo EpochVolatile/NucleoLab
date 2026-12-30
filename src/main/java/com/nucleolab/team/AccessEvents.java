@@ -65,6 +65,7 @@ final class AccessEvents {
         // Bypass *only* the machine's mutation paths, never the block permission check.
         var machine=l.getBlockEntity(base);
         if(machine instanceof com.nucleolab.engineering.Works works)works.explain(user);
+        else if(machine instanceof com.nucleolab.museum.Cabinet stand)stand.visit(user);
         else if(machine instanceof MenuProvider provider) user.openMenu(provider,base);
         else if(machine instanceof Inverter hub) hub.open(user);
         else if(machine instanceof Frame frame) frame.use(user,ItemStack.EMPTY,false);

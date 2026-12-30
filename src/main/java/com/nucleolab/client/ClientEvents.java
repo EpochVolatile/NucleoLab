@@ -110,6 +110,8 @@ public final class ClientEvents {
         event.register(com.nucleolab.climate.ClimateContent.MENU.get(), ClimateScreen::new);
         event.register(com.nucleolab.light.Lighting.MENU.get(), FeedScreen::new);
         event.register(com.nucleolab.grid.Grid.MENU.get(), GridScreen::new);
+        event.register(com.nucleolab.museum.Museum.DRILL.get(),DefenceScreen::new);
+        event.register(com.nucleolab.museum.Museum.CARD.get(),ExhibitScreen::new);
         event.register(com.nucleolab.expedition.Expedition.MENU.get(), OutpostScreen::new);
         event.register(SampleContent.MENU.get(), NuclideAnalyzerScreen::new);
         event.register(ReactorContent.MENU.get(), PoolReactorScreen::new);
@@ -314,6 +316,7 @@ public final class ClientEvents {
         event.registerBlockEntityRenderer(ColliderContent.ENTITY.get(), ColliderRingRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.REACTOR_ENTITY.get(), PlantVesselRenderer::new);
         event.registerBlockEntityRenderer(com.nucleolab.engineering.Engineering.WORKS.get(),WorksRenderer::new);
+        event.registerBlockEntityRenderer(com.nucleolab.museum.Museum.CABINET.get(),CabinetRenderer::new);
         event.registerBlockEntityRenderer(com.nucleolab.hv.HighVoltage.UNIT.get(),TransmissionRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.CRDM_ENTITY.get(), CrdmRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.PIPE_ENTITY.get(), CoolantPipeRenderer::new);

@@ -1,5 +1,21 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.1.0 · 纵深防御与科学展签 / Defence in depth and specimen records
+
+**用途。** [IAEA SSR-2/1 (Rev. 1)](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1715web-46541668.pdf#page=38) 讨论不同防护层次。本作把预防、控制和缓解做成有反馈的课堂选择。B、A、S 是游戏的恢复成绩。[INES](https://www-news.iaea.org/InesScale.aspx) 用来沟通核与辐射事件的安全意义，不给操作员授勋。模型不提供真实机组限值、规程、事故后果或排放预测。
+
+**输入和输出。** 每次开始，从在运主机取热功率（MW）、堆芯温度（K）和压力（MPa），从绑定的储热罐取可用份额。仅读一次作为该轮初值。后续联锁复核机组仍在运行、区块已加载、结构完整且操作权限有效。每位玩家独立拥有一份 `physics.safety.Defence.Trial`，不写回控制棒、热量、电量、源项或村民健康。
+
+- 初始热指标 `h = 0.51 + 0.04 tanh(T/1000) + 0.025 tanh(Pth/1000)`，初始压力指标 `p = 1 + 0.02 tanh(pressure/12)`。系数和分母都为游戏量程。曲线所示 100% 是模型参考值。
+- 各工况先求归一化冷热不平衡量 `b` 和压力目标 `q`，再取 `h' = clamp(h + 0.20 b − 0.14 (h−0.54), 0.28, 1.8)` 与 `p' = clamp(0.5 (p+q) + 0.07 (h'−0.54), 0.25, 1.95)`。裕度记作 `1 − max(h)`，压力偏差取 `max |p−1|`。超限标记一经出现便留在本局记录中。
+- 机理参考 [IAEA 自然循环和非能动余热排出资料](https://www-pub.iaea.org/MTCD/Publications/PDF/TE_1474_web.pdf#page=15)、[安全壳氢气缓解资料](https://www-pub.iaea.org/MTCD/Publications/PDF/TE_1661_Web.pdf#page=89)。泵跳闸时流量趋向剩余循环份额，微漏工况区分库存和散热。PAR 通道减少氢气指标，喷淋只影响蒸汽压力项。
+- [氙 135 的暂态响应](https://www.osti.gov/servlets/purl/10144945/#page=61)用两个相对新平衡态的超额量模拟，`I' = 0.69 I`，`X' = 0.68 X + 0.45 I`。负荷受氙负反应性和玩家补偿共同影响，过度补偿会在氙回落时形成峰值。这些是离散回合值，核素表中的半衰期不变。热浪情景参考 [IAEA 冷端适应性研究](https://www-pub.iaea.org/MTCD/Publications/PDF/P1847_web.pdf#page=43)，储热罐只在模拟中接纳多余热负荷。
+- 须满足工况目标，并连续两轮达到 `h ≤ 0.70`、`|p−1| ≤ 0.125`。S 级还要求零模拟释放、裕度至少 21%、压力偏差至多 15.5%、控制偏差至多 14.5%，7 轮内恢复（碘坑 11 轮）。热浪额外要求实际调用正余量。超时未恢复不给学分。回合与现实秒数、限值均无换算关系。
+
+**观测来源。** [CERN 标准模型](https://home.cern/science/physics/standard-model/)区分物质粒子和玻色子。质子束只提示价夸克组成，不声称束流里存在自由夸克。带电粒子的弯曲径迹与中微子事例的间接证据分开展示。[SNO 的反应通道](https://sno.phy.queensu.ca/str/SNO-STR-99-007.pdf#page=3)中，中性流总通量不给单味标签。[KM3NeT](https://www.km3net.org/research/detector/) 的游戏记录用水深与符合计数，深海轨迹记作候选。岩芯沿用[奥克洛教学年代](https://www.ncnr.nist.gov/summerschool/ss12/pdf/SS2012_Williams_NeutronProduction.pdf#page=3)。玻璃中的轨迹、天球、中心原子纹章皆为示意，展签才载明游戏仪器给出的数值。
+
+**Scope.** The five isolated exercises start with one operating snapshot in MW, K and MPa. Every later variable is dimensionless. A step represents one decision. These scores have no regulatory standing or mapping to INES. Signed exhibit labels retain game observations, distinct from schematic animation, legacy objects and untimed teaching models.
+
 ### 27.0.0 · 核工匠心 / Field engineering
 
 #### 一张图怎样结算

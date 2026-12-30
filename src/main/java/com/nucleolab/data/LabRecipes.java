@@ -64,6 +64,12 @@ final class LabRecipes extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput out) {
         new ProcessData(out).generate();
+        mix(out,com.nucleolab.museum.Museum.JOURNAL,1,Items.BOOK,Items.COMPASS,Items.REDSTONE,Items.CYAN_DYE);
+        mix(out,com.nucleolab.museum.Museum.BLANK,4,Items.GLASS_PANE,Items.AMETHYST_SHARD,Items.PAPER,Items.GOLD_NUGGET);
+        mix(out,com.nucleolab.museum.Museum.PEDESTAL,1,Items.TINTED_GLASS,Items.GLASS_PANE,
+                Items.COPPER_INGOT,Items.IRON_INGOT,Items.GOLD_NUGGET,Items.REDSTONE_TORCH);
+        mix(out,com.nucleolab.museum.Museum.WALL,1,Items.PAINTING,Items.GLASS_PANE,
+                Items.COPPER_INGOT,Items.GOLD_NUGGET,Items.REDSTONE_TORCH);
         // The drawing office bootstraps with vanilla materials, even without grid power.
         mix(out, Engineering.TABLE, 1, Items.CARTOGRAPHY_TABLE, Items.COPPER_INGOT, Items.PAPER, Items.YELLOW_DYE);
         mix(out, Engineering.STORES, 1, Items.BARREL, Items.IRON_INGOT, Items.COPPER_INGOT, Items.STRING);

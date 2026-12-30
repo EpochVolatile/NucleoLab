@@ -69,7 +69,10 @@ public final class Memorial extends Block {
                 user.sendSystemMessage(reading.first());
                 user.sendSystemMessage(reading.second());
                 if(reading.active().ordinal()==2&&world.getBlockState(origin).is(Town.PLINTH.get())
-                        &&world.getBlockState(origin.above()).is(Town.ORBIT.get()))Town.award(user,"monument");
+                        &&world.getBlockState(origin.above()).is(Town.ORBIT.get())){
+                    Town.award(user,"monument");
+                    com.nucleolab.museum.Archive.observe(user,com.nucleolab.museum.Piece.TOWN,"town",reading.services().adults(),reading.state().points(),0);
+                }
             }
         }
         return InteractionResult.sidedSuccess(world.isClientSide);

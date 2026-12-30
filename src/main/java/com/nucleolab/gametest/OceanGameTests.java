@@ -1,5 +1,8 @@
 package com.nucleolab.gametest;
 
+import com.nucleolab.museum.Archive;
+import com.nucleolab.museum.Piece;
+
 import com.nucleolab.accelerator.*;
 import com.nucleolab.detector.DetectorContent;
 import com.nucleolab.expedition.DriveInput;
@@ -337,6 +340,11 @@ public final class OceanGameTests {
                 h.assertTrue(a.isEmpty()&&!b.isEmpty()&&main.exposure()==0 &&
                         s.captain.getInventory().countItem(TRACE.get())==1&&s.mate.getInventory().countItem(TRACE.get())==0,
                         "Two prints from one exposure");
+                var record=Archive.entry(s.captain,Piece.ABYSS);
+                h.assertTrue(record!=null && record.primary()>0 && record.secondary()==OceanModel.RECORD
+                        && Archive.entry(s.captain,Piece.MUON_NEUTRINO).source().equals("sea")
+                        && Archive.entry(s.mate,Piece.ABYSS)==null && Archive.entry(s.mate,Piece.MUON_NEUTRINO)==null,
+                        "Exposure missing, double assigned or attributed to the wrong printer");
             }
             h.succeed();
         });

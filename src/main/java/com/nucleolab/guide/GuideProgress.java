@@ -324,6 +324,8 @@ public final class GuideProgress {
         var old = player.getData(DISCOVERY);
         var ids = new HashSet<>(old.standardModel());
         var particle = event.target();
+        com.nucleolab.museum.Archive.observe(player,com.nucleolab.museum.Piece.valueOf(particle.name()),"collider",
+                event.tier().sqrtSGeV,event.observation().energyGeV(),0);
         ids.add(particle.id());
         var observed = old.withStandardModel(ids);
         player.setData(DISCOVERY, observed);

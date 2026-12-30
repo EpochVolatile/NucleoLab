@@ -51,6 +51,7 @@ public final class OkloNaturalReactorBlockEntity extends HallConsole {
         if (!res.naturalCriticalityAchieved()) return false;
         if (player != null) {
             GuideProgress.observeHistoryMuseum(player, 0);
+            com.nucleolab.museum.Archive.observe(player,com.nucleolab.museum.Piece.OKLO,"oklo",ageTenthsGa/10.0,res.kEff(),0);
             if (res.geyserSelfRegulated()) GuideProgress.observeHistoryMuseum(player, 1);
             if (res.clayContainmentVerified()) GuideProgress.observeHistoryMuseum(player, 2);
         }

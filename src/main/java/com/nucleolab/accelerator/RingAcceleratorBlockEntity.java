@@ -106,7 +106,20 @@ public final class RingAcceleratorBlockEntity extends HallConsole {
             ok = evaluateLwfa().plasmaAccelLocked();
             if (ok && player != null) GuideProgress.observeRingAccelerator(player, 2);
         }
-        if (ok && monumentalScale && player != null) GuideProgress.observeMonumental1to1(player);
+        if (ok && player != null) {
+            if(monumentalScale) GuideProgress.observeMonumental1to1(player);
+            // Valence content is inferred from the proton beam, never a detected free quark.
+            if(modeOrdinal==0) {
+                var beam=evaluateCyclotron();
+                com.nucleolab.museum.Archive.observe(player,com.nucleolab.museum.Piece.UP,"cyclotron",beam.achievedEnergyMeV(),beam.edgeFieldTesla(),0);
+            }else if(modeOrdinal==1){
+                var beam=evaluateSynchrotron();
+                com.nucleolab.museum.Archive.observe(player,com.nucleolab.museum.Piece.DOWN,"ring",beam.achievedEnergyGeV(),beam.requiredDipoleFieldTesla(),0);
+            }else{
+                var beam=evaluateLwfa();
+                com.nucleolab.museum.Archive.particle(player,com.nucleolab.physics.collider.StandardModelParticle.ELECTRON,"wake",beam.outputElectronEnergyGeV(),beam.wakefieldGradientGeVPerM());
+            }
+        }
         visualStored = ok;
         syncVisuals();
         setChanged();

@@ -5,7 +5,7 @@ import java.util.Locale;
 /** Machine limits expressed in game units. One batch consumes one item per listed port. */
 public record ProcessSpec(String machine, Mode mode, int inputs, int outputs, int fe, int ticks, int water, String nuclide) {
     public enum Mode {
-        DIRECT, COOLED, PGNA, WELL, HYDROGEN, SOURCE, SELECTION, CHECKED, CAPTURE;
+        DIRECT, COOLED, PGNA, WELL, HYDROGEN, SOURCE, SELECTION, CHECKED, CAPTURE, EXHIBIT;
         public String key() {return name().toLowerCase(Locale.ROOT);}
     }
 
@@ -15,6 +15,8 @@ public record ProcessSpec(String machine, Mode mode, int inputs, int outputs, in
         if (inputs<0 || inputs>3 || outputs<1 || outputs>5) return "ports";
         if ((mode==Mode.WELL || mode==Mode.HYDROGEN)!=(water>0)) return "water";
         boolean valid=switch(machine) {
+            case "holographic_pedestal","museum_exhibit_wall" -> mode==Mode.EXHIBIT && inputs==1 && outputs==1
+                    && fe==0 && ticks==1 && nuclide.isEmpty();
             case "vehicle_assembly_dock" -> mode==Mode.DIRECT && inputs==1 && outputs==1 && fe<=64000 && nuclide.isEmpty();
             case "gas_centrifuge" -> mode==Mode.DIRECT && inputs==1 && outputs<=2 && fe<=12000L*ticks;
             case "vitrification_kiln" -> mode==Mode.COOLED && inputs==3 && outputs==1 && fe<=12000L*ticks;

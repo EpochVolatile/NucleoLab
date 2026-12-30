@@ -21,7 +21,7 @@ public final class OpticalLine extends BlockEntity {
     public enum Mode { NO_CELL, WEAK, BROKEN, SHALLOW, SINGLE, PAIR, COINCIDENCE, READY }
     private ItemStack module=ItemStack.EMPTY;
     private Mode mode=Mode.NO_CELL;
-    private int count,depth;
+    private int count,depth,recordDepth;
     private long last=-1;
     public OpticalLine(BlockPos p,BlockState s){super(SENSOR.get(),p,s);}
     public int exposure(){return count;}
@@ -106,7 +106,7 @@ public final class OpticalLine extends BlockEntity {
         else mode=coincident(l);
         if(mode==Mode.COINCIDENCE){
             count=Math.min(RECORD,count+com.nucleolab.physics.ocean.OceanModel.exposure(depth,power(now)));
-            if(count==RECORD)mode=Mode.READY;
+            if(count==RECORD){mode=Mode.READY;recordDepth=depth;}
             setChanged();
         }
         markers(l,mode!=Mode.NO_CELL&&mode!=Mode.WEAK&&mode!=Mode.BROKEN);
@@ -135,7 +135,12 @@ public final class OpticalLine extends BlockEntity {
             give(actor,removed);
             actor.displayClientMessage(msg("removed"),true);
         }else if(input.is(Items.PAPER) && count>=RECORD){
+            if(recordDepth>0){
+                com.nucleolab.museum.Archive.observe(actor,com.nucleolab.museum.Piece.ABYSS,"abyss",recordDepth,count,0);
+                com.nucleolab.museum.Archive.particle(actor,com.nucleolab.physics.collider.StandardModelParticle.MUON_NEUTRINO,"sea",recordDepth,count);
+            }
             count=0;
+            recordDepth=0;
             mode=module.isEmpty()?Mode.NO_CELL:Mode.SINGLE;
             if(getBlockState().getValue(Mooring.LIVE))l.setBlock(worldPosition,getBlockState().setValue(Mooring.LIVE,false),3);
             setChanged();
@@ -157,12 +162,14 @@ public final class OpticalLine extends BlockEntity {
         super.saveAdditional(t,r);
         if(!module.isEmpty())t.put("cell",module.save(r));
         t.putInt("exposure",count);
+        if(recordDepth>0)t.putInt("recordDepth",recordDepth);
         t.putLong("lastObservation",last);
     }
     @Override protected void loadAdditional(CompoundTag t,HolderLookup.Provider r){
         super.loadAdditional(t,r);
         module=ItemStack.parseOptional(r,t.getCompound("cell"));
         count=Math.clamp(t.getInt("exposure"),0,RECORD);
+        recordDepth=count==RECORD?t.getInt("recordDepth"):0;
         last=t.getLong("lastObservation");
     }
 }

@@ -61,9 +61,15 @@ public final class SolarNeutrinoBlockEntity extends HallConsole {
         if (r.nobelDiscoveryLocked() && player != null) {
             if (mode == ObservatoryMode.SUPER_KAMIOKANDE_H2O) {
                 GuideProgress.observeNobelHall(player, 2);
+                com.nucleolab.museum.Archive.particle(player,channel==RingChannel.MUON_SHARP_RING?
+                        com.nucleolab.physics.collider.StandardModelParticle.MUON_NEUTRINO:com.nucleolab.physics.collider.StandardModelParticle.ELECTRON_NEUTRINO,
+                        "water",r.cherenkovAngleDeg(),r.survivalProbability());
             } else if (channel == RingChannel.SNO_NC_ALL_FLAVORS) {
                 GuideProgress.observeNobelHall(player, 3);
                 GuideProgress.discoverNuclide(player, "ar39");
+            } else if(channel==RingChannel.SNO_CC_VE_ONLY){
+                com.nucleolab.museum.Archive.particle(player,com.nucleolab.physics.collider.StandardModelParticle.ELECTRON_NEUTRINO,
+                        "sno",r.cherenkovAngleDeg(),r.measuredSolarFluxFraction());
             }
             if (monumentalScale) GuideProgress.observeMonumental1to1(player);
         }

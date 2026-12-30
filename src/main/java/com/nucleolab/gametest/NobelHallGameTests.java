@@ -1,5 +1,8 @@
 package com.nucleolab.gametest;
 
+import com.nucleolab.museum.Archive;
+import com.nucleolab.museum.Piece;
+
 import com.nucleolab.NucleoLab;
 import com.nucleolab.guide.Experiment;
 import com.nucleolab.guide.GuideContent;
@@ -61,11 +64,14 @@ public final class NobelHallGameTests {
             h.assertTrue(bc != null, "Bubble Chamber missing");
             bc.configure(BubbleEventKind.PAIR_PRODUCTION_EE, 27, true, 0.0);
             h.assertFalse(bc.triggerExpansion(player), "Zero B-field must fail charge identification");
+            h.assertTrue(Archive.entry(player,Piece.BUBBLE)==null,"A failed identification produced a plate");
             bc.configure(BubbleEventKind.PAIR_PRODUCTION_EE, 27, true, 2.5);
             h.assertTrue(bc.triggerExpansion(player), "27 K / 2.5 T Pair Production must lock");
             h.assertTrue(bc.monumentalScale(), "1:1 7x7x7 Bubble Chamber must scan monumental!");
             bc.configure(BubbleEventKind.GARGAMELLE_NEUTRAL_CURRENT, 27, true, 2.5);
             h.assertTrue(bc.triggerExpansion(player), "Gargamelle Weak Neutral Current must lock");
+            h.assertTrue(Archive.entry(player,Piece.BUBBLE).mode()==BubbleEventKind.PAIR_PRODUCTION_EE.ordinal(),
+                    "A later expansion overwrote the first plate");
             h.assertTrue(earned(player, Experiment.BUBBLE_CHAMBER_TRACKS), "Must earn exp_85");
 
             // Test Survival BlueprintScaleInspectorItem on the verified 1:1 Bubble Chamber!
@@ -81,11 +87,17 @@ public final class NobelHallGameTests {
             h.assertTrue(sn != null, "Super-K/SNO Observatory missing");
             sn.configure(ObservatoryMode.SUPER_KAMIOKANDE_H2O, RingChannel.MUON_SHARP_RING, false, 180);
             h.assertFalse(sn.observeCherenkov(player), "Surface muon flood must block Super-K");
+            h.assertTrue(Archive.entry(player,Piece.MUON_NEUTRINO)==null,"Noisy record");
             sn.configure(ObservatoryMode.SUPER_KAMIOKANDE_H2O, RingChannel.MUON_SHARP_RING, true, 180);
             h.assertTrue(sn.observeCherenkov(player), "Super-K 180 deg upward oscillation must lock");
             h.assertTrue(sn.monumentalScale(), "1:1 Super-K Golden PMT Vault must scan monumental!");
             sn.configure(ObservatoryMode.SNO_HEAVY_WATER_D2O, RingChannel.SNO_NC_ALL_FLAVORS, true, 90);
             h.assertTrue(sn.observeCherenkov(player), "SNO D2O 100% Neutral Current must lock");
+            h.assertTrue(Archive.entry(player,Piece.MUON_NEUTRINO).source().equals("water")
+                    && Archive.entry(player,Piece.ELECTRON_NEUTRINO)==null,"Neutral current tagged one flavour");
+            sn.configure(ObservatoryMode.SNO_HEAVY_WATER_D2O, RingChannel.SNO_CC_VE_ONLY, true, 90);
+            h.assertTrue(sn.observeCherenkov(player) && Archive.entry(player,Piece.ELECTRON_NEUTRINO).source().equals("sno"),
+                    "Missing SNO electron flavour");
             h.assertTrue(earned(player, Experiment.SUPER_K_AND_SNO), "Must earn exp_86");
             h.assertTrue(player.getData(GuideContent.DISCOVERY).discoveredNuclides().contains("ar39"), "Must discover ar39");
 

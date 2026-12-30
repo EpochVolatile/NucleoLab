@@ -1,5 +1,8 @@
 package com.nucleolab.gametest;
 
+import com.nucleolab.museum.Archive;
+import com.nucleolab.museum.Piece;
+
 import com.nucleolab.NucleoLab;
 import com.nucleolab.accelerator.*;
 import com.nucleolab.guide.Experiment;
@@ -67,16 +70,22 @@ public final class AcceleratorIsotopeGameTests {
             h.assertTrue(ring != null, "Ring Accelerator missing");
             ring.configureIsochronous(120, false, true);
             h.assertFalse(ring.operateRing(player), "Flat-B 120 MeV cyclotron must slip RF phase!");
+            h.assertTrue(Archive.entry(player,Piece.UP)==null,"Failed orbit archived a proton model");
             ring.configureIsochronous(120, true, true);
             h.assertTrue(ring.operateRing(player), "Isochronous AVF 120 MeV cyclotron must pass");
             h.assertTrue(earned(player, Experiment.ISOCHRONOUS_CYCLOTRON), "Must earn exp_57");
 
             ring.configureSynchrotron(12, 4.50, true, true);
             h.assertFalse(ring.operateRing(player), "Half-integer tune Q=4.50 must trip BLM Beam Dump!");
+            h.assertTrue(Archive.entry(player,Piece.DOWN)==null && Archive.entry(player,Piece.UP).source().equals("cyclotron"),
+                    "Failed storage or lost composition record");
             ring.configureSynchrotron(12, 4.23, true, true);
             h.assertTrue(ring.operateRing(player), "Safe tune Q=4.23 with Beam Dump must store");
             ring.configureLwfa(200);
             h.assertTrue(ring.operateRing(player), "200 TW LWFA must lock wakefield");
+            h.assertTrue(Archive.entry(player,Piece.DOWN).source().equals("ring")
+                    && Archive.entry(player,Piece.ELECTRON).primary()==ring.evaluateLwfa().outputElectronEnergyGeV()
+                    && player.getData(GuideContent.DISCOVERY).standardModel().isEmpty(),"Beam evidence changed collider answers");
             h.assertTrue(earned(player, Experiment.SYNCHROTRON_FODO_RING), "Must earn exp_58");
 
             // Wing 2: Dual-Route Isotope Production (Exp 59) + HEPA Hot Cell QC (Exp 60)

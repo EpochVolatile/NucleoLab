@@ -96,6 +96,7 @@ public final class SynchrotronLightBlockEntity extends HallConsole {
         visualShining = r.crystalStructureResolved();
         if (r.crystalStructureResolved() && player != null) {
             GuideProgress.observeMegascience(player, 1);
+            com.nucleolab.museum.Archive.particle(player,com.nucleolab.physics.collider.StandardModelParticle.PHOTON,"light",r.photonEnergyKeV(),r.deflectionParamK());
             if (monumentalScale) GuideProgress.observeMonumental1to1(player);
         }
         if (level instanceof ServerLevel sl) sl.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);

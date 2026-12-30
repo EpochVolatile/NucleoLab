@@ -158,7 +158,9 @@ public final class Treatment {
                 neighbor.getGossips().add(p.getUUID(),GossipType.MAJOR_POSITIVE,20);
                 if(neighbor.getData(HEALTH).stage()!=0)healthy=false;
             }
-            ItemHandlerHelper.giveItemToPlayer(p,PENNANT.toStack());
+            ItemHandlerHelper.giveItemToPlayer(p,com.nucleolab.museum.Archive.signed(p,PENNANT.toStack(),
+                    com.nucleolab.museum.Piece.HEALER,"clinic",community.size(),
+                    community.stream().filter(n->n.getData(HEALTH).stage()==0).count()));
             ItemHandlerHelper.giveItemToPlayer(p,new ItemStack(Items.GOLDEN_APPLE,2));
             var notes=new ItemStack(Items.BOOK);
             notes.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,msg("paper"));

@@ -92,6 +92,8 @@ public final class LabCommands {
                 .then(literal("civilization_pavilion").requires(s -> s.hasPermission(2)).executes(ctx -> CivilizationPavilionBuilder.build(ctx.getSource()))
                         .then(literal("full").executes(ctx -> ScaleSites.place(ctx.getSource(),"civilization_pavilion"))))
                 .then(literal("demo").requires(s -> s.hasPermission(2))
+                        .then(literal("science_museum").executes(c->ScienceMuseum.build(c.getSource(),false))
+                                .then(literal("size").executes(c->ScienceMuseum.build(c.getSource(),true))))
                         .then(literal("mine_lab").executes(c->FieldSites.place(c.getSource(),"mine_lab",false)))
                         .then(literal("imaging_lab").executes(c->FieldSites.place(c.getSource(),"imaging_lab",false)))
                         .then(literal("repository").executes(c->FieldSites.place(c.getSource(),"repository",false)))

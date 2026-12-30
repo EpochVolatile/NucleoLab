@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "museum.nucleolab.goal.five"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:defence_medal"
+    },
+    "title": {
+      "translate": "museum.nucleolab.ach.five"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
