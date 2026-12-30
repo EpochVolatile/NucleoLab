@@ -87,19 +87,25 @@ public final class LineEntity extends BlockEntity {
     public IEnergyStorage cleanOutput(){return kind==Kind.DROP&&!mixed?certified:null;}
     /** Ordinary FE has no provenance. Only the producing turbine or fusion bus can attest its own push. */
     public long utilityUntil=-1;
+    // A live receipt expires during an outage. Provenance of the remaining
+    // balance does not. Count only the uninterrupted tail of main-grid FE.
+    // Spending consumes the older, unverified part first.
+    private int utilityReserve;
     public int generation(BlockEntity source,int offer){
         if(source.getLevel()!=level||source.isRemoved()||kind!=Kind.BOOST
                 ||com.nucleolab.climate.ClimateUnit.turbine(source)==null||source instanceof LineEntity
                 ||!Access.mayConnect(source,worldPosition)||!Access.maySupply(source,worldPosition)||!assembled())return 0;
         int accepted=credit(offer,true);
-        if(accepted>0)utilityUntil=Utility.live(source)&&energy==accepted?level.getGameTime()+60:
-                Utility.live(source)&&utilityUntil>=level.getGameTime()?level.getGameTime()+60:-1;
+        if(accepted>0){
+            utilityReserve=!mixed&&Utility.live(source)?utilityReserve+accepted:0;
+            utilityUntil=utilityReserve==energy?level.getGameTime()+60:-1;
+        }
         return accepted;
     }
     private int credit(int offer,boolean clean){
         int n=Math.clamp(offer,0,BATCH-energy);
         if(n>0){
-            if(!clean)utilityUntil=-1;
+            if(!clean){utilityUntil=-1;utilityReserve=0;}
             mixed=!clean||energy>0&&mixed;
             energy+=n;setChanged();
         }
@@ -107,6 +113,7 @@ public final class LineEntity extends BlockEntity {
     }
     private void debit(int n){
         energy-=n;
+        utilityReserve=Math.min(utilityReserve,energy);
         if(energy==0)mixed=false;
         setChanged();
     }
@@ -328,6 +335,7 @@ public final class LineEntity extends BlockEntity {
     }
     @Override protected void saveAdditional(CompoundTag n,HolderLookup.Provider r){
         super.saveAdditional(n,r);n.putInt("fe",energy);n.putLong("heat",heat);
+        if(utilityReserve>0)n.putInt("utilityReserve",utilityReserve);
         n.putBoolean("mixed",mixed);n.putBoolean("low",low);n.putBoolean("built",commissioned);
         n.putInt("rotation",round);n.putLong("transfer",lastHeat);
     }
@@ -336,6 +344,10 @@ public final class LineEntity extends BlockEntity {
         if(n.contains("visual")){readVisual(n);return;}
         energy=Math.clamp(n.getInt("fe"),0,BATCH);
         heat=SensibleHeat.safe(n.getLong("heat"));mixed=n.getBoolean("mixed");
+        // Loading alone cannot restore a live receipt. Old saves have no
+        // provenance record, so their stored FE must turn over first.
+        utilityUntil=-1;
+        utilityReserve=kind==Kind.BOOST&&!mixed?Math.clamp(n.getInt("utilityReserve"),0,energy):0;
         low=n.getBoolean("low");commissioned=n.getBoolean("built");
         round=Math.floorMod(n.getInt("rotation"),360360);
         lastHeat=n.contains("transfer")?n.getLong("transfer"):-1;

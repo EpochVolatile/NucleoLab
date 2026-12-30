@@ -44,6 +44,14 @@ public class FloorInstrumentBlock extends MachineBlock {
         registerDefaultState(defaultBlockState().setValue(MODE,Mode.COMPACT));
     }
 
+    // The stepped rotor/column is not a stair. A path node at the centre
+    // of its lower shell can strand a villager against the upper section.
+    @Override public net.minecraft.world.level.pathfinder.PathType getBlockPathType(
+            BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Mob mob) {
+        if (state.getValue(MODE).front == null) return super.getBlockPathType(state, level, pos, mob);
+        return net.minecraft.world.level.pathfinder.PathType.FENCE;
+    }
+
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(MODE);

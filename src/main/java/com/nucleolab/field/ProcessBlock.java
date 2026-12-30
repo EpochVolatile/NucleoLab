@@ -14,6 +14,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import static com.nucleolab.field.Field.*;
 
 public class ProcessBlock extends Station implements EntityBlock {
+    // Partial machine casings are solid at a walking node's centre.
+    // BLOCKED still allows climbing onto a single low unit with headroom.
+    @Override public net.minecraft.world.level.pathfinder.PathType getBlockPathType(
+            BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Mob mob) {
+        return net.minecraft.world.level.pathfinder.PathType.BLOCKED;
+    }
+
     @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){
         return new ProcessUnit(p,s);
     }

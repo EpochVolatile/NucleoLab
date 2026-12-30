@@ -10,7 +10,7 @@ final class LineText {
         t.accept("block.nucleolab.salt_accumulator","Twin-tank molten salt store","双罐熔盐储热站");
         t.accept("item.nucleolab.conductor_spool","Stranded aluminium conductor reel","高压铝绞线卷轴");
         t.accept("hv.nucleolab.tip.pylon","Leave 17 blocks overhead. Face along the route. Space towers 32–48 blocks apart.","上方留 17 格，顺线路放置。相邻两塔水平间距 32–48 格。");
-        t.accept("hv.nucleolab.tip.boost","Place beside the first tower, facing away. Feed its rear terminal. Sneak-use empty-handed for 400 V.","紧贴首塔向外放置，后端接发电机。潜行空手使用切换 400 V。");
+        t.accept("hv.nucleolab.tip.boost","Face away from the first tower. Run 1–7 straight Power Trunks from the turbine shaft end to the rear terminal. Sneak-use empty-handed for 400 V.","紧贴首塔向外放置。从大汽轮机机尾沿轴线直铺 1–7 格配电干线到后端子。潜行空手使用切换 400 V。");
         t.accept("hv.nucleolab.tip.drop","Face away from a remote tower. Connect a load or survey the rear terminal for district heat.","紧贴远端塔向外放置。后端接负载，可用调查仪连至供暖站。");
         t.accept("hv.nucleolab.tip.store","Run up to 7 straight bus bars sideways from a step-down terminal. Redstone holds the reserve.","从降压端子侧面直铺最多 7 格母线接入。红石可锁住储热。");
         t.accept("hv.nucleolab.tip.spool","Use on two towers. Sneak-use to cancel. One reel buys six conductors and one shield wire.","依次点两座塔，潜行使用取消。一卷架设两组三相导线及一根地线。");

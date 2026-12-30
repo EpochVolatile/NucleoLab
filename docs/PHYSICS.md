@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.6.0 · 输电与排盐 / Transmission and salt drainage
+
+The long-distance circuit still pays its existing line loss. The short trunk passes only the unused part of a turbine payment. An open segment breaks the circuit. No cached FE is re-labelled as fresh generation. Trunk length and the supply receipt are gameplay rules.
+
+熔盐堆演示采用新的初始控制量。测试从冷态起算，每步 0.25 游戏模拟秒，共 7,200 步。原来的设定在预热阶段触发自动排盐。新预设能持续运行，手动排盐与过热联锁仍然有效。控制量、FE 与模拟温度均属游戏参数，不是工程运行数据。
+
 ### 27.5.0 · 矿道照明与通风 / Mine lighting and ventilation
 
 护送的 1,200 刻是游戏中的中断宽限期。主手持对应委派板、授权有效且距离不超过 32 格时，步行引导会续期。这个数值不代表病程或现实转运时限。

@@ -6,6 +6,31 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class Part2GenIVPhysicsTest {
     @Test
+    void saltLoopFinishesBatchesWithoutDisablingEitherDrainPath() {
+        // Geometry scanned from the seven-wide demo. The controls are game settings.
+        var spec = new PlantAssemblySpec(7, 11, 5, 4, 16, 5, ModeratorType.GRAPHITE, CoolantType.MOLTEN_SALT,
+                FuelRoute.THORIUM_MOLTEN_SALT, LoopTopology.SALT_DRAIN_LOOP,
+                false, true, true, false, true, true, true, 5, true, false, false, false, false, false);
+        var reactor = ReactorClassifier.classify(spec);
+        assertEquals(ReactorArchetype.MSR_THERMAL, reactor.archetype());
+        var old = new ModularReactorControl(.16, 1, false, true, false, true);
+        var run = new ModularReactorControl(.18, 1, false, true, false, true);
+        var trip = new ModularReactorControl(.18, 1, false, true, true, true);
+        var state = ModularReactorState.COLD;
+        var hot = ModularReactorState.COLD;
+        for (int step = 1; step <= 7200; step++) {
+            state = ModularReactorSimulator.step(state, spec, reactor, run, .25);
+            assertFalse(state.saltDrained());
+            if (step <= 80) hot = ModularReactorSimulator.step(hot, spec, reactor, old, .25);
+            if (step % 80 == 0) assertTrue(state.thermalPowerMW() > 0);
+        }
+        assertTrue(hot.saltDrained(), "The hotter start must still trip the automatic drain");
+        var drained = ModularReactorSimulator.step(state, spec, reactor, trip, .25);
+        assertTrue(drained.saltDrained());
+        assertEquals(0, drained.thermalPowerMW());
+    }
+
+    @Test
     void lfrRunsDirectTwoLoopWithWaterSgNeedsFreezeHeaterAndBreeds() {
         // Without freeze-protection heater -> refused with lfr_needs_heater
         var coldLfr = new PlantAssemblySpec(

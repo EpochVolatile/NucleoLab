@@ -18,6 +18,12 @@ public final class Bus extends Block {
     private static final BooleanProperty[] ARMS = {BlockStateProperties.DOWN, BlockStateProperties.UP,
             BlockStateProperties.NORTH, BlockStateProperties.SOUTH, BlockStateProperties.WEST, BlockStateProperties.EAST};
 
+    // A suspended frame or conductor can intersect a villager at head height.
+    @Override public net.minecraft.world.level.pathfinder.PathType getBlockPathType(
+            BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Mob mob) {
+        return net.minecraft.world.level.pathfinder.PathType.BLOCKED;
+    }
+
     Bus() {
         super(Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().strength(.65f));
         var initial = defaultBlockState();
@@ -34,7 +40,9 @@ public final class Bus extends Block {
         return GridMesh.trunk(mask(s)).shape();
     }
     public static boolean joins(BlockState neighbor, Direction toNeighbor) {
-        return neighbor.getBlock() instanceof Bus || neighbor.getBlock() instanceof com.nucleolab.hv.LineBlock && toNeighbor.getAxis().isHorizontal()
+        return neighbor.getBlock() instanceof Bus || toNeighbor.getAxis().isHorizontal()
+                && (neighbor.getBlock() instanceof com.nucleolab.hv.LineBlock
+                    || neighbor.is(com.nucleolab.plant.PlantContent.TURBINE_CASING.get()))
                 || toNeighbor == Direction.DOWN
                 && (neighbor.is(Grid.HUB.get()) || neighbor.is(Grid.TAP.get()));
     }

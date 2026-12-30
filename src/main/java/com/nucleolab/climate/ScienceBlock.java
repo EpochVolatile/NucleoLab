@@ -14,6 +14,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
 
 public class ScienceBlock extends Block implements EntityBlock {
+    // Partial machine casings are solid at a walking node's centre.
+    // BLOCKED still allows climbing onto a single low unit with headroom.
+    @Override public net.minecraft.world.level.pathfinder.PathType getBlockPathType(
+            BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Mob mob) {
+        return net.minecraft.world.level.pathfinder.PathType.BLOCKED;
+    }
+
     public final Kind kind;
     private final VoxelShape body;
     public static final net.minecraft.world.level.block.state.properties.DirectionProperty AXIS=

@@ -467,6 +467,70 @@ public final class EngineeringGameTests {
     }
 
     @GameTest(template="campus",batch="dispatch")
+    public static void suspendedStorageFrameLeavesNoFalseHeadroom(GameTestHelper h){
+        try(var rule=new PlacementRules(true);var y=new Yard(h,Direction.SOUTH)){
+            var q=y.base.north(3);
+            y.l.setBlockAndUpdate(q.above(),com.nucleolab.grid.Grid.RACK.get().defaultBlockState());
+            y.l.setBlockAndUpdate(q.above().east(),com.nucleolab.grid.Grid.BUS.get().defaultBlockState());
+            y.v.setPos(y.base.north(6).getBottomCenter());
+            y.v.setOnGround(true);
+            y.begin("install_pgna_sorter");
+            y.gun.work(y.p);
+            var path=y.v.getNavigation().getPath();
+            h.assertTrue(path!=null&&path.canReach(),"Available aisle");
+            for(int i=path.getNextNodeIndex();i<path.getNodeCount();i++)
+                h.assertFalse(path.getNodePos(i).equals(q)||path.getNodePos(i).equals(q.east()),"Head intersects suspended equipment");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="campus",batch="dispatch")
+    public static void crewRoutesAroundStackedSorterAndGenerator(GameTestHelper h){
+        try(var rule=new PlacementRules(true);var y=new Yard(h,Direction.SOUTH)){
+            var q=y.base.north(3);
+            y.l.setBlockAndUpdate(q,com.nucleolab.field.Field.PGNA.get().defaultBlockState());
+            y.l.setBlockAndUpdate(q.above(),com.nucleolab.climate.ClimateContent.Kind.GENERATOR.get().defaultBlockState());
+            y.v.setPos(y.base.north(6).getBottomCenter());
+            y.v.setOnGround(true);
+            y.begin("install_pgna_sorter");
+            y.gun.work(y.p);
+            var path=y.v.getNavigation().getPath();
+            h.assertTrue(path!=null&&path.canReach(),"Open bypass");
+            for(int i=path.getNextNodeIndex();i<path.getNodeCount();i++)
+                h.assertFalse(path.getNodePos(i).equals(q)||path.getNodePos(i).equals(q.above()),"Walked into the sorter");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="campus",batch="dispatch")
+    public static void engineerStepsOffCentrifugeFootBeforeReturningToCannon(GameTestHelper h){
+        try(var rule=new PlacementRules(true);var y=new Yard(h,Direction.SOUTH)){
+            var q=y.base.north(2).west(2);
+            var block=com.nucleolab.fuel.FuelContent.CENTRIFUGE.get();
+            var state=block.defaultBlockState().setValue(com.nucleolab.machine.FloorInstrumentBlock.MODE,
+                    com.nucleolab.machine.FloorInstrumentBlock.Mode.WEST);
+            y.l.setBlockAndUpdate(q,state);
+            block.setPlacedBy(y.l,q,state,y.p,new ItemStack(block));
+            h.assertTrue(y.l.getBlockState(q.above()).getBlock() instanceof com.nucleolab.machine.InstrumentSection,"Tall rotor");
+            y.v.setPos(q.getX()+.075,q.getY()+.3125,q.getZ()+.1375);
+            y.v.setOnGround(true);
+            h.assertTrue(y.l.noCollision(y.v),"Occupied edge");
+            y.begin("install_pgna_sorter");
+            y.gun.work(y.p);
+            var target=y.v.getNavigation().getTargetPos();
+            h.assertTrue(q.west().equals(target)||q.north().equals(target),"Walk off the rim first, not through the rotor: "+target);
+            h.assertTrue(y.v.blockPosition().equals(q),"No rescue teleport");
+            y.v.setPos(target.getBottomCenter());
+            y.gun.work(y.p);
+            var path=y.v.getNavigation().getPath();
+            h.assertTrue(path!=null&&path.canReach()&&path.getTarget().equals(y.gun.seat()),"Resume original job");
+            for(int i=path.getNextNodeIndex();i<path.getNodeCount();i++)
+                h.assertFalse(path.getNodePos(i).equals(q),"Re-entered the rotor");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="campus",batch="dispatch")
     public static void returningCrewDetoursAroundAParkedRover(GameTestHelper h){
         try(var rule=new PlacementRules(true);var y=new Yard(h,Direction.SOUTH)){
             y.v.setPos(y.base.north(6).getBottomCenter());

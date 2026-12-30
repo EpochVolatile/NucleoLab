@@ -162,17 +162,36 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
                 var genTail = GiantTurbineStructure.at(worldPosition, front(), layout.width(),
                         layout.width() / 2, 1, layout.length() - 1);
                 rem = pushFrom(server, genTail, rem);
+                if (rem > 0) rem = feedSubstation(server, genTail, rem);
             }
             com.nucleolab.climate.ClimateData.get(server).power(produced - Math.max(0,rem - (capacity-energy)),true);
             if (rem > 0) energy = Math.min(capacity, energy + rem);
             setChanged();
         }
 
+        // A complete transformer and its first tower cannot fit against the
+        // 5-wide turbine casing. Carry only this step's remaining generation
+        // down the shaft axis. A trunk never stores or certifies external FE.
+        private int feedSubstation(ServerLevel server, BlockPos tail, int rem) {
+            var direction = front().getOpposite();
+            var source = GiantTurbineControllerBlockEntity.this;
+            for (int i = 1; i <= 8; i++) {
+                var pos = tail.relative(direction, i);
+                if (!server.isLoaded(pos) || !Access.mayConnect(source, pos)
+                        || com.nucleolab.command.PlannedPlacement.reserved(server, pos)) break;
+                if (server.getBlockState(pos).is(com.nucleolab.grid.Grid.BUS.get())) continue;
+                if (i > 1 && server.getBlockEntity(pos) instanceof com.nucleolab.hv.LineEntity station)
+                    rem -= station.generation(source, rem);
+                break;
+            }
+            return rem;
+        }
+
         private int pushFrom(ServerLevel server, BlockPos origin, int rem) {
             for (var dir : Direction.values()) {
                 if (rem <= 0) break;
                 var pos = origin.relative(dir);
-                if (!Access.maySupply(GiantTurbineControllerBlockEntity.this,pos)) continue;
+                if (!server.isLoaded(pos) || !Access.maySupply(GiantTurbineControllerBlockEntity.this,pos)) continue;
                 if(server.getBlockEntity(pos) instanceof com.nucleolab.hv.LineEntity station){
                     rem-=station.generation(GiantTurbineControllerBlockEntity.this,rem);
                     continue;

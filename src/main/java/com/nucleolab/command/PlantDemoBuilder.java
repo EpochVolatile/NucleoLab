@@ -672,7 +672,7 @@ final class PlantDemoBuilder {
             label(sign1, Component.literal("7x4x7 Drain Hall"), Component.literal("地下应急排盐池"));
             label(sign2, Component.literal("TMSR · 0.1 MPa"), Component.literal("钍基熔盐 · 冷冻塞"));
             fillBarrel(barrel, MOD_GRAPHITE.toStack(16), FUEL_THORIUM_SALT.toStack(8), FREEZE_PLUG.toStack(4));
-            warmReactor(local(0, baseY + 1, 4), CoolantType.MOLTEN_SALT, 0.16, 80);
+            warmReactor(local(0, baseY + 1, 4), CoolantType.MOLTEN_SALT, 0.18, 80);
             return built("msr_plant", local(0, baseY + 1, 4));
         });
     }

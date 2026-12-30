@@ -76,7 +76,7 @@ final class WorksText {
         t.accept("works.nucleolab.state.veto", "Placement rejected", "放置被拒绝");
         t.accept("works.nucleolab.state.inspect", "Checking installed members", "复核已装构件");
         t.accept("works.nucleolab.state.working", "Installing", "正在施工");
-        t.accept("works.nucleolab.state.called", "Clear operator’s place", "等候就位，操作席留空");
+        t.accept("works.nucleolab.state.called", "Clear the approach and seat", "等候就位，清理通路与操作席");
         t.accept("works.nucleolab.state.owner", "Supervisor offline or access changed", "委派人离线或权限变更");
         t.accept("works.nucleolab.state.redstone", "Redstone stop", "红石停工");
         t.accept("works.nucleolab.state.absent", "Waiting for the assigned engineer", "等候建造师返回");

@@ -24,6 +24,12 @@ import static com.nucleolab.grid.Grid.Kind;
 public final class GridBlock extends Block implements EntityBlock {
     public static final DirectionProperty FACE=BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty MODE=IntegerProperty.create("setting",0,4);
+    // A suspended frame or conductor can intersect a villager at head height.
+    @Override public net.minecraft.world.level.pathfinder.PathType getBlockPathType(
+            BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Mob mob) {
+        return net.minecraft.world.level.pathfinder.PathType.BLOCKED;
+    }
+
     public final Kind kind;
 
     GridBlock(Kind kind) {

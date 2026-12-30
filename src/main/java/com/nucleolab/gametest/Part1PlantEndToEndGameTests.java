@@ -1,6 +1,10 @@
 package com.nucleolab.gametest;
 
 import com.nucleolab.guide.Experiment;
+import com.nucleolab.grid.Grid;
+import com.nucleolab.hv.LineEntity;
+import com.nucleolab.hv.LineShape;
+import net.minecraft.core.Direction;
 import com.nucleolab.guide.PlayerDiscoveryData;
 import com.nucleolab.physics.plant.NeutronSpectrum;
 import com.nucleolab.physics.plant.ReactorArchetype;
@@ -39,6 +43,46 @@ public final class Part1PlantEndToEndGameTests {
     private static BlockPos local(int r, int up, int ahead) {
         return new BlockPos(ORIGIN.getX() + r, ORIGIN.getY() + up, ORIGIN.getZ() - ahead);
     }
+
+    private static void wireTail(GameTestHelper h,String plant,int tailX,int ahead,int bars){
+        try(var p=northPlayer(h)){
+            h.assertTrue(run(p,"demo "+plant+"_plant")==1,plant);
+            var level=h.getLevel();
+            PlantReactorControllerBlockEntity core=h.getBlockEntity(local(0,1,4));
+            var tail=h.absolutePos(local(tailX,2,ahead));
+            var terminal=tail.east(bars+1);
+            h.assertTrue(level.getBlockEntity(tail.east()) instanceof EnergyBufferBlock.Entity,"Expected old buffer");
+            level.removeBlock(tail.east(),false);
+            LineShape.draw(terminal,LineShape.Kind.BOOST,Direction.NORTH,(pos,state)->{
+                h.assertTrue(level.isEmptyBlock(pos),"Overlap at "+pos);
+                level.setBlock(pos,state,18);
+            });
+            LineShape.draw(terminal.south(),LineShape.Kind.PYLON,Direction.NORTH,(pos,state)->{
+                h.assertTrue(level.isEmptyBlock(pos),"No room for pylon "+pos);
+                level.setBlock(pos,state,18);
+            });
+            var booster=(LineEntity)level.getBlockEntity(terminal);
+            booster.commission();
+            h.assertTrue(booster.intact(level),"Booster shell");
+            for(int i=1;i<=bars;i++)if(i!=2)level.setBlockAndUpdate(tail.east(i),Grid.BUS.get().defaultBlockState());
+            core.advance(.25);
+            h.assertTrue(booster.energy()==0&&booster.utilityUntil<level.getGameTime(),"Power jumped a gap");
+            level.setBlockAndUpdate(tail.east(2),Grid.BUS.get().defaultBlockState());
+            core.advance(.25);
+            int paid=booster.energy();
+            int generated=(int)Math.round(core.powerIslandState().electricalFePerTick()*5);
+            h.assertTrue(generated>0 && paid==Math.min(generated,com.nucleolab.physics.hvgrid.Transmission.BATCH)
+                    &&booster.clean()&&booster.utilityUntil>=level.getGameTime(),"No authenticated output over "+bars+" bars: "+paid+"/"+generated);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="megaplant")
+    public static void pwrFeedsPylonBeyondTurbineShell(GameTestHelper h){wireTail(h,"pwr",31,7,2);}
+    @GameTest(template="megaplant")
+    public static void bwrFeedsPylonBeyondTurbineShell(GameTestHelper h){wireTail(h,"bwr",26,7,6);}
+    @GameTest(template="megaplant")
+    public static void smrFeedsPylonBeyondTurbineShell(GameTestHelper h){wireTail(h,"smr",18,6,7);}
 
     @GameTest(template = "megaplant")
     public static void turbineRotorNeedsARealShaft(GameTestHelper h) {
@@ -145,6 +189,11 @@ public final class Part1PlantEndToEndGameTests {
             h.assertTrue(turbine != null && turbine.layout().valid() && turbine.visualRpm() > 1200f,
                     "MSR demo turbine must spin before freeze-plug test");
             h.assertTrue(basin != null && basin.inspect().valid(), "MSR cooling tower must validate");
+
+            h.assertTrue(core.isRunning()&&!core.reactorState().saltDrained(),"MSR already drained during warm-up");
+            for(int step=0;step<120;step++)core.advance(.25);
+            h.assertTrue(core.isRunning()&&core.batchProgress()==100&&core.liveThermalPowerMW()>1,
+                    "MSR must reach a usable recycling batch before the operator drains it");
 
             // Stand on the elevated deck and press Freeze Drain (button 7) in the console menu
             player.setPos(Vec3.atBottomCenterOf(h.absolutePos(local(0, 5, 3))));

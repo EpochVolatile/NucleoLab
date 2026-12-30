@@ -20,10 +20,28 @@ import static com.nucleolab.climate.School.*;
 public final class SurveyTool extends Item {
     private final int mode;
     SurveyTool(int mode){super(new Properties().stacksTo(1));this.mode=mode;}
+    // Menus on these five endpoints normally consume even a non-empty hand.
+    // Resolve only a main-hand wiring gesture ahead of them, including a hit
+    // on the cannon's upper shell. All link checks stay in useOn.
+    @Override public InteractionResult onItemUseFirst(ItemStack stack,UseOnContext ctx){
+        if(mode!=0 || ctx.getHand()!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;
+        var level=ctx.getLevel();
+        var hit=ctx.getClickedPos();
+        var base=level.getBlockState(hit).is(com.nucleolab.NucleoLab.STATION_TOP.get())?hit.below():hit;
+        var block=level.getBlockState(base).getBlock();
+        if(!(block instanceof com.nucleolab.power.SteamTurbineBlock
+                || block instanceof com.nucleolab.plant.GiantTurbineControllerBlock
+                || block==com.nucleolab.engineering.Engineering.CANNON.get()
+                || block==com.nucleolab.xfel.Xfel.CONSOLE.get()
+                || block==com.nucleolab.orbital.Orbit.BRIDGE.get()))return InteractionResult.PASS;
+        if(ctx.getPlayer() instanceof ServerPlayer p && (!p.canInteractWithBlock(hit,1)
+                || stack!=p.getMainHandItem() || !Access.write(p,base)))return InteractionResult.FAIL;
+        return useOn(ctx);
+    }
     @Override public InteractionResult useOn(UseOnContext ctx){
         if(!(ctx.getPlayer() instanceof ServerPlayer p))return InteractionResult.SUCCESS;
         if(mode!=0)return InteractionResult.PASS;
-        var l=p.serverLevel();var hit=ctx.getClickedPos();var pos=l.getBlockState(hit).getBlock() instanceof com.nucleolab.hv.LineSection ? Access.base(l,hit) : hit;
+        var l=p.serverLevel();var pos=Access.base(l,ctx.getClickedPos());
         if(!l.isLoaded(pos))return InteractionResult.FAIL;
         var be=l.getBlockEntity(pos);
         var stack=ctx.getItemInHand();

@@ -41,6 +41,13 @@ public final class InstrumentSection extends Block {
         super(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.BLOCK));
     }
 
+    // The stepped rotor/column is not a stair. A path node at the centre
+    // of its lower shell can strand a villager against the upper section.
+    @Override public net.minecraft.world.level.pathfinder.PathType getBlockPathType(
+            BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Mob mob) {
+        return net.minecraft.world.level.pathfinder.PathType.FENCE;
+    }
+
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
         builder.add(PART,FACE);
     }

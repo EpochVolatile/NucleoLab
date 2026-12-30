@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.5.0 · MIT · [WP-245](#wp-245)** · 352 JUnit tests · 506 GameTests · 7,445 bilingual keys · 80 machine processes · 176 optional recipes
+**27.6.0 · MIT · [WP-246](#wp-246)** · 353 JUnit tests · 515 GameTests · 7,445 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-246"></a>
+## WP-246 · Across the river / 把电送过河
+
+* [27.6.0](docs/RELEASE-27.6.0.md) lets engineers step off instrument rims and route around machine stacks, suspended frames and wiring. Added three walking regressions.
+* Handle the carbon meter before equipment menus, including the upper half of a cannon. Cover competing menus and a visitor lock. Pass fresh turbine output over a short straight trunk to a complete transformer. Tests remove and restore a segment at three different power stations.
+* Separate the provenance of residual transmission stock from the live supply timer. A positive main-grid payment can renew service after an outage, while a pool, anonymous storage or a load alone cannot.
+* Change only the new MSR demonstration preset. Verify a complete processing batch, a long run, the automatic drain and the manual drain.
 
 <a id="wp-245"></a>
 ## WP-245 · First light / 第一支火把

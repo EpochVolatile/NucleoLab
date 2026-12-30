@@ -139,6 +139,39 @@ public final class TransmissionGameTests {
         }
         h.succeed();
     }
+    @GameTest(template="lab",batch="line_work")
+    public static void liveFeedRecoversOverResidualGenerationButCannotWashPoolEnergy(GameTestHelper h){
+        var l=h.getLevel();var p=root(h,158);land(l,p,8);
+        var generator=p.west(5);
+        l.setBlockAndUpdate(generator,com.nucleolab.field.Field.DEMO.get().defaultBlockState());
+        var source=(com.nucleolab.field.ProcessUnit)l.getBlockEntity(generator);
+        var pool=generator.south(3);
+        l.setBlockAndUpdate(pool,com.nucleolab.power.PowerContent.TURBINE.get().defaultBlockState());
+        var unit=build(l,p,Kind.BOOST,Direction.NORTH);
+        source.utilityUntil=l.getGameTime()+45;
+        h.assertTrue(unit.generation(source,4000)==4000&&unit.utilityUntil>=l.getGameTime(),"Initial live feed");
+        unit.utilityUntil=l.getGameTime()-1;
+        h.assertTrue(unit.generation(source,0)==0&&unit.utilityUntil<l.getGameTime(),"Idle receipt renewed");
+        h.assertTrue(unit.generation(source,120)==120&&unit.energy()==4120
+                &&unit.utilityUntil>=l.getGameTime(),"Grid stuck after restart over certified remainder");
+        var state=unit.saveWithoutMetadata(l.registryAccess());
+        unit.loadWithComponents(state,l.registryAccess());
+        h.assertTrue(unit.energy()==4120&&unit.utilityUntil<l.getGameTime(),"Load was certified as live generation");
+        h.assertTrue(unit.generation(source,30)==30&&unit.utilityUntil>=l.getGameTime(),"Lost verified remainder");
+        state.remove("utilityReserve");
+        unit.loadWithComponents(state,l.registryAccess());
+        h.assertTrue(unit.energy()==4120&&unit.generation(source,1)==1
+                &&unit.utilityUntil<l.getGameTime(),"Unknown legacy FE laundered");
+        l.destroyBlock(p,false);
+        unit=build(l,p,Kind.BOOST,Direction.NORTH);
+        h.assertTrue(unit.generation(source,500)==500&&unit.utilityUntil>=l.getGameTime(),"Empty station start");
+        h.assertTrue(unit.generation(l.getBlockEntity(pool),80)==80&&unit.utilityUntil<l.getGameTime(),"Pool renewed receipt");
+        h.assertTrue(unit.generation(source,20)==20&&unit.utilityUntil<l.getGameTime(),"Pool remainder washed");
+        h.assertTrue(unit.port(null).receiveEnergy(20,false)==20&&unit.generation(source,100)==100
+                &&!unit.clean()&&unit.utilityUntil<l.getGameTime(),"External storage washed");
+        l.destroyBlock(p,false);l.removeBlock(generator,false);l.removeBlock(pool,false);h.succeed();
+    }
+
     @GameTest(template="lab",batch="line_settlement",timeoutTicks=200)
     public static void oneBillPerPeriodAndNoImplicitChunkRequests(GameTestHelper h){
         settle(h);

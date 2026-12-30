@@ -2,6 +2,9 @@ package com.nucleolab.engineering;
 
 import com.nucleolab.expedition.Rover;
 import com.nucleolab.ocean.Icebreaker;
+import com.nucleolab.machine.FloorInstrumentBlock;
+import com.nucleolab.machine.InstrumentSection;
+import net.minecraft.core.Direction;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
@@ -48,8 +51,47 @@ final class CrewPath extends WalkNodeEvaluator {
         return false;
     }
 
+    // An installed instrument can have a walkable lip and a tall spindle in
+    // the same cell. Vanilla may start a route on the far side of the spindle.
+    // Step back onto the nearest safe adjacent floor before asking for that route.
+    private static BlockPos exitRim(Villager v) {
+        var level = v.level();
+        var p = v.blockPosition();
+        var state = level.getBlockState(p);
+        if (!(state.getBlock() instanceof InstrumentSection)
+                && !(state.getBlock() instanceof FloorInstrumentBlock
+                && state.getValue(FloorInstrumentBlock.MODE).front != null)) return null;
+        BlockPos best = null;
+        double shortest = 1;
+        for (var side : Direction.Plane.HORIZONTAL) {
+            var edge = p.relative(side);
+            if (!level.isLoaded(edge)) continue;
+            double dx = side.getStepX() == 0 ? 0 : edge.getX() + .5 - v.getX();
+            double dz = side.getStepZ() == 0 ? 0 : edge.getZ() + .5 - v.getZ();
+            double dist = dx*dx + dz*dz;
+            if (dist >= shortest || !level.noCollision(v, v.getBoundingBox().expandTowards(dx, 0, dz))) continue;
+            for (int drop = 0; drop <= 1; drop++) {
+                var q = edge.below(drop);
+                if (!level.getBlockState(q.below()).isFaceSturdy(level, q.below(), Direction.UP)
+                        || v.getType().isBlockDangerous(level.getBlockState(q.below()))) continue;
+                var body = v.getDimensions(v.getPose()).makeBoundingBox(q.getBottomCenter());
+                if (level.noCollision(v, body) && !level.containsAnyLiquid(body)) {
+                    best = q;
+                    shortest = dist;
+                    break;
+                }
+            }
+        }
+        return best;
+    }
+
     static void walk(Villager v, BlockPos target, float speed, int near) {
         if (v.isNoAi() || v.isPassenger() || v.isTrading()) return;
+        var exit = exitRim(v);
+        if (exit != null) {
+            target = exit;
+            near = 0;
+        }
         var nav = v.getNavigation();
         var original = nav.getPath();
         boolean same = original != null && !original.isDone() && target.equals(original.getTarget());
