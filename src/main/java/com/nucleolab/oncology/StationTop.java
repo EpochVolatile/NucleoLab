@@ -1,6 +1,8 @@
 package com.nucleolab.oncology;
 
 import com.nucleolab.NucleoLab;
+import com.nucleolab.engineering.Trunnion;
+import com.nucleolab.engineering.WorksBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -32,10 +34,11 @@ public final class StationTop extends Block {
     }
 
     public static boolean needed(BlockState state) {
-        return state.getBlock() instanceof Station station && !station.top(state).isEmpty();
+        return state.getBlock() instanceof Station station && !station.top(state).isEmpty()
+                || state.getBlock() instanceof WorksBlock unit && unit.design==WorksBlock.Design.CANNON;
     }
 
-    static void attach(Level level, BlockPos base, BlockState state) {
+    public static void attach(Level level, BlockPos base, BlockState state) {
         if (level.isClientSide || !needed(state)) return;
         var pos = base.above();
         if (!level.isOutsideBuildHeight(pos) && level.isEmptyBlock(pos) && level.getBlockState(base) == state)
@@ -59,14 +62,34 @@ public final class StationTop extends Block {
         return true;
     }
 
+    // A path over the adjacent buffer can otherwise cut diagonally across
+    // the ram at head height, under a low workshop arch.
+    @Override public net.minecraft.world.level.pathfinder.PathType getBlockPathType(BlockState state,BlockGetter world,
+            BlockPos pos,net.minecraft.world.entity.Mob mob){
+        return world.getBlockState(pos.below()).getBlock() instanceof WorksBlock
+                ? net.minecraft.world.level.pathfinder.PathType.FENCE
+                : super.getBlockPathType(state,world,pos,mob);
+    }
+
     @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext ctx) {
         var owner = world.getBlockState(pos.below());
+        if(owner.getBlock() instanceof WorksBlock && needed(owner))
+            return Trunnion.head(world,pos.below(),owner);
         return owner.getBlock() instanceof Station station ? station.top(owner) : Shapes.empty();
     }
 
     @Override public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         var owner = level.getBlockState(pos.below());
         return needed(owner) ? new ItemStack(owner.getBlock()) : ItemStack.EMPTY;
+    }
+
+    @Override protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,
+            Player player,BlockHitResult hit){
+        var base=pos.below();
+        var owner=level.getBlockState(base);
+        if(owner.getBlock() instanceof WorksBlock && needed(owner) && level.mayInteract(player,base))
+            return owner.useWithoutItem(level,player,hit.withPosition(base));
+        return super.useWithoutItem(state,level,pos,player,hit);
     }
 
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,

@@ -51,7 +51,7 @@ public final class FlashSuite extends Block {
             level.setBlock(pos.offset(offset(i,s.getValue(FACE))),s.setValue(PART,i),3);
     }
     @Override protected void onRemove(BlockState s,Level level,BlockPos p,BlockState next,boolean moving){
-        if(!level.isClientSide && !next.is(this)){
+        if(!level.isClientSide && !level.restoringBlockSnapshots && !next.is(this)){
             var dir=s.getValue(FACE);
             var root=p.subtract(offset(s.getValue(PART),dir));
             if(s.getValue(PART)!=1){

@@ -91,7 +91,7 @@ public final class Icebreaker extends Entity {
     private void stop(State state){speed=0;mode(state);}
     public static Icebreaker launch(ServerPlayer p,BlockPos surface,float yaw,ItemStack kit){
         var l=p.serverLevel();var at=surface.getBottomCenter();
-        if(!active(p)||p.isPassenger()||!kit.is(HULL.get())||!Float.isFinite(yaw)
+        if(!active(p)||p.isPassenger()||!kit.is(HULL.get())||!com.nucleolab.engineering.Precision.hull(p,kit)||!Float.isFinite(yaw)
                 || !p.canInteractWithBlock(surface,1)||!Hull.loaded(l,at)||!Seafloor.raw(l.getBlockState(surface)))return null;
         var ship=SHIP.get().create(l);
         if(ship==null)return null;
@@ -143,8 +143,9 @@ public final class Icebreaker extends Entity {
     }
     @Override protected boolean canAddPassenger(Entity e){
         int seat=getPassengers().size();
-        return e instanceof Player p && p.isAlive()&&!p.isSpectator() && seat<2 && speed==0
-                && (!(e instanceof ServerPlayer user)||Access.ride(user,this,false))
+        return (e instanceof Player p && p.isAlive()&&!p.isSpectator()
+                && (!(e instanceof ServerPlayer user)||Access.ride(user,this,false) && com.nucleolab.engineering.Escort.canDrive(this,user))
+                || com.nucleolab.engineering.Escort.canSeat(this,e)) && seat<2 && speed==0
                 && !level().getBlockCollisions(this,Hull.place(Hull.seat(seat),position(),getYRot())).iterator().hasNext();
     }
     @Override protected void removePassenger(Entity e){
@@ -155,10 +156,15 @@ public final class Icebreaker extends Entity {
         if(!level().isClientSide)sync();
     }
     @Override protected Vec3 getPassengerAttachmentPoint(Entity e,EntityDimensions size,float scale){
-        return offset(e==getFirstPassenger()?.46:-.46,1.59,-.13,getYRot());
+        return offset(e==getFirstPassenger()?.46:-.46,e instanceof net.minecraft.world.entity.npc.Villager?.915:1.59,-.13,getYRot());
     }
     @Override protected void positionRider(Entity e,Entity.MoveFunction move){
         super.positionRider(e,move);e.setYBodyRot(getYRot());
+        if(e instanceof net.minecraft.world.entity.npc.Villager v){
+            v.setYRot(getYRot());
+            v.setYHeadRot(getYRot()+net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(v.getYHeadRot()-getYRot()),-44f,44f));
+            v.setXRot(net.minecraft.util.Mth.clamp(v.getXRot(),-28f,22f));
+        }
     }
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity rider){
         // A quay on the opposite side takes priority over dropping into the sea.
@@ -169,7 +175,12 @@ public final class Icebreaker extends Entity {
             var at=BlockPos.containing(feet);
             var space=rider.getDimensions(Pose.STANDING).makeBoundingBox(feet);
             if(!level().hasChunksAt(blockPosition(),at)||!level().getWorldBorder().isWithinBounds(space)
+                    || !com.nucleolab.engineering.Escort.clearOfPortals(level(),space)
                     || !level().noCollision(rider,space)||level().containsAnyLiquid(space))continue;
+            // noCollision ignores pushable players. A driver who just stepped
+            // ashore may occupy the preferred plank. Try the rest of the quay
+            // before telling the engineer that there is nowhere safe to stand.
+            if(!level().getEntitiesOfClass(LivingEntity.class,space,e->e!=rider&&!e.isSpectator()).isEmpty())continue;
             var floor=level().getBlockState(at.below());
             if(rider.getType().isBlockDangerous(floor) || rider.getType().isBlockDangerous(level().getBlockState(at))
                     || rider.getType().isBlockDangerous(level().getBlockState(at.above())))continue;
@@ -298,7 +309,9 @@ public final class Icebreaker extends Entity {
             if(generated>0)Pack.set(drawer,flow.stored());
         }
         if(getFirstPassenger() instanceof ServerPlayer p){
+            var before=getBoundingBox();
             sail(p,l.getGameTime());
+            com.nucleolab.engineering.Escort.contactPortal(this,before);
             if(tickCount%10==0)ping(p);
         }else{
             stop(State.READY);clearEcho();

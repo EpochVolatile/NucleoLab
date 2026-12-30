@@ -43,6 +43,10 @@ final class ProcessData {
         add(machine,id,Mode.DIRECT,fe,duration,0,"",List.of(input),products);
     }
     void generate(){
+        var dock=com.nucleolab.engineering.Engineering.SLIP;
+        var chassis=com.nucleolab.expedition.Expedition.KIT;
+        run(dock,"rover",1600,80,item(chassis),chassis.toStack());
+        run(dock,"sounder",3200,140,item(SeaLab.HULL),SeaLab.HULL.toStack());
         int cost=GasCentrifugeBlockEntity.COST*GasCentrifugeBlockEntity.TICKS;
         run(FuelContent.CENTRIFUGE,"ore",cost,GasCentrifugeBlockEntity.TICKS,tag("ores/uranium"),
                 FuelContent.PELLET.toStack(),FuelContent.DEPLETED.toStack());

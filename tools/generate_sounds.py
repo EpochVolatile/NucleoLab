@@ -65,6 +65,10 @@ def signal(name, t, noise, low):
         brush = hit(t % (1/13), .059) + .55 * hit((t+.027) % (1/13), .041)
         shaft = .22 * sin(96, t) + .105 * sin(192, t) + .04 * sin(576, t)
         return shaft * ripple + low * (.47 + brush * .33) + .039 * noise * brush
+    if name == "assembly_rivet":
+        # A compressed-air stroke followed by the much quieter return pawl.
+        strike = hit(t, .095) * (.52 * noise + .80 * sin(194, t) + .41 * sin(771, t))
+        return strike + hit(t - .045, .12) * (.14 * noise + .28 * sin(493, t) + .48 * low)
     if name == "calibration_chime":
         return hit(t, .52) * (sin(1040, t) + .32 * sin(2117, t) + .13 * sin(3151, t))
     raise ValueError(name)
@@ -100,7 +104,8 @@ def generate(wav_dir=None, compare=False):
         "mri_larmor_pulse": (1.05, .50), "turbine_hum": (2.0, .44),
         "tokamak_ignite": (1.25, .56), "cryo_ln2_hiss": (1.28, .35),
         "beam_pulse": (.31, .46), "calibration_chime": (.54, .40),
-        "rover_drive": (2.0, .38), "rover_brake": (.56, .49), "substation_hum": (2.0, .29)
+        "rover_drive": (2.0, .38), "rover_brake": (.56, .49), "substation_hum": (2.0, .29),
+        "assembly_rivet": (.18, .37)
     }
     catalog = {}
     for serial, (name, (seconds, peak)) in enumerate(clips.items(), 1):

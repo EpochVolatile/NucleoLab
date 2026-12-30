@@ -64,5 +64,11 @@
     "sounds": [
       "nucleolab:substation_hum"
     ]
+  },
+  "assembly_rivet": {
+    "subtitle": "subtitles.nucleolab.assembly_rivet",
+    "sounds": [
+      "nucleolab:assembly_rivet"
+    ]
   }
 }

@@ -81,6 +81,8 @@ public record ProcessRecipe(Item machine, List<Ingredient> inputs, List<ItemStac
     public boolean accepts(int slot,ItemStack stack,long now) {
         if(slot<0 || slot>=inputs.size() || stack.isEmpty() || !inputs.get(slot).test(stack))return false;
         if(slot!=0)return true;
+        if(machine==com.nucleolab.engineering.Engineering.SLIP.asItem())
+            return stack.getOrDefault(com.nucleolab.engineering.Engineering.PACKED.get(),false);
         if(mode==Mode.COOLED)return SpentFuelAssemblyItem.cooled(stack);
         if(mode==Mode.CHECKED){
             var lot=ClinicalBatch.read(stack);

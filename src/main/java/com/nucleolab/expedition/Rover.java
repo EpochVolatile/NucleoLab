@@ -218,8 +218,9 @@ public final class Rover extends Entity implements RadiationEmitter {
     }
     @Override protected boolean canAddPassenger(Entity e) {
         int count=getPassengers().size();
-        return e instanceof Player && (!(e instanceof ServerPlayer p)||Access.ride(p,this,false)) && count<2 && stationary() && !isInWater() && !isInLava()
-                && !level().getBlockCollisions(this,crew(position(),getYRot(),count)).iterator().hasNext();
+        return (e instanceof Player && (!(e instanceof ServerPlayer p)||Access.ride(p,this,false)
+                && com.nucleolab.engineering.Escort.canDrive(this,p)) || com.nucleolab.engineering.Escort.canSeat(this,e)) && count<2 && stationary() && !isInWater() && !isInLava()
+                && !level().getBlockCollisions(this,crew(position(),getYRot(),count,e)).iterator().hasNext();
     }
     @Override protected void removePassenger(Entity rider) {
         if (getFirstPassenger()==rider) {
@@ -233,11 +234,16 @@ public final class Rover extends Entity implements RadiationEmitter {
         if (!level().isClientSide) instruments();
     }
     @Override protected Vec3 getPassengerAttachmentPoint(Entity rider,EntityDimensions size,float scale) {
-        return offset(rider==getFirstPassenger()?.37:-.37,.75,-.08,getYRot());
+        return offset(rider==getFirstPassenger()?.37:-.37,rider instanceof net.minecraft.world.entity.npc.Villager?.075:.75,-.08,getYRot());
     }
     @Override protected void positionRider(Entity e,Entity.MoveFunction move) {
         super.positionRider(e,move);
         e.setYBodyRot(getYRot());
+        if(e instanceof net.minecraft.world.entity.npc.Villager v){
+            v.setYRot(getYRot());
+            v.setYHeadRot(getYRot()+net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(v.getYHeadRot()-getYRot()),-44f,44f));
+            v.setXRot(net.minecraft.util.Mth.clamp(v.getXRot(),-28f,22f));
+        }
     }
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity rider) {
         int sideFirst=isVehicle() ? 1 : -1;
@@ -276,6 +282,7 @@ public final class Rover extends Entity implements RadiationEmitter {
         var feet=precise ? new Vec3(out.x,floor.y,out.z) : floor;
         var space=rider.getDimensions(Pose.STANDING).makeBoundingBox(feet);
         if (!level().getWorldBorder().isWithinBounds(space) || level().containsAnyLiquid(space)
+                || !com.nucleolab.engineering.Escort.clearOfPortals(level(),space)
                 || !level().noCollision(rider,space) || occupied.stream().anyMatch(space::intersects)
                 || !level().getEntitiesOfClass(LivingEntity.class,space,e->e!=rider && !e.isSpectator()).isEmpty())
             return null;
@@ -311,7 +318,9 @@ public final class Rover extends Entity implements RadiationEmitter {
             if (hurt>0) hurt--;
             if (isVehicle() || tickCount%10==1 || speed!=0 || !onGround()) {
                 cells.advance(now,false);
+                var before=getBoundingBox();
                 travel(now);
+                com.nucleolab.engineering.Escort.contactPortal(this,before);
                 refit.drill(this,cells);
                 if(drilling()!=refit.spinning())instruments();
                 if (tickCount%4==1 || entityData.get(STATE)!=mode.ordinal() || entityData.get(STEER)!=steering) instruments();

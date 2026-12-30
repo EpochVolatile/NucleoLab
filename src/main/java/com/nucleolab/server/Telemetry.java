@@ -93,6 +93,9 @@ public final class Telemetry {
     }
     private static Component msg(String key,Object... args){return Component.translatable("ops.nucleolab.hud."+key,args);}
     private static Component format(String template,Object... values){return Component.literal(String.format(Locale.ROOT,template,values));}
+    private static boolean engineer(net.minecraft.world.entity.Entity e){
+        return e instanceof net.minecraft.world.entity.npc.Villager v && com.nucleolab.engineering.Crew.engineer(v);
+    }
     private static Component status(boolean active){return msg(active?"live":"idle");}
     private static Component access(Access.View v,Right right){
         // Minecraft normalises nested unstyled literal arguments to plain strings.
@@ -108,7 +111,16 @@ public final class Telemetry {
         var hit=p.pick(range,1,false);
         var stop=hit.getLocation();
         var entity=ProjectileUtil.getEntityHitResult(p,eye,stop,new AABB(eye,stop).inflate(1),
-                e->(Rover.fromHit(e)!=null || Icebreaker.fromHit(e)!=null) && e.isPickable(),eye.distanceToSqr(stop));
+                e->(Rover.fromHit(e)!=null || Icebreaker.fromHit(e)!=null || engineer(e)) && e.isPickable(),eye.distanceToSqr(stop));
+        if(entity!=null && entity.getEntity() instanceof net.minecraft.world.entity.npc.Villager worker
+                && engineer(worker) && p.canInteractWithEntity(worker,0)){
+            boolean assigned=com.nucleolab.engineering.Crew.assigned(worker);
+            boolean user=com.nucleolab.engineering.Crew.allowed(p,worker);
+            return new Card(worker.blockPosition(),worker.getId(),user?Right.WRITE:Right.READ,
+                    com.nucleolab.engineering.Crew.name(worker),com.nucleolab.engineering.Crew.title(worker),
+                    user?com.nucleolab.engineering.Crew.workHint(worker):Component.empty(),
+                    com.nucleolab.engineering.Engineering.msg(assigned?user?"contract":"visitor":"free"));
+        }
         var ship=entity==null?null:Icebreaker.fromHit(entity.getEntity());
         if(ship!=null && p.canInteractWithEntity(entity.getEntity(),0)){
             var v=Access.inspect(p,ship);
@@ -163,6 +175,7 @@ public final class Telemetry {
             return new Lines(com.nucleolab.town.Town.text(lamp.certified(now)?"verified":"ordinary"),
                     com.nucleolab.town.Town.text(lamp.street()&&!lamp.requested()?"wait":"credit",lamp.remaining(now)));
         }
+        if(be instanceof com.nucleolab.engineering.Works works)return new Lines(works.first(),works.second());
         if(be instanceof com.nucleolab.expedition.KiloDock dock)return new Lines(dock.first(),dock.second());
         if(be instanceof com.nucleolab.hv.LineEntity line)return new Lines(line.first(),line.second());
         if(be instanceof PoolReactorControllerBlockEntity core){

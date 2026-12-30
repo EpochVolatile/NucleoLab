@@ -17,6 +17,14 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 27.0.0 · The construction crew
+
+Recruit a villager at a drafting table, pin a plan and put a powered blueprint cannon next to a stocked site chest. Watch the head turn and follow the gold pulse to each new section. An occupied block or an unloaded chunk pauses the job and gives you a location to check.
+
+Start with a hand-built pool reactor. Finish a separation tower and a PGNA sorter safely to qualify for the vehicle assembly dock. Take the engineer to the next site in the rover or aboard Sounder. A medical alert sends you back to the school noticeboard. Once your colleague recovers, bring them back to finish the work.
+
+[Working with 229 drawings, service records and old saves](RELEASE-27.0.0.md)
+
 ## 26.6.0 · Sounder and the deep-sea observatory
 
 Launch the two-seat **R/V Sounder** in a frozen ocean. Put one player at the helm and one on the sounder. Stop in at least 16 blocks of water, lower three battery-powered optical strings and return above a cyan marker with paper to recover a coincidence record.

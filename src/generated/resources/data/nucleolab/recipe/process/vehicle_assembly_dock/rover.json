@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 1600,
+  "inputs": [
+    {
+      "item": "nucleolab:rover_kit"
+    }
+  ],
+  "machine": "nucleolab:vehicle_assembly_dock",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:rover_kit"
+    }
+  ],
+  "ticks": 80
+}

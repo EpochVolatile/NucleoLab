@@ -120,6 +120,7 @@ public final class ConstructionBook {
             }));
         });
         list.add(simple("extreme",Shelf.SITE,"extreme",com.nucleolab.expedition.DockPlan::blueprint));
+        com.nucleolab.engineering.Precision.drawings(list);
         return List.copyOf(list);
     }
     public static Sheet get(String key){

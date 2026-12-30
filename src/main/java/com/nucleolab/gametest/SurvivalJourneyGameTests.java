@@ -314,7 +314,9 @@ public final class SurvivalJourneyGameTests {
             player.setYRot(180);
             player.setItemInHand(MAIN_HAND,Clinic.FLASH.toStack());
             var click = new BlockHitResult(root.below().getCenter(),Direction.UP,root.below(),false);
-            h.assertTrue(player.getMainHandItem().useOn(new UseOnContext(player,MAIN_HAND,click)).consumesAction(),"Install FLASH");
+            try(var legacy = new PlacementRules(false)) {
+                h.assertTrue(player.getMainHandItem().useOn(new UseOnContext(player,MAIN_HAND,click)).consumesAction(),"Install FLASH");
+            }
             var villager = EntityType.VILLAGER.create(level);
             villager.setNoAi(true);
             villager.setPos(pos.south().getBottomCenter());

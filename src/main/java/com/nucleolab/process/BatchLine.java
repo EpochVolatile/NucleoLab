@@ -129,6 +129,16 @@ public final class BatchLine {
         return progress>0?8:!feed(0).isEmpty() || !feed(1).isEmpty() || water>0?1:0;
     }
     public int water(){return water;}
+    public boolean feedByHand(ServerPlayer user,ItemStack hand){
+        if(completing || !Access.write(user,owner)||!user.canInteractWithBlock(owner.getBlockPos(),1)
+                || hand!=user.getMainHandItem() || hand.isEmpty())return false;
+        for(int i:new int[]{0,auxiliary}){
+            if(i<0 || !accepts(i,hand))continue;
+            if(!storage.insertItem(i,hand.copyWithCount(1),false).isEmpty())continue;
+            hand.shrink(1);return true;
+        }
+        return false;
+    }
     public void collect(ServerPlayer user,boolean returnInputs){
         if(completing || !Access.write(user,owner))return;
         for(int i=0;i<storage.getSlots();i++){

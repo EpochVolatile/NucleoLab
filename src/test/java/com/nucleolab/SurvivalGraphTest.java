@@ -43,7 +43,12 @@ class SurvivalGraphTest {
     }
 
     private void processes(String products, String inputs) {
-        for (String id : products.split(" ")) edges.add(new Edge(id, List.of(inputs.split(" ")), "process"));
+        var needs=new ArrayList<>(List.of(inputs.split(" ")));
+        // A part in a recipe is still a kit. A machine used in an action must
+        // also have an independent path through installation and calibration.
+        for(var name:inputs.split(" "))if(com.nucleolab.engineering.Precision.kits().containsKey(name))
+            needs.add("@installed/"+name);
+        for (String id : products.split(" ")) edges.add(new Edge(id,needs,"process"));
     }
 
     private void addProcess(Path path,JsonObject recipe,Set<String> items,Set<String> goals) {
@@ -58,6 +63,7 @@ class SurvivalGraphTest {
                 recipe.get("ticks").getAsInt(),recipe.has("water_mb")?recipe.get("water_mb").getAsInt():0,nuclide);
         assertNull(spec.error(),path.toString());
         var needs=new ArrayList<>(List.of(machine));
+        if(com.nucleolab.engineering.Precision.kits().containsKey(machine))needs.add("@installed/"+machine);
         if(spec.fe()>0)needs.add("@power");
         if(spec.water()>0)needs.add("minecraft:water_bucket");
         if(!nuclide.isEmpty())needs.add("@"+nuclide);
@@ -72,7 +78,10 @@ class SurvivalGraphTest {
             var ingredient=in.getAsJsonObject();
             assertEquals(1,ingredient.size());
             if(ingredient.has("tag"))needs.add("#"+ingredient.get("tag").getAsString());
-            else needs.add(ingredient.get("item").getAsString().replace("nucleolab:",""));
+            else {
+                String id=ingredient.get("item").getAsString().replace("nucleolab:","");
+                needs.add(machine.equals("vehicle_assembly_dock")?"@packed/"+id:id);
+            }
         }
         // Every individual process must close, even when its product has an easier alternative.
         String route="@"+path.toString().replace((char)92,'/');
@@ -106,6 +115,17 @@ class SurvivalGraphTest {
     private void machines() {
         // @ nodes distinguish installed facilities, samples, batches and energy provenance.
         processes("minecraft:comparator minecraft:observer", "minecraft:quartz minecraft:redstone");
+        processes("minecraft:oak_slab","minecraft:oak_planks");
+        processes("minecraft:barrel","minecraft:oak_planks minecraft:oak_slab");
+        processes("minecraft:cartography_table","minecraft:oak_planks minecraft:paper");
+        processes("@builder1","@clean energy_buffer engineering_table builders_chest blueprint_cannon work_order");
+        processes("@builder2","@builder1 separation_tower pgna_sorter");
+        processes("@builder3","@builder2 vehicle_assembly_dock neutron_chamber flash_suite");
+        processes("commissioning_certificate","@installed/pgna_sorter");
+        for(var entry:com.nucleolab.engineering.Precision.kits().entrySet()){
+            var key=entry.getKey();
+            edges.add(new Edge("@installed/"+key,List.of(key,"@builder"+entry.getValue()),"calibration"));
+        }
         processes("@pool", "pool_reactor_controller reactor_pool_wall reactor_core_grid graphite_moderator leu_fuel_assembly control_rod_assembly minecraft:water_bucket");
         processes("@clean", "@pool heat_exchanger steam_turbine minecraft:water_bucket");
         processes("@power", "coal_generator minecraft:coal");
@@ -202,6 +222,8 @@ class SurvivalGraphTest {
         Set<String> items = ids(ASSETS.resolve("models/item"));
         Set<String> goals = new TreeSet<>(items);
         goals.addAll(List.of("@transition","@prevention","@clinic","@mine","@backend","@grid","@isotopes","@lighting","@microgrid","@expedition","@sortie","@ocean"));
+        goals.add("@builder3");
+        for(var host:com.nucleolab.engineering.Precision.kits().keySet())goals.add("@installed/"+host);
         Set<String> known = new TreeSet<>();
         // Explicit vanilla supply. Quartz blocks and brewing stands come from villages.
         for (String id : ("""
@@ -214,7 +236,7 @@ class SurvivalGraphTest {
                 oak_planks obsidian orange_dye packed_ice painting paper pink_dye piston potato prismarine_shard purple_dye quartz_block
                 rail red_dye redstone redstone_block redstone_lamp redstone_torch repeater sand sandstone slime_ball snow_block snowball
                 spyglass sticky_piston stonecutter string sugar tinted_glass tripwire_hook water_bucket wheat_seeds white_concrete
-                white_dye white_wool yellow_dye bread carrot oak_sapling
+                white_dye white_wool yellow_dye bread carrot oak_sapling feather
                 """).strip().split("\\s+")) known.add("minecraft:" + id);
         known.addAll(List.of(ORES.split(" ")));
         // DiscoveryFeature -> FieldSites.stock, including the underground cache.
@@ -289,6 +311,10 @@ class SurvivalGraphTest {
                 assertTrue(needs.stream().anyMatch(n -> n.startsWith("#")),path.toString());
                 continue;
             }
+            if(product.equals("sounder_kit")||product.equals("rover_kit")){
+                assertTrue(result.getAsJsonObject("components").get("nucleolab:assembly_required").getAsBoolean());
+                product="@packed/"+product;
+            }
             edges.add(new Edge(product,needs,relative.toString()));
             if (product.equals("nuclide_sample")) {
                 // NuclideSampleItem defaults to fresh U-238. Its codec omits the default patch.
@@ -303,14 +329,30 @@ class SurvivalGraphTest {
             }
         }
         assertEquals(TAGS.keySet(),optional.keySet());
+        // Keep one constructive witness for each product. A witness can only
+        // refer to earlier rows, even when several alternative recipes cycle.
+        var trace = new ArrayList<String>();
+        trace.add("Output\tSource\tPrerequisites");
+        for (String seed : known) trace.add(seed + "\tworld\t");
         int before;
         do {
             before = known.size();
-            for (var edge : edges) if (known.containsAll(edge.needs)) known.add(edge.product);
+            for (var edge : edges) {
+                if (known.containsAll(edge.needs) && known.add(edge.product)) {
+                    trace.add(edge.product + "\t" + edge.source.replace((char) 92, '/') +
+                            "\t" + String.join(" ",edge.needs));
+                }
+            }
         } while (known.size() != before);
         goals.removeAll(known);
         assertTrue(goals.isEmpty(), () -> goals + " blocked by " + edges.stream().filter(e -> goals.contains(e.product))
                 .map(e -> e.product + " <- " + e.needs.stream().filter(n -> !known.contains(n)).toList()).toList());
+        String report = System.getProperty("nucleolab.survivalRoutes");
+        if (report != null) {
+            Path file = Path.of(report);
+            Files.createDirectories(file.getParent());
+            Files.write(file, trace);
+        }
         System.out.println("Overworld items=" + items.size() + " edges=" + edges.size() + " optional=" + optional);
     }
 

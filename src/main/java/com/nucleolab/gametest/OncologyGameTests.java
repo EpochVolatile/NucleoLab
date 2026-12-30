@@ -203,7 +203,7 @@ public class OncologyGameTests {
     @GameTest(template="megaplant",batch="clinicFlash")
     public static void flashAssemblyAndClinicalPulse(GameTestHelper h){
         var l=h.getLevel();var root=h.absolutePos(new BlockPos(18,3,18));
-        try(var p=new LabTestPlayer(l)){
+        try(var rules = new PlacementRules(false); var p=new LabTestPlayer(l)){
             p.setPos(root.south(4).getBottomCenter());p.setYRot(180);
             var support=root.below();
             l.setBlockAndUpdate(support,Blocks.STONE.defaultBlockState());

@@ -1,5 +1,17 @@
 # NucleoLab / 核理视界 — Progress
 
+**27.0.0 · MIT · [WP-240](#wp-240)** · 321 JUnit tests · 465 GameTests · 6,927 bilingual keys · 65 machine processes · 176 optional recipes
+
+<a id="wp-240"></a>
+## WP-240 · 27.0.0 · 核工匠心 / The construction crew
+
+- 建造师通过绘图台入职，按独立竣工、工程难度和连续安全记录晋升。首批工具可手造，41 类精密套件执行现场安装规则。Three engineer grades, a craftable field kit and individual commissioning records preserve the use of existing installations.
+- 229 张全息图支持分段装配、缺件提示、物料和电量结算。新合成的巡迹号与澄海号需要总装，旧载具和回收品保留使用方式。The cannon checks protected blocks, people and unloaded chunks. Each paid assembly is checked again before stock is debited.
+- 地面施工联动避险、校医会诊、显像治疗与康复返岗。巡迹号和澄海号支持工程师副驾。靠岸时依次尝试空闲的安全落脚点，驾驶员占住第一格时，建造师可从旁边下船。Parked vehicle parts and the elevated ram affect walking routes. Dismount checks include liquid, support and portal tiles.
+- 修正临床放行后的障碍绕行和路边候车，统一核素混合物求和次序。Sorted nuclide IDs keep the fractional RTG accumulator reproducible between JVMs.
+- 主世界可达性测试同时导出每项物品的一条获取路线，列出校准和晋级条件。The test writes a constructive route for all 594 items, each process and each installed precision kit to `build/reports/survival-routes.tsv`.
+- [玩法与升级 / Release notes](docs/RELEASE-27.0.0.md) · [物理模型 / Model notes](docs/PHYSICS.md)
+
 **26.6.0 · MIT · [WP-239](#wp-239)** · 317 JUnit tests · 449 GameTests · 6,836 bilingual keys · 63 machine processes · 176 optional recipes
 
 <a id="wp-239"></a>

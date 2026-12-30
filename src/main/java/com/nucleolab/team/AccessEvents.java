@@ -24,6 +24,7 @@ final class AccessEvents {
         bus.addListener(EventPriority.LOWEST,AccessEvents::rightClick);
         bus.addListener(EventPriority.LOWEST,AccessEvents::breaking);
         bus.addListener(EventPriority.LOWEST,AccessEvents::place);
+        bus.addListener(EventPriority.LOWEST,com.nucleolab.engineering.Precision::beforePlacement);
         bus.addListener(AccessEvents::blast);
         bus.addListener(AccessEvents::piston);
         bus.addListener(AccessEvents::login);
@@ -63,7 +64,8 @@ final class AccessEvents {
                 || e.getHand()!=InteractionHand.MAIN_HAND)return;
         // Bypass *only* the machine's mutation paths, never the block permission check.
         var machine=l.getBlockEntity(base);
-        if(machine instanceof MenuProvider provider) user.openMenu(provider,base);
+        if(machine instanceof com.nucleolab.engineering.Works works)works.explain(user);
+        else if(machine instanceof MenuProvider provider) user.openMenu(provider,base);
         else if(machine instanceof Inverter hub) hub.open(user);
         else if(machine instanceof Frame frame) frame.use(user,ItemStack.EMPTY,false);
         else if(machine instanceof Feed feed) feed.open(user);
@@ -82,18 +84,21 @@ final class AccessEvents {
                 && reject(l,Access.base(l,e.getPos()),e.getPlayer() instanceof ServerPlayer p?p:null))
             e.setCanceled(true);
     }
-    private static boolean rejectPlacement(ServerLevel level,BlockPos pos,ServerPlayer actor){
-        return reject(level,pos,actor) || GridAccess.reject(level,pos,level.getBlockState(pos),actor);
+    private static boolean rejectPlacement(ServerLevel level,net.neoforged.neoforge.common.util.BlockSnapshot change,ServerPlayer actor){
+        var pos=change.getPos();
+        return reject(level,pos,actor)
+                || com.nucleolab.engineering.Precision.reject(actor,change,level.getBlockState(pos))
+                || GridAccess.reject(level,pos,level.getBlockState(pos),actor);
     }
     static void place(BlockEvent.EntityPlaceEvent e) {
         if(!(e.getLevel() instanceof ServerLevel l)||e.isCanceled())return;
         var p=e.getEntity() instanceof ServerPlayer user?user:null;
         if(e instanceof BlockEvent.EntityMultiPlaceEvent many){
             for(var snapshot:many.getReplacedBlockSnapshots())
-                if(rejectPlacement(l,snapshot.getPos(),p)){e.setCanceled(true);return;}
+                if(rejectPlacement(l,snapshot,p)){e.setCanceled(true);return;}
             if(p!=null)for(var snapshot:many.getReplacedBlockSnapshots())
                 Access.placed(l.getBlockEntity(snapshot.getPos()),p);
-        }else if(rejectPlacement(l,e.getPos(),p))e.setCanceled(true);
+        }else if(rejectPlacement(l,e.getBlockSnapshot(),p))e.setCanceled(true);
         else if(p!=null)Access.placed(l.getBlockEntity(e.getPos()),p);
     }
     private static boolean protectedAt(ServerLevel l,BlockPos pos) {

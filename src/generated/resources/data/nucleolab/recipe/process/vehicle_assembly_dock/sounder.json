@@ -1,0 +1,17 @@
+{
+  "type": "nucleolab:process",
+  "fe": 3200,
+  "inputs": [
+    {
+      "item": "nucleolab:sounder_kit"
+    }
+  ],
+  "machine": "nucleolab:vehicle_assembly_dock",
+  "products": [
+    {
+      "count": 1,
+      "id": "nucleolab:sounder_kit"
+    }
+  ],
+  "ticks": 140
+}

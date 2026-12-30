@@ -1,6 +1,7 @@
 package com.nucleolab.data;
 
 import com.nucleolab.NucleoLab;
+import com.nucleolab.engineering.Engineering;
 import com.nucleolab.accelerator.AcceleratorContent;
 import com.nucleolab.advanced.AdvancedContent;
 import com.nucleolab.advancedeng.AdvancedEngContent;
@@ -63,6 +64,14 @@ final class LabRecipes extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput out) {
         new ProcessData(out).generate();
+        // The drawing office bootstraps with vanilla materials, even without grid power.
+        mix(out, Engineering.TABLE, 1, Items.CARTOGRAPHY_TABLE, Items.COPPER_INGOT, Items.PAPER, Items.YELLOW_DYE);
+        mix(out, Engineering.STORES, 1, Items.BARREL, Items.IRON_INGOT, Items.COPPER_INGOT, Items.STRING);
+        mix(out, Engineering.BOARD, 1, Items.PAPER, Items.FEATHER, Items.COPPER_INGOT, Items.OAK_SLAB);
+        mix(out, Engineering.CANNON, 1, Items.DISPENSER, Items.PISTON, Items.REPEATER, Items.LAPIS_LAZULI,
+                Items.IRON_INGOT, Items.IRON_INGOT, Items.COPPER_INGOT, Items.LIGHTNING_ROD);
+        mix(out, Engineering.SLIP, 1, Items.PISTON, Items.PISTON, Items.IRON_BARS, Items.RAIL, Items.RAIL,
+                Items.COPPER_INGOT, Items.REDSTONE, Items.IRON_BLOCK);
         commodities(out);
         overworld(out);
         field(out);
@@ -1931,7 +1940,9 @@ final class LabRecipes extends RecipeProvider {
     }
 
     private static void mix(RecipeOutput out, ItemLike result, int count, ItemLike... ingredients) {
-        var recipe = ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result, count);
+        var product = new net.minecraft.world.item.ItemStack(result, count);
+        if(result==Expedition.KIT || result==SeaLab.HULL) product.set(Engineering.PACKED.get(),true);
+        var recipe = ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, product);
         for (var ingredient : ingredients) {
             if(ingredient==LEAD)recipe.requires(LabItemTags.C_STORAGE_LEAD);
             else if(ingredient==GALENA && result!=LEAD)recipe.requires(LabItemTags.C_ORES_LEAD);

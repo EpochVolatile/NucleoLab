@@ -86,6 +86,7 @@ public final class NucleoLab {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, com.nucleolab.climate.ClimateData.CONFIG);
         com.nucleolab.climate.ClimateContent.register(bus);
         com.nucleolab.oncology.Clinic.register(bus);
+        com.nucleolab.engineering.Engineering.register(bus);
         com.nucleolab.field.Field.register(bus);
         com.nucleolab.process.Materials.register();
         com.nucleolab.process.ProcessRecipe.register(bus);
@@ -140,7 +141,8 @@ public final class NucleoLab {
                 .displayItems((params, output) -> {
                     ITEMS.getEntries().forEach(item -> {
                         // A blank serialised lot cannot be used. Creative labs get live lots from the demo.
-                        if (!(item.get() instanceof com.nucleolab.isotope.LotItem)) output.accept(item.get());
+                        if (!(item.get() instanceof com.nucleolab.isotope.LotItem)
+                                && item.get()!=com.nucleolab.engineering.Engineering.PROOF.get()) output.accept(item.get());
                     });
                     SampleContent.references(output);
                     DetectorContent.references(output);

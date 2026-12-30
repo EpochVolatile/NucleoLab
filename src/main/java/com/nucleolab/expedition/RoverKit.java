@@ -15,6 +15,8 @@ public final class RoverKit extends Item {
         if (p==null || p.isSpectator() || !p.mayBuild() || ctx.getClickedFace()!=Direction.UP)
             return InteractionResult.FAIL;
         if (!(ctx.getLevel() instanceof ServerLevel world)) return InteractionResult.SUCCESS;
+        if(p instanceof net.minecraft.server.level.ServerPlayer pilot
+                && !com.nucleolab.engineering.Precision.hull(pilot,ctx.getItemInHand())) return InteractionResult.FAIL;
         var target=ctx.getClickedPos().above();
         var side=ctx.getHorizontalDirection();
         var pos=target.getBottomCenter();

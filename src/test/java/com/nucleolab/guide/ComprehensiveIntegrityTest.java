@@ -174,6 +174,8 @@ final class ComprehensiveIntegrityTest {
             var converter = Set.of("ni63","c14","h3").contains(source) ? "diamond_junction" : "thermopile_stack";
             dependencies.put(source + "_power_module", List.of(Set.of("assayed_source", converter, "isotope_cell_press")));
         }
+        dependencies.put("commissioning_certificate",List.of(Set.of("engineering_table","builders_chest",
+                "work_order","blueprint_cannon","pgna_sorter","energy_buffer","steam_turbine","heat_exchanger")));
         boolean changed;
         do {
             changed = false;

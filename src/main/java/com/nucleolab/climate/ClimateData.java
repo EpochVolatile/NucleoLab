@@ -23,6 +23,7 @@ public final class ClimateData extends SavedData {
         com.nucleolab.oncology.Clinic.configure(b);
         com.nucleolab.light.Lighting.configure(b);
         com.nucleolab.server.Operations.configure(b);
+        com.nucleolab.engineering.Engineering.configure(b);
         CONFIG=b.build();
     }
     public static boolean enabled(){return ENABLED.getAsBoolean() && SPEED.get()>0;}

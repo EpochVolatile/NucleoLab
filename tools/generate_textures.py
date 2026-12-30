@@ -5977,7 +5977,58 @@ def polar_equipment():
     write("block/polar_wing", fin)
 
 
+def engineering():
+    palette = dict(zip("knbtclmwhyaor", [
+        "101d2c", "23465c", "376689", "126674", "18b2b8", "81f5ef", "92acb3",
+        "f8edd4", "ffffff", "ffda61", "ea922c", "9b5328", "c04335"]))
+    icons = {
+        "work_order": [
+            ".....kkkkkk", "..kkkmyyymkkk", ".kaoohmmmhhoak", ".kawwbnnnbwwok",
+            ".kawbbbbbbbwok", ".kawblblblbwok", ".kawbblllbbyokk", ".kawblblbbyakk",
+            ".kawbbbbbyakok", ".kawwwwwyakook", ".kawtttmakwwok", ".kawwwkkwwwwok",
+            ".kawtwwwwctwok", ".kawwwwwwwwwok", ".koooooooooook", "..kkkkkkkkkk"],
+        "commissioning_certificate": [
+            "............", "..kkkkkkkkkkkk", ".kmhhhhhhhhhwmk", ".khhhwwwwwwhhwk",
+            "..kwwbbbbbbwwk", "..kwwwwwwwwwwk", "..kwmmmmmmmwwk", "..kwwwwwwwwwwk",
+            "..kwmmmmwyywwk", "..kwwwwwyaaywk", "..kwwbbwaryawk", ".kmwwwwwyaaywmk",
+            ".kmhhhhroorrook", "..kkkkkrokrkkr", ".......rr.rr", ".......r...r"],
+        "blueprint_cannon": [
+            "...........kk", "..........kmyk", ".........kmhyak", "........kmntclak",
+            "....kk.kmnnttkk", "...kyokmnmmkk", "..kammymnnk", "..ktclyokkk",
+            "..ktcltokyok", "...kttkkoyk", "..kmmmmmmmak", ".knbbbbbbbnkk",
+            "kymttllllttmakk", "kkmnnttttnnmnok", "kkk.kkkkkk.kkk", "..."]
+    }
+    for name, lines in icons.items():
+        sprite("item/"+name, [line.ljust(16, ".") for line in lines], palette)
+    paper = canvas(rgba("fcf2da"))
+    for i in range(0,16,4):
+        box(paper, i, 0, i, 15, "abcdd2")
+        box(paper, 0, i, 15, i, "abcdd2")
+    box(paper,2,3,12,3,"246487")
+    box(paper,8,2,8,12,"246487")
+    write("block/works_paper",paper)
+    # Villager overlay. The hard hat and instrument badge are separate solids on the model.
+    coat=canvas()
+    box(coat,4,5,15,10,"126674")
+    # The last quadrant is the vanilla brim. Leave it transparent under the hard hat.
+    box(coat,0,11,6,15,"214258")
+    box(coat,4,9,15,9,"ffce58")
+    box(coat,4,10,15,10,"fff2cb")
+    box(coat,8,5,8,9,"f68626")
+    box(coat,7,5,7,9,"fee798")
+    box(coat,4,6,4,9,"f68626")
+    write("entity/villager/profession/construction_engineer",coat)
+    grid=canvas()
+    for i, name in enumerate("knbtclmwhyaorctw"):
+        for x in range(4):
+            for y in range(4):
+                lum = (9 if y==0 else -13 if y==3 else 0) + (x*5 + y*3 + i*7)%9 - 4
+                grid[i//4*4+y][i%4*4+x]=tuple(max(0,min(255,c+lum)) for c in rgba(palette[name])[:3])+(255,)
+    write("entity/works",grid)
+
+
 def generate():
+    engineering()
     polar_equipment()
     expedition()
     ocean()

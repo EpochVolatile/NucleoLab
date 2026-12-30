@@ -65,6 +65,8 @@ public final class Screening {
         var next=before.advance(air,rules,seconds,draw,variant);
         if(!before.equals(next))e.setData(HEALTH,next);
         symptoms(e,rules.enabled()?next.stage():0);
+        if(e instanceof Villager v && com.nucleolab.engineering.Crew.engineer(v))
+            com.nucleolab.engineering.Referrals.health(v);
         if(e instanceof ServerPlayer p){
             if(next.stage()!=before.stage())say(p,"alert",next.stage());
             else if(next.score()>=50 && before.score()<50 || next.score()>=90 && before.score()<90)
@@ -81,7 +83,8 @@ public final class Screening {
             monitor=!tool.isEmpty();
             if(monitor && time%20==0 && tool.has(PATIENT.get())
                     && level.getEntity(tool.get(PATIENT.get())) instanceof Villager v
-                    && v.distanceTo(p)<32 && v.distanceTo(p)>3 && !v.isTrading())
+                    && v.distanceTo(p)<32 && v.distanceTo(p)>3 && !v.isTrading() && !v.isPassenger()
+                    && com.nucleolab.engineering.Crew.allowed(p,v))
                 v.getNavigation().moveTo(p,1.05);
         }
         if(time%100!=0){
@@ -135,15 +138,19 @@ public final class Screening {
         board(p,pos);
     }
     public static void board(ServerPlayer p,BlockPos pos){
+        com.nucleolab.engineering.Referrals.board(p);
         for(var v:p.serverLevel().getEntitiesOfClass(Villager.class,new AABB(pos).inflate(48))){
             var h=v.getData(HEALTH);
-            if(h.screened() && h.stage()>0)say(p,"request",name(v),v.blockPosition().toShortString(),msg(h.lesion().imaging()));
+            if(!com.nucleolab.engineering.Crew.assigned(v)&&h.screened() && h.stage()>0)say(p,"request",name(v),v.blockPosition().toShortString(),msg(h.lesion().imaging()));
         }
     }
     @SubscribeEvent public static void interact(PlayerInteractEvent.EntityInteract event){
         if(event.getHand()!=InteractionHand.MAIN_HAND || !(event.getTarget() instanceof Villager v))return;
         ItemStack stack=event.getItemStack();
         if(stack.is(MONITOR.get())){
+            if(event.getEntity() instanceof ServerPlayer user && !com.nucleolab.engineering.Crew.allowed(user,v)){
+                event.setCancellationResult(InteractionResult.FAIL);event.setCanceled(true);return;
+            }
             if(event.getEntity() instanceof ServerPlayer p){
                 if(v.getUUID().equals(stack.get(PATIENT.get()))){stack.remove(PATIENT.get());say(p,"self");}
                 else {stack.set(PATIENT.get(),v.getUUID());say(p,"escort",name(v));}

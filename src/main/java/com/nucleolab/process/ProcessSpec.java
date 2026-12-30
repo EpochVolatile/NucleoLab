@@ -15,6 +15,7 @@ public record ProcessSpec(String machine, Mode mode, int inputs, int outputs, in
         if (inputs<0 || inputs>3 || outputs<1 || outputs>5) return "ports";
         if ((mode==Mode.WELL || mode==Mode.HYDROGEN)!=(water>0)) return "water";
         boolean valid=switch(machine) {
+            case "vehicle_assembly_dock" -> mode==Mode.DIRECT && inputs==1 && outputs==1 && fe<=64000 && nuclide.isEmpty();
             case "gas_centrifuge" -> mode==Mode.DIRECT && inputs==1 && outputs<=2 && fe<=12000L*ticks;
             case "vitrification_kiln" -> mode==Mode.COOLED && inputs==3 && outputs==1 && fe<=12000L*ticks;
             case "separation_tower", "neutron_chamber", "heps_diffraction", "heps_nano" ->

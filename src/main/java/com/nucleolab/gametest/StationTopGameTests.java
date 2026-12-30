@@ -85,7 +85,7 @@ public final class StationTopGameTests {
         var cap=base.above();
         level.setBlockAndUpdate(base.below(),Blocks.STONE.defaultBlockState());
         var floor=new BlockHitResult(base.getBottomCenter(),Direction.UP,base.below(),false);
-        try (var p=new LabTestPlayer(level)) {
+        try (var rules = new PlacementRules(false); var p=new LabTestPlayer(level)) {
             p.setGameMode(GameType.SURVIVAL);
             h.assertTrue(Math.abs(p.getEyeHeight()-1.62)<.001 && p.blockInteractionRange()==4.5,"Survival ray");
             for (var machine:machines()) for (var face:Direction.Plane.HORIZONTAL) {

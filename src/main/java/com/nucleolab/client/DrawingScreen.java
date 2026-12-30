@@ -25,7 +25,7 @@ final class DrawingScreen extends Screen {
     private Survey.Progress work;
     private int left,top,w,h,divider,rows,stockRows,sheetPage,stockPage,layer=-1;
     private List<Sheet> books;
-    private int listTop;
+    private int listTop,skill,energy;
     private int firstFault=-1;
 
     DrawingScreen(Screen previous,String key){
@@ -44,6 +44,14 @@ final class DrawingScreen extends Screen {
             draft=sheet.layout(Minecraft.getInstance().player.getDirection());
             work=draft.new Progress();layer=-1;
         }
+        estimate();
+    }
+    private void estimate(){
+        skill=com.nucleolab.engineering.Precision.tier(selected,draft);
+        int cores=0;
+        for(var c:draft.cells)if(c.quantity()>0&&com.nucleolab.engineering.Precision.tier(c.state().getBlock())>0)cores++;
+        energy=draft.total*com.nucleolab.physics.engineering.SiteWork.UNIT_FE
+                +Math.max(1,cores)*com.nucleolab.physics.engineering.SiteWork.CALIBRATION_FE;
     }
     private boolean live(){return active!=null&&active.origin!=null&&work==active.progress;}
     private void turn(){
@@ -53,6 +61,7 @@ final class DrawingScreen extends Screen {
         }else{
             draft=selected.layout(draft.bearing.getClockWise());
             work=draft.new Progress();
+            estimate();
         }
         rebuildWidgets();
     }
@@ -162,7 +171,13 @@ final class DrawingScreen extends Screen {
                 x,top+8,span,MUTED);
         g.fill(divider,top+46,divider+1,top+h-5,LINE);
         g.drawCenteredString(font,(sheetPage+1)+" / "+pages(),(left+divider)/2,top+h-18,MUTED);
-        fit(g,font,selected.title(),x,top+47,span-85,GOLD);
+        boolean byHand=skill==0 || !com.nucleolab.engineering.Engineering.required();
+        Component trade=byHand?com.nucleolab.engineering.Engineering.msg("manual"):
+                com.nucleolab.engineering.Engineering.msg("role",skill);
+        int badge=font.width(trade)+8;
+        g.fill(x,top+45,x+badge,top+57,byHand?0xff195348:0xff68461f);
+        g.drawString(font,trade,x+4,top+47,byHand?GREEN:GOLD,false);
+        fit(g,font,selected.title(),x+badge+4,top+47,span-89-badge,GOLD);
         fit(g,font,Component.literal(draft.width+" × "+draft.depth+" × "+draft.solidHeight+" m"),right-81,top+47,81,PAPER);
         Component info=layer<0?text("tally",work.correct(),draft.total,work.wrong(),live()?work.unknown()+work.outside():0):
                 text("cut",layer+1,work.done(layer),work.onLayer(layer),live()?active.origin.getY()+layer:"+"+layer);
@@ -201,5 +216,10 @@ final class DrawingScreen extends Screen {
             if(mx>=x&&mx<right&&my>=y&&my<y+16)hover=icon;
         }
         if(hover!=null)g.renderTooltip(font,hover,mx,my);
+        if(mx>=x&&mx<x+badge&&my>=top+45&&my<top+57){
+            var tip=com.nucleolab.engineering.Engineering.msg("cost",energy);
+            if(!byHand)tip=com.nucleolab.engineering.Engineering.msg("grade"+skill).append("\n").append(tip);
+            g.renderTooltip(font,font.split(tip,Math.min(214,width/2)),mx,my);
+        }
     }
 }

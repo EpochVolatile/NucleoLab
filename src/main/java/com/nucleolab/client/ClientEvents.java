@@ -46,6 +46,12 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class ClientEvents {
     private ClientEvents() {}
 
+    @SubscribeEvent public static void uniform(net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers event){
+        var renderer=event.getRenderer(net.minecraft.world.entity.EntityType.VILLAGER);
+        if(renderer instanceof net.minecraft.client.renderer.entity.VillagerRenderer villagers)
+            villagers.addLayer(new EngineerLayer(villagers));
+    }
+
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
@@ -77,6 +83,10 @@ public final class ClientEvents {
 
     private static void tooltips(ItemTooltipEvent event) {
         var item = event.getItemStack();
+        int tier=com.nucleolab.engineering.Precision.tier(item);
+        if(tier>0) event.getToolTip().add(com.nucleolab.engineering.Engineering.msg("kit",tier).withStyle(ChatFormatting.GOLD));
+        if(item.getOrDefault(com.nucleolab.engineering.Engineering.PACKED.get(),false))
+            event.getToolTip().add(com.nucleolab.engineering.Engineering.msg("packed").withStyle(ChatFormatting.GOLD));
         if (item.is(net.minecraft.world.item.Items.TORCH)) {
             event.getToolTip().add(com.nucleolab.light.Lighting.say("tip.torch").withStyle(ChatFormatting.GOLD));
         } else if (item.is(com.nucleolab.light.Lighting.TORCH.get().asItem())) {
@@ -303,6 +313,7 @@ public final class ClientEvents {
         event.registerBlockEntityRenderer(Civ22Content.COGENERATION_ENTITY.get(), InstrumentDisplay.inspect(NuclearCogenerationRenderer::new));
         event.registerBlockEntityRenderer(ColliderContent.ENTITY.get(), ColliderRingRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.REACTOR_ENTITY.get(), PlantVesselRenderer::new);
+        event.registerBlockEntityRenderer(com.nucleolab.engineering.Engineering.WORKS.get(),WorksRenderer::new);
         event.registerBlockEntityRenderer(com.nucleolab.hv.HighVoltage.UNIT.get(),TransmissionRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.CRDM_ENTITY.get(), CrdmRenderer::new);
         event.registerBlockEntityRenderer(PlantContent.PIPE_ENTITY.get(), CoolantPipeRenderer::new);

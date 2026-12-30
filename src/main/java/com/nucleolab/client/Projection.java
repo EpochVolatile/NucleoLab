@@ -42,6 +42,7 @@ final class Projection {
     static final class Active {
         final Sheet sheet;
         final Survey plan;
+        final int grade;
         final Survey.Progress progress;
         final ClientLevel level;
         final BlockPos origin;
@@ -52,6 +53,7 @@ final class Projection {
         final List<Integer> sockets=new ArrayList<>();
         Active(Sheet sheet,Survey plan,BlockPos origin,int layer){
             this.sheet=sheet;this.plan=plan;this.origin=origin;this.layer=layer;
+            grade=com.nucleolab.engineering.Precision.tier(sheet,plan);
             progress=plan.new Progress();
             level=Minecraft.getInstance().level;
             mesh=origin==null?null:new GhostBlocks(plan,origin);
@@ -133,7 +135,15 @@ final class Projection {
         var mc=Minecraft.getInstance();
         if(!e.getLevel().isClientSide||active==null||active.origin==null||e.getLevel()!=active.level
                 ||mc.player!=e.getEntity()||mc.getConnection()==null||!enabled()
-                ||!(Block.byItem(e.getItemStack().getItem()) instanceof ArcSection))return;
+                || e.getHand()!=InteractionHand.MAIN_HAND && e.getItemStack().is(com.nucleolab.engineering.Engineering.BOARD.get()))return;
+        var root=com.nucleolab.engineering.Trunnion.base(e.getLevel(),e.getPos());
+        if(e.getItemStack().is(com.nucleolab.engineering.Engineering.BOARD.get())
+                && e.getLevel().getBlockState(root).is(com.nucleolab.engineering.Engineering.CANNON.get())){
+            var order=new com.nucleolab.engineering.WorkOrder(root,active.origin,active.plan.bearing,active.sheet.key());
+            if(mc.getConnection().hasChannel(order))PacketDistributor.sendToServer(order);
+            return;
+        }
+        if(!(Block.byItem(e.getItemStack().getItem()) instanceof ArcSection))return;
         var ctx=new BlockPlaceContext(mc.player,e.getHand(),e.getItemStack(),e.getHitVec());
         var pos=ctx.getClickedPos();
         int i=active.index(pos);
@@ -204,6 +214,8 @@ final class Projection {
             }
             if(closest>=0)info=text("socket",a.position(closest).toShortString());
         }
+        if(a.grade>0 && mc.player.getMainHandItem().is(com.nucleolab.engineering.Engineering.BOARD.get()))
+            info=com.nucleolab.engineering.Engineering.msg("selectplan",a.grade);
         fit(g,font,info,x+7,y+30,w-12,a.focus>=0&&p.mark(a.focus)==Mark.WRONG?ALERT:GOLD);
         fit(g,font,text("tips",MENU.getTranslatedKeyMessage(),ROTATE.getTranslatedKeyMessage(),UP.getTranslatedKeyMessage(),
                 DOWN.getTranslatedKeyMessage(),STOP.getTranslatedKeyMessage()),x+7,y+40,w-12,MUTED);

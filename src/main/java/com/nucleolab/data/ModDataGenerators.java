@@ -129,6 +129,31 @@ public final class ModDataGenerators {
                         var microgrid = new GridModels(models());
                         for (var holder : NucleoLab.BLOCKS.getEntries()) {
                             var block = holder.get();
+                            if(block instanceof com.nucleolab.engineering.WorksBlock site){
+                                String key=holder.getId().getPath();
+                                for(boolean lit:new boolean[]{false,true}){
+                                    var model=models().getBuilder(key+(lit?"_lit":""))
+                                            .parent(models().getExistingFile(mcLoc("block/block")));
+                                    String[] paints={"lab_navy","lab_alloy","lab_ceramic","lab_winding","lab_teal",
+                                            "lab_amber",lit?"abyss_lens":"lab_signal","works_paper"};
+                                    model.texture("particle",NucleoLab.id("block/lab_teal"));
+                                    for(int i=0;i<paints.length;i++)model.texture("mat"+i,NucleoLab.id("block/"+paints[i]));
+                                    for(var b:site.members)
+                                        model.element().from(b[0],b[1],b[2]).to(b[3],b[4],b[5])
+                                                .allFaces((face,v)->v.texture("#mat"+b[6])).end();
+                                    for(var d:net.minecraft.core.Direction.Plane.HORIZONTAL){
+                                        getVariantBuilder(site).partialState()
+                                                .with(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,d)
+                                                .with(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT,lit)
+                                                .modelForState().modelFile(model).rotationY(((int)d.toYRot()+180)%360).addModel();
+                                    }
+                                    if(!lit && site!=com.nucleolab.engineering.Engineering.CANNON.get())simpleBlockItem(site,model);
+                                }
+                                if(site==com.nucleolab.engineering.Engineering.CANNON.get())
+                                    itemModels().getBuilder(key).parent(itemModels().getExistingFile(mcLoc("item/generated")))
+                                            .texture("layer0",NucleoLab.id("item/"+key));
+                                continue;
+                            }
                             if(block instanceof com.nucleolab.ocean.Mooring || block instanceof com.nucleolab.ocean.Mooring.Riser){
                                 var key=holder.getId().getPath();
                                 getVariantBuilder(block).forAllStates(state->{
@@ -625,7 +650,7 @@ public final class ModDataGenerators {
         generator.addProvider(event.includeServer(),new net.minecraft.data.tags.TagsProvider<net.minecraft.world.entity.ai.village.poi.PoiType>(
             output,net.minecraft.core.registries.Registries.POINT_OF_INTEREST_TYPE,lookup,NucleoLab.MODID,event.getExistingFileHelper()){
             @Override protected void addTags(net.minecraft.core.HolderLookup.Provider registries){
-                tag(net.minecraft.tags.PoiTypeTags.ACQUIRABLE_JOB_SITE).add(com.nucleolab.climate.ClimateContent.SCHOOL.getKey(),com.nucleolab.oncology.Clinic.SITE.getKey());
+                tag(net.minecraft.tags.PoiTypeTags.ACQUIRABLE_JOB_SITE).add(com.nucleolab.climate.ClimateContent.SCHOOL.getKey(),com.nucleolab.oncology.Clinic.SITE.getKey(),com.nucleolab.engineering.Engineering.DESK.getKey());
             }
         });
         generator.addProvider(event.includeServer(), new LabRecipes(output, lookup));
@@ -686,6 +711,19 @@ public final class ModDataGenerators {
                                 AdvancementType.GOAL,true,false,false)
                         .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                         .save(save,NucleoLab.id("expedition/"+key),files);
+            }
+            for(String key:List.of("apprentice","commission","escort","master")){
+                var icon=switch(key){
+                    case "apprentice"->com.nucleolab.engineering.Engineering.TABLE.toStack();
+                    case "commission"->com.nucleolab.engineering.Engineering.PROOF.toStack();
+                    case "escort"->com.nucleolab.expedition.Expedition.KIT.toStack();
+                    default->com.nucleolab.engineering.Engineering.CANNON.toStack();
+                };
+                new Advancement.Builder().parent(notebook)
+                        .display(icon,com.nucleolab.engineering.Engineering.msg("ach."+key),com.nucleolab.engineering.Engineering.msg("goal."+key),
+                                null,AdvancementType.GOAL,true,false,false)
+                        .addCriterion("done",CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                        .save(save,NucleoLab.id("engineering/"+key),files);
             }
             for(String key:List.of("floe","line","sample","track")){
                 var icon=switch(key){
@@ -1193,6 +1231,7 @@ public final class ModDataGenerators {
             ExpeditionText.add(this::pair);
             PolarText.add(this::pair);
             OceanText.add(this::pair);
+            WorksText.add(this::pair);
             OperationsText.add(this::pair);
             LineText.add(this::pair);
             TownText.add(this::pair);

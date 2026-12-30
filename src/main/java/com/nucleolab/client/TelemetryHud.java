@@ -26,13 +26,16 @@ final class TelemetryHud {
                 && !mc.getDebugOverlay().showDebugScreen() && LabClientConfig.TELEMETRY.get()
                 && !(PROBE_MOD && LabClientConfig.DEFER.get());
     }
+    private static boolean engineer(net.minecraft.world.entity.Entity entity){
+        return entity instanceof net.minecraft.world.entity.npc.Villager v && com.nucleolab.engineering.Crew.engineer(v);
+    }
     static void tick(ClientTickEvent.Post ignored){
         var mc=Minecraft.getInstance();
         if(!enabled(mc) || mc.isPaused() || mc.player.tickCount%6!=0)return;
         if(mc.hitResult instanceof BlockHitResult b && b.getType()==HitResult.Type.BLOCK){
             var block=mc.level.getBlockState(b.getBlockPos()).getBlock();
             if(!BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(NucleoLab.MODID))return;
-        }else if(!(mc.hitResult instanceof EntityHitResult e && (Rover.fromHit(e.getEntity())!=null || Icebreaker.fromHit(e.getEntity())!=null)))return;
+        }else if(!(mc.hitResult instanceof EntityHitResult e && (Rover.fromHit(e.getEntity())!=null || Icebreaker.fromHit(e.getEntity())!=null || engineer(e.getEntity()))))return;
         PacketDistributor.sendToServer(Telemetry.Probe.REQUEST);
     }
     static void draw(GuiGraphics g,DeltaTracker time){
@@ -44,6 +47,7 @@ final class TelemetryHud {
             if(!(mc.hitResult instanceof EntityHitResult e))return;
             net.minecraft.world.entity.Entity car=Rover.fromHit(e.getEntity());
             if(car==null)car=Icebreaker.fromHit(e.getEntity());
+            if(car==null&&engineer(e.getEntity()))car=e.getEntity();
             if(car==null || car.getId()!=card.entity())return;
         }else if(!(mc.hitResult instanceof BlockHitResult b) || b.getType()!=HitResult.Type.BLOCK
                 || !b.getBlockPos().equals(card.pos()))return;

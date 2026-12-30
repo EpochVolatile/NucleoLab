@@ -44,7 +44,7 @@ public final class InstrumentInstallationGameTests {
         var level = h.getLevel();
         var pos = h.absolutePos(new BlockPos(9,5,9));
         int n = 0;
-        try (var player = new LabTestPlayer(level)) {
+        try (var rules = new PlacementRules(false); var player = new LabTestPlayer(level)) {
             player.setGameMode(GameType.SURVIVAL);
             for (var entry : NucleoLab.BLOCKS.getEntries()) {
                 if (!(entry.get() instanceof FloorInstrumentBlock block)) continue;
@@ -91,7 +91,7 @@ public final class InstrumentInstallationGameTests {
         var pos = h.absolutePos(new BlockPos(8,4,8));
         var side = pos.east();
         var block = (FloorInstrumentBlock)ParticleContent.CYCLOTRON.get();
-        try (var player = new LabTestPlayer(level)) {
+        try (var rules = new PlacementRules(false); var player = new LabTestPlayer(level)) {
             player.setGameMode(GameType.SURVIVAL);
             level.setBlockAndUpdate(side,Blocks.CHEST.defaultBlockState());
             var chest = (ChestBlockEntity)level.getBlockEntity(side);

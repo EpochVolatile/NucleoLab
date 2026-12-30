@@ -94,7 +94,11 @@ final class RunningGear {
         }
         return requested;
     }
-    static AABB crew(Vec3 at,float yaw,int index) {
+    static AABB crew(Vec3 at,float yaw,int index,net.minecraft.world.entity.Entity rider) {
+        if(rider instanceof net.minecraft.world.entity.npc.Villager){
+            var where=at.add(offset(index==0?.37:-.37,.075,-.08,yaw));
+            return AABB.ofSize(where.add(0,1.07,0),.62,2.14,.62);
+        }
         var where=at.add(offset(index==0?.37:-.37,.15,-.08,yaw));
         return AABB.ofSize(where.add(0,.90,0),.60,1.80,.60);
     }
@@ -112,7 +116,7 @@ final class RunningGear {
             if(socket==null||car.has(socket))
                 pieces.add(transform(installed(car,local),at,yaw,car.steering()));
         }
-        for (int i=0;i<people;i++) pieces.add(crew(at,yaw,i));
+        for (int i=0;i<people;i++) pieces.add(crew(at,yaw,i,i<car.getPassengers().size()?car.getPassengers().get(i):null));
         return pieces;
     }
     static AABB bounds(Vec3 center) {

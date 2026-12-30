@@ -6,6 +6,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.nucleolab.physics.nuclide.DecayEngine;
 import com.nucleolab.physics.nuclide.NuclideRegistry;
 import io.netty.buffer.ByteBuf;
+import java.util.Collections;
+import java.util.TreeMap;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -18,7 +20,7 @@ public record NuclideSampleComponent(String primaryNuclideId, Map<String, Double
             ? DataResult.success(id) : DataResult.error(() -> "Unknown nuclide " + id));
     private static final Codec<Map<String, Double>> MIXTURE =
             Codec.unboundedMap(ID, Codec.doubleRange(0, 1e12)).validate(mix -> {
-                double total = mix.values().stream().mapToDouble(Double::doubleValue).sum();
+                double total = new TreeMap<>(mix).values().stream().mapToDouble(Double::doubleValue).sum();
                 return total > 0 && total <= 1e12 ? DataResult.success(mix)
                         : DataResult.error(() -> "Empty or invalid sample");
             });
@@ -33,7 +35,11 @@ public record NuclideSampleComponent(String primaryNuclideId, Map<String, Double
     public static final StreamCodec<ByteBuf, NuclideSampleComponent> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
     public NuclideSampleComponent {
+        // Map.copyOf has a per-JVM iteration order. Mixing a nearly intact
+        // RTG core with trace daughters in that order changed the fractional
+        // FE after a restart. Sort once, preserving every recorded population.
         composition = Map.copyOf(composition);
+        if (composition.size() > 1) composition = Collections.unmodifiableMap(new TreeMap<>(composition));
     }
 
     public static NuclideSampleComponent fresh(String id) {

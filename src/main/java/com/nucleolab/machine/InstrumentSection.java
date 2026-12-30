@@ -83,7 +83,7 @@ public final class InstrumentSection extends Block {
     }
 
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
-        if (!level.isClientSide && state != next) {
+        if (!level.isClientSide && !level.restoringBlockSnapshots && state != next) {
             BlockPos root = root(state,pos);
             var machine = owner(level,root,state);
             if (machine != null) machine.fold(level,root,level.getBlockState(root));

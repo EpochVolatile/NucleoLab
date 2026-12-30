@@ -25,6 +25,26 @@ class NuclideSampleComponentTest {
     }
 
     @Test
+    void rtgFractionSurvivesTraceDaughtersAndDifferentInventoryOrders() {
+        var sample = NuclideSampleComponent.fresh("pu238").atTime(0).atTime(88);
+        var populations = new java.util.TreeMap<>(sample.composition());
+        assertTrue(populations.size() > 8);
+        double total = populations.values().stream().mapToDouble(Double::doubleValue).sum();
+        double expected = populations.get("pu238") / total;
+        var entries = new java.util.ArrayList<>(populations.entrySet());
+        for (int i = 0; i < entries.size(); i++) {
+            java.util.Collections.rotate(entries, 1);
+            var history = new java.util.LinkedHashMap<String, Double>();
+            for (var member : entries) history.put(member.getKey(), member.getValue());
+            var cartridge = new NuclideSampleComponent("pu238", history, 88, true);
+            history.clear();
+            assertEquals(populations, cartridge.composition());
+            assertEquals(expected, cartridge.remainingFraction());
+            assertEquals(sample.atTime(288).remainingFraction(), cartridge.atTime(288).remainingFraction());
+        }
+    }
+
+    @Test
     void recipePrototypeStartsWhenInstantiatedAndTimeCannotRunBackwards() {
         var first = NuclideSampleComponent.fresh("mo99").atTime(9000000);
         assertEquals(1, first.remainingFraction());

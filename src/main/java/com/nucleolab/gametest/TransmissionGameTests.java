@@ -48,7 +48,7 @@ public final class TransmissionGameTests {
     @GameTest(template="lab",batch="line_work",timeoutTicks=300)
     public static void allFourRotationsUseTheSameDrawingForPlacementAndRecovery(GameTestHelper h){
         var l=h.getLevel();var p=root(h,230);land(l,p,8);
-        try(var user=new LabTestPlayer(l)){
+        try(var rules = new PlacementRules(false); var user=new LabTestPlayer(l)){
             l.setBlock(p.below(),Blocks.STONE.defaultBlockState(),18);
             for(var kind:Kind.values())for(var f:Direction.Plane.HORIZONTAL){
                 var block=HighVoltage.block(kind);

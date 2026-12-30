@@ -1,5 +1,24 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.0.0 · 核工匠心 / Field engineering
+
+#### 一张图怎样结算
+
+施工炮的回转轴离地 1.25 格。按 1 格约 1 米的场景比例，操作员能从机头上方看见现场。蓝图的原点取图纸最低一层、沿施工方向的前缘。合成物可能包含多个实体方块，例如一套输电塔展成 190 格。回转角和俯仰角来自炮轴到实付格中心的向量。机械限位内的转轴在前后两次读数间插值，光束从当前炮口指向构件。射线和金色脉冲是装配标记，无辐射剂量和伤害。
+
+- `SiteWork` 将 1 个实体格计为 32 FE。缺口的配套格与主件一次安装，双层台阶耗两份建材，空位检查不耗材。每套新装精密主机另计 160 FE 并签发一份证明。没有新增精密主机、但发生实付施工的工单在竣工时校准一次。已有相符格免收，整图无改动时不发证。两座全新铁塔耗费 `380 × 32 + 2 × 160 = 12,480 FE`。
+- 设资质为 `g = 1…3`，按储能低于 1,200、1,200 至不足 12,000、至少 12,000 FE 取供能档 `b = 1, 2, 3`。正常工况的批次间隔为 `11 − g − 2b` 刻，每批目标为 `g × b` 格。成套件不拆批，整套负担不起就等待补电。早期症状使间隔翻倍，康复随访期每批增加 `b` 格。材料费和校准费不随速度改变。FE 和节拍均为游戏设定。
+- 每张独立图纸首次实付竣工计 `1 + 工程等级` 点。累计 4 点、2 种竣工图和连续安全 2 次取得二级。累计 12 点、至少 2 种二级以上工程以及连续安全 3 次取得三级。实际受伤清空连续记录，受伤工单本身不计安全。重复维修只在受伤后的复核期间恢复安全次数，不再发经验。
+- 村民沿用 24.2 的房间氡读数、PM₂.₅ 和辐射场。每次环境采样推进 5 个游戏秒，临床计时器在 3,600 和 10,800 秒处分段，疗后随访为 600 秒。岗位预警参考模拟场读数 25 µSv/h 与 8 格内可见的敌对生物。工单暂停和转诊时点都是教学规则。没有从玩家游戏时长推算人群患病概率，也不能用来作医疗决策或现场操作依据。
+
+#### 混合核素与发电机余量
+
+同一枚 RTG 芯块可能同时含有几千份母体和不足万亿分之一份的子体。浮点加法会受顺序影响。解码后按核素编号排序再求总量，使相同存档在不同 Java 进程中按同一顺序计算剩余份额。保留每个核素原值、旧的小数余量和整 FE。The inventory now sums populations in nuclide ID order. The decay model, output units and storage format are unchanged.
+
+#### Interpretation
+
+The model separates paid cells, kit counts and commissioning. An installed part survives unloading and is recognised on resurvey. The energy budget uses 32 FE per new solid cell plus 160 FE for each newly commissioned precision unit, or one commissioning fee for a paid job with no new precision unit. A site with no new cells earns nothing. The beam is a placement indicator. The mast pivots at 1.25 blocks above its base. A completed repair can restore an interrupted safety record without minting experience. The health system uses classroom time and synthetic exposure scores. It makes no clinical or occupational risk predictions.
+
 ### 26.6.0 · 澄海号与深海光学阵列 / Sounder and the deep-sea observatory
 
 #### 声呐、水柱和线阵 / Sounding, overburden and coincidence

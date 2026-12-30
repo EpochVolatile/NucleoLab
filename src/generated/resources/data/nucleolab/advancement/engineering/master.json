@@ -1,0 +1,27 @@
+{
+  "parent": "nucleolab:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "works.nucleolab.goal.master"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nucleolab:blueprint_cannon"
+    },
+    "title": {
+      "translate": "works.nucleolab.ach.master"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

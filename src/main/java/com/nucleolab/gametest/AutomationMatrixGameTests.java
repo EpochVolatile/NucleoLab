@@ -63,7 +63,7 @@ public final class AutomationMatrixGameTests {
                 var io=level.getCapability(Capabilities.ItemHandler.BLOCK,p,side);
                 var fe=level.getCapability(Capabilities.EnergyStorage.BLOCK,p,side);
                 var water=level.getCapability(Capabilities.FluidHandler.BLOCK,p,side);
-                if (io!=null) { items.add(block); ports++; test(io,!tried); tried=true; }
+                if (io!=null) { items.add(block); ports++; test(io,!tried,block==com.nucleolab.engineering.Engineering.STORES.get()); tried=true; }
                 if (fe!=null) { energy.add(block); ports++; test(fe); cached.add(fe); }
                 if (water!=null) { fluids.add(block); ports++; test(water); }
             }
@@ -113,9 +113,10 @@ public final class AutomationMatrixGameTests {
         }
     }
 
-    private void test(IItemHandler port,boolean findInput) {
+    private void test(IItemHandler port,boolean findInput,boolean buildingSupplies) {
         for(int i=0;i<port.getSlots();i++) {
-            var junk=new ItemStack(Items.PINK_GLAZED_TERRACOTTA,64);
+            // Pink glazed terracotta is used in the SMR drawing.
+            var junk=new ItemStack(buildingSupplies?Items.ROTTEN_FLESH:Items.PINK_GLAZED_TERRACOTTA,64);
             var prior=port.getStackInSlot(i).copy();
             check(ItemStack.matches(junk,port.insertItem(i,junk,true)) && ItemStack.matches(junk,port.insertItem(i,junk,false))
                     && ItemStack.matches(prior,port.getStackInSlot(i)),"wrong item in slot "+i);

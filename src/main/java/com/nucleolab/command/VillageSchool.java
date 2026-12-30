@@ -74,6 +74,7 @@ public final class VillageSchool {
         set(0,1,10,PODIUM.get());set(0,1,12,BOARD.get());
         set(-4,1,8,TRACK.get());set(4,1,8,METER.get());
         set(-3,1,11,BOOKSHELF);set(-4,1,10,LECTERN);
+        set(-2,1,10,com.nucleolab.engineering.Engineering.TABLE.get());
         // The clinical POI is adjacent to the classroom board.
         set(3,1,11,WHITE_CONCRETE);set(4,1,10,com.nucleolab.oncology.Clinic.DESK.get());
         for(int x=-1;x<=1;x++)for(int y=1;y<=3;y++)set(4+x,y,11,x==0||y==2?RED_TERRACOTTA:WHITE_CONCRETE);
@@ -99,7 +100,7 @@ public final class VillageSchool {
         for(int x=-1;x<=1;x++)for(int y=2;y<=3;y++)set(x,y,10,WARPED_PLANKS);
         set(-3,1,6,TRACK.get());set(3,1,6,METER.get());
         for(int z=5;z<=7;z++)for(int h=1;h<=3;h++)set(-4,h,z,h==2?ORANGE_TERRACOTTA:CYAN_TERRACOTTA);
-        set(-2,1,8,BOOKSHELF);set(2,1,8,com.nucleolab.oncology.Clinic.DESK.get());set(2,2,8,RED_TERRACOTTA);
+        set(-2,1,8,com.nucleolab.engineering.Engineering.TABLE.get());set(2,1,8,com.nucleolab.oncology.Clinic.DESK.get());set(2,2,8,RED_TERRACOTTA);
         for(int x=2;x<=5;x++)for(int z=0;z<=2;z++)set(x,0,z,STONE_BRICKS);
         v.bow(4,1,0,1.45,1.75,false,false);
         boiler(4,1);

@@ -13,6 +13,7 @@ public final class LabSounds {
     private static final DeferredRegister<SoundEvent> EVENTS =
             DeferredRegister.create(Registries.SOUND_EVENT, NucleoLab.MODID);
     public static final Supplier<SoundEvent> CLICK = sound("geiger_click");
+    public static final Supplier<SoundEvent> RIVET = sound("assembly_rivet");
     public static final Supplier<SoundEvent> SCRAM = sound("reactor_scram_alarm");
     public static final Supplier<SoundEvent> MRI = sound("mri_larmor_pulse");
     public static final Supplier<SoundEvent> TURBINE = sound("turbine_hum");

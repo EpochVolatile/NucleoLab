@@ -23,7 +23,8 @@ public final class Treatment {
     private Treatment(){}
     private static LivingEntity patient(ServerPlayer p,UUID id){
         if(id==null || id.equals(p.getUUID()))return p;
-        if(p.serverLevel().getEntity(id) instanceof Villager v && v.isAlive() && v.distanceTo(p)<=12)return v;
+        if(p.serverLevel().getEntity(id) instanceof Villager v && v.isAlive() && v.distanceTo(p)<=12
+                && com.nucleolab.engineering.Crew.allowed(p,v))return v;
         say(p,"absent");
         return null;
     }
@@ -145,6 +146,7 @@ public final class Treatment {
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER,e.getX(),e.getY()+1,e.getZ(),48,.7,.7,.7,.04);
         level.playSound(null,e.blockPosition(),SoundEvents.PLAYER_LEVELUP,SoundSource.PLAYERS,.5f,1.24f);
         if(e instanceof Villager v){
+            com.nucleolab.engineering.Referrals.health(v);
             boolean healthy=true;
             var community=new LinkedHashSet<>(level.getEntitiesOfClass(Villager.class,v.getBoundingBox().inflate(64)));
             // Include loaded residents at the original meeting place after an escort to a distant clinic.

@@ -145,7 +145,7 @@ public class FloorInstrumentBlock extends MachineBlock {
     }
 
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
-        if (!next.is(this)) clear(level,pos,state.getValue(MODE).front);
+        if (!next.is(this) && !level.restoringBlockSnapshots) clear(level,pos,state.getValue(MODE).front);
         super.onRemove(state,level,pos,next,moving);
     }
 }
