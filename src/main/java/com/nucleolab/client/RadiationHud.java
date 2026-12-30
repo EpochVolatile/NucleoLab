@@ -36,6 +36,7 @@ final class RadiationHud {
         var box = HudLayout.meter(g.guiWidth(), ToastSpace.width(), ToastSpace.top(),
                 Math.max(mc.font.width(top), mc.font.width(bottom)));
         if (box.width() < 40) return;
+        ToastSpace.occupy(g.guiWidth(),box,28);
         // Use absolute GUI coordinates. Subsequent overlays share this pose stack.
         int x = box.x(), y = box.y();
         g.fill(x, y, x + box.width(), y + 28, 0xcd0b1725);

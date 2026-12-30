@@ -60,6 +60,7 @@ final class ExpeditionHud {
         var box=HudLayout.vehicle(g.guiWidth(),g.guiHeight(),meter,ToastSpace.width(),ToastSpace.top());
         int w=box.width(), x=box.x();
         if(w<92)return;
+        ToastSpace.occupy(g.guiWidth(),box,70);
         g.pose().pushPose();
         g.pose().translate(0,box.y()-6,0);
         int tone=switch(car.status()) {

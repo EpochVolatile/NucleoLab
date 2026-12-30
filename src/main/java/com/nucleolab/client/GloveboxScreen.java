@@ -56,7 +56,7 @@ final class GloveboxScreen extends MachineScreen {
         if (hasCrystal && sensor != PhotodetectorType.NONE) {
             label(g, fmt("FWHM @ 662 keV: %s", fwhm >= 99.0 ? "--" : String.format(java.util.Locale.ROOT, "%.1f%%", fwhm)),
                     rx, 48, rw, fwhm < 10.0 ? GREEN : fwhm < 18.0 ? GOLD : ALERT);
-            label(g, fmt("Light Coll: %d%%  ·  Npe: %d", collPct, npe), rx, 62, rw, CYAN);
+            label(g, Readout.line("collection", collPct, npe), rx, 62, rw, CYAN);
             bar(g, rx, 76, rw, Math.min(1.0, collPct / 100.0), coupled ? CYAN : GOLD);
             label(g, Component.translatable("detector.nucleolab.fault." + fault.id),
                     rx, 88, rw, fault == DetectorFault.READY ? GREEN : ALERT);

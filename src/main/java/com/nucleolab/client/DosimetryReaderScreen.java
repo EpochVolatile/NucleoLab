@@ -39,7 +39,7 @@ final class DosimetryReaderScreen extends MachineScreen {
         label(g, Component.translatable("ui2.nucleolab.slot_badge"), 16, 178, 34, 0xfffb7185);
         label(g, Component.translatable("detector.nucleolab.mca.slot_card"), 52, 178, 32, MUTED);
         label(g, Component.translatable("detector.nucleolab.mca.slot_out"), 98, 178, 30, GREEN);
-        label(g, fmt("Oven: %d °C", ovenT), 96, 34, 46, ovenT > 420 ? ALERT : ovenT < 260 ? GOLD : GREEN);
+        label(g, Readout.line("oven", ovenT), 96, 34, 46, ovenT > 420 ? ALERT : ovenT < 260 ? GOLD : GREEN);
 
         int px = 152, py = 42, pw = 154, ph = 78;
         g.fill(px, py, px + pw, py + ph, 0xff06101a);
@@ -59,16 +59,16 @@ final class DosimetryReaderScreen extends MachineScreen {
         var st = new BadgeState(kind, acc, res, dmg, cycles);
         var out = PassiveDosimetrySimulator.readBadge(st);
 
-        label(g, fmt("Reported: %.1f µSv  (Cyc %d)", out.reportedDoseMicroSv(), cycles),
+        label(g, Readout.line("reported", Readout.number("%.1f", out.reportedDoseMicroSv()), cycles),
                 12, 94, 124, out.validReadout() ? GREEN : ALERT);
-        label(g, fmt("True: %.1f  ·  Residual: %.1f", out.trueDoseMicroSv(), out.phantomResidualMicroSv()),
+        label(g, Readout.line("true_value", Readout.number("%.1f", out.trueDoseMicroSv()), Readout.number("%.1f", out.phantomResidualMicroSv())),
                 12, 108, 124, res > 5.0 ? GOLD : CYAN);
         label(g, Component.translatable("adv.nucleolab.dos.status." + out.statusCode()),
                 12, 122, 124, dmg ? ALERT : out.validReadout() ? GREEN : GOLD);
         paragraph(g, font, Component.translatable("adv.nucleolab.dos.hint"), 12, 136, 124, 38, MUTED);
 
         label(g, Component.literal(kind == DosimeterKind.TLD_LIF
-                ? "TLD-100 Glow Curve (Peak 5 @ 210°C)" : "OSL 532nm Laser Decay Curve"),
+                ? Readout.text("glow") : Readout.text("osl")),
                 px, 29, pw, kind == DosimeterKind.TLD_LIF ? 0xfffb7185 : GREEN);
         double[] curve = out.curve32();
         double maxH = 5.0;

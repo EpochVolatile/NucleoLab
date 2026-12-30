@@ -55,7 +55,7 @@ final class IsoDosimetryRailScreen extends StandardsScreen {
         label(g, Component.translatable("ui2.nucleolab.slot_cert"), 72, 178, 28, GOLD);
         label(g, Component.translatable("ui2.nucleolab.slot_out"), 112, 178, 24, GREEN);
         label(g, fmt("K_a: %.1f mGy/h · B_slab: %.2fx", r.airKermaRateMgyH(), r.backscatterFactor()), 12, 104, 124, CYAN);
-        label(g, fmt("Hp(10): %.1f vs %.1f mSv/h", r.trueHp10RateMsvH(), r.measuredBadgeRateMsvH()),
+        label(g, Readout.line("personal", Readout.number("%.1f", r.trueHp10RateMsvH()), Readout.number("%.1f", r.measuredBadgeRateMsvH())),
                 12, 118, 124, r.isoQualified() ? GREEN : ALERT);
         label(g, Component.translatable("met.nucleolab.status." + r.statusCode()),
                 12, 132, 124, r.isoQualified() ? GREEN : GOLD);

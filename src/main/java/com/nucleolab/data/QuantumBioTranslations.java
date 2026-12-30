@@ -102,7 +102,7 @@ final class QuantumBioTranslations {
         pair("q21.nucleolab.clk.ref.thorium229_nuclear", "Ref: ²²⁹Th Solid-State Nuclear Clock (10⁻¹⁹·⁶!)", "基准：²²⁹Th 固体核光钟 (10⁻¹⁹·⁶！)");
         pair("q21.nucleolab.clk.ev_nm", "E = %s eV · λ = %s nm (VUV)", "跃迁 %s eV · 波长 %s nm (真空紫外)");
         pair("q21.nucleolab.clk.stab", "Stability 10^-%s · Δh_grav = %s mm", "稳定度 10^-%s · 引力红移分辨 %s mm");
-        pair("q21.nucleolab.clk.plot", "²²⁹Th CaF₂ Nuclear Quadrupole Quintet (148.38 nm)", "²²⁹Th 氟化钙核电四极五重峰光谱 (148.38 nm)");
+        pair("q21.nucleolab.clk.plot", "²²⁹Th:CaF₂ quintet · 148.38 nm", "²²⁹Th 氟化钙核电四极五重峰光谱 (148.38 nm)");
         pair("q21.nucleolab.clk.hint", "Unique among 3,300+ nuclides, ²²⁹Th has an 8.3557 eV (148.38 nm) laser-accessible nuclear isomer! Locked in UHV CaF₂ at 150 K, it resolves sub-millimeter Einstein gravitational redshift!", "全核素表独一无二的 8.3557 eV（148.38 nm）激光可激发核同质异能态！在超高真空 150 K 氟化钙晶格锁频后可分辨亚毫米级引力红移！");
         pair("q21.nucleolab.status.atomic_clock_baseline", "Atomic Clock Baseline Active — Switch to ²²⁹Th for 10⁻¹⁹ Nuclear Precision!", "当前为原子钟参照 — 请切换至 ²²⁹Th 解锁 10⁻¹⁹ 级核光钟！");
         pair("q21.nucleolab.status.air_absorbs_148nm_vuv", "Air O₂ Absorbs 148.38 nm VUV in 1 mm! Pump Out UHV Chamber!", "空气氧气在 1 毫米内完全吸收 148.38 nm 真空紫外光！请抽超高真空！");

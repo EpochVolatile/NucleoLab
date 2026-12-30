@@ -37,7 +37,7 @@ final class CosmicRibScreen extends MachineScreen {
             var tgt = RibTargetMode.values()[Math.floorMod(v(1), 3)];
             opt1Btn.setMessage(v(4)==2?Component.translatable("beam.nucleolab.reset"):
                     Component.translatable("ui2.nucleolab.rib_target", tgt.id.toUpperCase()));
-            opt2Btn.setMessage(fmt("Rigidity Bρ = %.2f T·m ↻", v(2) / 100.0));
+            opt2Btn.setMessage(Readout.line("rigidity", Readout.number("%.2f", v(2) / 100.0)));
         }
     }
 
@@ -54,17 +54,17 @@ final class CosmicRibScreen extends MachineScreen {
 
         if (!rib) {
             var r = CosmicAndRibSimulator.evaluateLhaaso(new LhaasoInput(v(3), (f & 2) != 0, 350.0, (f & 4) != 0));
-            label(g, fmt("AngRes %.2f° · Rej %.0fx", r.angularResolutionDeg(), r.protonRejectionFactor()),
+            label(g, Readout.line("angular", Readout.number("%.2f", r.angularResolutionDeg()), Readout.number("%.0f", r.protonRejectionFactor())),
                     12, 112, 124, r.pevatronIdentified() ? GREEN : GOLD);
             label(g, Component.translatable(issue==null?"mega.nucleolab.status."+r.statusCode():"beam.nucleolab."+issue),
                     12,128,124,issue==null&&r.pevatronIdentified()?GREEN:GOLD);
             label(g, Component.translatable("ui.nucleolab.lhaaso_array"), px + 4, py + 6, pw - 8, CYAN);
-            label(g, fmt("Muon Fraction: %.3f%%", r.muonContentFraction() * 100), px + 4, py + 26, pw - 8, GOLD);
-            label(g, fmt("Tiles Deployed: %d", v(3)), px + 4, py + 44, pw - 8, PAPER);
+            label(g, Readout.line("muons", Readout.number("%.3f", r.muonContentFraction() * 100)), px + 4, py + 26, pw - 8, GOLD);
+            label(g, Readout.line("tiles", v(3)), px + 4, py + 44, pw - 8, PAPER);
         } else {
             var tgt = RibTargetMode.values()[Math.floorMod(v(1), 3)];
             var r = CosmicAndRibSimulator.evaluateRib(new RibInput(tgt, v(2) / 100.0, (f & 16) != 0));
-            label(g, fmt("Req Bρ=%.2f T·m (Err %.1f%%)", r.requiredBrhoTm(), r.rigidityMismatchPct()),
+            label(g, Readout.line("required", Readout.number("%.2f", r.requiredBrhoTm()), Readout.number("%.1f", r.rigidityMismatchPct())),
                     12, 112, 124, r.isotopeSeparated() ? GREEN : GOLD);
             label(g, Component.translatable(issue==null?"mega.nucleolab.status."+r.statusCode():"beam.nucleolab."+issue),
                     12,128,124,issue==null&&r.isotopeSeparated()?GREEN:GOLD);

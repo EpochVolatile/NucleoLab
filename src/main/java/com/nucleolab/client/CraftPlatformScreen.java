@@ -56,18 +56,18 @@ public final class CraftPlatformScreen extends MachineScreen {
         center(g, fmt("%d MW/m²", v(2)), 63, 96, 52, GOLD);
         label(g, tr("lbl_flux"), 18, 110, 96, MUTED);
 
-        center(g, fmt("Flow %.1fx", v(3) / 10.0), 63, 136, 52, CYAN);
+        center(g, Readout.line("flow", Readout.number("%.1f", v(3) / 10.0)), 63, 136, 52, CYAN);
         label(g, tr("lbl_flow"), 18, 150, 96, MUTED);
 
         // Right 3-pillar engineering qualification cards
         drawPillar(g, 120, 50, tr("pillar_magnet"),
-                hasMag && hasCryo ? fmt("Margin %.1f%%", v(4) / 10.0) : tr(hasMag ? "need_cryo" : "need_mag_bay"),
+                hasMag && hasCryo ? Readout.line("margin", Readout.number("%.1f", v(4) / 10.0)) : tr(hasMag ? "need_cryo" : "need_mag_bay"),
                 v(5) == 1, v(4) / 1000.0, CYAN);
         drawPillar(g, 120, 96, tr("pillar_divertor"),
-                hasDiv ? fmt("T_peak %d K · %d tiles", v(6), v(13)) : tr("need_div_bay"),
+                hasDiv ? Readout.line("tiles_peak", v(6), v(13)) : tr("need_div_bay"),
                 v(7) == 1, Math.min(1.0, v(6) / 2400.0), v(6) > 2150 ? ALERT : GOLD);
         drawPillar(g, 120, 142, tr(menu.auxiliary(0)>0 ? "handling" : "pillar_blanket"),
-                hasBlk ? fmt("TBR %.2f · %d mods", v(8) / 100.0, v(12)) : tr("need_blk_rig"),
+                hasBlk ? Readout.line("blanket", Readout.number("%.2f", v(8) / 100.0), v(12)) : tr("need_blk_rig"),
                 v(9) == 1, Math.min(1.0, v(8) / 135.0), GREEN);
 
         // Overall status footer

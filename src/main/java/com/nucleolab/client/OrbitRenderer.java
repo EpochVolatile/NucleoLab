@@ -16,6 +16,11 @@ final class OrbitRenderer implements BlockEntityRenderer<Beacon> {
     private static final int ICE=0x76ecff,AMBER=0xffbc66,WHITE=0xe1fcff,BLUE=0x4783ec;
     OrbitRenderer(BlockEntityRendererProvider.Context ctx){}
     @Override public int getViewDistance(){return LabClientConfig.RANGE.get();}
+    @Override public boolean shouldRender(Beacon b, net.minecraft.world.phys.Vec3 camera) {
+        return b.getBlockState().is(Orbit.HUB.get())
+                ? RenderReach.visible(getRenderBoundingBox(b),camera,getViewDistance())
+                : BlockEntityRenderer.super.shouldRender(b,camera);
+    }
     @Override public AABB getRenderBoundingBox(Beacon b){
         var cell=new AABB(b.getBlockPos());
         if(b.getBlockState().is(Orbit.HUB.get()))return cell.inflate(FlightPlan.RING+1,0,FlightPlan.RING+1).expandTowards(0,8,0);
@@ -29,7 +34,7 @@ final class OrbitRenderer implements BlockEntityRenderer<Beacon> {
         var s=b.getBlockState();
         if(!b.active())return;
         var v=buffer(buf);
-        double ticks=LabClientConfig.MOTION.getAsBoolean()?(b.getLevel().getGameTime()%7200+dt):0;
+        double ticks=LabClientConfig.MOTION.getAsBoolean()?OrbitMotion.time(b.getLevel().getGameTime(),dt):0;
         pose.pushPose();
         pose.translate(.5,0,.5);
         pose.mulPose(Axis.YP.rotationDegrees(180-s.getValue(HORIZONTAL_FACING).toYRot()));
@@ -76,7 +81,7 @@ final class OrbitRenderer implements BlockEntityRenderer<Beacon> {
         float length=Math.min(16,(signal>>3)&31)/16f;
         boolean held=(signal&256)!=0;
         int c=switch(kind){case 0->0x9a76ee;case 1->0x7eddff;case 2->0x7286af;default->0xfbb65c;};
-        if(!held)pose.mulPose(Axis.YP.rotation((float)(ticks*Math.PI/70)));
+        if(!held)pose.mulPose(Axis.YP.rotation(OrbitMotion.crystal(ticks)));
         var p=pose.last();
         float base=.615f-.308f*length;
         float radius=(kind==2?.141f:.13f)*(.58f+.42f*Math.min(1,4*length));
@@ -98,8 +103,9 @@ final class OrbitRenderer implements BlockEntityRenderer<Beacon> {
     private static void sky(VertexConsumer v,PoseStack pose,double ticks){
         var p=pose.last();
         globe(v,p,-.28f,1.12f,-.28f,.28f,1.68f,.28f,BLUE,75);
+        double phase=OrbitMotion.sky(ticks);
         for(int i=0;i<28;i++){
-            double a=i*2.4+ticks*.015,y=(i-13.5)*.019,r=Math.sqrt(.0784-y*y);
+            double a=i*2.4+phase,y=(i-13.5)*.019,r=Math.sqrt(.0784-y*y);
             bead(v,p,r*Math.cos(a),1.4+y,r*Math.sin(a),i==7?.042:.012,i==7?AMBER:WHITE,225);
         }
     }

@@ -131,7 +131,7 @@ final class NuclideChart {
             }
         }
         g.drawString(font, "Z", x + 4, y + 1, CYAN, false);
-        g.drawString(font, "N", x0 + plotWidth / 2 - 4, y0 + 5, CYAN, false);
+        g.drawString(font, "N", x0 - 20, y0 + 5, CYAN, false);
         for (int i = 0; i < SPEC.size(); i++) {
             var spec = SPEC.get(i);
             if (!visible(spec) || i > 0 && sameCell(i - 1, i)) continue;

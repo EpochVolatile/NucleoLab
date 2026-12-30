@@ -61,7 +61,7 @@ public final class ClientEvents {
             NeoForge.EVENT_BUS.addListener(RadiationHud::tick);
             NeoForge.EVENT_BUS.addListener(ToastSpace::begin);
             NeoForge.EVENT_BUS.addListener(ToastSpace::row);
-            NeoForge.EVENT_BUS.addListener(ToastSpace::added);
+            NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, ToastSpace::added);
             NeoForge.EVENT_BUS.addListener(ToastSpace::tick);
             NeoForge.EVENT_BUS.addListener(TelemetryHud::tick);
             NeoForge.EVENT_BUS.addListener(Projection::tick);

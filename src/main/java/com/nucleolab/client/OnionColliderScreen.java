@@ -42,9 +42,9 @@ final class OnionColliderScreen extends MachineScreen {
         label(g, Component.literal("GEM"), 44, 178, 28, 0xff38bdf8);
         label(g, Component.literal("ECAL"), 74, 178, 28, GOLD);
         label(g, Component.literal("4T"), 104, 178, 28, 0xffa855f7);
-        label(g, fmt("Layers: %d / 6 · Mass: %.1f GeV", r.installedLayers(), r.reconstructedMassGeV()),
+        label(g, Readout.line("layers", r.installedLayers(), Readout.number("%.1f", r.reconstructedMassGeV())),
                 12, 96, 124, r.eventReconstructed() ? GREEN : ALERT);
-        label(g, fmt("Resolution σ/m: %.1f%%", r.massResolutionPct()), 12, 112, 124, CYAN);
+        label(g, Readout.line("mass", Readout.number("%.1f", r.massResolutionPct())), 12, 112, 124, CYAN);
         label(g, Component.translatable("mega.nucleolab.status." + r.statusCode()), 12, 128, 124, r.eventReconstructed() ? GREEN : ALERT);
 
         int px = 152, py = 36, pw = 154, ph = 84;

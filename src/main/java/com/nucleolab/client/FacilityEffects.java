@@ -5,10 +5,9 @@ import com.nucleolab.LabSounds;
 import com.nucleolab.NucleoLab;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.TickableSoundInstance;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -91,11 +90,9 @@ final class FacilityEffects {
         var sound = event.getSound();
         if (sound == null || sound.getSource() != SoundSource.BLOCKS
                 || !sound.getLocation().getNamespace().equals(NucleoLab.MODID)) return;
-        if (sound instanceof PlantSound) return;
+        if (sound instanceof TickableSoundInstance || sound instanceof MachineCue) return;
         float volume = sound.getLocation().equals(LabSounds.IGNITE.get().getLocation())
                 ? LabClientConfig.IGNITION.gain() : LabClientConfig.MACHINE_VOLUME.get().floatValue();
-        event.setSound(volume == 0 ? null : new SimpleSoundInstance(sound.getLocation(), sound.getSource(),
-                volume, 1, RandomSource.create(), false, 0, sound.getAttenuation(),
-                sound.getX(), sound.getY(), sound.getZ(), false));
+        event.setSound(volume == 0 ? null : new MachineCue(sound, volume));
     }
 }

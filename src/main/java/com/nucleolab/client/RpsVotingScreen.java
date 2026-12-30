@@ -52,8 +52,8 @@ final class RpsVotingScreen extends MachineScreen {
         label(g, Component.literal("Ch.B"), 60, 178, 28, CYAN);
         label(g, Component.literal("Ch.C"), 100, 178, 28, CYAN);
 
-        label(g, fmt("Trip Setpoint: %d MWth", sp), 12, 94, 124, GOLD);
-        label(g, linked ? fmt("Live Facility: %.1f MW", mw) : Component.translatable("ic.nucleolab.rps.unlinked"),
+        label(g, Readout.line("trip", sp), 12, 94, 124, GOLD);
+        label(g, linked ? Readout.line("power", Readout.number("%.1f", mw)) : Component.translatable("ic.nucleolab.rps.unlinked"),
                 12, 108, 124, linked ? CYAN : MUTED);
         label(g, Component.translatable(scram ? "ic.nucleolab.rps.state.scram"
                 : alarm ? "ic.nucleolab.rps.state.alarm" : "ic.nucleolab.rps.state.normal"),

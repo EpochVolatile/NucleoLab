@@ -54,25 +54,25 @@ final class AbsoluteActivityScreen extends StandardsScreen {
         if (!tdcr) {
             var r = ActivityStandardsSimulator.evaluate4PiCoincidence(new Coincidence4PiInput(
                     25_000.0, v(1) / 100.0, v(2) / 100.0, 400.0, (f & 2) != 0));
-            label(g, fmt("N0 = %.0f Bq (Err %.2f%%)", r.measuredActivityBq(), r.relativeErrorPercent()),
+            label(g, Readout.line("activity", Readout.number("%.0f", r.measuredActivityBq()), Readout.number("%.2f", r.relativeErrorPercent())),
                     12, 112, 124, r.primaryQualified() ? GREEN : ALERT);
             label(g, Component.translatable("met.nucleolab.status." + r.statusCode()),
                     12, 128, 124, r.primaryQualified() ? GREEN : GOLD);
             label(g, Component.literal("N₀ = (N_β × N_γ) / N_c"), px + 4, py + 6, pw - 8, CYAN);
             label(g, fmt("N_β = %.0f cps", r.nBetaCps()), px + 4, py + 24, pw - 8, PAPER);
             label(g, fmt("N_γ = %.0f cps", r.nGammaCps()), px + 4, py + 38, pw - 8, PAPER);
-            label(g, fmt("N_c = %.0f cps (Acc %.1f)", r.nCoincCps(), r.accidentalCoincCps()), px + 4, py + 52, pw - 8, GOLD);
+            label(g, Readout.line("coincidence", Readout.number("%.0f", r.nCoincCps()), Readout.number("%.1f", r.accidentalCoincCps())), px + 4, py + 52, pw - 8, GOLD);
             label(g, fmt("U(k=2) = ±%.2f%%", r.expandedUncertaintyPctK2()), px + 4, py + 68, pw - 8, GREEN);
         } else {
             var r = ActivityStandardsSimulator.evaluateTdcr(new TdcrInput(
                     TdcrNuclide.H3, 12_000.0, v(3) / 100.0, (f & 4) != 0));
-            label(g, fmt("N0 = %.0f Bq (Err %.2f%%)", r.measuredActivityBq(), r.relativeErrorPercent()),
+            label(g, Readout.line("activity", Readout.number("%.0f", r.measuredActivityBq()), Readout.number("%.2f", r.relativeErrorPercent())),
                     12, 112, 124, r.qualified() ? GREEN : ALERT);
             label(g, Component.translatable("met.nucleolab.status." + r.statusCode()),
                     12, 128, 124, r.qualified() ? GREEN : GOLD);
             label(g, Component.translatable("ui.nucleolab.tdcr_formula"), px + 4, py + 6, pw - 8, CYAN);
-            label(g, fmt("Doubles D = %.0f cps", r.doublesRateCps()), px + 4, py + 24, pw - 8, PAPER);
-            label(g, fmt("Triples T = %.0f cps", r.triplesRateCps()), px + 4, py + 38, pw - 8, PAPER);
+            label(g, Readout.line("doubles", Readout.number("%.0f", r.doublesRateCps())), px + 4, py + 24, pw - 8, PAPER);
+            label(g, Readout.line("triples", Readout.number("%.0f", r.triplesRateCps())), px + 4, py + 38, pw - 8, PAPER);
             label(g, fmt("TDCR = %.3f → ε_D = %.1f%%", r.tdcrRatio(), r.inferredDoublesEfficiency() * 100.0),
                     px + 4, py + 52, pw - 8, GOLD);
             label(g, fmt("U(k=2) = ±%.2f%%", r.expandedUncertaintyPctK2()), px + 4, py + 68, pw - 8, GREEN);

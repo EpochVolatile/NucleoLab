@@ -65,7 +65,7 @@ final class TandemLinacScreen extends MachineScreen {
                 int bw = 8 + c * 2;
                 g.fill(bx, py + 28, bx + bw, py + 54, r.beamExtracted() ? 0xff0ea5e9 : 0xff475569);
             }
-            label(g, fmt("DTL Drift Pitch: %.1f cm", r.dtlDriftTubeSpacingCm()), px + 4, py + 66, pw - 8, GOLD);
+            label(g, Readout.line("drift", Readout.number("%.1f", r.dtlDriftTubeSpacingCm())), px + 4, py + 66, pw - 8, GOLD);
         }
         caption(g, Component.translatable("acc.nucleolab.linac.hint"));
     }

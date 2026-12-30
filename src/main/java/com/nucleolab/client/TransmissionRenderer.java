@@ -17,6 +17,12 @@ final class TransmissionRenderer implements BlockEntityRenderer<LineEntity> {
     private record Face(Vec3 a,Vec3 b,Vec3 c,Vec3 d,Vec3 normal){}
     TransmissionRenderer(BlockEntityRendererProvider.Context context){}
     @Override public int getViewDistance(){return 192;}
+    // Both ends can be tracked while only the far end owns the draw call.
+    @Override public boolean shouldRender(LineEntity unit, Vec3 camera) {
+        return unit.kind()==LineShape.Kind.PYLON
+                ? RenderReach.visible(getRenderBoundingBox(unit),camera,getViewDistance())
+                : BlockEntityRenderer.super.shouldRender(unit,camera);
+    }
     @Override public boolean shouldRenderOffScreen(LineEntity unit){return unit.kind()==LineShape.Kind.PYLON;}
     @Override public AABB getRenderBoundingBox(LineEntity unit){
         var box=new AABB(unit.getBlockPos()).inflate(5,0,5).expandTowards(0,17,0);

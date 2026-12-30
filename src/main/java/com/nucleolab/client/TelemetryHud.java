@@ -60,6 +60,7 @@ final class TelemetryHud {
         var box=HudLayout.card(g.guiWidth(),g.guiHeight(),LabClientConfig.DOCK.get(),width,h,
                 meter,mc.player.getVehicle() instanceof Rover || mc.player.getVehicle() instanceof Icebreaker,ToastSpace.width(),ToastSpace.top());
         if(box.width()<92)return;
+        ToastSpace.occupy(g.guiWidth(),box,h+2);
         int x=box.x(),y=box.y(),w=box.width();
         int accent=switch(card.right()){case HIDDEN->ALERT;case READ->GOLD;case WRITE->CYAN;};
         g.fill(x+2,y+2,x+w+2,y+h+2,0x55000000);

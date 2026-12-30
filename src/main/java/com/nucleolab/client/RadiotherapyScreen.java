@@ -53,7 +53,7 @@ final class RadiotherapyScreen extends MachineScreen {
         if (!bnct) {
             var m = BeamModality.values()[Math.floorMod(v(1), 3)];
             var r = RadiotherapySimulator.evaluateBraggPeak(new BraggInput(m, v(2), v(3), (f & 2) != 0));
-            label(g, fmt("Ent %.0f%% · Peak %.0f%% · Exit %.1f%%", r.entranceDosePct(), r.tumorPeakDosePct(), r.exitDoseBehindTumorPct()),
+            label(g, Readout.line("depth", Readout.number("%.0f", r.entranceDosePct()), Readout.number("%.0f", r.tumorPeakDosePct()), Readout.number("%.1f", r.exitDoseBehindTumorPct())),
                     12, 112, 124, r.planOptimal() ? GREEN : GOLD);
             label(g, Component.translatable("acc.nucleolab.status." + r.statusCode()),
                     12, 128, 124, r.planOptimal() ? GREEN : ALERT);
@@ -70,12 +70,12 @@ final class RadiotherapyScreen extends MachineScreen {
         } else {
             boolean hasB = (f & 4) != 0;
             var r = RadiotherapySimulator.evaluateBnct(new BnctInput((f & 2) != 0, hasB, hasB ? 42.0 : 0.0));
-            label(g, fmt("Tumor %.1f vs Healthy %.1f Gy-Eq", r.tumorCellDoseGyEq(), r.healthyTissueDoseGyEq()),
+            label(g, Readout.line("tissue", Readout.number("%.1f", r.tumorCellDoseGyEq()), Readout.number("%.1f", r.healthyTissueDoseGyEq())),
                     12, 112, 124, r.bnctQualified() ? GREEN : ALERT);
             label(g, Component.translatable("acc.nucleolab.status." + r.statusCode()),
                     12, 128, 124, r.bnctQualified() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.bnct_cell_kill"), px + 4, py + 6, pw - 8, CYAN);
-            label(g, fmt("Therapeutic Ratio: %.2fx", r.therapeuticRatio()), px + 4, py + 28, pw - 8, r.bnctQualified() ? GREEN : GOLD);
+            label(g, Readout.line("ratio", Readout.number("%.2f", r.therapeuticRatio())), px + 4, py + 28, pw - 8, r.bnctQualified() ? GREEN : GOLD);
         }
         caption(g, Component.translatable("acc.nucleolab.med.hint"));
     }

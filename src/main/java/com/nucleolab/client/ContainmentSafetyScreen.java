@@ -53,16 +53,16 @@ final class ContainmentSafetyScreen extends MachineScreen {
                     (f & 2) != 0, (f & 4) != 0, (f & 8) != 0, (f & 16) != 0, true));
             label(g, fmt("P=%.2f MPa · H₂=%.1f%%", r.containmentPressureMPa(), r.hydrogenVolumePct()),
                     12, 96, 124, r.hydrogenVolumePct() < 4.0 ? GREEN : ALERT);
-            label(g, fmt("KI Thyroid Block: %.1f%%", r.thyroidI131BlockingPct()), 12, 112, 124, CYAN);
+            label(g, Readout.line("thyroid", Readout.number("%.1f", r.thyroidI131BlockingPct())), 12, 112, 124, CYAN);
             label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.passiveSafeContained() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.containment_sbo"), px + 4, py + 6, pw - 8, CYAN);
             label(g, Component.translatable("ui.nucleolab.containment_par_note"), px + 4, py + 28, pw - 8, GREEN);
-            label(g, fmt("Safe H₂ < 4%% (Now %.1f%%)", r.hydrogenVolumePct()), px + 4, py + 48, pw - 8, r.hydrogenVolumePct() < 4.0 ? GREEN : ALERT);
+            label(g, Readout.line("hydrogen", Readout.number("%.1f", r.hydrogenVolumePct())), px + 4, py + 48, pw - 8, r.hydrogenVolumePct() < 4.0 ? GREEN : ALERT);
         } else {
             var pat = CoreLoadingPattern.values()[Math.floorMod(v(1), 3)];
             var r = ContainmentSafetySimulator.evaluateCoreLoading(pat, (f & 32) != 0);
-            label(g, fmt("Peaking F_q = %.2f (<1.35)", r.radialPeakingFq()), 12, 96, 124, r.flattenedSafe() ? GREEN : ALERT);
-            label(g, fmt("Cycle: %.1f Months", r.cycleLengthMonths()), 12, 112, 124, CYAN);
+            label(g, Readout.line("peaking", Readout.number("%.2f", r.radialPeakingFq())), 12, 96, 124, r.flattenedSafe() ? GREEN : ALERT);
+            label(g, Readout.line("cycle", Readout.number("%.1f", r.cycleLengthMonths())), 12, 112, 124, CYAN);
             label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.flattenedSafe() ? GREEN : ALERT);
             // Draw 3x3 core radial power map!
             label(g, Component.literal(pat.label), px + 4, py + 6, pw - 8, GOLD);

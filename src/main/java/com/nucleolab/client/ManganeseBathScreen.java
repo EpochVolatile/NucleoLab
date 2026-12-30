@@ -43,7 +43,7 @@ final class ManganeseBathScreen extends StandardsScreen {
         label(g, Component.literal("MnSO₄"), 42, 178, 30, 0xfff472b6);
         label(g, Component.translatable("ui2.nucleolab.slot_cert"), 74, 178, 28, CYAN);
         label(g, Component.translatable("ui2.nucleolab.slot_out"), 112, 178, 24, GREEN);
-        label(g, fmt("Q_n = %.2e s⁻¹ (Err %.2f%%)", r.reconstructedEmissionRateS(), r.relativeErrorPercent()),
+        label(g, Readout.line("emission", Readout.number("%.2e", r.reconstructedEmissionRateS()), Readout.number("%.2f", r.relativeErrorPercent())),
                 12, 112, 124, r.primaryQualified() ? GREEN : ALERT);
         label(g, Component.translatable("met.nucleolab.status." + r.statusCode()),
                 12, 128, 124, r.primaryQualified() ? GREEN : GOLD);
@@ -54,8 +54,8 @@ final class ManganeseBathScreen extends StandardsScreen {
         label(g, Component.translatable("ui2.nucleolab.mn_balance", src.id.toUpperCase()), px + 4, py + 6, pw - 8, CYAN);
         label(g, fmt("f_Mn = %.1f%% · f_H = %.1f%%", r.mnCaptureFraction() * 100, r.hydrogenCaptureFraction() * 100),
                 px + 4, py + 24, pw - 8, 0xfff472b6);
-        label(g, fmt("Fast/Leak Loss = %.2f%%", r.fastLossAndLeakageFraction() * 100), px + 4, py + 40, pw - 8, GOLD);
-        label(g, fmt("Mn-56 Sat: %.0f kBq", r.saturatedMn56ActivityBq() / 1000.0), px + 4, py + 56, pw - 8, GREEN);
+        label(g, Readout.line("fast_loss", Readout.number("%.2f", r.fastLossAndLeakageFraction() * 100)), px + 4, py + 40, pw - 8, GOLD);
+        label(g, Readout.line("saturation", Readout.number("%.0f", r.saturatedMn56ActivityBq() / 1000.0)), px + 4, py + 56, pw - 8, GREEN);
         label(g, fmt("U(k=2) = ±%.2f%%", r.expandedUncertaintyPctK2()), px + 4, py + 70, pw - 8, PAPER);
         caption(g, Component.translatable("met.nucleolab.mnb.hint"));
     }

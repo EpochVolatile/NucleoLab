@@ -47,8 +47,8 @@ final class DosimetryStandardScreen extends StandardsScreen {
                 mode, v(2), v(3), (f & 1) != 0, (f & 2) != 0, (f & 4) != 0, (f & 8) != 0, (f & 8) != 0, 2.0));
         label(g, Component.translatable("ui2.nucleolab.slot_cert"), 16, 178, 36, CYAN);
         label(g, Component.translatable("ui2.nucleolab.slot_signed"), 98, 178, 40, GREEN);
-        label(g, fmt("Room: %d °C · %d kPa · kTP=%.4f", v(2), v(3), r.kTp()), 12, 104, 124, MUTED);
-        label(g, fmt("Err: %.2f%% · U(k=2): ±%.2f%%", r.relativeErrorPercent(), r.expandedUncertaintyPctK2()),
+        label(g, Readout.line("room", v(2), v(3), Readout.number("%.4f", r.kTp())), 12, 104, 124, MUTED);
+        label(g, Readout.line("uncertainty", Readout.number("%.2f", r.relativeErrorPercent()), Readout.number("%.2f", r.expandedUncertaintyPctK2())),
                 12, 118, 124, r.primaryQualified() ? GREEN : ALERT);
         label(g, Component.translatable("met.nucleolab.status." + r.statusCode()),
                 12, 132, 124, r.primaryQualified() ? GREEN : GOLD);
@@ -57,15 +57,15 @@ final class DosimetryStandardScreen extends StandardsScreen {
         g.fill(px, py, px + pw, py + ph, 0xff06101a);
         g.renderOutline(px, py, pw, ph, LINE);
         label(g, Component.literal(mode == PrimaryDosimetryMode.WATER_CALORIMETER
-                ? "Water Calorimeter ΔT = D_w / 4184" : "Air Kerma Primary Standard"), px + 4, py + 4, pw - 8, CYAN);
+                ? Readout.text("calorimeter") : Readout.text("kerma")), px + 4, py + 4, pw - 8, CYAN);
         if (mode == PrimaryDosimetryMode.WATER_CALORIMETER) {
             label(g, fmt("D_w = %.3f Gy  →  ΔT = %.3f mK", r.measuredValue(), r.deltaTempMilliKelvin()),
                     px + 4, py + 22, pw - 8, GOLD);
             int barW = Math.min(pw - 16, (int) Math.round(r.deltaTempMilliKelvin() * 180));
             g.fill(px + 8, py + 44, px + 8 + barW, py + 58, r.primaryQualified() ? GREEN : ALERT);
         } else {
-            label(g, fmt("True K_a: %.2f mGy", r.trueValue()), px + 4, py + 22, pw - 8, PAPER);
-            label(g, fmt("Meas K_a: %.2f mGy", r.measuredValue()), px + 4, py + 36, pw - 8,
+            label(g, Readout.line("reference", Readout.number("%.2f", r.trueValue())), px + 4, py + 22, pw - 8, PAPER);
+            label(g, Readout.line("measured", Readout.number("%.2f", r.measuredValue())), px + 4, py + 36, pw - 8,
                     r.primaryQualified() ? GREEN : ALERT);
             label(g, fmt("k_pol=%.4f · k_s=%.4f", r.kPol(), r.kS()), px + 4, py + 54, pw - 8, CYAN);
         }

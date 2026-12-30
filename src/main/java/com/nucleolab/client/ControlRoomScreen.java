@@ -55,14 +55,14 @@ final class ControlRoomScreen extends MachineScreen {
         label(g, Component.translatable("detector.nucleolab.mca.slot_out"), 86, 178, 36, GREEN);
 
         label(g, kind == 0 ? Component.translatable("ic.nucleolab.scada.no_facility")
-                : fmt("%s · %.1f MW", kind == 2 ? "Fusion" : "Fission", mw),
+                : fmt("%s · %.1f MW", kind == 2 ? Readout.text("fusion") : Readout.text("fission"), mw),
                 12, 96, 124, tripped ? ALERT : running ? GREEN : GOLD);
-        label(g, hasRps ? fmt("RPS 2/3: %d/3 Tripped", rpsTrips) : Component.translatable("ui.nucleolab.rps_unlinked"),
+        label(g, hasRps ? Readout.line("votes", rpsTrips) : Component.translatable("ui.nucleolab.rps_unlinked"),
                 12, 110, 124, rpsScram ? ALERT : rpsAlarm ? GOLD : CYAN);
-        label(g, hasPid ? fmt("Auto-CRDM: %s (%d MW)", pidOn ? "ON" : "OFF", pidTgt)
+        label(g, hasPid ? Readout.line("control", pidOn ? Readout.text("on") : Readout.text("off"), pidTgt)
                 : Component.translatable("ui.nucleolab.crdm_unlinked"),
                 12, 124, 124, pidOn ? GREEN : MUTED);
-        label(g, fmt("ARMs (%d): Max %.1f µSv/h", armCount, maxArm),
+        label(g, Readout.line("arm", armCount, Readout.number("%.1f", maxArm)),
                 12, 138, 124, (armDmg || maxArm >= 25.0) ? ALERT : CYAN);
 
         // Right SCADA Wall Mimic Display
@@ -72,17 +72,17 @@ final class ControlRoomScreen extends MachineScreen {
         label(g, Component.translatable("ic.nucleolab.scada.wall_title"), px, 29, pw, CYAN);
 
         // 4 live subsystem status tiles
-        tile(g, px + 6, py + 8, 68, 28, kind == 2 ? "FUSION" : "REACTOR",
-                tripped ? "TRIPPED" : running ? String.format("%.0f MW", mw) : "IDLE",
+        tile(g, px + 6, py + 8, 68, 28, kind == 2 ? Readout.text("plasma") : Readout.text("reactor"),
+                tripped ? Readout.text("tripped") : running ? String.format("%.0f MW", mw) : Readout.text("idle"),
                 tripped ? ALERT : running ? GREEN : 0xff30485e);
-        tile(g, px + 80, py + 8, 68, 28, "RPS 2-OF-3",
-                !hasRps ? "NONE" : rpsScram ? "SCRAM!" : rpsAlarm ? "ALARM" : "3/3 OK",
+        tile(g, px + 80, py + 8, 68, 28, Readout.text("voting"),
+                !hasRps ? Readout.text("none") : rpsScram ? Readout.text("scram") : rpsAlarm ? Readout.text("alarm") : Readout.text("agree"),
                 rpsScram ? ALERT : rpsAlarm ? GOLD : hasRps ? GREEN : 0xff30485e);
-        tile(g, px + 6, py + 42, 68, 28, kind == 2 ? "PLASMA Q" : "k_eff / PID",
+        tile(g, px + 6, py + 42, 68, 28, kind == 2 ? Readout.text("plasma_q") : "k_eff / PID",
                 kind == 2 ? String.format("Q=%.2f", kOrQ) : String.format("k=%.3f", kOrQ),
                 pidOn ? GREEN : CYAN);
-        tile(g, px + 80, py + 42, 68, 28, "AREA MON",
-                armDmg ? "DMG!" : String.format("%.0f uSv", maxArm),
+        tile(g, px + 80, py + 42, 68, 28, Readout.text("area"),
+                armDmg ? Readout.text("damaged") : Readout.text("peak_rate", Readout.number("%.0f", maxArm)),
                 (armDmg || maxArm >= 25.0) ? ALERT : armCount > 0 ? GREEN : 0xff30485e);
     }
 

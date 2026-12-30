@@ -72,7 +72,7 @@ final class SynchrotronLightScreen extends MachineScreen {
         label(g, Component.translatable("ui2.nucleolab.slot_undul"), 16, 178, 34, CYAN);
         label(g, Component.translatable("ui2.nucleolab.slot_cryst"), 54, 178, 34, GOLD);
         label(g, fmt("E_γ = %.2f keV · K = %.2f", r.photonEnergyKeV(), r.deflectionParamK()), 12, 96, 124, CYAN);
-        label(g, fmt("Brilliance: 10^%.1f ph/s·mm²", r.brillianceLog10()), 12, 112, 124, r.crystalStructureResolved() ? GREEN : GOLD);
+        label(g, Readout.line("brilliance", Readout.number("%.1f", r.brillianceLog10())), 12, 112, 124, r.crystalStructureResolved() ? GREEN : GOLD);
         label(g, Component.translatable("mega.nucleolab.status." + r.statusCode()), 12, 128, 124, r.crystalStructureResolved() ? GREEN : GOLD);
 
         int px = 152, py = 36, pw = 154, ph = 84;
@@ -81,7 +81,7 @@ final class SynchrotronLightScreen extends MachineScreen {
         label(g, Component.translatable("ui.nucleolab.ssrf_beamline"), px + 4, py + 6, pw - 8, CYAN);
         int barW = Math.min(pw - 16, (int) Math.round(((r.brillianceLog10() - 10.0) / 25.0) * (pw - 16)));
         g.fill(px + 8, py + 34, px + 8 + Math.max(4, barW), py + 52, dev == InsertionDevice.XFEL_SASE ? 0xffa855f7 : 0xff38bdf8);
-        label(g, fmt("Si(111) Bragg: %.2f keV", r.photonEnergyKeV()), px + 4, py + 60, pw - 8, GOLD);
+        label(g, Readout.line("bragg", Readout.number("%.2f", r.photonEnergyKeV())), px + 4, py + 60, pw - 8, GOLD);
         caption(g, Component.translatable("mega.nucleolab.ssrf.hint"));
     }
 }

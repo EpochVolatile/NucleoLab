@@ -5,6 +5,30 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HudLayoutTest {
+    @Test void anEmptySocketNeverReportsAHealthyOrBrokenProbe() {
+        for (int testMode : new int[]{0, 2}) {
+            assertEquals(ArmMonitorScreen.Probe.EMPTY, ArmMonitorScreen.Probe.from(testMode));
+            assertEquals(ArmMonitorScreen.Probe.EMPTY, ArmMonitorScreen.Probe.from(testMode | 1));
+            assertEquals(ArmMonitorScreen.Probe.OK, ArmMonitorScreen.Probe.from(testMode | 5));
+            assertEquals(ArmMonitorScreen.Probe.DAMAGED, ArmMonitorScreen.Probe.from(testMode | 4));
+        }
+    }
+
+    @Test void projectionClearsCalibrationAndAccessWhenBossBarsPushTelemetryDown(){
+        for(int screen:new int[]{427,480,640,720})for(int top:new int[]{22,41,60,79}){
+            int height=screen==427?240:300;
+            var telemetry=HudLayout.card(screen,height,Dock.TOP,188,54,true,false,160,top);
+            int floor=telemetry.y()+54+6;
+            for(int toasts:new int[]{0,35,99,131,163}){
+                var plan=PlanLayout.status(screen,height,floor,toasts);
+                assertTrue(plan.x()>=6 && plan.x()+plan.width()<=screen-6);
+                assertTrue(plan.y()>=floor || plan.x()>=telemetry.x()+telemetry.width()+4);
+                assertTrue(plan.x()==6 || plan.y()>=toasts);
+                assertTrue(plan.y()+26<=height-48);
+            }
+        }
+    }
+
     @Test void fieldMeterAndRoverShareOneAbsoluteOffset() {
         for (int scale : new int[]{2, 3}) for (int top : new int[]{6, 22, 41, 79, 6}) {
             int w = 1440 / scale;

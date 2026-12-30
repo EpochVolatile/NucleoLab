@@ -97,17 +97,17 @@ public final class FusionFacilityScreen extends MachineScreen {
         } else if (arch == FusionArchetype.REVERSED_FIELD_PINCH) {
             label(g, fmt("F %.2f  Ip %.1f MA", v(19) / 100.0, v(16) / 100.0), 153, 109, 152, v(19) < 0 ? GREEN : GOLD);
         } else if (arch == FusionArchetype.MAGNETIC_MIRROR) {
-            label(g, fmt("Loss %.1f%%  Ip 0", v(20) / 10.0), 153, 109, 152, CYAN);
+            label(g, Readout.line("loss", Readout.number("%.1f", v(20) / 10.0)), 153, 109, 152, CYAN);
         } else if (mag == MagnetTechnology.COPPER_PULSE) {
-            label(g, fmt("Ip %.1f MA  Coil %.0f%%", v(16) / 100.0, v(22) / 10.0), 153, 109, 152,
+            label(g, Readout.line("coil", Readout.number("%.1f", v(16) / 100.0), Readout.number("%.0f", v(22) / 10.0)), 153, 109, 152,
                     v(22) > 750 ? ALERT : GOLD);
         } else {
-            label(g, fmt("Ip %.1f MA  Div %.1f MW/m²", v(16) / 100.0, v(21) / 10.0), 153, 109, 152, PAPER);
+            label(g, Readout.line("divertor", Readout.number("%.1f", v(16) / 100.0), Readout.number("%.1f", v(21) / 10.0)), 153, 109, 152, PAPER);
         }
 
         // Honest Wall-Plug vs Fusion Power readout
-        label(g, fmt("Pfus %.1f MW", v(14) / 10.0), 153, 121, 76, v(14) > 0 ? MAGENTA : MUTED);
-        label(g, fmt("Wall %.0f MW", v(15) / 10.0), 231, 121, 74, GOLD);
+        label(g, Readout.line("pfus", Readout.number("%.1f", v(14) / 10.0)), 153, 121, 76, v(14) > 0 ? MAGENTA : MUTED);
+        label(g, Readout.line("wall", Readout.number("%.0f", v(15) / 10.0)), 231, 121, 74, GOLD);
         bar(g, 153, 134, 152, mag == MagnetTechnology.COPPER_PULSE ? v(22) / 1000.0 : Math.min(1.0, v(12) / 5000.0),
                 mag == MagnetTechnology.COPPER_PULSE ? (v(22) > 750 ? ALERT : GOLD) : signal);
 

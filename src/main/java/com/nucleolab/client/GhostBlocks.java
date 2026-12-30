@@ -30,8 +30,11 @@ final class GhostBlocks {
     }
     private final List<Tile> tiles;
     private final byte[] exterior;
+    // Six fixed offsets per cell; visibility still depends on the current scan and slice.
+    private final int[] neighbours;
+    private record Mesh(List<BakedQuad> faces, boolean cube) {}
     private static final Direction[] SIDES=Direction.values();
-    private final Map<BlockState,List<BakedQuad>> baked=new IdentityHashMap<>();
+    private final Map<BlockState,Mesh> baked=new IdentityHashMap<>();
     private BakedModel generation;
     private final BlockPos origin;
     private final RandomSource seed=RandomSource.create(0L);
@@ -41,12 +44,14 @@ final class GhostBlocks {
     GhostBlocks(Survey plan,BlockPos base){
         origin=base;
         exterior=new byte[plan.cells.size()];
+        neighbours=new int[exterior.length*6];
         var map=new LinkedHashMap<BlockPos,Tile>();
         for(int i=0;i<plan.cells.size();i++){
             var point=plan.cells.get(i).pos();
             for(var side:SIDES){
-                var adjacent=plan.at(point.relative(side));
-                if(adjacent==null||adjacent.clear())exterior[i]|=(byte)(1<<side.ordinal());
+                int adjacent=plan.index(point.relative(side));
+                neighbours[i*6+side.ordinal()]=adjacent;
+                if(adjacent<0||plan.cells.get(adjacent).clear())exterior[i]|=(byte)(1<<side.ordinal());
             }
             var p=base.offset(point);
             var corner=new BlockPos(p.getX()&~7,p.getY()&~7,p.getZ()&~7);
@@ -55,7 +60,7 @@ final class GhostBlocks {
         tiles=List.copyOf(map.values());
     }
 
-    private List<BakedQuad> model(BlockState state){
+    private Mesh model(BlockState state){
         BakedModel model=Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
         var out=new ArrayList<BakedQuad>();
         seed.setSeed(42L);
@@ -64,7 +69,29 @@ final class GhostBlocks {
             seed.setSeed(42L);
             out.addAll(model.getQuads(state,d,seed,ModelData.EMPTY,null));
         }
-        return out;
+        // Never cull arbitrary quads of cases, curved equipment, foliage, glass or resource packs.
+        boolean solid=state.isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,BlockPos.ZERO);
+        int planes=0;
+        if(solid&&out.size()==6)for(var face:out){
+            var d=face.getDirection();
+            if(GhostFace.unit(face.getVertices(),d.getAxis().ordinal(),d.getAxisDirection().getStep()))
+                planes|=1<<d.ordinal();
+        }
+        return new Mesh(out,planes==63);
+    }
+    private int exposed(Projection.Active a,int i,BlockPos p,Vec3 eye){
+        int visible=0;
+        for(var d:SIDES){
+            if((eye.x-p.getX()-.5)*d.getStepX()+(eye.y-p.getY()-.5)*d.getStepY()
+                    +(eye.z-p.getZ()-.5)*d.getStepZ()<=.491)continue;
+            int next=neighbours[6*i+d.ordinal()];
+            if(next>=0&&next!=a.focus&&a.visible(next)&&a.progress.mark(next)==Mark.MISSING){
+                var other=a.plan.cells.get(next);
+                if(!other.socket()&&baked.computeIfAbsent(other.state(),this::model).cube)continue;
+            }
+            visible|=1<<d.ordinal();
+        }
+        return visible;
     }
     void render(RenderLevelStageEvent event,Projection.Active a){
         var mc=Minecraft.getInstance();
@@ -112,13 +139,19 @@ final class GhostBlocks {
                 // Always finish the silhouette. The detail budget reduces distant models
                 // to their visible faces, never truncates a drawing halfway through a roof.
                 boolean coarse=!socket&&!focus&&!wrong&&(low||budget<=0);
-                if(coarse&&a.layer<0&&exterior[i]==0)continue;
                 BlockState shape=wrong?Blocks.WHITE_CONCRETE.defaultBlockState():
                         water?Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState():target;
-                var quads=baked.computeIfAbsent(shape,this::model);
+                var mesh=baked.computeIfAbsent(shape,this::model);
+                var quads=mesh.faces;
+                int mask=63;
+                if(!wrong&&!socket&&!focus&&mesh.cube){
+                    mask=exposed(a,i,p,eyeLocal);
+                    if(mask==0)continue;
+                    coarse=false;
+                }
                 if(quads.isEmpty()||coarse&&quads.size()>12)
-                    quads=baked.computeIfAbsent(Blocks.WHITE_CONCRETE.defaultBlockState(),this::model);
-                if(!coarse)budget-=quads.size();
+                    quads=baked.computeIfAbsent(Blocks.WHITE_CONCRETE.defaultBlockState(),this::model).faces;
+                if(!coarse)budget-=mask==63?quads.size():Integer.bitCount(mask);
                 float size=wrong?1.022f:water?.97f:.982f;
                 float pad=(1-size)*.5f;
                 pose.pushPose();
@@ -128,6 +161,7 @@ final class GhostBlocks {
                 float r=wrong||highlight?1f:water?.25f:.55f,g=wrong?.085f:highlight?.86f:.95f,b=wrong?.045f:highlight?.35f:1f;
                 float opacity=Math.min(1f,alpha*(wrong?1.45f:focus?1.4f:1f));
                 for(var quad:quads){
+                    if((mask&(1<<quad.getDirection().ordinal()))==0)continue;
                     if(coarse||wrong){
                         var face=quad.getDirection();
                         if(coarse&&(exterior[i]&(1<<face.ordinal()))==0

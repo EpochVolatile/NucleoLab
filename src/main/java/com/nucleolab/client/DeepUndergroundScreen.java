@@ -49,14 +49,14 @@ final class DeepUndergroundScreen extends MachineScreen {
                     12, 112, 124, r.oscillationMeasured() ? GREEN : GOLD);
             label(g, Component.translatable("mega.nucleolab.status." + r.statusCode()), 12, 128, 124, r.oscillationMeasured() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.juno_osc"), px + 4, py + 6, pw - 8, GOLD);
-            label(g, fmt("Cosmic μ: %.5f Hz/m²", r.cosmicMuonRateHzM2()), px + 4, py + 24, pw - 8, CYAN);
-            label(g, fmt("Survival Prob: %.1f%%", r.survivalProbabilityPee() * 100), px + 4, py + 44, pw - 8, GREEN);
+            label(g, Readout.line("cosmic", Readout.number("%.5f", r.cosmicMuonRateHzM2())), px + 4, py + 24, pw - 8, CYAN);
+            label(g, Readout.line("survival", Readout.number("%.1f", r.survivalProbabilityPee() * 100)), px + 4, py + 44, pw - 8, GREEN);
         } else {
             var r = DeepUndergroundSimulator.evaluatePandaX(new PandaXInput(v(1), (f & 16) != 0, (f & 2) != 0, (f & 4) != 0));
             label(g, fmt("log10(S2/S1) = %.2f", r.log10S2OverS1()), 12, 112, 124, r.nuclearRecoilSeparated() ? GREEN : GOLD);
             label(g, Component.translatable("mega.nucleolab.status." + r.statusCode()), 12, 128, 124, r.nuclearRecoilSeparated() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.pandax_tpc"), px + 4, py + 6, pw - 8, CYAN);
-            label(g, fmt("Cosmic μ: %.5f Hz/m²", r.cosmicMuonRateHzM2()), px + 4, py + 24, pw - 8, PAPER);
+            label(g, Readout.line("cosmic", Readout.number("%.5f", r.cosmicMuonRateHzM2())), px + 4, py + 24, pw - 8, PAPER);
             label(g, fmt("S1=%.0f · S2=%.0f ph", r.s1PromptPhotons(), r.s2ElectroluminescencePhotons()), px + 4, py + 44, pw - 8, GOLD);
         }
         caption(g, Component.translatable("mega.nucleolab.deep.hint"));

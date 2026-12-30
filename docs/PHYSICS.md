@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.8.0 · 读数与动画 / Readings and motion
+
+区域监测仪显示剂量率，单位为 µSv/h。探头槽为空时仍展示教学场读数，只有装入探头才评价其耐受状态。控制室缩略卡与展开读数遵循同一量纲，不能把剂量率当成累计剂量。演示用的轨道晶体转台每 140 个游戏刻转一圈。星图动画按独立相角推进。两者都支持帧间插值，均不改变设备进度。
+
+The crystal carriage and the sky display run on separate visual clocks. One revolution per 140 ticks is an animation choice. Power, growth, assay and transfer stay on server time. The machine volume slider multiplies the requested gain before distance attenuation. Mixer measurements in dBFS describe the recorded signal relative to digital full scale. They do not represent sound pressure at the listener.
+
 ### 27.7.0 · 现场测量 / Field measurements
 
 寻矿仪的三轴分量描述游戏矿脉场随位置变化的趋势。对称矿体可以让方向相消，同时提高计数。半导体探头的近距矿物名称来自视线命中的裸露矿石，不能推断岩层背后成分。气体探头复用玩家所在位置的剂量率。三个通道均为教学简化。航天锗与区熔锗在四探针实验中采用相同的参考电阻率，数值不代表真实样品验收标准。表征台电阻率用 Ω·cm，剂量计累计量用 µSv，监测站剂量率用 µSv/h。数据卡按报告类型解释字段，仅在能谱场景使用峰位与能量分辨率。

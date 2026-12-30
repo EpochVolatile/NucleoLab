@@ -25,7 +25,7 @@ final class StandardModelWall {
             DOWN, STRANGE, BOTTOM, GLUON,
             ELECTRON, MUON, TAU, W_BOSON,
             ELECTRON_NEUTRINO, MUON_NEUTRINO, TAU_NEUTRINO, Z_BOSON);
-    private int x, y, pitch, width, height;
+    private int x, y, pitch, stride, width, height;
     private StandardModelParticle selected = HIGGS_BOSON;
 
     void init(Consumer<AbstractWidget> add, PlayerDiscoveryData data, int x, int y, int w, int h) {
@@ -33,12 +33,13 @@ final class StandardModelWall {
         this.y = y;
         width = w;
         height = h;
-        pitch = Math.min(w / 9, (h - 27) / 4);
+        stride = (h - 27) / 4;
+        pitch = Math.min(w / 9, 52);
         for (int i = 0; i < GRID.size(); i++) {
             int row = i == 0 ? 0 : (i - 1) / 4;
             int col = i < 5 ? i : (i - 5) % 4;
             var particle = GRID.get(i);
-            add.accept(new Tile(x + col * pitch, y + 20 + row * pitch, pitch - 2, particle,
+            add.accept(new Tile(x + col * pitch, y + 20 + row * stride, pitch - 2, stride - 2, particle,
                     data.standardModel().contains(particle.id())));
         }
     }
@@ -81,9 +82,9 @@ final class StandardModelWall {
         bar(g, x + 4, y + height - 6, half - 8, count / (double) GRID.size(), GREEN);
         int k = 0;
         for (var f : Family.values()) {
-            int u = x + 4 * pitch + 3, v = y + 26 + pitch + k++ * (pitch * 3 - 9) / 4;
+            int u = x + 4 * pitch + 3, v = y + 26 + stride + k++ * (stride * 3 - 9) / 4;
             g.fill(u, v, u + pitch - 9, v + 2, color(f));
-            fit(g, font, text("sm." + f.name().toLowerCase(Locale.ROOT)), u, v + 4, pitch - 8, color(f));
+            paragraph(g, font, text("sm." + f.name().toLowerCase(Locale.ROOT)), u, v + 4, pitch - 8, Math.min(20, (stride * 3 - 9) / 4 - 6), color(f));
         }
         var p = selected;
         boolean recorded = found.contains(p.id());
@@ -121,31 +122,36 @@ final class StandardModelWall {
         private final StandardModelParticle particle;
         private final boolean recorded;
 
-        Tile(int x, int y, int size, StandardModelParticle particle, boolean recorded) {
-            super(x, y, size, size, name(particle), b -> selected = particle, DEFAULT_NARRATION);
+        Tile(int x, int y, int size, int tall, StandardModelParticle particle, boolean recorded) {
+            super(x, y, size, tall, name(particle), b -> selected = particle, DEFAULT_NARRATION);
+            setTooltip(net.minecraft.client.gui.components.Tooltip.create(name(particle)));
             this.particle = particle;
             this.recorded = recorded;
         }
 
         @Override protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partial) {
             var font = Minecraft.getInstance().font;
-            int x = getX(), y = getY(), size = getWidth();
+            int x = getX(), y = getY(), size = getWidth(), tall = getHeight();
             int tint = color(particle.family);
             boolean active = particle == selected;
             int bg = active ? 0xff294258 : isHoveredOrFocused() ? 0xff23415a : recorded ? 0xff172e43 : 0xff102333;
             g.fill(x, y, getRight(), getBottom(), bg);
-            g.renderOutline(x, y, size, size, active || isHoveredOrFocused() ? PAPER : recorded ? tint : LINE);
+            g.renderOutline(x, y, size, tall, active || isHoveredOrFocused() ? PAPER : recorded ? tint : LINE);
             g.fill(x + 1, y + 1, getRight() - 1, y + 3, tint);
             if (recorded) g.fill(getRight() - 6, y + 5, getRight() - 3, y + 8, tint);
             var symbol = Component.literal(particle.symbol);
-            float s = Math.min(size / 21f, (size - 9f) / font.width(symbol));
+            float s = Math.min((tall - 21) / 8f, (size - 9f) / font.width(symbol));
             g.pose().pushPose();
-            g.pose().translate(x + (size - font.width(symbol) * s) * .5, y + 5 + (size - 15 - 8*s)*.5, 0);
+            g.pose().translate(x + (size - font.width(symbol) * s) * .5, y + 4 + (tall - 19 - 8*s)*.5, 0);
             g.pose().scale(s, s, 1);
             g.drawString(font, symbol, 0, 0, recorded || active ? tint : MUTED, false);
             g.pose().popPose();
-            int label = Math.min(size - 5, font.width(getMessage()));
-            fit(g, font, getMessage(), x + (size - label) / 2, getBottom() - 11, label, recorded ? PAPER : MUTED);
+            if (font.width(getMessage()) * .65 > size - 5) {
+                paragraph(g, font, getMessage(), x + 3, getBottom() - 16, size - 6, 15, recorded ? PAPER : MUTED);
+            } else {
+                int label = Math.min(size - 5, font.width(getMessage()));
+                fit(g, font, getMessage(), x + (size - label) / 2, getBottom() - 11, label, recorded ? PAPER : MUTED);
+            }
         }
     }
 }

@@ -56,6 +56,13 @@ class FieldGuideTest {
         assertEquals(22, DetectorArchetype.liveCount(), "All 22/22 detectors must be live!");
         for (String locale : List.of("zh_cn", "en_us")) {
             var lang = read("assets/nucleolab/lang/" + locale + ".json");
+            for (String reading : List.of("rate", "peak_rate", "threshold")) {
+                String line=lang.get("reading.nucleolab."+reading).getAsString();
+                assertTrue(line.contains("µSv/h"), line);
+                assertEquals(1, line.split("%s", -1).length - 1, line);
+            }
+            for (var key : List.of("guide.nucleolab.datlas.col_scint", "guide.nucleolab.datlas.col_other"))
+                assertTrue(lang.get(key).getAsString().contains("%s"), key);
             for (var exp : Experiment.values()) {
                 for (var part : List.of("title", "goal", "steps", "result")) require(lang, exp.id + "." + part);
                 for (var part : List.of("title", "body", "note")) require(lang, "article." + exp.article + "." + part);
@@ -66,11 +73,11 @@ class FieldGuideTest {
             }
             for (var farch : FusionArchetype.CATALOG) {
                 assertFalse(lang.get("fusionlab.nucleolab.arch." + farch.id).getAsString().isBlank(), farch.id);
-                for (var part : List.of("short", "axes", "desc", "challenge")) require(lang, "fatlas." + part + "." + farch.id);
+                for (var part : List.of("short", "axes", "desc", "challenge", "site")) require(lang, "fatlas." + part + "." + farch.id);
             }
             for (var darch : DetectorArchetype.CATALOG) {
                 assertFalse(lang.get("detector.nucleolab.arch." + darch.id).getAsString().isBlank(), darch.id);
-                for (var part : List.of("short", "desc", "risk")) require(lang, "datlas." + part + "." + darch.id);
+                for (var part : List.of("short", "desc", "risk", "use")) require(lang, "datlas." + part + "." + darch.id);
             }
             for (var particle : StandardModelParticle.ALL) {
                 require(lang, "sm.name." + particle.id());

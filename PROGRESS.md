@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.7.0 · MIT · [WP-247](#wp-247)** · 355 JUnit tests · 525 GameTests · 7,695 bilingual keys · 80 machine processes · 176 optional recipes
+**27.8.0 · MIT · [WP-248](#wp-248)** · 363 JUnit tests · 526 GameTests · 7,913 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-248"></a>
+## WP-248 · Clear instruments / 看清仪表
+
+* [27.8.0](docs/RELEASE-27.8.0.md) separates the drill output from backpack slots, keeps atlas cards on screen and pauses advancement banners while a lab screen is open. Live HUD panels share the space below boss bars. Instrument values use the same precision in both languages. An empty area monitor only reports the local field.
+* Span bounds govern distant wires. The orbital display uses independent animation phases. Holograms skip hidden faces of solid cubes. One-shot machine audio keeps the originating volume and pitch.
+* The old station's near-64 FPS cadence is reproducible on the test PC with coarse timer waits and an 80 FPS cap. The QA observer can change its own process policy. The mod does not touch it or the player's frame settings.
 
 <a id="wp-247"></a>
 ## WP-247 · Instruments in the field / 从台架到矿洞

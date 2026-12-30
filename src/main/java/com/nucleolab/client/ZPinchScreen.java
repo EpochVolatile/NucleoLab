@@ -17,7 +17,7 @@ public final class ZPinchScreen extends MachineScreen {
     private LabButton fuelBtn, fireBtn;
 
     public ZPinchScreen(MachineMenu menu, Inventory inv, Component title) {
-        super(menu, inv, title, "EXPERIMENTAL  /  Z-PINCH");
+        super(menu, inv, title, "Z-PINCH");
     }
 
     private static Component tr(String key, Object... args) {
@@ -62,7 +62,7 @@ public final class ZPinchScreen extends MachineScreen {
 
         label(g, fmt("B_θ     %d T", v(7)), 20, 48, 114, CYAN);
         label(g, fmt("P_B     %.1f MBar", v(8) / 10.0), 20, 62, 114, v(8) >= 500 ? GREEN : GOLD);
-        label(g, fmt("X-Ray   %.2f MJ", v(9) / 100.0), 20, 76, 114, GOLD);
+        label(g, Readout.line("xray", Readout.number("%.2f", v(9) / 100.0)), 20, 76, 114, GOLD);
         label(g, fmt("E_fus   %.3f MJ", v(10) / 1000.0), 20, 90, 114, PAPER);
         label(g, fmt("Q_wall  %.4f", v(11) / 10000.0), 20, 104, 114, ALERT);
 

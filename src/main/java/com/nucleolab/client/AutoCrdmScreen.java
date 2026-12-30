@@ -45,8 +45,8 @@ final class AutoCrdmScreen extends MachineScreen {
         boolean hasDet = (flags & 16) != 0;
 
         label(g, Component.translatable("ic.nucleolab.pid.slot_nis"), 32, 178, 80, CYAN);
-        label(g, fmt("Target: %d MWth  ·  Live: %.1f MW", targetMW, liveMW), 12, 76, 124, GOLD);
-        label(g, fmt("k_eff: %.4f  ·  Rods: %d%%", keff, rodPct), 12, 90, 124, CYAN);
+        label(g, Readout.line("target", targetMW, Readout.number("%.1f", liveMW)), 12, 76, 124, GOLD);
+        label(g, Readout.line("keff", Readout.number("%.4f", keff), rodPct), 12, 90, 124, CYAN);
         label(g, Component.translatable(!linked ? "ic.nucleolab.pid.unlinked"
                 : !hasDet ? "ic.nucleolab.pid.need_det"
                 : autoOn && running ? "ic.nucleolab.pid.tracking" : "ic.nucleolab.pid.standby"),
@@ -68,6 +68,6 @@ final class AutoCrdmScreen extends MachineScreen {
         label(g, Component.translatable("ui.nucleolab.nis_scale"), x0, py + 36, bw, MUTED);
 
         label(g, Component.translatable("ui2.nucleolab.crdm_active", range.instrumentLabel), x0, py + 50, bw, matched ? GREEN : GOLD);
-        label(g, fmt("Log10(Φ) = %.2f  ·  RWP Guard ON", logD), x0, py + 64, bw, CYAN);
+        label(g, Readout.line("guard", Readout.number("%.2f", logD)), x0, py + 64, bw, CYAN);
     }
 }

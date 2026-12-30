@@ -49,7 +49,7 @@ final class GasTubeFabricatorScreen extends MachineScreen {
         boolean guard = v(7) != 0;
         boolean gas = v(8) != 0;
 
-        center(g, fmt("Anode %d%%", cent), 75, 76, 78, cent >= 85 ? GREEN : ALERT);
+        center(g, Readout.line("anode", cent), 75, 76, 78, cent >= 85 ? GREEN : ALERT);
         center(g, fmt("%d%%", ch4), 106, 96, 22, Math.abs(ch4 - 10) <= 2 ? CYAN : GOLD);
 
         paragraph(g, font, Component.translatable("detector.nucleolab.gas.fab_slots"), 14, 114, 122, 34, MUTED);

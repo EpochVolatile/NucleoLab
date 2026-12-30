@@ -55,6 +55,7 @@ final class EmergencyDrillScreen extends MachineScreen {
         } else {
             paragraph(g, font, Component.translatable("med11.nucleolab.drill.ready"), px + 4, py + 44, pw - 8, 40, MUTED);
         }
+        center(g, Component.translatable("med11.nucleolab.drill.output"), 75, 175, 126, CYAN);
         caption(g, Component.translatable("med11.nucleolab.drill.hint"));
     }
 }

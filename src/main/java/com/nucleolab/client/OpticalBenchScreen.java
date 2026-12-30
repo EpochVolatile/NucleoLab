@@ -35,7 +35,7 @@ final class OpticalBenchScreen extends MachineScreen {
 
         label(g, Component.translatable("detector.nucleolab.opt.header"), 16, 36, 118, CYAN);
         if (hasIngot) {
-            label(g, fmt("Quality: %d%%", quality), 16, 54, 118, cracked ? ALERT : GREEN);
+            label(g, Readout.line("quality", quality), 16, 54, 118, cracked ? ALERT : GREEN);
             bar(g, 16, 66, 118, quality / 100.0, cracked ? ALERT : CYAN);
             label(g, Component.translatable(polished ? "detector.nucleolab.tip.polished_yes" : "detector.nucleolab.tip.polished_no"),
                     16, 78, 118, polished ? GREEN : MUTED);

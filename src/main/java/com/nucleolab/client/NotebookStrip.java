@@ -4,6 +4,12 @@ package com.nucleolab.client;
  * On narrow screens shrink text proportionally, leaving the button gutters fixed. */
 final class NotebookStrip {
     private NotebookStrip() {}
+    static int reserve(int height) { return Math.clamp(height - 240, 0, 32); }
+
+    static int atlasPitch(int body, int rows) {
+        return (body - 33) / rows;
+    }
+
     static int[] edges(int width, int[] labels) {
         int[] edges = new int[labels.length + 1];
         int room = width + 3 - 9 * labels.length;

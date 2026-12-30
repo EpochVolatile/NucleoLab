@@ -25,15 +25,8 @@ final class LabButton extends Button {
                 if (net.minecraft.client.resources.language.I18n.exists(key))
                     shown = Component.translatable(key, tr.getArgs());
             }
-            if (font.width(shown) > max) {
-                String value = shown.getString();
-                if (value.matches("[+-][0-9.]+[V%]?")) {
-                    shown = Component.literal(value.startsWith("-") ? "−" : "+");
-                } else {
-                    String head = font.plainSubstrByWidth(value, Math.max(1, max - font.width("…")));
-                    shown = Component.literal(head.stripTrailing() + "…");
-                }
-            }
+            // Keep the quantity and the direction of a control visible. Longer labels
+            // use the same fitted or wrapped rendering as notebook entries.
         }
         setTooltip(font.width(label) > max ? net.minecraft.client.gui.components.Tooltip.create(label) : null);
         super.setMessage(shown);
@@ -98,7 +91,9 @@ final class LabButton extends Button {
             g.renderOutline(getX() + 5, cy - 3, 6, 6, complete ? LabUi.GREEN : LabUi.LINE);
             if (complete) g.fill(getX() + 6, cy - 2, getX() + 10, cy + 2, LabUi.GREEN);
         }
-        if ((wrap || height >= 23) && height >= 19 && font.width(getMessage()) > w) {
+        boolean tabWrap = scaleLabel && font.width(getMessage()) > w * 1.48f
+                && getMessage().getString().contains(" ");
+        if ((wrap || tabWrap || height >= 23) && height >= 19 && font.width(getMessage()) > w) {
             int padding = listing ? 15 : 4;
             LabUi.paragraph(g, font, getMessage(), getX() + padding, getY() + 3,
                     width - padding - 4, height - 5, selected ? LabUi.CYAN : LabUi.PAPER);

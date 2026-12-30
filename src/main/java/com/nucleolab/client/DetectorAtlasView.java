@@ -16,10 +16,7 @@ import net.minecraft.network.chat.Component;
 import static com.nucleolab.client.LabNotebookScreen.text;
 import static com.nucleolab.client.LabUi.*;
 
-/**
- * Eighth notebook tab: Unified 3-Generation Radiation Detector Atlas spanning
- * Gas-Filled (3), Scintillation (6), and 77 K Semiconductor HPGe (1).
- */
+/** The detector catalogue supplies both columns and their counts. */
 final class DetectorAtlasView {
     private static final List<DetectorArchetype> LEFT_COL = DetectorArchetype.CATALOG.stream()
             .filter(a -> a.family.isScintillator() || a.family == DetectorFamily.GAS_FILLED).toList();
@@ -39,7 +36,7 @@ final class DetectorAtlasView {
         this.leftPane = Math.min(204, w * 46 / 100);
         int colW = (leftPane - 14) / 2;
         int maxRows = Math.max(LEFT_COL.size(), RIGHT_COL.size());
-        int rowH = Math.max(12, (h - 38) / maxRows);
+        int rowH = NotebookStrip.atlasPitch(h, maxRows);
         for (int i = 0; i < LEFT_COL.size(); i++) {
             var arch = LEFT_COL.get(i);
             add.accept(new CardButton(x + 4, y + 31 + i * rowH, colW, rowH - 1, arch,
@@ -69,8 +66,8 @@ final class DetectorAtlasView {
         fit(g, font, text("datlas.progress", recorded, DetectorArchetype.CATALOG.size(), liveCount),
                 x + 5, y + 5, leftPane - 10, PAPER);
         bar(g, x + 5, y + 16, leftPane - 10, recorded / (double) DetectorArchetype.CATALOG.size(), CYAN);
-        fit(g, font, text("datlas.col_scint"), x + 5, y + 22, colW, CYAN);
-        fit(g, font, text("datlas.col_other"), x + 11 + colW, y + 22, colW, GOLD);
+        fit(g, font, text("datlas.col_scint", LEFT_COL.size()), x + 5, y + 22, colW, CYAN);
+        fit(g, font, text("datlas.col_other", RIGHT_COL.size()), x + 11 + colW, y + 22, colW, GOLD);
 
         var a = selected;
         boolean rec = found.contains(a.id);
@@ -89,12 +86,12 @@ final class DetectorAtlasView {
         String stats = a.family.isScintillator()
                 ? String.format(Locale.ROOT, "ρ=%.2f g/cm³ · Z=%.0f · %.0f ph/MeV · %.0f ns · %.0f nm",
                         a.densityGcm3, a.effectiveZ, a.nominalLightYieldPhPerMeV, a.decayTimeNs, a.emissionWavelengthNm)
-                : String.format(Locale.ROOT, "ρ=%.3f g/cm³ · Z=%.0f · FWHM≈%s",
+                : String.format(Locale.ROOT, "ρ=%.3f g/cm³ · Z=%.0f · %s",
                         a.densityGcm3, a.effectiveZ,
-                        a.intrinsicFwhm662Percent > 0 ? String.format(Locale.ROOT, "%.2f%%", a.intrinsicFwhm662Percent) : "Count-Only");
+                        a.intrinsicFwhm662Percent > 0 ? String.format(Locale.ROOT, "FWHM≈%.2f%%", a.intrinsicFwhm662Percent) : text("datlas.count").getString());
         fit(g, font, Component.literal(stats), dx, ty, dw, GOLD);
         ty += 13;
-        fit(g, font, text("datlas.apps", a.referenceApps), dx, ty, dw, PAPER);
+        fit(g, font, text("datlas.apps", text("datlas.use." + a.id)), dx, ty, dw, PAPER);
         ty += 13;
         ty += paragraph(g, font, text("datlas.desc." + a.id), dx, ty, dw, (height - 76) * 56 / 100, PAPER) + 5;
         g.fill(dx, ty - 2, dx + dw, ty - 1, LINE);

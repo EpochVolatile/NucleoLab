@@ -35,15 +35,15 @@ final class KilopowerScreen extends MachineScreen {
         var r = SpaceNuclearSimulator.evaluateKilopower(new KilopowerInput(80.0, 18.0, v(1), (f & 1) != 0, (f & 2) != 0));
         label(g, fmt("P_rad: %.1f kW · P_el: %.1f kWe", r.radiatedWasteHeatKw(), r.electricOutputKw()),
                 12, 96, 124, r.lunarNightSustained() ? GREEN : ALERT);
-        label(g, fmt("Radiator T: %d K (T⁴ Law)", v(1)), 12, 112, 124, GOLD);
+        label(g, Readout.line("radiator", v(1)), 12, 112, 124, GOLD);
         label(g, Component.translatable("frontier.nucleolab.status." + r.statusCode()), 12, 128, 124, r.lunarNightSustained() ? GREEN : ALERT);
 
         int px = 152, py = 36, pw = 154, ph = 84;
         g.fill(px, py, px + pw, py + ph, 0xff06101a);
         g.renderOutline(px, py, pw, ph, LINE);
         label(g, Component.translatable("ui.nucleolab.kilopower_t4"), px + 4, py + 6, pw - 8, GOLD);
-        label(g, fmt("Heat Rejected: %.1f kWth", r.radiatedWasteHeatKw()), px + 4, py + 28, pw - 8, CYAN);
-        label(g, fmt("Lunar Base Power: %.1f kWe", r.electricOutputKw()), px + 4, py + 48, pw - 8, r.lunarNightSustained() ? GREEN : ALERT);
+        label(g, Readout.line("rejected", Readout.number("%.1f", r.radiatedWasteHeatKw())), px + 4, py + 28, pw - 8, CYAN);
+        label(g, Readout.line("lunar", Readout.number("%.1f", r.electricOutputKw())), px + 4, py + 48, pw - 8, r.lunarNightSustained() ? GREEN : ALERT);
         caption(g, Component.translatable("frontier.nucleolab.kp.hint"));
     }
 }

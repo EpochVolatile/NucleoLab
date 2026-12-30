@@ -35,7 +35,7 @@ final class ReactorAtlasView {
         this.height = h;
         this.leftPane = Math.min(204, w * 46 / 100);
         int colW = (leftPane - 14) / 2;
-        int rowH = Math.max(15, (h - 38) / Math.max(7, THERMAL.size()));
+        int rowH = NotebookStrip.atlasPitch(h, Math.max(FAST.size(), THERMAL.size()));
         for (int i = 0; i < THERMAL.size(); i++) {
             var arch = THERMAL.get(i);
             add.accept(new CardButton(x + 4, y + 32 + i * rowH, colW, rowH - 2, arch,
@@ -67,7 +67,7 @@ final class ReactorAtlasView {
         fit(g, font, text("atlas.col_fast"), x + 11 + colW, y + 22, colW, 0xffc694ff);
 
         // Legend under the Fast column
-        int legY = y + 38 + FAST.size() * Math.max(15, (height - 38) / Math.max(7, THERMAL.size()));
+        int legY = y + 38 + FAST.size() * NotebookStrip.atlasPitch(height, Math.max(FAST.size(), THERMAL.size()));
         if (legY + 34 < y + height) {
             g.fill(x + 10 + colW, legY, x + 16 + colW, legY + 6, GOLD);
             fit(g, font, text("atlas.legend_gif"), x + 19 + colW, legY - 1, colW - 10, GOLD);
@@ -91,7 +91,11 @@ final class ReactorAtlasView {
         g.fill(dx, ty + 12, dx + dw, ty + 13, LINE);
 
         ty += 18;
-        fit(g, font, text("atlas.ref", a.referenceDesign), dx, ty, dw - (a.genIV ? 54 : 0), PAPER);
+        var reference = switch (a) {
+            case PWR, SMR_INTEGRAL -> text("atlas.site." + a.id);
+            default -> Component.literal(a.referenceDesign);
+        };
+        fit(g, font, text("atlas.ref", reference), dx, ty, dw - (a.genIV ? 54 : 0), PAPER);
         if (a.genIV) {
             var gif = Component.literal("GIF Gen-IV");
             fit(g, font, gif, dx + dw - Math.min(52, font.width(gif)), ty, 52, GOLD);

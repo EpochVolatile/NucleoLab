@@ -50,7 +50,7 @@ final class AerospaceNdtScreen extends MachineScreen {
 
         if (!ndt) {
             var r = ForensicsAndInterdisciplinarySimulator.evaluateAerospaceSee(new SeeInput(v(1), (f & 2) != 0));
-            label(g, fmt("SEU: %.2f%% · SEL: %s", r.seuUpsetProbPct(), r.latchupSelFault() ? "BURN!" : "NONE"),
+            label(g, fmt("SEU: %.2f%% · SEL: %s", r.seuUpsetProbPct(), r.latchupSelFault() ? Readout.text("burn") : Readout.text("none")),
                     12, 112, 124, r.missionSurvived() ? GREEN : ALERT);
             label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.missionSurvived() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.aerospace_see"), px + 4, py + 6, pw - 8, CYAN);
@@ -59,7 +59,7 @@ final class AerospaceNdtScreen extends MachineScreen {
             var beam = NdtBeamType.values()[(f >> 2) & 1];
             var def = NdtTargetDefect.values()[(f >> 3) & 1];
             var r = ForensicsAndInterdisciplinarySimulator.evaluateNdt(beam, def);
-            label(g, fmt("Image Contrast: %.1f%%", r.contrastPct()), 12, 112, 124, r.defectResolved() ? GREEN : ALERT);
+            label(g, Readout.line("contrast", Readout.number("%.1f", r.contrastPct())), 12, 112, 124, r.defectResolved() ? GREEN : ALERT);
             label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.defectResolved() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.industrial_ndt"), px + 4, py + 6, pw - 8, GOLD);
             int barW = Math.min(pw - 16, (int) Math.round((r.contrastPct() / 100.0) * (pw - 16)));

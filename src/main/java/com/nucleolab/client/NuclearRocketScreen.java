@@ -40,8 +40,8 @@ final class NuclearRocketScreen extends MachineScreen {
         var r = SpaceNuclearSimulator.evaluateNtr(new NtrInput(effGas, v(1), 900.0, (f & 2) != 0, (f & 1) != 0));
         label(g, Component.translatable("ui2.nucleolab.slot_carbide"), 14, 178, 38, GOLD);
         label(g, Component.literal("LH₂"), 56, 178, 28, CYAN);
-        label(g, fmt("Isp: %.0f s · Thrust %.0f kN", r.specificImpulseSec(), r.thrustKN()), 12, 96, 124, r.highIspQualified() ? GREEN : GOLD);
-        label(g, fmt("Mars Transit: %.0f days", r.marsTransitDays()), 12, 112, 124, CYAN);
+        label(g, Readout.line("thrust", Readout.number("%.0f", r.specificImpulseSec()), Readout.number("%.0f", r.thrustKN())), 12, 96, 124, r.highIspQualified() ? GREEN : GOLD);
+        label(g, Readout.line("mars", Readout.number("%.0f", r.marsTransitDays())), 12, 112, 124, CYAN);
         label(g, Component.translatable("frontier.nucleolab.status." + r.statusCode()), 12, 128, 124, r.highIspQualified() ? GREEN : ALERT);
 
         int px = 152, py = 36, pw = 154, ph = 84;

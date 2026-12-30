@@ -109,13 +109,13 @@ public final class PlantReactorScreen extends MachineScreen {
 
         label(g, fmt("%.1f K   %.2f MPa", v(6) / 10.0, v(7) / 100.0), 14, 90, 122, PAPER);
         var voidText = (flags & 64) != 0
-                ? fmt("%.1f MWth  +%d%% VOID!", v(8) / 10.0, v(14))
-                : fmt("%.1f MWth   %d%% Void", v(8) / 10.0, v(14));
+                ? Readout.line("void_warn", Readout.number("%.1f", v(8) / 10.0), v(14))
+                : Readout.line("void", Readout.number("%.1f", v(8) / 10.0), v(14));
         label(g, voidText, 14, 102, 122, (flags & 64) != 0 && v(14) > 10 ? ALERT : PAPER);
-        label(g, fmt("Rods %d%%   Pump %d", v(9), v(19)), 14, 114, 122, MUTED);
+        label(g, Readout.line("rods", v(9), v(19)), 14, 114, 122, MUTED);
         var cycle=model!=null && (flags&32768)!=0?com.nucleolab.physics.plant.PlantCycle.valueOf(model.name()):null;
         if(cycle!=null && !cycle.generates())label(g,Component.translatable("nucleolab.cycle.heat"),14,128,122,GOLD);
-        else label(g, fmt("Turbine %d RPM", v(10)), 14, 128, 122, v(10) > 100 ? GREEN : MUTED);
+        else label(g, Readout.line("turbine", v(10)), 14, 128, 122, v(10) > 100 ? GREEN : MUTED);
         label(g, fmt("+%d FE/t", v(11)), 14, 140, 122, v(11) > 0 ? GREEN : MUTED);
 
         double br = v(12) / 100.0;

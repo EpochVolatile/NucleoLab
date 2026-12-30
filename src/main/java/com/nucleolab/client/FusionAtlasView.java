@@ -101,8 +101,7 @@ final class FusionAtlasView {
         ty += 17;
         fit(g, font, text("fatlas.non_commercial"), dx, ty, dw, GOLD);
         ty += 12;
-        fit(g, font, text("fatlas.ref", a.referenceFacilities), dx, ty, dw, PAPER);
-        ty += 13;
+        ty += paragraph(g, font, text("fatlas.ref", text("fatlas.site." + a.id)), dx, ty, dw, 17, PAPER) + 2;
         fit(g, font, text("fatlas.axes." + a.id), dx, ty, dw, CYAN);
         ty += 13;
         ty += paragraph(g, font, text("fatlas.desc." + a.id), dx, ty, dw, (height - 74) * 58 / 100, PAPER) + 5;

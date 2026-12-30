@@ -108,7 +108,7 @@ final class Civ22Translations {
         pair("civ22.nucleolab.frc.fuel.p_b11", "Fuel: p + ¹¹B → 3 ⁴He (180 keV · <0.1% Neutrons!)", "燃料：p + ¹¹B → 3α（180 keV · 几近零中子！）");
         pair("civ22.nucleolab.frc.eff", "Electric Eff: %s%% · Neutron Share: %s%%", "发电效率：%s%% · 中子份额：%s%%");
         pair("civ22.nucleolab.frc.brem", "FRC β = %s · P_fusion / P_brem = %s", "FRC 比压 β = %s · 聚变/韧致比 = %s");
-        pair("civ22.nucleolab.frc.plot", "Fusion Reactivity vs Bremsstrahlung Margin (10–200 keV)", "聚变反应率 vs 韧致辐射净裕度曲线 (10–200 keV)");
+        pair("civ22.nucleolab.frc.plot", "Fusion vs radiation loss · 10–200 keV", "聚变反应率 vs 韧致辐射净裕度曲线 (10–200 keV)");
         pair("civ22.nucleolab.frc.hint", "D–³He puts ~95% energy into charged protons & α particles, enabling ~68% direct inductive/electrostatic power! p–¹¹B needs hot-ion (Ti >> Te) decoupling to beat Z_eff² Bremsstrahlung!", "D–³He 聚变将约 95% 能量释放给带电质子与 α，可直接磁感应/静电发电（效率 ~68%）！p–¹¹B 须靠热离子冷电子 (Ti ≫ Te) 突破 Z_eff² 韧致辐射墙！");
         pair("civ22.nucleolab.status.low_beta_loss", "Low-β Confinement Collapsed! Engage Colliding-Plasmoid β≈0.85 FRC!", "低 β 约束塌陷！请启用对撞等离子体团高 β ≈ 0.85 FRC 磁压缩！");
         pair("civ22.nucleolab.status.bremsstrahlung_wall", "p–¹¹B BREMSSTRAHLUNG WALL (P_brem > P_fus)! Enable Ti >> Te Decoupling!", "p–¹¹B 撞上韧致辐射墙（辐射损失大于聚变）！请启用热离子冷电子解耦！");

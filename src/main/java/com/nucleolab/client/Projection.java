@@ -189,25 +189,30 @@ final class Projection {
         if(mc.options.hideGui||mc.screen!=null||mc.player==null||mc.getDebugOverlay().showDebugScreen())return;
         var font=mc.font;
         var p=a.progress;
-        var box=PlanLayout.status(g.guiWidth(),g.guiHeight());
+        var box=ToastSpace.projection(g.guiWidth(),g.guiHeight());
         int x=box.x(),y=box.y(),w=box.width();
         boolean waiting=a.origin==null;
-        int h=waiting?31:51;
+        int room=g.guiHeight()-48-y;
+        if(room<26)return;
+        boolean compact=room<(waiting?31:51);
+        int h=compact?26:waiting?31:51;
         int accent=waiting?GOLD:p.outside()+p.wrong()>0?ALERT:p.complete()?GREEN:CYAN;
         g.fill(x,y,x+w,y+h,0xda071827);
         g.fill(x,y,x+2,y+h,accent);
         var name=Component.empty().append(a.sheet.title()).append("  ·  ").append(bearing(a.plan.bearing))
                 .append("  ·  ").append(layer(a.plan,a.layer));
-        fit(g,font,name,x+7,y+5,w-12,accent);
+        if(!compact||waiting)fit(g,font,name,x+7,y+(compact?3:5),w-12,accent);
         if(waiting){
-            fit(g,font,text("place"),x+7,y+18,w-12,PAPER);
+            fit(g,font,text("place"),x+7,y+(compact?14:18),w-12,PAPER);
             return;
         }
         fit(g,font,p.complete()?text("complete"):text("tally",p.correct(),a.plan.total,p.wrong(),p.outside()+p.unknown()),
-                x+7,y+16,w-12,p.wrong()>0?ALERT:PAPER);
+                x+7,y+(compact?3:16),w-12,p.wrong()>0?ALERT:PAPER);
         int end=(int)((w-12L)*p.correct()/a.plan.total);
-        g.fill(x+7,y+26,x+w-5,y+28,0xff304858);
-        g.fill(x+7,y+26,x+7+end,y+28,accent);
+        if(!compact){
+            g.fill(x+7,y+26,x+w-5,y+28,0xff304858);
+            g.fill(x+7,y+26,x+7+end,y+28,accent);
+        }
         var info=a.focus>=0?describe(a.plan.cells.get(a.focus).state()):text("origin",a.origin.toShortString());
         if(!p.complete()&&!a.sockets.isEmpty()&&(a.focus<0||p.mark(a.focus)!=Mark.WRONG)){
             int closest=-1;double delta=Double.MAX_VALUE;
@@ -219,8 +224,8 @@ final class Projection {
         }
         if(a.grade>0 && mc.player.getMainHandItem().is(com.nucleolab.engineering.Engineering.BOARD.get()))
             info=com.nucleolab.engineering.Engineering.msg("selectplan",a.grade);
-        fit(g,font,info,x+7,y+30,w-12,a.focus>=0&&p.mark(a.focus)==Mark.WRONG?ALERT:GOLD);
-        fit(g,font,text("tips",MENU.getTranslatedKeyMessage(),ROTATE.getTranslatedKeyMessage(),UP.getTranslatedKeyMessage(),
+        fit(g,font,info,x+7,y+(compact?14:30),w-12,a.focus>=0&&p.mark(a.focus)==Mark.WRONG?ALERT:GOLD);
+        if(!compact)fit(g,font,text("tips",MENU.getTranslatedKeyMessage(),ROTATE.getTranslatedKeyMessage(),UP.getTranslatedKeyMessage(),
                 DOWN.getTranslatedKeyMessage(),STOP.getTranslatedKeyMessage()),x+7,y+40,w-12,MUTED);
     }
     static void render(RenderLevelStageEvent event){

@@ -37,7 +37,7 @@ final class RingAcceleratorScreen extends MachineScreen {
         } else if (m == 1) {
             opt1Btn.setMessage(Component.translatable((f & 1) != 0 ? "ui2.nucleolab.ramp_ok" : "ui2.nucleolab.ramp_desync"));
             opt2Btn.setMessage(Component.translatable((f & 2) != 0 ? "ui2.nucleolab.sext_on" : "ui2.nucleolab.sext_off"));
-            tuneBtn.setMessage(fmt("FODO Tune Q=%.2f (%s) ↻", v(3) / 100.0, v(3) == 450 ? "RESONANCE!" : "Safe"));
+            tuneBtn.setMessage(Readout.line("tune", Readout.number("%.2f", v(3) / 100.0), v(3) == 450 ? Readout.text("resonance") : Readout.text("safe")));
         } else {
             opt1Btn.setMessage(Component.translatable("ui.nucleolab.lwfa_laser"));
             opt2Btn.setMessage(Component.translatable("ui2.nucleolab.gas_jet"));
@@ -61,7 +61,7 @@ final class RingAcceleratorScreen extends MachineScreen {
                     12, 106, 124, r.beamExtracted() ? GREEN : ALERT);
             label(g, Component.translatable("acc.nucleolab.status." + r.statusCode()), 12, 122, 124, r.beamExtracted() ? GREEN : GOLD);
             label(g, Component.translatable("ui.nucleolab.iso_cyclotron_title"), px + 4, py + 6, pw - 8, CYAN);
-            label(g, fmt("RF Phase Slip: %.1f°", r.phaseSlipDegrees()), px + 4, py + 26, pw - 8, r.beamExtracted() ? GREEN : ALERT);
+            label(g, Readout.line("slip", Readout.number("%.1f", r.phaseSlipDegrees())), px + 4, py + 26, pw - 8, r.beamExtracted() ? GREEN : ALERT);
         } else if (m == 1) {
             var r = AcceleratorLadderSimulator.evaluateSynchrotron(new SynchrotronInput(
                     Math.clamp(v(2), 1, 50), 16.0, (f & 1) != 0, v(3) / 100.0, (f & 2) != 0, (f & 4) != 0));
@@ -69,14 +69,14 @@ final class RingAcceleratorScreen extends MachineScreen {
                     12, 106, 124, r.storedCleanly() ? GREEN : ALERT);
             label(g, Component.translatable("acc.nucleolab.status." + r.statusCode()), 12, 122, 124, r.storedCleanly() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.fodo_ring_title"), px + 4, py + 6, pw - 8, CYAN);
-            label(g, fmt("Beam Loss: %.1f%% · Dump: %s", r.beamLossFraction() * 100, (f & 4) != 0 ? "ARMED" : "NONE!"),
+            label(g, Readout.line("dump", Readout.number("%.1f", r.beamLossFraction() * 100), (f & 4) != 0 ? Readout.text("armed") : Readout.text("missing")),
                     px + 4, py + 26, pw - 8, r.storedCleanly() ? GREEN : ALERT);
         } else {
             var r = AcceleratorLadderSimulator.evaluateLwfa(new LwfaInput(Math.max(50, v(2)), 4.0, 10.0));
-            label(g, fmt("E = %.2f GeV in 10 mm!", r.outputElectronEnergyGeV()), 12, 106, 124, GREEN);
+            label(g, Readout.line("ten_mm", Readout.number("%.2f", r.outputElectronEnergyGeV())), 12, 106, 124, GREEN);
             label(g, Component.translatable("acc.nucleolab.status." + r.statusCode()), 12, 122, 124, CYAN);
             label(g, Component.translatable("ui.nucleolab.lwfa_title"), px + 4, py + 6, pw - 8, 0xffa855f7);
-            label(g, fmt("Gradient: %.0f GeV/m (%.0f× SRF!)", r.wakefieldGradientGeVPerM(), r.ratioVsSrfBreakdown()),
+            label(g, Readout.line("gradient", Readout.number("%.0f", r.wakefieldGradientGeVPerM()), Readout.number("%.0f", r.ratioVsSrfBreakdown())),
                     px + 4, py + 26, pw - 8, GOLD);
         }
         caption(g, Component.translatable(m == 1 && (f & 4) == 0

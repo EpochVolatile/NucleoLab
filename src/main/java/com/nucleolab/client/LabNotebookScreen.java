@@ -60,8 +60,8 @@ public final class LabNotebookScreen extends Screen {
 
     @Override protected void init() {
         w = Math.min(458, width - 12);
-        // Leave the first vanilla notification row clear, even for a toast arriving mid-read.
-        int reserve = Math.min(32, Math.max(0, height - 168));
+        // Leave room for the tallest atlas first. On large screens also clear a vanilla toast row.
+        int reserve = NotebookStrip.reserve(height);
         h = Math.min(262, height - 12 - reserve);
         left = (width - w) / 2;
         top = Math.max(6 + reserve, (height - h) / 2);

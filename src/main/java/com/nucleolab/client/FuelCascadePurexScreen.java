@@ -29,7 +29,7 @@ final class FuelCascadePurexScreen extends MachineScreen {
         int f = v(3);
         modeBtn.setMessage(Component.translatable("ult.nucleolab.fuel.mode_" + m.ordinal()));
         if (m == FuelCycleMode.UF6_CENTRIFUGE_CASCADE) {
-            optBtn.setMessage(fmt("Target Assay: %.1f%% ↻", v(1) / 10.0));
+            optBtn.setMessage(Readout.line("assay", Readout.number("%.1f", v(1) / 10.0)));
         } else if (m == FuelCycleMode.PUREX_MOX_REPROCESSING) {
             optBtn.setMessage(Component.translatable((f & 1) != 0 ? "ui2.nucleolab.col_on" : "ui2.nucleolab.col_off"));
         } else {
@@ -49,8 +49,8 @@ final class FuelCascadePurexScreen extends MachineScreen {
 
         if (m == FuelCycleMode.UF6_CENTRIFUGE_CASCADE) {
             var r = FuelCascadePurexSimulator.evaluateCascade(new CascadeInput(10.0, v(1) / 1000.0, 0.0025, (f & 4) != 0));
-            label(g, fmt("Feed %.1f kg · SWU %.1f", r.feedMassKg(), r.swuRequired()), 12, 96, 124, CYAN);
-            label(g, fmt("Tails %.1f kg · %d Stages", r.tailsMassKg(), r.cascadeStages()), 12, 112, 124, GOLD);
+            label(g, Readout.line("feed", Readout.number("%.1f", r.feedMassKg()), Readout.number("%.1f", r.swuRequired())), 12, 96, 124, CYAN);
+            label(g, Readout.line("tails", Readout.number("%.1f", r.tailsMassKg()), r.cascadeStages()), 12, 112, 124, GOLD);
             label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.cascadeBalanced() ? GREEN : GOLD);
             label(g, Component.translatable("ui.nucleolab.uf6_cascade"), px + 4, py + 6, pw - 8, CYAN);
             label(g, fmt("F·x_f = P·x_p + W·x_w"), px + 4, py + 28, pw - 8, GREEN);
@@ -58,13 +58,13 @@ final class FuelCascadePurexScreen extends MachineScreen {
         } else if (m == FuelCycleMode.PUREX_MOX_REPROCESSING) {
             var r = FuelCascadePurexSimulator.evaluatePurex(new PurexInput((f & 8) != 0, (f & 16) != 0, 3.5, (f & 1) != 0));
             label(g, fmt("U %.1f%% · Pu %.1f%%", r.uraniumRecoveryPct(), r.plutoniumRecoveryPct()), 12, 96, 124, GREEN);
-            label(g, fmt("HLW Vol Cut: %.1f%%", r.hlWasteVolumeReductionPct()), 12, 112, 124, CYAN);
+            label(g, Readout.line("cut", Readout.number("%.1f", r.hlWasteVolumeReductionPct())), 12, 112, 124, CYAN);
             label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.moxFuelRecovered() ? GREEN : GOLD);
             label(g, Component.translatable("ui.nucleolab.purex_column"), px + 4, py + 6, pw - 8, GOLD);
             label(g, Component.translatable("ui.nucleolab.purex_mox_note"), px + 4, py + 28, pw - 8, GREEN);
         } else {
             var r = FuelCascadePurexSimulator.evaluateRepository(new RepositoryInput(v(2), (f & 2) != 0, (f & 2) != 0, true));
-            label(g, fmt("100 kyr Dose: %.5f mSv/a", r.peakDose100kyrMSvPerYear()), 12, 96, 124, r.longTermSafe() ? GREEN : ALERT);
+            label(g, Readout.line("annual", Readout.number("%.5f", r.peakDose100kyrMSvPerYear())), 12, 96, 124, r.longTermSafe() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.repo_dose_limit"), 12, 112, 124, CYAN);
             label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.longTermSafe() ? GREEN : ALERT);
             label(g, Component.translatable("ui.nucleolab.repo_granite"), px + 4, py + 6, pw - 8, CYAN);

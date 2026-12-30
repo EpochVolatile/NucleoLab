@@ -4,6 +4,16 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class NotebookStripTest {
+    @Test void atlasCardsFitTheShortestLegalWindow(){
+        for(int height=240;height<=450;height++){
+            int body=Math.min(262,height-12-NotebookStrip.reserve(height))-59;
+            for(int rows:new int[]{10,11,12,13}){
+                int pitch=NotebookStrip.atlasPitch(body,rows);
+                assertTrue(pitch>=10);
+                assertTrue(31+rows*pitch<=body-2);
+            }
+        }
+    }
     @Test void fourGlyphTabsBorrowSpaceFromTwoGlyphTabs(){
         for(int[] labels:new int[][]{{18,27,18,27,36,36,36,36,18,18},{65,64,70,52,83,66,32,52,36,30}}){
             for(int width:new int[]{292,332,398,442}){

@@ -50,7 +50,7 @@ final class ZoneRefiningScreen extends MachineScreen {
 
         if (m == 0) {
             var ge = UpstreamProcessSimulator.evaluateZoneRefining(passes, crop);
-            label(g, fmt("RF Passes: %d  ·  Purity: %.1fN", passes, ge.purityNines()), 12, 94, 124, GOLD);
+            label(g, Readout.line("passes", passes, Readout.number("%.1f", ge.purityNines())), 12, 94, 124, GOLD);
             label(g, Component.translatable("adv.nucleolab.zone.status." + ge.statusCode()),
                     12, 108, 124, ge.hpgeGrade12N() ? GREEN : ALERT);
             paragraph(g, font, Component.translatable("adv.nucleolab.zone.hint_ge"), 12, 124, 124, 50, MUTED);
@@ -70,8 +70,8 @@ final class ZoneRefiningScreen extends MachineScreen {
         } else {
             var si = UpstreamProcessSimulator.evaluateSiliconGrowth(
                     m == 2 ? SiliconGrowthMethod.FZ_CRUCIBLE_FREE : SiliconGrowthMethod.CZ_QUARTZ_CRUCIBLE);
-            label(g, fmt("Resistivity: %.0f Ω·cm", si.resistivityOhmCm()), 12, 94, 124, si.suitableForPinAndSdd() ? GREEN : GOLD);
-            label(g, fmt("Oxygen: %.1e cm⁻³", si.oxygenCm3()), 12, 108, 124, CYAN);
+            label(g, Readout.line("resistivity", Readout.number("%.0f", si.resistivityOhmCm())), 12, 94, 124, si.suitableForPinAndSdd() ? GREEN : GOLD);
+            label(g, Readout.line("oxygen", Readout.number("%.1e", si.oxygenCm3())), 12, 108, 124, CYAN);
             paragraph(g, font, Component.translatable(m == 2 ? "adv.nucleolab.zone.hint_fz" : "adv.nucleolab.zone.hint_cz"),
                     12, 124, 124, 50, MUTED);
 

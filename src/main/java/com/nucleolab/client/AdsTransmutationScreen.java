@@ -36,7 +36,7 @@ final class AdsTransmutationScreen extends MachineScreen {
         label(g, Component.literal("Cm244"), 16, 178, 34, 0xffa855f7);
         label(g, fmt("M = 1/(1-k) = %.1f · %.0f MWth", r.multiplicationFactorM(), r.thermalPowerMW()),
                 12, 96, 124, r.transmutationQualified() ? GREEN : GOLD);
-        label(g, fmt("Waste Horizon: %.0f yr!", r.wasteToxicityHorizonYears()),
+        label(g, Readout.line("waste", Readout.number("%.0f", r.wasteToxicityHorizonYears())),
                 12, 112, 124, r.wasteToxicityHorizonYears() < 500 ? GREEN : ALERT);
         label(g, Component.translatable("frontier.nucleolab.status." + r.statusCode()), 12, 128, 124, r.transmutationQualified() ? GREEN : ALERT);
 
@@ -44,7 +44,7 @@ final class AdsTransmutationScreen extends MachineScreen {
         g.fill(px, py, px + pw, py + ph, 0xff06101a);
         g.renderOutline(px, py, pw, ph, LINE);
         label(g, Component.translatable("ui.nucleolab.ads_title"), px + 4, py + 6, pw - 8, 0xffa855f7);
-        label(g, fmt("MA Burned: %.1f kg/yr", r.actinideTransmutedKgPerYr()), px + 4, py + 28, pw - 8, GREEN);
+        label(g, Readout.line("actinides", Readout.number("%.1f", r.actinideTransmutedKgPerYr())), px + 4, py + 28, pw - 8, GREEN);
         label(g, Component.translatable("ui.nucleolab.ads_hlw_compress"), px + 4, py + 48, pw - 8, GOLD);
         caption(g, Component.translatable("frontier.nucleolab.ads.hint"));
     }

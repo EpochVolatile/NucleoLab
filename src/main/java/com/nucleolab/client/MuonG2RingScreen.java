@@ -44,7 +44,7 @@ final class MuonG2RingScreen extends MachineScreen {
         paragraph(g, font, Component.translatable("p17.nucleolab.status." + res.statusCode()),
                 12, 70, 134, 46, res.wiggleFitConverged() ? GREEN : ALERT);
 
-        // Right: Iconic Decaying Cosine Positron "Wiggle Plot" N(t)!
+        // Right: Iconic Decaying Cosine Positron Readout.text("wiggle") N(t)!
         int px = 152, py = 32, pw = 154, ph = 86;
         g.fill(px, py, px + pw, py + ph, 0xff06101c);
         g.renderOutline(px, py, pw, ph, LINE);

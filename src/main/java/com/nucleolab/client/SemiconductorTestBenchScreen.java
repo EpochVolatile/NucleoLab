@@ -90,7 +90,7 @@ final class SemiconductorTestBenchScreen extends MachineScreen {
                 : String.format(Locale.ROOT, "I=%.2f nA", res.leakageCurrentNanoAmps());
         label(g, Component.literal(String.format(Locale.ROOT, "%s · CCE %.0f%%", leakStr, res.chargeCollectionEfficiency() * 100.0)),
                 12, 133, 124, res.leakageCurrentNanoAmps() > 80.0 ? ALERT : GREEN);
-        label(g, fmt("Depl: %.0f/%.0f µm (Eg %.2feV)", res.depletionDepthUm(), res.maxThicknessUm(), res.bandgapEv()),
+        label(g, Readout.line("depletion", Readout.number("%.0f", res.depletionDepthUm()), Readout.number("%.0f", res.maxThicknessUm()), Readout.number("%.2f", res.bandgapEv())),
                 12, 145, 124, CYAN);
         label(g, Component.translatable("detector.nucleolab.semi.fault." + res.primaryFault().id),
                 12, 157, 124, res.primaryFault() == SemiconductorFault.READY ? GREEN : ALERT);
@@ -125,9 +125,8 @@ final class SemiconductorTestBenchScreen extends MachineScreen {
         // Depletion depth bar + status footer
         bar(g, px, py + ph + 3, pw, res.depletionFraction(), lineColor);
         String foot = !res.identifiedNuclideId().isEmpty()
-                ? String.format(Locale.ROOT, "ID: %s (%.1f keV · %.2f%%)",
-                        res.identifiedNuclideId().toUpperCase(Locale.ROOT), res.peakEnergyKeV(), res.fwhmPercent())
-                : String.format(Locale.ROOT, "W=%.2f eV/pair · Bias -%d V", res.wPairEv(), bias);
+                ? Readout.text("identify", res.identifiedNuclideId().toUpperCase(Locale.ROOT), Readout.number("%.1f", res.peakEnergyKeV()), Readout.number("%.2f", res.fwhmPercent()))
+                : Readout.text("bias", Readout.number("%.2f", res.wPairEv()), bias);
         label(g, Component.literal(foot), px, py + ph + 11, pw, res.calibrationReady() ? GREEN : GOLD);
     }
 

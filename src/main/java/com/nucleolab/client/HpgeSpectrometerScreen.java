@@ -81,7 +81,7 @@ final class HpgeSpectrometerScreen extends MachineScreen {
         label(g, Component.translatable("detector.nucleolab.hpge.status." +
                         (flight && "ready_77k".equals(status) ? "orbital" : status)),
                 12, 31, 124, cold && valid ? (flight ? VIOLET : GREEN) : ALERT);
-        label(g, fmt("Ge: %.1f K · %s", tempK, vac ? "Vac OK" : "VAC LOST!"), 12, 44, 124, cold ? CYAN : ALERT);
+        label(g, fmt("Ge: %.1f K · %s", tempK, vac ? Readout.text("vacuum") : Readout.text("vacuum_loss")), 12, 44, 124, cold ? CYAN : ALERT);
         bar(g, 12, 56, 124, ln2 / (double) HpgeCryostatBlockEntity.MAX_LN2_MB, CYAN);
 
         var sampleComp = menu.getSlot(1).getItem().get(SampleContent.COMPONENT.get());
@@ -89,8 +89,8 @@ final class HpgeSpectrometerScreen extends MachineScreen {
         var res = HpgeDetectorSimulator.simulate(tempK, hv && valid, shielded, cfg, comp, flight);
 
         Component leakText = res.thermalLeakageNanoAmps() > 999.0
-                ? fmt("Leak: %.1e nA!", res.thermalLeakageNanoAmps())
-                : fmt("Leak: %.2f nA", res.thermalLeakageNanoAmps());
+                ? Readout.line("leak_high", Readout.number("%.1e", res.thermalLeakageNanoAmps()))
+                : Readout.line("leak", Readout.number("%.2f", res.thermalLeakageNanoAmps()));
         label(g, leakText, 12, 64, 124, cold ? GREEN : ALERT);
         label(g, cold && valid ? fmt("662 · %.2f keV / %.3f%%", res.fwhmKeVAt662(), res.fwhmPercentAt662())
                         : Component.literal("ΔE (662 keV)  —"),

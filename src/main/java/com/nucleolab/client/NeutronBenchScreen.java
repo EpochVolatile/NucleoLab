@@ -92,14 +92,14 @@ final class NeutronBenchScreen extends MachineScreen {
         // Left telemetry
         label(g, Component.translatable("ic.nucleolab.neutron.status." + m.statusCode()),
                 12, 98, 124, m.measurementValid() ? GREEN : ALERT);
-        label(g, fmt("n-Flux: %.0f  ·  γ: %.0f µSv/h", flux, gamma), 12, 112, 124, CYAN);
-        label(g, fmt("Mod Eff: %.0f%%  ·  n-Rate: %.0f cps", m.thermalModerationEfficiency() * 100.0, m.trueNeutronCps()),
+        label(g, Readout.line("flux", Readout.number("%.0f", flux), Readout.number("%.0f", gamma)), 12, 112, 124, CYAN);
+        label(g, Readout.line("moderation", Readout.number("%.0f", m.thermalModerationEfficiency() * 100.0), Readout.number("%.0f", m.trueNeutronCps())),
                 12, 124, 124, EMERALD);
         String extra = det == DetectorArchetype.CLYC_PSD
-                ? String.format(Locale.ROOT, "PSD FOM: %.2f (n/γ Split)", m.psdFigureOfMerit())
+                ? Readout.text("psd", Readout.number("%.2f", m.psdFigureOfMerit()))
                 : det == DetectorArchetype.ACTIVATION_FOIL
                 ? String.format(Locale.ROOT, "Au-198: %.0f Bq (411.8 keV)", m.inducedAu198Bq())
-                : String.format(Locale.ROOT, "γ Rejection: %.0e : 1", m.gammaRejectionRatio());
+                : Readout.text("rejection", Readout.number("%.0e", m.gammaRejectionRatio()));
         label(g, Component.literal(extra), 12, 136, 124, GOLD);
 
         // Right visualization: CLYC 32-bin PSD histogram OR Bonner Sphere Response Bars (0"/2"/5"/10"/12")
@@ -128,7 +128,7 @@ final class NeutronBenchScreen extends MachineScreen {
                 center(g, Component.literal(spheres[i].inches == 0 ? "0\"" : spheres[i].inches + "\""),
                         bx + barW / 2, py + ph - 10, barW + 4, cur ? GOLD : MUTED);
             }
-            label(g, fmt("Recon Flux: %.0f n/cm²s", m.reconstructedFluxNcm2s()),
+            label(g, Readout.line("reconstructed", Readout.number("%.0f", m.reconstructedFluxNcm2s())),
                     px, py + ph + 4, pw, m.measurementValid() ? GREEN : GOLD);
         }
     }

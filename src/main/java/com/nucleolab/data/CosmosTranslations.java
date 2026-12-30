@@ -68,7 +68,7 @@ final class CosmosTranslations {
         pair("c18.nucleolab.gw.btn_sqz", "Quantum Sqz", "量子压缩光");
         pair("c18.nucleolab.gw.btn_ir", "IR Kilonova", "红外光谱联测");
         pair("c18.nucleolab.gw.btn_run", "Lock Event", "锁定多信使信号");
-        pair("c18.nucleolab.gw.mode_bns", "Event: GW170817 Neutron-Star Merger (r-Process)", "事件：GW170817 双中子星并合千新星");
+        pair("c18.nucleolab.gw.mode_bns", "GW170817 · neutron star merger", "事件：GW170817 双中子星并合千新星");
         pair("c18.nucleolab.gw.mode_sn", "Event: SN 1987A Supernova (⁵⁶Ni → ⁵⁶Co 77.2 d!)", "事件：SN 1987A 超新星 (⁵⁶Co 77.2 天光变！)");
         pair("c18.nucleolab.gw.strain_snr", "Strain 10^%s · SNR = %s σ", "应变灵敏度 10^%s · 信噪比 %s σ");
         pair("c18.nucleolab.gw.yield", "r-Proc Au: %s M⊕ · ⁵⁶Co t½ = %s d", "锻造黄金 %s 地球质量 · ⁵⁶Co %s 天");

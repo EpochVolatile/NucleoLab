@@ -34,14 +34,14 @@ final class OptoelectronicsFabScreen extends MachineScreen {
             opt2Btn.setMessage(Component.translatable(v(3) != 0 ? "ui2.nucleolab.leak_err" : "ui2.nucleolab.sealed_ok"));
         } else {
             opt1Btn.setMessage(Component.literal((v(5) - 40) + " °C"));
-            opt2Btn.setMessage(Component.literal(v(6) != 0 ? "Rq: OK" : "No Rq!"));
+            opt2Btn.setMessage(Component.literal(v(6) != 0 ? Readout.text("rq") : Readout.text("no_rq")));
         }
         fabBtn.active = !empty(0) && empty(2);
     }
 
     @Override protected void instrument(GuiGraphics g, float partial) {
         int m = v(0);
-        label(g, Component.translatable(m == 0 ? "ui2.nucleolab.slot_dynode" : "ui2.nucleolab.slot_spad"), 12, 178, 36, CYAN);
+        label(g, Component.translatable(m == 0 ? "ui2.nucleolab.slot_dynode" : "ui2.nucleolab.slot_spad"), 11, 178, 30, CYAN);
         label(g, Component.translatable("ui2.nucleolab.slot_glass"), 44, 178, 30, MUTED);
         label(g, Component.translatable("detector.nucleolab.slot.out"), 98, 178, 36, GREEN);
 
@@ -52,7 +52,7 @@ final class OptoelectronicsFabScreen extends MachineScreen {
         if (m == 0) {
             int stages = Math.max(4, v(1));
             var r = UpstreamProcessSimulator.evaluatePmtFab(stages, v(2) != 0, v(3) != 0);
-            label(g, fmt("Dynodes: %d  ·  Gain: %.1e", stages, r.gain()), 12, 94, 124, GOLD);
+            label(g, Readout.line("dynodes", stages, Readout.number("%.1e", r.gain())), 12, 94, 124, GOLD);
             label(g, Component.translatable("adv.nucleolab.opto.status." + r.statusCode()),
                     12, 108, 124, r.pass() ? GREEN : ALERT);
             paragraph(g, font, Component.translatable("adv.nucleolab.opto.hint_pmt"), 12, 124, 124, 50, MUTED);
@@ -70,14 +70,14 @@ final class OptoelectronicsFabScreen extends MachineScreen {
             int tc = v(5) - 40;
             var r = UpstreamProcessSimulator.evaluateSipmFab(ov, tc, v(6) != 0);
             label(g, fmt("ΔV: %.1f V  ·  PDE: %.0f%%", ov, r.pdePercent()), 12, 94, 124, CYAN);
-            label(g, fmt("DCR: %.0f kHz  ·  XTalk: %.0f%%", r.darkCountRateKhz(), r.crosstalkPercent()),
+            label(g, Readout.line("dcr", Readout.number("%.0f", r.darkCountRateKhz()), Readout.number("%.0f", r.crosstalkPercent())),
                     12, 108, 124, r.pass() ? GREEN : ALERT);
             paragraph(g, font, Component.translatable("adv.nucleolab.opto.hint_sipm"), 12, 124, 124, 50, MUTED);
 
             label(g, Component.translatable("ui.nucleolab.sipm_tradeoff"), px, 29, pw, GOLD);
             barRow(g, px + 8, py + 12, pw - 16, "PDE", r.pdePercent() / 55.0, GREEN);
             barRow(g, px + 8, py + 34, pw - 16, "DCR", Math.min(1.0, r.darkCountRateKhz() / 600.0), r.darkCountRateKhz() > 350 ? ALERT : GOLD);
-            barRow(g, px + 8, py + 56, pw - 16, "XTalk", Math.min(1.0, r.crosstalkPercent() / 50.0), r.crosstalkPercent() > 26 ? ALERT : CYAN);
+            barRow(g, px + 8, py + 56, pw - 16, Readout.text("xtalk"), Math.min(1.0, r.crosstalkPercent() / 50.0), r.crosstalkPercent() > 26 ? ALERT : CYAN);
         }
     }
 

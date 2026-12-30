@@ -92,8 +92,9 @@ final class ScreenControlsTranslations {
         pair("ui2.nucleolab.ndt_crack", "Target: Steel Weld Crack ↻", "目标：厚钢焊缝内部裂纹 ↻");
         pair("ui2.nucleolab.tmr_ok", "TMR 2-of-3 Votes Out Bit-Flips!", "三模 2/3 表决滤除宇宙线位翻转！");
         pair("ui2.nucleolab.cmos_fail", "Commercial CMOS Fails Under Cosmic Ions!", "商用 CMOS 在重离子下翻转闩锁！");
-        pair("ui2.nucleolab.arm_hard_ok", "Sensor Integrity: RADIATION-HARD OK", "探头完好：耐辐照正常");
-        pair("ui2.nucleolab.arm_si_dmg", "SILICON DAMAGED! Switch to CVD Diamond!", "硅探头辐照损毁！请换 CVD 金刚石！");
+        pair("ui2.nucleolab.arm_empty", "No probe · field only", "未装探头 · 仅显示现场读数");
+        pair("ui2.nucleolab.arm_hard_ok", "Probe within field tolerance", "当前辐射场未超出探头耐受范围");
+        pair("ui2.nucleolab.arm_si_dmg", "Overload! Try CVD diamond", "已超探头耐受范围，可换 CVD 金刚石");
         pair("ui2.nucleolab.btn_link", "Link", "绑定");
         pair("ui2.nucleolab.crdm_active", "Active: %s", "当前量程：%s");
         pair("ui2.nucleolab.wire_ok", "Wire OK", "丝张紧正常");

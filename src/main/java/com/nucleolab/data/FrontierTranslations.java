@@ -101,7 +101,7 @@ final class FrontierTranslations {
         pair("frontier.nucleolab.status.ads10_subcritical_transmutation_active", "ADS k=0.97 Transmuting Cm-244 → 300 yr!", "ADS 次临界嬗变运行：核废料毒害缩至 300 年！");
         pair("frontier.nucleolab.status.ads10_unsafe_near_critical_keep_keff_below_0985", "REJECTED: k≥0.99! Keep Strictly Subcritical!", "联锁拒绝：k≥0.99！ADS 必须保持严格次临界！");
         pair("frontier.nucleolab.status.ads10_install_lbe_spallation_target", "Mount Liquid Lead-Bismuth Spallation Target!", "请安装液态铅铋散裂靶！");
-        pair("frontier.nucleolab.status.ads10_beam_off_instant_zero_power_safe", "Beam Tripped → 0 MW Instant Passive Shutdown!", "质子束已切断 → 功率瞬间归零（本质安全）！");
+        pair("frontier.nucleolab.status.ads10_beam_off_instant_zero_power_safe", "Beam off · source power 0 MW", "已切断质子束，外源功率归零");
         pair("frontier.nucleolab.status.ads10_load_minor_actinide_cm244_am241", "Load Minor Actinide (Cm-244) Target in Slot 1!", "请在槽 1 装入次锕系核素嬗变靶件！");
         pair("frontier.nucleolab.status.ads10_raise_beam_or_keff_097", "Set k_eff = 0.97 & Beam ≥ 3 mA!", "请设定 k_eff = 0.97 且束流 ≥ 3 mA！");
 

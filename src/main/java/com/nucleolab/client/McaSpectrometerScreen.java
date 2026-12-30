@@ -89,7 +89,7 @@ final class McaSpectrometerScreen extends MachineScreen {
                 int h=(int)Math.round(63*(logScale?Math.log1p(99*norm)/Math.log(100):norm));
                 if(h>0)g.fill(159+2*i,115-h,161+2*i,115,CYAN);
             }
-            label(g,fmt("MCA · 64 ch   %s",statusCode==3?r.source():""),154,122,146,PAPER);
+            label(g,Readout.line("channels", statusCode==3?r.source():""),154,122,146,PAPER);
             return;
         }
         var probe = currentProbe();
@@ -133,7 +133,7 @@ final class McaSpectrometerScreen extends MachineScreen {
                 12, 80, 126, report.primaryFault().id.equals("ready") ? GREEN : GOLD);
 
         String idText = spec.identifiedNuclideId().isEmpty()
-                ? (statusCode == 4 ? "Cal Error" : statusCode == 2 ? "Calibrated!" : "--")
+                ? (statusCode == 4 ? Readout.text("cal_error") : statusCode == 2 ? Readout.text("cal_ok") : "--")
                 : "ID: " + spec.identifiedNuclideId().toUpperCase(Locale.ROOT);
         label(g, Component.literal(idText), 12, 93, 126,
                 !spec.identifiedNuclideId().isEmpty() ? GREEN : (statusCode == 4 ? ALERT : CYAN));
@@ -141,7 +141,7 @@ final class McaSpectrometerScreen extends MachineScreen {
         // Plot header
         String axisTitle = spec.lscMode()
                 ? "LSC 4π β (0–256 keV)"
-                : (probe.calibrated() ? "γ Spectrum (0–2048 keV)" : "Uncalibrated (Ch 0–255)");
+                : (probe.calibrated() ? Readout.text("spectrum") : Readout.text("raw_channels"));
         label(g, Component.literal(axisTitle), px, 30, 118, spec.lscMode() ? GREEN : CYAN);
 
         // Draw 256-bin histogram mapped cleanly onto pw pixels
@@ -181,14 +181,14 @@ final class McaSpectrometerScreen extends MachineScreen {
         }
 
         // Footer diagnostics under spectrum
-        String foot = spec.ambientFlooded() ? "FLOODED: Add Light-Tight Housing!"
-                : spec.hvDrifted() ? "HV DRIFT: Peaks Shifted!"
-                : spec.hasIntrinsicLu176() && comp.isEmpty() ? "LYSO Lu-176 Self-BG (202/307 keV)"
+        String foot = spec.ambientFlooded() ? Readout.text("flooded")
+                : spec.hvDrifted() ? Readout.text("hv_drift")
+                : spec.hasIntrinsicLu176() && comp.isEmpty() ? Readout.text("lutetium")
                 : !probe.archetype().gammaPhotopeakCapable && spec.comptonEdgeKeV() > 10
-                ? String.format(Locale.ROOT, "Compton Edge E_C = %.0f keV", spec.comptonEdgeKeV())
+                ? Readout.text("compton", Readout.number("%.0f", spec.comptonEdgeKeV()))
                 : spec.lscMode() && spec.comptonEdgeKeV() > 1
-                ? String.format(Locale.ROOT, "β Endpoint ≈ %.1f keV", spec.comptonEdgeKeV())
-                : (probe.calibrated() ? "Cs-137 & Co-60 Calibrated" : "Load Cs-137 -> Cal1, Co-60 -> Cal2");
+                ? Readout.text("endpoint", Readout.number("%.1f", spec.comptonEdgeKeV()))
+                : (probe.calibrated() ? Readout.text("calibrated") : Readout.text("sources"));
         label(g, Component.literal(foot), px, py + ph + 4, pw,
                 spec.ambientFlooded() || spec.hvDrifted() ? ALERT : MUTED);
     }

@@ -69,7 +69,7 @@ final class NimCrateScreen extends MachineScreen {
 
         label(g, Component.translatable("ic.nucleolab.nim.status." + res.statusCode()),
                 12, 112, 124, res.optimalSetup() ? GREEN : (res.hvTripActive() ? ALERT : GOLD));
-        label(g, fmt("Noise %.2f keV · Pile %.0f%%", res.electronicNoiseKeV(), res.pileupLossPercent()),
+        label(g, Readout.line("noise", Readout.number("%.2f", res.electronicNoiseKeV()), Readout.number("%.0f", res.pileupLossPercent())),
                 12, 124, 124, res.pileupLossPercent() > 25.0 ? ALERT : CYAN);
 
         // Right dual-curve oscilloscope: Electronic Noise (Cyan) vs Pile-Up Loss (Amber) across tau = 0.5..12 us!
@@ -94,12 +94,9 @@ final class NimCrateScreen extends MachineScreen {
         g.fill(cx, py + 2, cx + 1, py + ph - 2, GREEN);
 
         String foot = switch (mode) {
-            case SHAPING_SINGLE -> String.format(Locale.ROOT, "Throughput: %.0f cps (Cyan=Noise, Gold=Pile)",
-                    res.effectiveThroughputCps());
-            case PET_COINCIDENCE -> String.format(Locale.ROOT, "PET 511keV True:%.0f Acc:%.1f (S/R=%.1f)",
-                    res.trueCoincidenceCps(), res.accidentalCoincidenceCps(), res.petSignalToRandomRatio());
-            case COSMIC_VETO -> String.format(Locale.ROOT, "Cosmic Muon Veto: %.1f%% BG Rejected!",
-                    res.cosmicBackgroundSuppressionPercent());
+            case SHAPING_SINGLE -> Readout.text("throughput", Readout.number("%.0f", res.effectiveThroughputCps()));
+            case PET_COINCIDENCE -> Readout.text("pet", Readout.number("%.0f", res.trueCoincidenceCps()), Readout.number("%.1f", res.accidentalCoincidenceCps()), Readout.number("%.1f", res.petSignalToRandomRatio()));
+            case COSMIC_VETO -> Readout.text("veto", Readout.number("%.1f", res.cosmicBackgroundSuppressionPercent()));
         };
         label(g, Component.literal(foot), px, py + ph + 4, pw, res.optimalSetup() ? GREEN : GOLD);
     }

@@ -31,7 +31,7 @@ final class WuParityScreen extends MachineScreen {
         boolean mono = (flags & 4) != 0;
 
         var res = WuParitySimulator.evaluate(new WuInput(hasCo60, tmK / 1000.0, pol, mono));
-        String bDir = pol > 0 ? "B ↑ (+z)" : (pol < 0 ? "B ↓ (-z)" : "B = OFF");
+        String bDir = pol > 0 ? "B ↑ (+z)" : (pol < 0 ? "B ↓ (-z)" : Readout.text("magnetic"));
 
         label(g, Component.translatable("q13.nucleolab.wu.header",
                 tmK < 1000 ? (tmK + " mK") : String.format("%.1f K", tmK / 1000.0), bDir), 12, 28, 134, CYAN);

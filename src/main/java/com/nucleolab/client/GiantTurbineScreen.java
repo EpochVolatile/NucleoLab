@@ -41,14 +41,14 @@ public final class GiantTurbineScreen extends MachineScreen {
                 rpm > 100 ? GREEN : MUTED);
         g.flush();
         center(g, fmt("%d RPM", rpm), 85, 168, 120, rpm > 100 ? CYAN : MUTED);
-        center(g, valid ? fmt("%dx%dx%d m · %d stages", w, w, len, stages) : tr("turbine.invalid"),
+        center(g, valid ? Readout.line("stages", w, w, len, stages) : tr("turbine.invalid"),
                 85, 184, 138, valid ? GOLD : ALERT);
         bar(g, 20, 202, 130, frac, rpm > 3200 ? GOLD : CYAN);
 
         // Right pane: steam conditions, electrical export, condenser tower bonus & N-16 check
         label(g, tr("turbine.output"), 176, 36, 124, MUTED);
         label(g, fmt("+%d FE/t", feTick), 176, 48, 124, feTick > 0 ? GREEN : MUTED);
-        label(g, fmt("%.1f K  ·  %.1f%% eff", steamK, effPct), 176, 66, 124, PAPER);
+        label(g, Readout.line("efficiency", Readout.number("%.1f", steamK), Readout.number("%.1f", effPct)), 176, 66, 124, PAPER);
         label(g, fmt("%d / %d kFE", stored / 1000, maxFe / 1000), 176, 82, 124, CYAN);
         bar(g, 176, 94, 124, (double) stored / maxFe, GREEN);
 

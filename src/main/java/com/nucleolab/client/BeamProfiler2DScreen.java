@@ -64,9 +64,9 @@ final class BeamProfiler2DScreen extends MachineScreen {
         var tk = kind == 2 ? TrackerKind.TRIPLE_GEM : TrackerKind.MWPC_MULTIWIRE;
         var r = BeamTracker2DSimulator.evaluate(new TrackerInput(tk, hv, wireOk, ox, oy, mhz ? 1200.0 : 50.0));
 
-        label(g, fmt("%s · %d V · Res %.2f mm", tk == TrackerKind.TRIPLE_GEM ? "GEM" : "MWPC", hv, r.spatialResolutionMm()),
+        label(g, Readout.line("resolution", tk == TrackerKind.TRIPLE_GEM ? "GEM" : "MWPC", hv, Readout.number("%.2f", r.spatialResolutionMm())),
                 12, 94, 124, r.sparkOrShortFault() ? ALERT : CYAN);
-        label(g, fmt("Centroid: (%.2f, %.2f)", r.centroidX(), r.centroidY()),
+        label(g, Readout.line("centroid", Readout.number("%.2f", r.centroidX()), Readout.number("%.2f", r.centroidY())),
                 12, 108, 124, r.beamCentered() ? GREEN : GOLD);
         label(g, Component.translatable("adv.nucleolab.beam.status." + r.statusCode()),
                 12, 122, 124, (r.beamCentered() && !r.sparkOrShortFault() && !r.highRateSaturated()) ? GREEN : ALERT);

@@ -182,6 +182,7 @@ final class MedicineTranslations {
         pair("med11.nucleolab.drill.pass", "SAFE RESPONSE! +XP Awarded:", "处置正确！已发放经验值：");
         pair("med11.nucleolab.drill.fail", "UNSAFE ACTION! Review Physics EOP:", "处置不当！请复盘核安全物理规程：");
         pair("med11.nucleolab.drill.ready", "Diagnose the live alarm and execute the safe Emergency Operating Procedure!", "请根据左侧实时报警参数，选择符合物理规律的安全应急规程！");
+        pair("med11.nucleolab.drill.output", "SRO license", "高级操纵员执照");
         pair("med11.nucleolab.drill.hint", "Pass 4/6 Control Room EOP drills to earn the SRO License Badge; pass all 6 for the Commander Challenge!", "通过 4/6 主控室应急演练赢取高级操纵员 (SRO) 徽章；通关全部 6 项解锁零失误指挥官挑战成就！");
         drill(1, "LARGE-BREAK LOCA · Rapid Depressurization",
                 "Primary P dropped 15.5 → 6.2 MPa! Sump rising, core outlet 640 K.",

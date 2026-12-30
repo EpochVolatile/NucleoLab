@@ -44,15 +44,15 @@ final class DatingAstrophysicsScreen extends MachineScreen {
         if (!astro) {
             var clk = DatingClock.values()[Math.floorMod(v(1), 3)];
             var r = ForensicsAndInterdisciplinarySimulator.evaluateDating(clk, (v(0) & 2) != 0);
-            label(g, fmt("Age: %.3e years", r.calculatedAgeYears()), 12, 96, 124, GREEN);
-            label(g, fmt("Parent Left: %.1f%%", clk.parentRemainingFrac * 100), 12, 112, 124, CYAN);
+            label(g, Readout.line("age", Readout.number("%.3e", r.calculatedAgeYears())), 12, 96, 124, GREEN);
+            label(g, Readout.line("parent", Readout.number("%.1f", clk.parentRemainingFrac * 100)), 12, 112, 124, CYAN);
             label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.validClock() ? GREEN : GOLD);
             label(g, Component.translatable("ui.nucleolab.radioactive_clocks"), px + 4, py + 6, pw - 8, GOLD);
             label(g, Component.literal("C-14 · K-40/Ar-40 · U-238/Pb-206"), px + 4, py + 28, pw - 8, CYAN);
         } else {
             var proc = StellarProcess.values()[Math.floorMod(v(2), 4)];
             var r = ForensicsAndInterdisciplinarySimulator.evaluateAstrophysics(proc);
-            label(g, fmt("Core T: %.0f MK", r.coreTempMK()), 12, 96, 124, GOLD);
+            label(g, Readout.line("core", Readout.number("%.0f", r.coreTempMK())), 12, 96, 124, GOLD);
             label(g, Component.translatable("ui2.nucleolab.key_nuclide", r.signatureNuclide().toUpperCase()), 12, 112, 124, CYAN);
             label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, GREEN);
             label(g, Component.translatable("ui.nucleolab.cosmic_origin"), px + 4, py + 6, pw - 8, 0xffa855f7);

@@ -35,7 +35,7 @@ final class MaterialsPieScreen extends MachineScreen {
         var r = MaterialsPieSimulator.evaluate(new PieInput(a, v(1), v(2)));
         label(g, Component.translatable("ui2.nucleolab.slot_coupon"), 16, 178, 40, GOLD);
         label(g, fmt("ΔDBTT: +%.1f K · He: %.0f appm", r.deltaDbttK(), r.heliumAppm()), 12, 96, 124, CYAN);
-        label(g, fmt("Void Swelling: %.2f%%", r.voidSwellingPct()), 12, 112, 124, r.voidSwellingPct() < 5.0 ? GREEN : ALERT);
+        label(g, Readout.line("swelling", Readout.number("%.2f", r.voidSwellingPct())), 12, 112, 124, r.voidSwellingPct() < 5.0 ? GREEN : ALERT);
         label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.survivedExposure() ? GREEN : ALERT);
 
         int px = 152, py = 36, pw = 154, ph = 84;
@@ -44,7 +44,7 @@ final class MaterialsPieScreen extends MachineScreen {
         label(g, Component.translatable("ui.nucleolab.pie_dpa_title"), px + 4, py + 6, pw - 8, GOLD);
         int barW = Math.min(pw - 16, (int) Math.round((v(1) / 140.0) * (pw - 16)));
         g.fill(px + 8, py + 32, px + 8 + Math.max(4, barW), py + 48, r.survivedExposure() ? 0xff10b981 : 0xffef4444);
-        label(g, fmt("Alloy Safe Limit: %.0f dpa", a.maxSafeDpa), px + 4, py + 58, pw - 8, CYAN);
+        label(g, Readout.line("damage", Readout.number("%.0f", a.maxSafeDpa)), px + 4, py + 58, pw - 8, CYAN);
         caption(g, Component.translatable("ult.nucleolab.pie.hint"));
     }
 }

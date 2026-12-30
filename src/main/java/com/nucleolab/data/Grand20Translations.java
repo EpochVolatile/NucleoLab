@@ -98,7 +98,7 @@ final class Grand20Translations {
         pair("g20.nucleolab.spi.mode.shattered_pellet_spi", "System: 300 m/s Shattered-Pellet Injection (SPI)", "方案：300 m/s 碎裂弹丸核心注入 (SPI)");
         pair("g20.nucleolab.spi.re_rosen", "Runaway %s MA · n_e/n_crit = %s", "逃逸电子 %s MA · 罗森布鲁斯比 %s");
         pair("g20.nucleolab.spi.rad_force", "Radiated %s%% · Wall Force %s MN", "辐射散能 %s%% · 壳体电磁力 %s MN");
-        pair("g20.nucleolab.spi.plot", "15 MA Current Quench & Runaway Plateau (0–40 ms)", "15 MA 电流猝灭与逃逸电子平台曲线 (0–40 ms)");
+        pair("g20.nucleolab.spi.plot", "15 MA quench & runaway · 0–40 ms", "15 MA 电流猝灭与逃逸电子平台曲线 (0–40 ms)");
         pair("g20.nucleolab.spi.hint", "Unmitigated disruptions spawn >8 MA relativistic Runaway Electrons! Firing a 20 K D₂+Ne pellet shattered at 300 m/s penetrates to the core, crossing Rosenbluth density (n_e/n_crit > 1.2) to stop runaways!", "未缓解大破裂会催生超 8 MA 相对论逃逸电子击穿真空室！300 m/s 20 K 碎裂弹丸穿透至核心，越过罗森布鲁斯临界密度（>1.2）彻底扼杀逃逸雪崩！");
         pair("g20.nucleolab.status.trigger_missed_quench", "Missed 1 ms Thermal Quench Window! Arm Fast Trigger!", "错失 1 ms 热猝灭预警窗！请武装毫秒级快触发器！");
         pair("g20.nucleolab.status.runaway_wall_pierce", "DANGER: >9 MA RUNAWAY ELECTRON BEAM PIERCES VESSEL! Select SPI!", "严重危情：超 9 MA 逃逸电子束击穿第一壁！请切换 SPI 碎裂弹丸！");

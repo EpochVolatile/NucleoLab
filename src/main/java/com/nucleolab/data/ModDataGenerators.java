@@ -1660,6 +1660,7 @@ public final class ModDataGenerators {
             pair("block.nucleolab.energy_buffer", "Energy Buffer", "储能箱");
             pair("item.nucleolab.lab_notebook", "NucleoLab Field Notes", "核理实验手札");
             new GuideTranslations(this::pair).generate();
+            ReadoutTranslations.generate(this::pair);
             ButtonTranslations.generate(this::pair);
             pair("scale.nucleolab.metricgravity", "ALPHA-g · The shaft spans about 3 m. The detector is 2.5 m long. The gap between the bright collars marks the 25.6 cm release region. The tall frame is enlarged.", "ALPHA-g · 竖井约 3 米，探测筒长 2.5 米。两端之间的 4 像素对应 25.6 厘米释放区，旁边的高塔放大展示。");
             pair("scale.nucleolab.metricport", "BEBC · The vessel measured 3.7 m across and 4 m high. Compare this four-metre rod with the enlarged viewing port and camera heads.", "BEBC · 容器直径 3.7 米、高 4 米。立尺高 4 格，可与放大的观察窗和摄影头比对。");
@@ -1710,7 +1711,7 @@ public final class ModDataGenerators {
             pair("pool.nucleolab.interlock_on", "Interlock ON", "联锁开启");
             pair("pool.nucleolab.interlock_off", "Interlock OFF", "联锁关闭");
             pair("pool.nucleolab.scram", "SCRAM", "紧急停堆");
-            pair("pool.nucleolab.waiting", "Waiting for telemetry…", "正在接收运行数据…");
+            pair("pool.nucleolab.waiting", "Waiting for telemetry", "正在接收运行数据");
             pair("pool.nucleolab.map", "Core  %s × %s", "堆芯  %s × %s");
             pair("pool.nucleolab.temperature", "Core temperature", "堆芯温度");
             pair("pool.nucleolab.power", "Thermal power", "热功率");
@@ -2017,7 +2018,7 @@ public final class ModDataGenerators {
             pair("detector.nucleolab.tip.lsc_purged", "Deoxygenated with Inert Gas", "已完成惰性气体除氧");
             pair("detector.nucleolab.tip.fwhm", "FWHM @ 662 keV: %s  ·  Light Coll. %s", "662 keV 分辨率 FWHM: %s  ·  收光率 %s");
             pair("detector.nucleolab.tip.cal_yes", "MCA Calibrated (Cs-137 & Co-60)", "已完成标准源能量刻度");
-            pair("detector.nucleolab.tip.cal_no", "Uncalibrated — Calibrate with Cs-137 & Co-60", "未刻度 — 请入铅室用 Cs-137 与 Co-60 标定");
+            pair("detector.nucleolab.tip.cal_no", "Calibrate with Cs-137 + Co-60", "到铅室用 Cs-137、Co-60 刻度");
             pair("detector.nucleolab.tip.lu176_self", "Contains Natural Lu-176 Intrinsic Background (202/307 keV)", "含天然 Lu-176 晶体自本底 (202/307 keV)");
             pair("detector.nucleolab.tip.card_blank", "Blank MCA Report Card", "空白 MCA 能谱数据卡");
             pair("detector.nucleolab.tip.card_probe", "Probe: %s + %s", "探头：%s + %s");
@@ -2385,8 +2386,8 @@ public final class ModDataGenerators {
             pair("ic.nucleolab.arm.mode_harsh", "Field: Harsh Beam Stress (260 µSv/h) ↻", "模式：260 µSv/h 强辐照束流耐受测试 ↻");
             pair("ic.nucleolab.arm.slot_probe", "Field Sensor", "现场监测探头");
             pair("ic.nucleolab.arm.no_probe", "Mount Sensor (Test CVD Diamond vs Si!)", "装入探头（对比金刚石与硅芯片抗辐照！）");
-            pair("ic.nucleolab.arm.probe_ok", "Mounted Probe: Radiation-Hard Healthy", "现场探头：抗辐照状态健康");
-            pair("ic.nucleolab.arm.probe_damaged", "PROBE DAMAGED! Silicon Fails in Harsh Beam!", "探头辐照损伤！硅芯片在强场下失效！");
+            pair("ic.nucleolab.arm.probe_ok", "Probe active", "现场探头已接入");
+            pair("ic.nucleolab.arm.probe_damaged", "Probe overloaded", "现场探头超限");
             pair("ic.nucleolab.arm.hint", "Emits live 0–15 Redstone alarm when dose exceeds threshold. CVD Diamond & Fission Chamber survive harsh beams!", "超阈自动输出 0–15 级红石报警！对比测试 CVD 金刚石/裂变室耐辐照，而硅芯片受损。");
             pair("ic.nucleolab.scada.btn_scram", "REMOTE HARDWIRED SCRAM", "主控室远程紧急停堆 SCRAM");
             pair("ic.nucleolab.scada.btn_wire", "Auto-Wire", "一键组网");

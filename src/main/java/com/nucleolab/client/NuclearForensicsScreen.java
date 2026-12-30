@@ -38,15 +38,15 @@ final class NuclearForensicsScreen extends MachineScreen {
         var r = ForensicsAndInterdisciplinarySimulator.evaluateForensics(mys, gue, (f & 1) != 0, (f & 2) != 0, (f & 4) != 0);
         label(g, Component.translatable("ui2.nucleolab.slot_seized"), 16, 178, 40, GOLD);
         label(g, fmt("U235: %.1f%% · Pu240: %.1f%%", r.measuredU235Pct(), r.measuredPu240Pct()), 12, 96, 124, CYAN);
-        label(g, fmt("Th230 Age: %.1f a · n=%.0f cps", r.radiochronometryAgeYears(), r.neutronMultiplicityCps()), 12, 112, 124, GOLD);
+        label(g, Readout.line("th_age", Readout.number("%.1f", r.radiochronometryAgeYears()), Readout.number("%.0f", r.neutronMultiplicityCps())), 12, 112, 124, GOLD);
         label(g, Component.translatable("ult.nucleolab.status." + r.statusCode()), 12, 128, 124, r.caseSolved() ? GREEN : ALERT);
 
         int px = 152, py = 36, pw = 154, ph = 84;
         g.fill(px, py, px + pw, py + ph, 0xff06101a);
         g.renderOutline(px, py, pw, ph, LINE);
         label(g, Component.translatable("ui.nucleolab.iaea_safeguards"), px + 4, py + 6, pw - 8, CYAN);
-        label(g, fmt("HPGe + Th-230/U-234 Age"), px + 4, py + 28, pw - 8, GOLD);
-        label(g, fmt("Pu-240 Multiplicity: %.0f cps", r.neutronMultiplicityCps()), px + 4, py + 48, pw - 8, GREEN);
+        label(g, fmt(Readout.text("dating")), px + 4, py + 28, pw - 8, GOLD);
+        label(g, Readout.line("multiplicity", Readout.number("%.0f", r.neutronMultiplicityCps())), px + 4, py + 48, pw - 8, GREEN);
         caption(g, Component.translatable("ult.nucleolab.for.hint"));
     }
 }

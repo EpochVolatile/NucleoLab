@@ -89,6 +89,7 @@ final class SeaHud {
         var box=HudLayout.vehicle(g.guiWidth(),g.guiHeight(),meter,ToastSpace.width(),ToastSpace.top());
         int x=box.x(),y=box.y(),w=box.width();
         if(w<92)return;
+        ToastSpace.occupy(g.guiWidth(),box,70);
         int tone=switch(ship.state()){
             case STOP,DRY,BORDER,LOW->ALERT;
             case CUT->GOLD;

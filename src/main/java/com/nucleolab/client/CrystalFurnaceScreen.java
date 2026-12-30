@@ -82,7 +82,7 @@ final class CrystalFurnaceScreen extends MachineScreen {
                 rx, 31, rw, status.equals("ready") || status.equals("growing") ? GREEN : GOLD);
         bar(g, rx, 44, rw, growing ? prog / (double) CrystalFurnaceControllerBlockEntity.GROW_TICKS : 0.0,
                 cz ? GOLD : CYAN);
-        label(g, fmt("FE %d / 80k  ·  %s", fe / 1000, inert ? "Ar/N2 OK" : "NO GAS!"),
+        label(g, fmt("FE %d / 80k  ·  %s", fe / 1000, inert ? Readout.text("gas") : Readout.text("gas_missing")),
                 rx, 52, rw, inert ? PAPER : ALERT);
         label(g, Component.translatable(puller
                 ? "detector.nucleolab.furnace.puller_ok" : "detector.nucleolab.furnace.puller_none"),
@@ -90,10 +90,10 @@ final class CrystalFurnaceScreen extends MachineScreen {
 
         // Optimal target window hint for educational playability
         String hint = arch == com.nucleolab.physics.detector.DetectorArchetype.LYSO_CE
-                ? "Opt: 2010°C · 25-35 K/cm · 0.8-2.0 mm/h · Ce 1500ppm"
+                ? Readout.text("cerium")
                 : arch == com.nucleolab.physics.detector.DetectorArchetype.BGO
-                ? "Opt: 1055°C · 18-28 K/cm · 1.0-2.5 mm/h · Undoped"
-                : "Opt: 12-22 K/cm · 1.0-3.0 mm/h · Tl 1000ppm + Ar/N2";
+                ? Readout.text("undoped")
+                : Readout.text("thallium");
         paragraph(g, font, Component.literal(hint), rx, 78, rw, 30, CYAN);
 
         int faultOrd = v(13);

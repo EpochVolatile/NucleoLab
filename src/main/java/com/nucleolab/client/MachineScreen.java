@@ -25,7 +25,7 @@ abstract class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         return switch(type) {
             case 21 -> fmt("%s · %.5f MHz",new String[]{"¹¹Li⁺","¹³²Sn¹⁰⁺","p̄"}[a],b/1e6);
             case 22 -> fmt("⁶⁰Co · CMN   %d mK   %.1f%%",a,b/10.);
-            case 23 -> fmt("%s · Δτ = 9.95 s",a==0?"UCN 877.75 s":"Beam 887.70 s");
+            case 23 -> fmt("%s · Δτ = 9.95 s",a==0?"UCN 877.75 s":Readout.text("in_beam"));
             case 24 -> a==0?fmt("ALPHA-g   ↓ %d   ↑ %d",b,c):fmt("1S → 2S  · 243 nm");
             case 25 -> fmt("%s%d  ·  #%06x",mode==0?"A":"B",a+1,c);
             case 26 -> fmt("²²⁹Th · CaF₂   148.38 nm  #%06x",c);
@@ -44,7 +44,7 @@ abstract class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case 8 -> fmt("%s %d m · %d µs · Δλ/λ %.3f%%",mode==0?"INS":"NPD",a,b,c/10000.);
             case 9 -> fmt("%s · %.1f mA · τ %d s",mode==0?"XAS":"XRD",a/10.,b);
             case 10 -> a==0?Component.translatable("facility.nucleolab.info.10"):fmt("PAR · PRHR · %d MW",b);
-            case 11 -> c!=0?fmt("CASK #%d",c):Component.translatable("facility.nucleolab.info.11");
+            case 11 -> c!=0?Readout.line("cask", c):Component.translatable("facility.nucleolab.info.11");
             default -> Component.translatable("facility.nucleolab.info."+type);
         };
     }
@@ -219,7 +219,7 @@ abstract class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             label(g,Component.translatable("hall.nucleolab.state." + state),164,43,139,color);
         }
         if(menu.hall(7)==33 && state==HallConsole.MISSING)
-            label(g,Component.translatable("lab.nucleolab.bg"),164,108,139,ALERT);
+            label(g,Component.translatable("lab.nucleolab.bg"),164,56,139,ALERT);
         if (state != HallConsole.STOPPED) {
             var here = menu.pos();
             label(g,Component.translatable("hall.nucleolab.delta"),164,70,139,MUTED);
@@ -308,8 +308,9 @@ abstract class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 return;
             }
         }
-        label(g, title, 10, 8, 199, PAPER);
-        label(g, Component.literal(code), imageWidth - 10 - font.width(code), 8, 82, CYAN);
+        int badge = Math.min(82, font.width(code));
+        label(g, title, 10, 8, imageWidth - 26 - badge, PAPER);
+        label(g, Component.literal(code), imageWidth - 10 - badge, 8, badge, CYAN);
         if (!menu.sideBySide()) label(g, playerInventoryTitle, 13, 130, 160, MUTED);
     }
 }

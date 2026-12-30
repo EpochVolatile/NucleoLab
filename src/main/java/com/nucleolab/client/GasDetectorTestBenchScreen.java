@@ -96,16 +96,15 @@ final class GasDetectorTestBenchScreen extends MachineScreen {
         // Left live telemetry
         label(g, Component.translatable("detector.nucleolab.gas.region." + m.region().id),
                 12, 134, 124, m.breakdownDamaged() ? ALERT : CYAN);
-        label(g, fmt("Dark: %.1f fA  ·  DT: %.0f%%", m.darkCurrentFemtoAmps(), m.deadTimeLossPercent()),
+        label(g, Readout.line("dark", Readout.number("%.1f", m.darkCurrentFemtoAmps()), Readout.number("%.0f", m.deadTimeLossPercent())),
                 12, 146, 124, m.darkCurrentFemtoAmps() > 80.0 ? ALERT : PAPER);
         label(g, Component.translatable("detector.nucleolab.gas.fault." + m.primaryFault().id),
                 12, 158, 124, m.primaryFault() == GasFault.READY ? GREEN : ALERT);
 
         // Plot header
         String titleStr = tube.archetype() == DetectorArchetype.GEIGER_MULLER
-                ? String.format(Locale.ROOT, "G-M Plateau (%.0f–%.0fV · %.1f%%/100V)",
-                        m.plateauStartV(), m.plateauEndV(), m.plateauSlopePercentPer100V())
-                : String.format(Locale.ROOT, "Gas Gain Curve (0–1500V · M=%.0g)", m.gasMultiplicationGain());
+                ? Readout.text("plateau", Readout.number("%.0f", m.plateauStartV()), Readout.number("%.0f", m.plateauEndV()), Readout.number("%.1f", m.plateauSlopePercentPer100V()))
+                : Readout.text("gain", Readout.number("%.0g", m.gasMultiplicationGain()));
         label(g, Component.literal(titleStr), px, 30, pw, CYAN);
 
         // Shade target operating voltage band
@@ -134,13 +133,10 @@ final class GasDetectorTestBenchScreen extends MachineScreen {
 
         // Footer live readout
         String foot = tube.archetype() == DetectorArchetype.IONIZATION_CHAMBER
-                ? String.format(Locale.ROOT, "DC Signal: %.2f pA  (Zero Dead-Time)", m.signalCurrentPicoAmps())
+                ? Readout.text("dc", Readout.number("%.2f", m.signalCurrentPicoAmps()))
                 : tube.archetype() == DetectorArchetype.PROPORTIONAL_COUNTER
-                ? String.format(Locale.ROOT, "Rate: %.0f cps · FWHM %.1f%% · %s",
-                        m.observedCountRateCps(), m.proportionalFwhmPercent(),
-                        m.alphaBetaSeparated() ? "α/β Split OK" : "P-10 Pulse")
-                : String.format(Locale.ROOT, "Obs: %.0f / %.0f cps (τ=%.0f µs)",
-                        m.observedCountRateCps(), rate, m.deadTimeMicroSeconds());
+                ? Readout.text("counts", Readout.number("%.0f", m.observedCountRateCps()), Readout.number("%.1f", m.proportionalFwhmPercent()), m.alphaBetaSeparated() ? Readout.text("split") : Readout.text("pulse"))
+                : Readout.text("observed", Readout.number("%.0f", m.observedCountRateCps()), Readout.number("%.0f", rate), Readout.number("%.0f", m.deadTimeMicroSeconds()));
         label(g, Component.literal(foot), px, py + ph + 4, pw, m.calibrationReady() ? GREEN : GOLD);
     }
 }

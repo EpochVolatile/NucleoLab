@@ -79,7 +79,7 @@ public final class MedicineContent {
 
     public static final MachineMenu.Layout EMERGENCY_DRILL_MENU = MachineMenu.Layout.sideBySide(
             "emergency_drill_console", 5,
-            new Port(196, 191, s -> false)); // Output slot for Senior Reactor Operator License Badge!
+            new Port(67, 191, s -> false)); // Output slot for Senior Reactor Operator License Badge!
 
     private MedicineContent() {}
 

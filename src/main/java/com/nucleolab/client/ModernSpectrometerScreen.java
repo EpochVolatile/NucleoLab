@@ -55,8 +55,8 @@ final class ModernSpectrometerScreen extends MachineScreen {
     @Override protected void instrument(GuiGraphics g, float partial) {
         int kind = v(0);
         int flags = v(1);
-        label(g, Component.translatable("ui2.nucleolab.slot_probe"), 12, 178, 30, CYAN);
-        label(g, Component.translatable("ui2.nucleolab.slot_src_mtl"), 40, 178, 34, GOLD);
+        label(g, Component.translatable("ui2.nucleolab.slot_probe"), 11, 178, 26, CYAN);
+        label(g, Component.translatable("ui2.nucleolab.slot_src_mtl"), 40, 178, 29, GOLD);
         label(g, Component.translatable("detector.nucleolab.mca.slot_card"), 72, 178, 32, MUTED);
         label(g, Component.translatable("detector.nucleolab.mca.slot_out"), 110, 178, 28, GREEN);
 
@@ -81,7 +81,7 @@ final class ModernSpectrometerScreen extends MachineScreen {
                     (flags & 1) != 0 ? CztElectrode.FRISCH_GRID_PIXEL : CztElectrode.PLANAR,
                     (flags & 2) != 0, v(2), srcId));
             label(g, fmt("662 keV  ·  %.2f%%", r.fwhmPercent662()), 12, 94, 124, r.spectroscopyPass() ? GREEN : ALERT);
-            label(g, fmt("Hole Tail: %.0f%%  ·  CCE: %.0f%%", r.holeTailingRatio() * 100.0, r.electronCce() * 100.0),
+            label(g, Readout.line("tail", Readout.number("%.0f", r.holeTailingRatio() * 100.0), Readout.number("%.0f", r.electronCce() * 100.0)),
                     12, 108, 124, CYAN);
             label(g, Component.translatable("adv.nucleolab.mspec.status." + r.statusCode()),
                     12, 122, 124, r.spectroscopyPass() ? GREEN : GOLD);
