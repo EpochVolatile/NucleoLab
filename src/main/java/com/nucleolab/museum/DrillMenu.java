@@ -71,7 +71,7 @@ public final class DrillMenu extends FacilityMenu {
     private int percent(double fraction){return (int)Math.round(fraction*100);}
     private void publish(){
         values.set(CREDITS,Archive.balance(operator));
-        for(var c:Defence.CASES)values.set(BEST+c.ordinal(),Archive.best(operator,c));
+        for(var c:Defence.CASES)values.set(BEST+c.ordinal(),com.nucleolab.team.Collective.best(operator,c));
         values.set(REWARD,awards.getAsBoolean()?1:0);
         if(trial==null){
             values.set(CASE,0);

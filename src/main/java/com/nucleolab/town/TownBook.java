@@ -1,4 +1,5 @@
 package com.nucleolab.town;
+import com.nucleolab.team.*;
 
 import com.nucleolab.climate.*;
 import com.nucleolab.light.LightPoint;
@@ -132,7 +133,7 @@ public final class TownBook extends SavedData {
                 if(c.kind==BOILER){
                     boilers++;
                     pm=Math.max(pm,climate.pm(l,q));
-                    if(c.heated()&&Access.mayConnect(school,q))district++;
+                    if(c.formal()&&Access.mayConnect(school,q))district++;
                 }else if(c.kind==GENERATOR&&c.burning())coal=true;
             }else if(be instanceof Station.Unit u&&Access.mayConnect(school,q)){
                 if(u.getBlockState().is(Clinic.FAN.get()))care|=u.powered();
@@ -142,8 +143,8 @@ public final class TownBook extends SavedData {
             }else if(be instanceof LightPoint lamp&&lamp.certified(now)&&Access.mayConnect(school,q))lights=true;
         }
         boolean clear=!ClimateData.enabled()||climate.stage()==Atmosphere.Stage.CLEAR;
-        var facts=new Services(people.size(),boilers>0&&boilers==district&&!coal,
-                ClimateData.enabled()?pm:0,clear,care,lights);
+        var facts=new Services(people.size(),boilers>0&&boilers==district&&!coal&&!Community.protest(l,p)&&!Community.setback(l,p),
+                ClimateData.enabled()?pm:0,clear,care&&!Community.overdue(l,p),lights);
         var prior=progress(p);
         // A prepaid lamp can have 50 ticks left when the server restarts. Wait for
         // a new receipt before charging the town for failure. No bonus during review.

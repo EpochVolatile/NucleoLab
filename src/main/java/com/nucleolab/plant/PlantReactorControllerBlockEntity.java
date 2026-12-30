@@ -206,6 +206,12 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
             if(scan.coolingTowerBasin()!=null)output.accept(scan.coolingTowerBasin());
         }
     }
+    private int batches;
+    public int batchProgress(){return batches;}
+    boolean useBatch(){
+        if(batches<100||remote!=null||standby()||!isRunning()||liveThermalPowerMW()<=1||fault!=null)return false;
+        batches=0;setChanged();return true;
+    }
     public Exhibit reference() { return reference; }
     public WorkingVessel.Fault fault() {
         if(remote!=null) { var p=target(); return p==null?null:p.fault(); }
@@ -349,6 +355,13 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
         }
         island = PowerIslandSimulator.step(island, scan.spec(), classified, reactor,
                 enabled && !reactor.saltDrained() ? pumpDemand : 0.0, seconds, modern && reference!=null ? WorkingVessel.of(reference).cycle:null);
+
+        if(remote==null){
+            var route=com.nucleolab.team.Progression.routes.getAsBoolean()?IndustrialService.route(this):
+                    com.nucleolab.physics.plant.IndustrialRoutes.OTHER;
+            if(seconds>0)batches=route.accrue(batches,reactor.thermalPowerMW(),isRunning());
+            island=route.dispatch(island,com.nucleolab.team.Collective.benefit(this,2));
+        }
 
         // Emit bred fissile sample (Pu-239 for SFR/MOX, U-233 for Thorium MSR) once breeding fills
         if (classified.operable() && reactor.breedingProgress() >= 1.0 && stack(0).isEmpty()) {
@@ -688,7 +701,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
         tag.putDouble("n16", island.bwrTurbineN16Gamma());
         tag.putDouble("pheat", reactor.processHeatMW());
         tag.putDouble("hprog", reactor.hydrogenProgress());
-        tag.putDouble("depl", reactor.fuelDepletion());
+        tag.putInt("Industry",batches);tag.putDouble("depl", reactor.fuelDepletion());
         tag.putInt("refuels", reactor.onlineRefuelCount());
     }
 
@@ -700,6 +713,7 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
             remote=BlockPos.of(tag.getLong("remotePlant"));
             remoteType=t;
         }
+        batches=Math.clamp(tag.getInt("Industry"),0,100);
         if(tag.contains("referencePlant")) {
             for(var t:Exhibit.values()) if(t.id.equals(tag.getString("referencePlant"))) reference=t;
         }

@@ -167,6 +167,8 @@ public final class Treatment {
         e.removeData(com.nucleolab.xfel.Xfel.INFUSION);
         e.setData(HEALTH,h.recover());
         Screening.symptoms(e,0);
+        if(e instanceof net.minecraft.world.entity.npc.Villager v)com.nucleolab.team.Community.patient(v,false);
+        com.nucleolab.team.Collective.record(p,"care/"+e.getUUID());
         var cert=FOLLOWUP.toStack();
         cert.set(RECORD.get(),c.report.completed(route.name()));
         ItemHandlerHelper.giveItemToPlayer(p,cert);

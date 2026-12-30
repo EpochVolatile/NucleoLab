@@ -124,6 +124,13 @@ public final class BatchLine {
                 ?com.nucleolab.expedition.Polar.cost(owner,r.fe()):r.fe();
         boolean guided=guides(r);
         int duration=r.ticks();
+        if(r.mode()==ProcessSpec.Mode.HYDROGEN&&owner instanceof com.nucleolab.field.ProcessUnit u&&u.industrialHeat(level))
+            duration=Math.max(1,duration/2);
+        if((station.is(com.nucleolab.field.Field.NANO.get())||station.is(com.nucleolab.field.Field.CDI.get())
+                ||station.is(com.nucleolab.field.Field.RADIO.get()))&&com.nucleolab.team.Collective.benefit(owner,1))
+            duration=Math.max(1,duration*3/4);
+        if((feed(1).is(com.nucleolab.field.Field.CLAD.get())||r.products().getFirst().is(com.nucleolab.field.Field.CLAD.get()))
+                &&com.nucleolab.team.Collective.benefit(owner,8))duration=Math.max(1,duration/2);
         if(guided){
             cost=com.nucleolab.physics.xfel.Materials.optimized(cost);
             duration=com.nucleolab.physics.xfel.Materials.optimized(duration);
@@ -141,6 +148,9 @@ public final class BatchLine {
         try{
             if(!site.test(r) || owner.isRemoved())return false;
             var out=r.produce(feed(0),level.random.nextDouble(),1);
+            if(!out.isEmpty()&&(station.is(com.nucleolab.field.Field.PGNA.get())||station.is(com.nucleolab.field.Field.BREED.get()))
+                    &&com.nucleolab.team.Collective.benefit(owner,16)&&out.getFirst().isStackable()
+                    &&storage.insertItem(1,out.getFirst().copyWithCount(out.getFirst().getCount()+1),true).isEmpty())out.getFirst().grow(1);
             if(guided)apply(out.getFirst());
             for(int i=0;i<r.inputs().size();i++)storage.extractItem(i==0?0:auxiliary,1,false);
             debit.accept(cost);

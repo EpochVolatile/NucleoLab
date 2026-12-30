@@ -219,6 +219,9 @@ public final class Helm extends Instrument {
     private boolean supplied(ServerLevel l,int load){
         if(powerRequired(l)){
             if(!pod.hasDrawer()){alarm(l,Cause.POWER,State.DRAWER);return false;}
+            if(com.nucleolab.team.Utility.required(this)&&pod.fuel()==0&&pod.count(1)==0&&!com.nucleolab.team.Utility.adjacent(this)){
+                alarm(l,Cause.POWER,State.POWER);return false;
+            }
             if(!pod.canSupply(load,charge())){alarm(l,Cause.POWER,State.POWER);return false;}
         }
         if(gasRequired(l) && !pod.canBurn(arc)){

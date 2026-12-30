@@ -1,6 +1,14 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.3.0 · MIT · [WP-243](#wp-243)** · 343 JUnit tests · 495 GameTests · 7,414 bilingual keys · 80 machine processes · 176 optional recipes
+**27.4.0 · MIT · [WP-244](#wp-244)** · 349 JUnit tests · 501 GameTests · 7,443 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-244"></a>
+## WP-244 · 27.4.0 · 同一间实验室 / One laboratory
+
+- 学校、问答、实验分项、核素、演练、展品、诊疗和施工写入个人与团队记录。旧存档按成员进入服务器时导入。领取、个人连胜、临床追溯和工程师履历仍各自保存。
+- 维修单与首建分离。村庄检查实际供暖来源、居民防护距与逾期会诊。加上工艺热、在线靶材、回收、计量复核和五组展区收益。
+- Separate private claims from shared research. Add origin-aware repairs, grid and care checks, industrial specialties and productive museum exhibits. No new dimension or required library.
+- [操作与升级 / Play and upgrade](docs/RELEASE-27.4.0.md) · [模型 / Models](docs/PHYSICS.md)
 
 <a id="wp-243"></a>
 ## WP-243 · 27.3.0 · 星海核舟 / Asteria

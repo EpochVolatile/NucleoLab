@@ -1,4 +1,5 @@
 package com.nucleolab.engineering;
+import com.nucleolab.team.*;
 
 import com.nucleolab.LabSounds;
 import com.nucleolab.guide.ConstructionBook;
@@ -142,6 +143,9 @@ public final class Works extends BlockEntity {
         Villager v=id!=null && p.serverLevel().getEntity(id) instanceof Villager villager?villager:null;
         if((id!=null || required()&&!p.isCreative())&&v==null){say(p,"find");return false;}
         var next=new Project(p.getUUID(),id,choice.sheet(),choice.origin(),choice.bearing());
+        if(!Precision.permitted(p,next)){
+            p.sendSystemMessage(com.nucleolab.team.Collective.text("repair"));return false;
+        }
         int need=next.tier();
         if(v!=null){
             if(required()&&!p.isCreative()&&Crew.service(v).grade()<need){say(p,"grade",need);return false;}
@@ -189,11 +193,12 @@ public final class Works extends BlockEntity {
         if(success){
             var title=ConstructionBook.get(job.drawing).title();
             if(v!=null && job.tier()<=Crew.service(v).grade()){
-                Crew.complete(v,job);
+                Crew.complete(v,job,p);
+                if(job.qualifies())com.nucleolab.team.Collective.record(p,"works/"+job.drawing);
                 p.sendSystemMessage(Crew.title(v));
             }
             LabSounds.play(this,LabSounds.CALIBRATED);
-            say(p,"completed",title);award(p,"commission");
+            say(p,"completed",title);if(!job.drawing.startsWith("install_"))award(p,"commission");
             if(v!=null&&Crew.service(v).grade()==3)award(p,"master");
         }else say(p,"no_work");
         Crew.retire(this);
@@ -258,9 +263,18 @@ public final class Works extends BlockEntity {
                 hold("called",seat(),null);return;
             }
         }
+        if(Progression.grid.getAsBoolean()&&!p.isCreative()&&java.util.Set.of("heps_ring","xfel_facility","orbital_station").contains(job.drawing)
+                &&!Utility.adjacent(this)){
+            hold("power",null,null);p.displayClientMessage(Collective.text("weak"),true);return;
+        }
         var pace=SiteWork.pace(grade,energy,duty);
         if(pace.panels()==0){hold("power",null,null);return;}
+        boolean sick=Community.overdue(l,worldPosition);
+        boolean fast=Collective.benefit(p,8);
+        boolean assistance=Collective.ledger(l,p.getUUID()).rank()>=2;
+        pace=SiteWork.support(pace,sick,fast,assistance);
         cooldown=pace.interval()-1;
+        if(sick&&l.getGameTime()%40<5)p.displayClientMessage(Collective.text("case"),true);
         job.advance(this,p,pace.panels());
     }
     void removeContents(){

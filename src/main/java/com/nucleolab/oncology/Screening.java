@@ -65,6 +65,7 @@ public final class Screening {
         var next=before.advance(air,rules,seconds,draw,variant);
         if(!before.equals(next))e.setData(HEALTH,next);
         symptoms(e,rules.enabled()?next.stage():0);
+        if(e instanceof Villager patient)com.nucleolab.team.Community.patient(patient,rules.enabled()&&next.screened()&&next.stage()>0);
         if(e instanceof Villager v && com.nucleolab.engineering.Crew.engineer(v))
             com.nucleolab.engineering.Referrals.health(v);
         if(e instanceof ServerPlayer p){
@@ -122,6 +123,7 @@ public final class Screening {
     public static void screen(LivingEntity e,ServerPlayer reader){
         var h=e.getData(HEALTH);
         if(!h.screened())e.setData(HEALTH,h.screen());
+        if(e instanceof Villager patient)com.nucleolab.team.Community.patient(patient,h.stage()>0);
         if(reader!=null){
             if(h.stage()==0)say(reader,"clear",name(e),Math.round(h.score()));
             else say(reader,"refer",name(e),msg(h.lesion().imaging()));
@@ -139,6 +141,7 @@ public final class Screening {
     }
     public static void board(ServerPlayer p,BlockPos pos){
         com.nucleolab.engineering.Referrals.board(p);
+        com.nucleolab.team.Community.status(p,pos);
         for(var v:p.serverLevel().getEntitiesOfClass(Villager.class,new AABB(pos).inflate(48))){
             var h=v.getData(HEALTH);
             if(!com.nucleolab.engineering.Crew.assigned(v)&&h.screened() && h.stage()>0)say(p,"request",name(v),v.blockPosition().toShortString(),msg(h.lesion().imaging()));

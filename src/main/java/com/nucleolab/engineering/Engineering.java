@@ -53,6 +53,8 @@ public final class Engineering {
             () -> new Item(new Item.Properties().stacksTo(1)));
     public static final Supplier<DataComponentType<UUID>> EMPLOYEE = COMPONENTS.register("contractor", () ->
             DataComponentType.<UUID>builder().persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC).build());
+    public static final Supplier<DataComponentType<Long>> CHECKED_AT = COMPONENTS.register("instrument_checked_at", () ->
+            DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
     public static final Supplier<DataComponentType<Boolean>> PACKED = COMPONENTS.register("assembly_required", () ->
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
     public static final Supplier<AttachmentType<CompoundTag>> SERVICE = ATTACHMENTS.register("engineer", () ->
@@ -71,6 +73,11 @@ public final class Engineering {
 
     public static void register(IEventBus bus) {
         SITES.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+            net.neoforged.bus.api.EventPriority.LOWEST,(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e)->{
+                if(e.getLevel() instanceof net.minecraft.server.level.ServerLevel l&&!e.isCanceled())
+                    Precision.remember(l,e.getPos(),e.getState().getBlock());
+            });
         JOBS.register(bus);
         bus.addListener(Works::ports);
         WorkOrder.init(bus);

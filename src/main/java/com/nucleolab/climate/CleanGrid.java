@@ -33,7 +33,7 @@ public final class CleanGrid {
         for(var u:set){
             if(u.demand()<=0)continue;
             int share=Math.ceilDiv(left,n--);
-            left-=u.accept(share);
+            int accepted=u.accept(share);u.receipt(source,accepted);left-=accepted;
             if(left==0)break;
         }
         set.remove(first);set.add(first);

@@ -100,6 +100,7 @@ final class Installation {
             var pos=origin.offset(c.pos());
             var state=c.state();
             var be=l.getBlockEntity(pos);
+            Precision.remember(l,pos,state.getBlock());
             if(be instanceof LineEntity line)line.commission();
             if(state.getBlock() instanceof AnchorBlock || state.getBlock() instanceof FloorInstrumentBlock
                     && state.getValue(FloorInstrumentBlock.MODE)==FloorInstrumentBlock.Mode.COMPACT)
@@ -110,6 +111,9 @@ final class Installation {
                     var tag=be.getPersistentData();
                     if(worker!=null)tag.putUUID("nucleolab:calibrated_by",worker);
                     tag.putString("nucleolab:drawing",drawing);
+                    if(!p.isCreative()&&(state.is(com.nucleolab.field.Field.NANO.get())||state.is(com.nucleolab.field.Field.CDI.get())
+                            ||be instanceof com.nucleolab.xfel.BeamLine||be instanceof com.nucleolab.orbital.Helm))
+                        tag.putBoolean("nucleolab:requires_utility",true);
                     tag.putLong("nucleolab:calibrated_tick",l.getGameTime());
                     be.setChanged();
                 }

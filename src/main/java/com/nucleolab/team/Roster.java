@@ -7,6 +7,8 @@ import java.util.regex.Pattern;
 public final class Roster {
     public static final class Team {
         private final String name;
+        final com.nucleolab.physics.progression.Honours history=new com.nucleolab.physics.progression.Honours();
+        final net.minecraft.nbt.CompoundTag exhibits=new net.minecraft.nbt.CompoundTag();
         private UUID lead;
         private final Map<UUID,String> members=new LinkedHashMap<>();
         private final Set<UUID> invited=new HashSet<>();

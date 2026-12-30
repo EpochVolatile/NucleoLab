@@ -49,7 +49,13 @@ final class AccessEvents {
         boolean card=e.getItemStack().is(Access.CARD.get());
         boolean busy=site(user,base);
         var right=Access.right(user,base);
-        if(!busy && !card && right==Right.WRITE)return;
+        if(!busy && !card && right==Right.WRITE){
+            if(e.getUseBlock()!=TriState.FALSE&&e.getUseItem()!=TriState.FALSE&&l.mayInteract(user,pos)
+                    &&com.nucleolab.metrology.InstrumentService.calibrate(user,base,e.getItemStack())){
+                e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
+            }
+            return;
+        }
         boolean usable=e.getUseBlock()!=TriState.FALSE && e.getUseItem()!=TriState.FALSE
                 && l.mayInteract(user,pos) && l.mayInteract(user,base) && user.canInteractWithBlock(pos,1);
         e.setCanceled(true);
@@ -107,7 +113,11 @@ final class AccessEvents {
         return PlannedPlacement.reserved(l,base)||Access.effective(l,base)!=null;
     }
     static void blast(ExplosionEvent.Detonate e){
-        if(e.getLevel() instanceof ServerLevel l)e.getAffectedBlocks().removeIf(p->protectedAt(l,p));
+        if(e.getLevel() instanceof ServerLevel l){
+            e.getAffectedBlocks().removeIf(p->protectedAt(l,p));
+            for(var p:e.getAffectedBlocks())if(l.isLoaded(p))
+                com.nucleolab.engineering.Precision.remember(l,p,l.getBlockState(p).getBlock());
+        }
     }
     static void piston(PistonEvent.Pre e){
         if(!(e.getLevel() instanceof ServerLevel l))return;

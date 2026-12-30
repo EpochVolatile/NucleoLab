@@ -1,4 +1,5 @@
 package com.nucleolab.climate;
+import com.nucleolab.team.*;
 
 import com.nucleolab.NucleoLab;
 import com.nucleolab.mixins.VillageHouses;
@@ -50,11 +51,36 @@ public final class ClimateEvents {
         ItemStack[] kit={SCANNER.toStack(),COMPASS.toStack(),PLAN.toStack(),Kind.KILN.block.toStack(),Kind.DAC.block.toStack()};
         for(int i=0;i<kit.length;i++){
             int n=i;
-            e.getTrades().get(i+1).add((seller,random)->new MerchantOffer(new ItemCost(Items.EMERALD,4+4*n),kit[n].copy(),16,10+10*n,.04f));
+            e.getTrades().get(i+1).add((seller,random)->new MerchantOffer(new ItemCost(Items.EMERALD,4+4*n),n>=3&&Progression.trade.getAsBoolean()?supplies(n):kit[n].copy(),16,10+10*n,.04f));
             e.getTrades().get(i+1).add((seller,random)->new MerchantOffer(new ItemCost(Items.PAPER,20),new ItemStack(Items.EMERALD),12,8+8*n,.02f));
         }
     }
+    private static ItemStack supplies(int tier){
+        return tier==3?GRAPHITE.toStack(8):new ItemStack(Items.AMETHYST_SHARD,12);
+    }
+    public static void marketVisit(Villager v,ServerPlayer p){
+        if(!(v.level() instanceof ServerLevel l)||v.isBaby()||v.isTrading()||p.isCreative()||p.isSpectator())return;
+        boolean mentor=School.mentor(v)&&Progression.trade.getAsBoolean();
+        boolean cold=Community.protest(l,v.blockPosition());
+        if(!mentor&&!cold)return;
+        var offers=v.getOffers();
+        for(int i=0;i<offers.size();i++){
+            var o=offers.get(i);
+            var result=o.getResult();
+            if(mentor&&(result.is(Kind.DAC.get().asItem())||result.is(Kind.KILN.get().asItem())))
+                {
+                var updated=new MerchantOffer(new ItemCost(Items.EMERALD,o.getBaseCostA().getCount()),
+                        supplies(result.is(Kind.DAC.get().asItem())?4:3),o.getMaxUses(),o.getXp(),o.getPriceMultiplier());
+                for(int used=0;used<o.getUses();used++)updated.increaseUses();
+                offers.set(i,updated);o=updated;
+            }
+            if(cold&&o.getSpecialPriceDiff()<2)o.addToSpecialPriceDiff(2-o.getSpecialPriceDiff());
+        }
+        if(cold)p.displayClientMessage(Collective.text("cold"),true);
+    }
     @SubscribeEvent public static void mentor(PlayerInteractEvent.EntityInteract e){
+        if(e.getTarget() instanceof Villager vendor&&e.getEntity() instanceof ServerPlayer customer)
+            marketVisit(vendor,customer);
         if(e.getHand()!=InteractionHand.MAIN_HAND || !(e.getTarget() instanceof Villager v) || !School.mentor(v)
                 || v.isBaby() || e.getEntity().isShiftKeyDown())return;
         var s=e.getEntity().getMainHandItem();

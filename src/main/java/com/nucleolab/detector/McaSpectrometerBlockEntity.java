@@ -279,6 +279,8 @@ public final class McaSpectrometerBlockEntity extends LabMachine {
             case 0 -> calibrateCs137();
             case 1 -> {
                 boolean ok = calibrateCo60();
+                if(ok&&player!=null&&com.nucleolab.team.Progression.calibration.getAsBoolean())
+                    com.nucleolab.team.Collective.record(player,"metrology/mca");
                 if (ok && player != null && probeData() != null) {
                     GuideProgress.observeMcaMeasurement(player, probeData().archetype(), true, false, false);
                 }

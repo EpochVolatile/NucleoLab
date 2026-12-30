@@ -49,6 +49,8 @@ public final class Town {
         var reading=TownBook.get(level).reading(level,unit.getBlockPos());
         user.sendSystemMessage(reading.first());
         user.sendSystemMessage(reading.second());
+        com.nucleolab.team.Community.status(user,unit.getBlockPos());
+        if(!reading.services().heated())user.sendSystemMessage(com.nucleolab.team.Collective.text("weak"));
         if(unit.irrigation()>0)user.sendSystemMessage(text("water",Math.ceilDiv(unit.irrigation(),20)));
         else user.sendSystemMessage(text("water.tip"));
         var facts=reading.services();
@@ -57,10 +59,15 @@ public final class Town {
             recognize(user,reading.active());
         }
         if(held.is(PLAN.get())&&Access.write(user,unit)&&!user.isSpectator()){
-            int rank=reading.active().ordinal();
+            var book=com.nucleolab.team.Collective.refresh(user);
+            int local=reading.active().ordinal();
+            if(local>0)com.nucleolab.team.Collective.record(user,"plan/"+local);
+            // The dossier can be endorsed elsewhere. Live shops and town bonuses
+            // still inspect today's local service status on each transaction.
+            int rank=Math.max(local,book.has("plan/2")?2:book.has("plan/1")?1:0);
             if(rank>stamp(held)){
                 held.set(STAMP.get(),rank);
-                user.sendSystemMessage(text("signed",grade(reading.active())));
+                user.sendSystemMessage(text("signed",grade(Grade.values()[rank])));
             }else user.sendSystemMessage(text("plan.use"));
         }else user.sendSystemMessage(text("hint"));
     }

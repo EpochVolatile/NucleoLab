@@ -59,7 +59,7 @@ public final class Cabinet extends BlockEntity {
                 && level.getBlockEntity(worldPosition)==this && p.canInteractWithBlock(worldPosition,1)
                 && !com.nucleolab.command.PlannedPlacement.reserved(p.serverLevel(),worldPosition);
     }
-    public void visit(ServerPlayer p){if(near(p) && Access.view(p,this))ExhibitMenu.open(p,this);}
+    public void visit(ServerPlayer p){if(near(p) && Access.view(p,this)){com.nucleolab.team.Collective.info(p);ExhibitMenu.open(p,this);}}
     public boolean offer(ServerPlayer p,ItemStack stack){
         if(!near(p) || !Access.write(p,this) || stack!=p.getMainHandItem() && stack!=p.getOffhandItem()
                 || Stamp.read(stack)==null)return false;
@@ -68,7 +68,18 @@ public final class Cabinet extends BlockEntity {
         congratulate(p);
         return true;
     }
+    private void record(ServerPlayer p){
+        if(presentation!=null&&presentation.acquired()>=0&&!"study".equals(presentation.source())){
+            var kind=presentation.piece();
+            var book=com.nucleolab.team.Collective.refresh(p);
+            if(Archive.entry(p,kind)!=null || book.has("collection/"+kind.id())
+                    || kind==Piece.HONOUR && com.nucleolab.physics.safety.Defence.CASES.stream()
+                        .anyMatch(c->c.ordinal()==presentation.mode()&&book.has("drill/"+c.id()+"/3")))
+                com.nucleolab.team.Collective.record(p,"show/"+(kind.particle()?"particle":kind.id()));
+        }
+    }
     private void congratulate(ServerPlayer p){
+        record(p);
         if(presentation!=null && presentation.acquired()>=0)Archive.award(p,"curator");
         p.displayClientMessage(text("mounted",presentation==null?object.getHoverName():presentation.title()),true);
     }

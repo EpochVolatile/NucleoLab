@@ -96,6 +96,8 @@ public final class ClinicalCalibratorBlockEntity extends StandardsBench {
                         com.nucleolab.accelerator.ClinicalBatch.VIAL);
             }
             if (lot!=null) items.setStackInSlot(0,lot.check(stack(0)));
+            if(player!=null&&com.nucleolab.team.Progression.calibration.getAsBoolean())
+                com.nucleolab.team.Collective.record(player,"metrology/well");
             issueCert("well_4pi_gamma", samp.primaryNuclideId(), 1.0, 2.5, tick);
             if (player != null) GuideProgress.observeClinicalAndTcs(player, false, true);
             return true;

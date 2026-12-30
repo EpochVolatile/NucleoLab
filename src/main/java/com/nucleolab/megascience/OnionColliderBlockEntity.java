@@ -59,7 +59,7 @@ public final class OnionColliderBlockEntity extends HallConsole {
 
     @Override protected boolean experiment(ServerPlayer player) {
         var r = evaluate();
-        eventEnd = r.eventReconstructed()?level.getGameTime()+100:0;
+        eventEnd = r.eventReconstructed()?level.getGameTime()+(com.nucleolab.team.Collective.benefit(player,1)?200:100):0;
         syncVisuals();
         if (r.eventReconstructed() && r.installedLayers() == 6 && player != null) {
             GuideProgress.observeMegascience(player, 2);

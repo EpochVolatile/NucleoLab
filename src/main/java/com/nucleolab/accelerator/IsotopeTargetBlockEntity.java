@@ -63,13 +63,14 @@ public final class IsotopeTargetBlockEntity extends LabMachine {
         }
         var rec = selectedRecipe();
         items.extractItem(0, 1, false);
+        double yieldMbq=r.producedActivityMBq()*(com.nucleolab.team.Collective.benefit(player,1)?1.1:1);
         var product=IrradiatedCapsuleItem.of(rec.nuclideId,
                 rec.route == ProductionRoute.REACTOR_NEUTRON ? "reactor_rabbit" : "accel_target",
-                r.producedActivityMBq());
+                yieldMbq);
         if(rec==TargetRecipe.I131_TE || rec==TargetRecipe.LU177_YB) {
             var isotope=com.nucleolab.physics.oncology.Theranostics.Isotope.valueOf(rec.nuclideId.toUpperCase(java.util.Locale.ROOT));
             product.set(AcceleratorContent.CLINICAL_BATCH.get(),new ClinicalBatch(java.util.UUID.randomUUID(),
-                    rec.nuclideId,level.getGameTime(),r.producedActivityMBq(),isotope.minutes,ClinicalBatch.TARGET));
+                    rec.nuclideId,level.getGameTime(),yieldMbq,isotope.minutes,ClinicalBatch.TARGET));
         }
         items.setStackInSlot(2,product);
         if (player != null) {

@@ -12,6 +12,13 @@ import net.minecraft.world.level.saveddata.SavedData;
  * Closed facilities stay protected even if the chunk containing their console unloads. */
 public final class ResearchData extends SavedData {
     public final Roster roster=new Roster();
+    final Map<UUID,com.nucleolab.physics.progression.Honours> personal=new HashMap<>();
+    public final CompoundTag services=new CompoundTag();
+    private static ListTag writeSet(com.nucleolab.physics.progression.Honours h){
+        var list=new ListTag();
+        h.entries().stream().sorted().forEach(s->list.add(StringTag.valueOf(s)));
+        return list;
+    }
     public record Lock(String world,long host,UUID owner,String label,AccessPolicy policy,long[] members) {}
     private final Map<String,Long2ObjectOpenHashMap<Lock>> index=new HashMap<>();
     private final Set<Lock> locks=new LinkedHashSet<>();
@@ -51,10 +58,16 @@ public final class ResearchData extends SavedData {
         return true;
     }
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider registry){
+        tag.put("services",services.copy());
+        var credits=new CompoundTag();
+        personal.forEach((id,h)->credits.put(id.toString(),writeSet(h)));
+        tag.put("personal",credits);
         var groups=new ListTag();
         for(var team:roster.all()){
             var t=new CompoundTag();
             t.putString("name",team.name());
+            t.put("honours",writeSet(team.history));
+            t.put("exhibits",team.exhibits.copy());
             t.putUUID("lead",team.lead());
             var members=new CompoundTag();
             team.members().forEach((id,label)->members.putString(id.toString(),label));
@@ -81,6 +94,13 @@ public final class ResearchData extends SavedData {
     }
     public static ResearchData load(CompoundTag tag,HolderLookup.Provider registry){
         var d=new ResearchData();
+        d.services.merge(tag.getCompound("services"));
+        var credits=tag.getCompound("personal");
+        for(String id:credits.getAllKeys()){
+            var h=new com.nucleolab.physics.progression.Honours();
+            for(var s:credits.getList(id,Tag.TAG_STRING))h.add(s.getAsString());
+            d.personal.put(UUID.fromString(id),h);
+        }
         for(var row:tag.getList("teams",Tag.TAG_COMPOUND)){
             var t=(CompoundTag)row;
             Map<UUID,String> names=new LinkedHashMap<>();
@@ -89,6 +109,11 @@ public final class ResearchData extends SavedData {
             var invites=new ArrayList<UUID>();
             for(var entry:t.getList("invited",Tag.TAG_INT_ARRAY))invites.add(NbtUtils.loadUUID(entry));
             d.roster.restore(t.getString("name"),t.getUUID("lead"),names,invites);
+            var team=d.roster.team(t.getUUID("lead"));
+            if(team!=null){
+                for(var s:t.getList("honours",Tag.TAG_STRING))team.history.add(s.getAsString());
+                team.exhibits.merge(t.getCompound("exhibits"));
+            }
         }
         for(var value:tag.getList("facilities",Tag.TAG_COMPOUND)){
             var t=(CompoundTag)value;

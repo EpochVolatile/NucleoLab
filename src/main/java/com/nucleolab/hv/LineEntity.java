@@ -1,4 +1,5 @@
 package com.nucleolab.hv;
+import com.nucleolab.team.*;
 
 import com.nucleolab.command.PlannedPlacement;
 import com.nucleolab.grid.Grid;
@@ -85,15 +86,20 @@ public final class LineEntity extends BlockEntity {
     /** Called only from the existing authenticated climate link, after its actor check. */
     public IEnergyStorage cleanOutput(){return kind==Kind.DROP&&!mixed?certified:null;}
     /** Ordinary FE has no provenance. Only the producing turbine or fusion bus can attest its own push. */
+    public long utilityUntil=-1;
     public int generation(BlockEntity source,int offer){
         if(source.getLevel()!=level||source.isRemoved()||kind!=Kind.BOOST
                 ||com.nucleolab.climate.ClimateUnit.turbine(source)==null||source instanceof LineEntity
                 ||!Access.mayConnect(source,worldPosition)||!Access.maySupply(source,worldPosition)||!assembled())return 0;
-        return credit(offer,true);
+        int accepted=credit(offer,true);
+        if(accepted>0)utilityUntil=Utility.live(source)&&energy==accepted?level.getGameTime()+60:
+                Utility.live(source)&&utilityUntil>=level.getGameTime()?level.getGameTime()+60:-1;
+        return accepted;
     }
     private int credit(int offer,boolean clean){
         int n=Math.clamp(offer,0,BATCH-energy);
         if(n>0){
+            if(!clean)utilityUntil=-1;
             mixed=!clean||energy>0&&mixed;
             energy+=n;setChanged();
         }
@@ -170,7 +176,7 @@ public final class LineEntity extends BlockEntity {
         if(reserve==null||!reserve.free(now))return;
         int n=Math.min(SensibleHeat.reserve(reserve.heat),BATCH-energy);
         if(n==0)return;
-        credit(n,!reserve.mixed);reserve.salt(now,n,false,false);
+        utilityUntil=-1;credit(n,!reserve.mixed);reserve.salt(now,n,false,false);
         pulse(now,"peak",n,live()?meter:Transmission.read(0,0,true),route);
     }
     /** Discover and authorize the entire loaded path before touching a single joule. */
@@ -225,6 +231,7 @@ public final class LineEntity extends BlockEntity {
         for(var tap:sinks){
             int amount=shares[i++];
             tap.credit(amount,clean);
+            if(amount>0)tap.utilityUntil=clean&&!low&&utilityUntil>=now?now+60:-1;
             tap.pulse(now,state,amount,transfer.meter(),metres);
         }
         i=0;

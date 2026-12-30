@@ -2,6 +2,9 @@ package com.nucleolab.engineering;
 
 import com.nucleolab.NucleoLab;
 import com.nucleolab.guide.*;
+import com.nucleolab.team.*;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
 import com.nucleolab.hv.*;
 import com.nucleolab.machine.FloorInstrumentBlock;
 import java.util.*;
@@ -77,9 +80,36 @@ public final class Precision {
         for (var b:hosts()) {
             if (b instanceof FloorInstrumentBlock || b instanceof LineBlock || b instanceof com.nucleolab.oncology.FlashSuite) continue;
             String name=BuiltInRegistries.BLOCK.getKey(b).getPath();
-            book.add(new ConstructionBook.Sheet("install_"+name,ConstructionBook.Shelf.BENCH,b.getName(),"works",
+            if(!Set.of("xfel_console","orbital_console","fusion_facility_controller","plant_reactor_controller",
+                    "heps_nano","heps_diffraction","demo_grid","craft_platform_controller","laser_icf_controller","z_pinch_controller").contains(name)){
+                book.add(new ConstructionBook.Sheet("commission_"+name,shelf,Collective.text("cell",b.getName()),"works",(d,out)->{
+                    var rear=BlockPos.ZERO.relative(d);
+                    var side=d.getClockWise();
+                    out.put(rear,com.nucleolab.grid.Grid.BUS.get().defaultBlockState());
+                    out.put(rear.relative(side),com.nucleolab.grid.Grid.TAP.get().defaultBlockState());
+                    out.put(rear.relative(side.getOpposite()),Engineering.STORES.get().defaultBlockState());
+                    out.put(BlockPos.ZERO.relative(side),Blocks.COPPER_BLOCK.defaultBlockState());
+                    out.put(BlockPos.ZERO.relative(side.getOpposite()),Blocks.IRON_BLOCK.defaultBlockState());
+                    out.put(BlockPos.ZERO,face(b.defaultBlockState(),d.getOpposite()));
+                }));
+            }
+            book.add(new ConstructionBook.Sheet("install_"+name,ConstructionBook.Shelf.BENCH,Collective.text("service",b.getName()),"works",
                     (d,out)->out.put(BlockPos.ZERO,face(b.defaultBlockState(),d.getOpposite()))));
         }
+    }
+    private static String address(ServerLevel l,BlockPos pos){
+        return "site/"+l.dimension().location()+"/"+pos.asLong();
+    }
+    public static void remember(ServerLevel l,BlockPos pos,Block block){
+        if(tier(block)==0)return;
+        var d=ResearchData.get(l);
+        d.services.putString(address(l,pos),BuiltInRegistries.BLOCK.getKey(block).getPath());
+        d.setDirty();
+    }
+    static boolean permitted(ServerPlayer p,Project order){
+        if(!order.drawing.startsWith("install_")||!Progression.repair.getAsBoolean()||p.isCreative()||!Engineering.required())return true;
+        var l=p.serverLevel();
+        return order.drawing.substring(8).equals(ResearchData.get(l).services.getString(address(l,order.origin)));
     }
     static BlockState face(BlockState state,Direction f) {
         return state.hasProperty(HORIZONTAL_FACING)?state.setValue(HORIZONTAL_FACING,f):state;

@@ -32,6 +32,18 @@ public record QuizProgress(int question, int streak, Set<Integer> solved, int re
 
     public static QuizProgress empty() { return new QuizProgress(0, 0, Set.of(), 0, -1); }
 
+    /** Choose the next unclaimed question at an explicit navigation boundary.
+     * Leave an already displayed question alone if another student answers it. */
+    public QuizProgress preferUnsolved(com.nucleolab.physics.progression.Honours record){
+        if(record.count("quiz")==0||record.count("quiz")>=VALID_IDS.size())return this;
+        for(int i=0;i<VALID_IDS.size();i++){
+            int index=(question+i)%VALID_IDS.size();
+            if(!record.has("quiz/"+NuclearQuizBank.byIndex(index).id()))
+                return i==0?this:new QuizProgress(index,streak,solved,result,explained);
+        }
+        return this;
+    }
+
     public QuizProgress skip() { return new QuizProgress(question + 1, streak, solved, 0, -1); }
 
     public QuizProgress answered(NuclearQuizBank.QuizGrade grade) {

@@ -34,7 +34,8 @@ public final class TeamCommands {
     private static int info(CommandSourceStack source)throws CommandSyntaxException{
         var player=source.getPlayerOrException();
         var t=ResearchData.get(player.serverLevel()).roster.team(player.getUUID());
-        if(t==null)return deny(source,Roster.Result.NO_TEAM);
+        Collective.info(player);
+        if(t==null)return 1;
         source.sendSuccess(()->Access.text("team.info",t.name(),t.members().get(t.lead()),String.join(", ",t.members().values())),false);
         return 1;
     }
@@ -55,6 +56,7 @@ public final class TeamCommands {
         };
         if(result!=Roster.Result.OK)return deny(source,result);
         d.setDirty();
+        if(target==null)Collective.rosterChanged(p,t,selected);
         if(target!=null) {
             target.sendSystemMessage(Access.text("team.offer",name,t.name()));
             source.sendSuccess(()->Access.text("team.sent",target.getDisplayName()),false);

@@ -46,7 +46,10 @@ public final class GuideProgress {
     private GuideProgress() {}
 
     static void joined(Player player) {
-        if (player instanceof ServerPlayer server) sync(server, false);
+        if (player instanceof ServerPlayer server) {
+            com.nucleolab.team.Collective.refresh(server);
+            sync(server,false);
+        }
     }
 
     static void changed(AdvancementProgressEvent event) {
@@ -84,10 +87,15 @@ public final class GuideProgress {
             var p = progress(player, NucleoLab.id("discovery/" + spec.id()));
             if (p != null && p.isDone()) nuclides.add(spec.id());
         }
+        var evidence=new java.util.HashSet<String>();
         int shields = 0, fuelSteps = 0;
         for (var exp : Experiment.values()) {
             var p = progress(player, exp.advancement());
             if (p == null) continue;
+            if(exp.criteria.size()>1)for(String key:exp.criteria){
+                var part=p.getCriterion(key);
+                if(part!=null&&part.isDone())evidence.add("criterion/"+exp.id+"/"+key);
+            }
             if (exp == FUEL_CYCLE) {
                 for (String key : exp.criteria) {
                     var criterion = p.getCriterion(key);
@@ -110,7 +118,17 @@ public final class GuideProgress {
                 old.standardModel(), old.reactorArchetypes(), old.fusionArchetypes(), old.detectorArchetypes());
         player.setData(DISCOVERY, data);
         checkAchievements(player, data);
-        PacketDistributor.sendToPlayer(player, new SyncDiscoveryPayload(data, shields, fuelSteps, open, wall));
+        com.nucleolab.team.Collective.criteria(player,evidence);
+        var projected=com.nucleolab.team.Collective.view(player,data);
+        if(projected!=data){
+            var team=com.nucleolab.team.Collective.ledger(player.serverLevel(),player.getUUID());
+            for(int i=0;i<SHIELDING.criteria.size();i++)
+                if(team.has("criterion/"+SHIELDING.id+"/"+SHIELDING.criteria.get(i)))shields|=1<<i;
+            int shared=0;
+            for(String key:FUEL_CYCLE.criteria)if(team.has("criterion/"+FUEL_CYCLE.id+"/"+key))shared++;
+            fuelSteps=Math.max(shared,fuelSteps);
+        }
+        PacketDistributor.sendToPlayer(player,new SyncDiscoveryPayload(projected,shields,fuelSteps,open,wall,com.nucleolab.team.Collective.summary(player)));
     }
 
     public static void awardAchievement(ServerPlayer player, NuclearAchievement ach) {

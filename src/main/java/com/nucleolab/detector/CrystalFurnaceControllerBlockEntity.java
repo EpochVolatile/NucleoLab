@@ -186,7 +186,7 @@ public final class CrystalFurnaceControllerBlockEntity extends LabMachine {
                 return;
             }
             if (battery.consume(GROW_FE_PER_TICK)) {
-                progressTicks++;
+                progressTicks+=com.nucleolab.team.Collective.benefit(this,8)?2:1;
                 if (progressTicks % 5 == 0) syncVisuals();
                 if (progressTicks >= GROW_TICKS) {
                     finishGrowth(level);

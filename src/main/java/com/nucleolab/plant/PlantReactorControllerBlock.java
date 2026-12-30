@@ -56,12 +56,20 @@ public final class PlantReactorControllerBlock extends InstrumentBlock implement
         return (world, pos, block, entity) -> ((PlantReactorControllerBlockEntity) entity).tickServer();
     }
 
+    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack item,
+            BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit){
+        if(player instanceof ServerPlayer user&&level.getBlockEntity(pos) instanceof PlantReactorControllerBlockEntity c
+                &&IndustrialService.service(c,user,item))return net.minecraft.world.ItemInteractionResult.SUCCESS;
+        return super.useItemOn(item,state,level,pos,player,hand,hit);
+    }
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer server
                 && level.getBlockEntity(pos) instanceof PlantReactorControllerBlockEntity controller) {
             controller.inspect();
             controller.reportFault(server);
+            if(com.nucleolab.team.Progression.routes.getAsBoolean())
+                server.sendSystemMessage(com.nucleolab.team.Collective.text("plant."+IndustrialService.route(controller).name(),controller.batchProgress()));
             server.openMenu(controller, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

@@ -180,7 +180,8 @@ public final class LabNotebookScreen extends Screen {
         panel(g, left, top, w, h);
         var data = records.data();
         g.renderItem(GuideContent.NOTEBOOK.toStack(), left + 6, top + 4);
-        fit(g, font, title, left + 26, top + 8, w / 2 - 61, PAPER);
+        var honours=com.nucleolab.team.Collective.lines(records.honours());
+        fit(g, font, tab==0&&!honours.isEmpty()?honours.getFirst():title, left + 26, top + 8, w / 2 - 61, PAPER);
         var progress = text("progress", data.completedExperiments().size(), LESSONS.length,
                 data.discoveredNuclides().size(), NuclideRegistry.core().size());
         int width = Math.min(w / 2 - 103, font.width(progress));
@@ -208,6 +209,9 @@ public final class LabNotebookScreen extends Screen {
             fit(g,font,chapterText("title"+chapter),dx+23,y+10,space-23,CYAN);
             paragraph(g,font,chapterText("chapter"+chapter),dx,y+32,space,bh-36,PAPER);
         }else drawReading(g, data);
+        if(tab==0&&mouseX>=left&&mouseX<left+w/2&&mouseY>=top&&mouseY<top+22&&!honours.isEmpty())
+            g.renderComponentTooltip(font,honours,mouseX,mouseY);
+
     }
 
     private Component chapterText(String key){

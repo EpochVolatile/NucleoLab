@@ -58,6 +58,19 @@ public final class EngineeringGameTests {
         h.succeed();
     }
 
+    @GameTest(template="campus",batch="dispatch")
+    public static void noPromotionOrNewSiteFromRepairOrders(GameTestHelper h){
+        try(var rule=new PlacementRules(true);var y=new Yard(h,Direction.EAST)){
+            y.feeder.receiveEnergy(64000,false);
+            for(String key:List.of("install_pgna_sorter","install_separation_tower")){
+                h.assertTrue(!y.gun.accept(y.p,y.order(key)),"Fresh site accepted "+key);
+                y.begin(key);var plan=y.supply(key);y.work();
+                h.assertTrue(Crew.service(y.v).equals(SiteWork.Service.FIRST),"Repair XP "+key);
+                y.clear(plan);
+            }
+        }
+        h.succeed();
+    }
     private static UseOnContext click(LabTestPlayer p,BlockPos target){
         return new UseOnContext(p,MAIN_HAND,new BlockHitResult(target.getCenter(),Direction.UP,target,false));
     }
@@ -145,6 +158,13 @@ public final class EngineeringGameTests {
         }
         WorkOrder order(String key){return new WorkOrder(base,aim,dir,key);}
         void begin(String key){
+            // Existing fault tests exercise the replacement of a previously installed controller.
+            if(key.startsWith("install_")){
+                var controller=ConstructionBook.get(key).layout(dir).at(BlockPos.ZERO).state().getBlock();
+                l.setBlock(aim,controller.defaultBlockState(),18);
+                Precision.remember(l,aim,controller);
+                l.removeBlock(aim,false);
+            }
             var o=order(key);
             h.assertTrue(o.select(p)&&gun.project()==null&&WorkOrder.take(peer,base)==null,"Packet alone");
             h.assertTrue(p.getMainHandItem().useOn(click(p,base)).consumesAction()&&gun.project()!=null
@@ -193,8 +213,8 @@ public final class EngineeringGameTests {
                         && !new WorkOrder(site.base,site.base.east(50),dir,"flash").select(site.p),"Forged order");
                 site.feeder.receiveEnergy(64000,false);
                 int points=0;
-                for(var key:List.of("install_separation_tower","install_separation_tower","install_pgna_sorter",
-                        "flash","install_vehicle_assembly_dock","install_neutron_chamber","install_heps_nano")){
+                for(var key:List.of("commission_separation_tower","commission_separation_tower","commission_pgna_sorter",
+                        "commission_vehicle_assembly_dock","commission_neutron_chamber","commission_breeding_chamber","commission_collider_controller")){
                     var prior=Crew.service(site.v);
                     site.begin(key);
                     var drawing=site.supply(key);
@@ -203,11 +223,12 @@ public final class EngineeringGameTests {
                     int receipts=site.p.getInventory().countItem(PROOF.get());
                     gun.work(site.peer);
                     h.assertTrue(gun.status().equals("owner") && energy==gun.charge(),"Cannot take over another's job");
-                    site.work();site.matches(drawing);
+                    for(int ticks=0;ticks<100&&gun.project()!=null;ticks++)gun.work(site.p);
+                    h.assertTrue(gun.project()==null&&gun.status().equals("complete"),"Interlocked completion "+key+gun.status());site.matches(drawing);
                     h.assertTrue(energy-gun.charge()==cost && site.stock.getStackInSlot(0).isEmpty()
                             &&site.p.getInventory().countItem(PROOF.get())==receipts+1,"Debit / proof "+key);
                     var service=Crew.service(site.v);
-                    if(prior.projects()==1&&key.equals("install_separation_tower"))h.assertTrue(service.equals(prior),"Repeat XP");
+                    if(prior.projects()==1&&key.equals("commission_separation_tower"))h.assertTrue(service.equals(prior),"Repeat XP");
                     else h.assertTrue(service.points()>points,"No experience "+key);
                     points=service.points();
                     site.begin(key);
@@ -394,6 +415,10 @@ public final class EngineeringGameTests {
                     "Old route kept the engineer away from the seat");
             y.v.setPos(y.gun.seat().getBottomCenter());
             y.work();y.clear(plan);
+            h.assertTrue(Crew.service(y.v).equals(SiteWork.Service.FIRST),"Repair must not confer seniority");
+            var first=y.supply("commission_pgna_sorter");y.begin("commission_pgna_sorter");
+            for(int n=0;n<100&&y.gun.project()!=null;n++)y.gun.work(y.p);
+            y.matches(first);y.clear(first);
             h.assertTrue(Crew.service(y.v).safeRun()==1,"Return after danger");
             y.begin("install_pgna_sorter");y.supply("install_pgna_sorter");
             float hp=y.v.getHealth();
@@ -478,9 +503,9 @@ public final class EngineeringGameTests {
         y.v.setOnGround(true);
         var car=com.nucleolab.expedition.Rover.place(y.l,y.base.south(3).getBottomCenter(),90);
         h.assertTrue(car!=null,"No car");
-        y.feeder.receiveEnergy(192,false);
-        var plan=y.supply("install_pgna_sorter");
-        y.begin("install_pgna_sorter");
+        var plan=y.supply("commission_pgna_sorter");
+        y.feeder.receiveEnergy(plan.total*SiteWork.UNIT_FE+SiteWork.CALIBRATION_FE,false);
+        y.begin("commission_pgna_sorter");
         h.onEachTick(()->{
             if(h.getTick()%5!=0)return;
             if(y.gun.project()!=null)y.gun.work(y.p);

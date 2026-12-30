@@ -62,6 +62,7 @@ public final class HandheldGammaSpectrometerItem extends Item {
         // Shift+Right-Click with a detector probe in offhand swaps probes cleanly
         if (player.isShiftKeyDown() && other.is(DetectorContent.DETECTOR_PROBE.get())) {
             var old = self.get(DetectorContent.PROBE_DATA.get());
+            self.remove(com.nucleolab.engineering.Engineering.CHECKED_AT.get());
             self.set(DetectorContent.PROBE_DATA.get(), DetectorProbeItem.data(other));
             if (old != null) {
                 player.setItemInHand(otherHand, DetectorProbeItem.of(old));
@@ -93,7 +94,9 @@ public final class HandheldGammaSpectrometerItem extends Item {
         if (other.is(SampleContent.SAMPLE.get())) {
             var comp = other.get(SampleContent.COMPONENT.get());
             if (comp != null) {
-                var spec = GammaSpectrumSimulator.simulate(probe.toAssemblyInput(0.0, 0.0, 0),
+                boolean current=com.nucleolab.metrology.InstrumentService.current(self,level.getGameTime());
+                if(!current)player.sendSystemMessage(com.nucleolab.team.Collective.text("drift"));
+                var spec = GammaSpectrumSimulator.simulate(probe.toAssemblyInput(current?0.0:0.015, 0.0, 0),
                         probe.toCalibration(), comp.composition(), false);
                 if (!spec.identifiedNuclideId().isEmpty()) {
                     double peak = spec.peaks().isEmpty() ? 0.0 : spec.peaks().get(0).calibratedKeV();

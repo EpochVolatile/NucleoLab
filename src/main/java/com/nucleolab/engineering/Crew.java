@@ -164,14 +164,16 @@ public final class Crew {
             dismiss(v);
     }
     static void standDown(Villager v){free(v);}
-    static void complete(Villager v,Project job){
+    static void complete(Villager v,Project job,ServerPlayer p){
         var n=v.getData(SERVICE);
         var designs=n.getCompound("Journeys");
         // Rebuilding the same panel is a repair, not an infinite promotion loop.
         var record=service(v);
-        if(!designs.contains(job.drawing)){
+        if(job.qualifies()&&!designs.contains(job.drawing)){
             designs.putBoolean(job.drawing,true);n.put("Journeys",designs);
             record=record.accept(job.tier());
+            if(com.nucleolab.team.Collective.benefit(p,2))
+                record=new com.nucleolab.physics.engineering.SiteWork.Service(record.projects(),record.points()+1,record.skilled(),record.safeRun(),record.drills());
         }else if(n.getBoolean("Retrain")){
             record=record.safeRepair();
         }

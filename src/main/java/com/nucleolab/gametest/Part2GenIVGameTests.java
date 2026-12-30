@@ -80,6 +80,7 @@ public final class Part2GenIVGameTests {
                 "GFR must sustain >920 K helium outlet and BR > 1.05 (got outlet="
                         + be.reactorState().coolantOutletK() + ")");
         h.assertTrue(reformer != null && reformer.storedHydrogen() >= 1, "GFR must synthesize hydrogen_cell");
+        h.assertTrue(com.nucleolab.plant.IndustrialService.hot(be),"GFR process heat");
         h.assertTrue(turbine.visualRpm() > 1500f, "GFR must spin giant 5x5x15 turbine");
         h.succeed();
     }

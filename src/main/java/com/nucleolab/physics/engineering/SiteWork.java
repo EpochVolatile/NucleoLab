@@ -57,6 +57,12 @@ public final class SiteWork {
     /** Work is metered in ticks per volley and panels per volley. A trickle of
      * power still makes progress. A medical or shelter stop spends nothing. */
     public record Pace(int interval, int panels) {}
+    public static Pace support(Pace base,boolean overdue,boolean optics,boolean qualified){
+        if(base.panels()==0)return base;
+        int interval=Math.max(1,base.interval()-(optics?1:0));
+        int panels=base.panels()+(optics?1:0)+(qualified?1:0);
+        return new Pace(overdue?interval*2:interval,overdue?Math.max(1,panels/2):panels);
+    }
     public static Pace pace(int grade, int storedFE, Shift shift) {
         if (grade < 1 || grade > 3) throw new IllegalArgumentException("Worker level");
         if (shift == Shift.MEDICAL || shift == Shift.SHELTER || storedFE < UNIT_FE)

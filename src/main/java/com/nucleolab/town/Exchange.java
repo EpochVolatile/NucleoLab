@@ -1,4 +1,5 @@
 package com.nucleolab.town;
+import com.nucleolab.team.*;
 
 import com.nucleolab.climate.School;
 import com.nucleolab.field.Field;
@@ -36,12 +37,13 @@ public final class Exchange extends Villager {
         if(clinical){
             add(6,Items.COPPER_INGOT,4,Clinic.FAN.toStack(2));
             add(9,Items.AMETHYST_SHARD,2,Clinic.MONITOR.toStack());
-            add(15,Field.BRINE,2,Clinic.BENCH.toStack());
+            add(15,Field.BRINE,2,Progression.trade.getAsBoolean()?new ItemStack(Items.AMETHYST_SHARD,12):Clinic.BENCH.toStack());
         }else{
             add(5,Items.IRON_INGOT,2,Lighting.LANTERN.toStack(3));
             add(9,Items.QUARTZ,3,HighVoltage.SPOOL.toStack(6));
             add(12,Items.AMETHYST_SHARD,3,Grid.ANCHOR.toStack());
-            add(16,Field.BRINE,2,Field.PGNA.toStack());
+            int tier=Collective.refresh(player).rank();
+            add(16-tier*2,Field.BRINE,2,Progression.trade.getAsBoolean()?HighVoltage.SPOOL.toStack(10+tier*2):Field.PGNA.toStack());
         }
     }
     private void add(int coins,ItemLike item,int qty,ItemStack result){

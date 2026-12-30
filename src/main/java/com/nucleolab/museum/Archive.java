@@ -35,6 +35,7 @@ public final class Archive {
         records.put(piece.id(),Stamp.CODEC.encodeStart(NbtOps.INSTANCE,value).getOrThrow());
         file.put("measurements",records);
         p.setData(ARCHIVE,file);
+        com.nucleolab.team.Collective.refresh(p);
         p.displayClientMessage(text("recorded",piece.title()),true);
     }
     /** New single awards may carry their own provenance. Stackable process inputs keep their old identity. */
@@ -55,6 +56,11 @@ public final class Archive {
         if(tag.contains(kind.id())){
             var item=Stamp.CODEC.parse(NbtOps.INSTANCE,tag.get(kind.id())).result().orElse(null);
             if(item!=null && item.valid() && item.piece()==kind)return item;
+        }
+        var shared=com.nucleolab.team.Collective.exhibit(p,kind);
+        if(shared!=null){
+            var recorded=Stamp.CODEC.parse(NbtOps.INSTANCE,shared).result().orElse(null);
+            if(recorded!=null&&recorded.valid()&&recorded.piece()==kind)return recorded;
         }
         if(kind.particle() && p.getData(GuideContent.DISCOVERY).standardModel().contains(kind.id()))
             return Stamp.relic(kind);
@@ -95,6 +101,7 @@ public final class Archive {
         tag.putInt(rank(trial.event()),grade.ordinal()+1);
         tag.putInt("credits",Math.min(30000,balance(p)+delta));
         p.setData(ARCHIVE,tag);
+        com.nucleolab.team.Collective.refresh(p);
         p.giveExperiencePoints(delta);
         if(grade==Defence.Grade.S){
             var stamp=measured(p,Piece.HONOUR,"drill",trial.margin()*100,trial.turn(),trial.event().ordinal());

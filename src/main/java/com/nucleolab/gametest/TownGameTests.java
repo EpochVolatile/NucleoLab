@@ -266,7 +266,12 @@ public final class TownGameTests {
         l.setBlockAndUpdate(motor,Clinic.FAN.get().defaultBlockState().setValue(Station.FACE,Direction.UP));
         l.setBlockAndUpdate(motor.below(),Blocks.REDSTONE_BLOCK.defaultBlockState());
         var source=pos.north(2);var feeder=source.west();
-        battery(l,source);
+        l.setBlockAndUpdate(source,com.nucleolab.field.Field.DEMO.get().defaultBlockState());
+        var fusion=l.getBlockEntity(source);
+        var state=fusion.saveWithoutMetadata(l.registryAccess());
+        state.putInt("pending",800000);
+        fusion.loadWithComponents(state,l.registryAccess());
+        ((com.nucleolab.field.ProcessUnit)fusion).tick();
         try(var user=new LabTestPlayer(l)){
             h.assertTrue(grid.connect(source),"Grid wire");
             grid.use(user,ItemStack.EMPTY);
@@ -284,7 +289,7 @@ public final class TownGameTests {
         var savedBarrel=l.getBlockEntity(chest);
         h.runAfterDelay(10,()->{
             h.assertTrue(boiler.heated()&&l.getBlockState(feeder.below()).getValue(LIT)
-                    &&!l.getBlockState(lantern).getValue(LIT),"Prepaid light before the first promotion");
+                    &&!l.getBlockState(lantern).getValue(LIT),"Prepaid light before the first promotion "+boiler.heated()+" "+l.getBlockState(feeder.below())+" "+l.getBlockState(lantern));
         });
         h.runAfterDelay(350,()->{
             var r=book.reading(l,pos);

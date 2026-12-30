@@ -70,6 +70,7 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
     };
     private final IItemHandler ports=new com.nucleolab.machine.AutomationPorts(this,slots,i->true,i->false);
     public IItemHandler automation(){return line!=null?line.items:generator()?ports:null;}
+    public long utilityUntil=-1;
     public ProcessUnit(BlockPos p,BlockState s){
         super(TYPE.get(),p,s);
         kind=s.getBlock();energy=new Port(generator());
@@ -118,6 +119,7 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
         fuel(slots.getStackInSlot(0),slots.getStackInSlot(1));
         int pulse=Math.min(Math.min(PULSE_FE,pending),energy.getMaxEnergyStored()-energy.getEnergyStored());
         if(pulse>0){
+            utilityUntil=l.getGameTime()+45;
             pending-=pulse;
             ClimateData.get(l).power(pulse,true);
             energy.add(CleanGrid.dispatch(l,worldPosition,pulse));
@@ -138,6 +140,7 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
         if(!(level instanceof ServerLevel l))return;
         if(cooldown>0){cooldown--;if(cooldown==0)setChanged();}
         if(generator()){dispatch(l);refreshSignal();return;}
+        if(com.nucleolab.team.Utility.required(this)&&!com.nucleolab.team.Utility.adjacent(this))return;
         if(line!=null) {
             line.tick(l,energy.getEnergyStored(),cost->{if(cost>0)energy.add(-cost);},r->switch(r.mode()){
                 case WELL -> leach(l,net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(l));
@@ -174,11 +177,15 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
                 || isRemoved() || l.getBlockState(ore)!=state)return false;
         return l.setBlockAndUpdate(ore,Blocks.DEEPSLATE.defaultBlockState());
     }
+    public boolean industrialHeat(ServerLevel server){
+        var c=heat(server);return c!=null&&com.nucleolab.plant.IndustrialService.hot(c);
+    }
     private PlantReactorControllerBlockEntity heat(ServerLevel l){
         if(cooldown!=0)return null;
         for(var be:ClimateEvents.nearby(l,worldPosition,16))
             if(be instanceof PlantReactorControllerBlockEntity c && c.coolant()==CoolantType.HELIUM_GAS
-                    && c.classified()!=null && c.classified().archetype()==com.nucleolab.physics.plant.ReactorArchetype.HTGR_VHTR
+                    && c.classified()!=null && (c.classified().archetype()==com.nucleolab.physics.plant.ReactorArchetype.HTGR_VHTR
+                        ||com.nucleolab.team.Progression.routes.getAsBoolean()&&c.classified().archetype()==com.nucleolab.physics.plant.ReactorArchetype.GFR)
                     && !c.standby() && c.isRunning() && c.liveThermalPowerMW()>0
                     && hydrogenEfficiency(c.reactorState().coolantOutletK())>0)return c;
         return null;
@@ -257,6 +264,9 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
                 }else hint(p);
                 return;
             }
+            if(!p.isCreative()&&com.nucleolab.team.Utility.required(this)&&!com.nucleolab.team.Utility.adjacent(this)){
+                p.displayClientMessage(com.nucleolab.team.Collective.text("weak"),true);return;
+            }
             if(kind==RADIO.get()||kind==NANO.get()||kind==CDI.get()){
                 boolean neutron=kind==RADIO.get();
                 p.sendSystemMessage(msg(neutron?"neutron":"xray",Math.round(transmission(neutron,2,0)*100),
@@ -271,7 +281,9 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
                 var c=heat(l);
                 if(c==null){hint(p);return;}
                 if(recipe.fe()>0 && !pay(p,recipe.fe()))return;
-                cooldown=recipe.ticks();setChanged();
+                boolean industrial=com.nucleolab.plant.IndustrialService.hot(c);
+                cooldown=industrial?Math.max(1,recipe.ticks()/2):recipe.ticks();
+                if(industrial)give(p,com.nucleolab.plant.PlantContent.HYDROGEN_CELL.toStack());setChanged();
                 p.sendSystemMessage(msg("thermal",Math.round(hydrogenEfficiency(c.reactorState().coolantOutletK())*100)));
             }
             // New logged cores need the powered stage even when fed by hand.
@@ -283,6 +295,9 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
                 if(kind==ISL.get()&&!leach(l,p)){energy.add(recipe.fe());hint(p);return;}
             }
             var products=recipe.produce(in,l.random.nextDouble(),p.isShiftKeyDown()?.5:1);
+            if(!products.isEmpty()&&(kind==NANO.get()||kind==CDI.get()))com.nucleolab.team.Collective.record(p,"beam/heps");
+            if(!products.isEmpty()&&(kind==PGNA.get()||kind==BREED.get())&&com.nucleolab.team.Collective.benefit(p,16)
+                    &&products.getFirst().isStackable())products.getFirst().grow(1);
             if(kind==ISL.get())give(p,new ItemStack(Items.BUCKET));
             in.shrink(1);
             if(recipe.inputs().size()==2)off.shrink(1);

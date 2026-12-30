@@ -24,6 +24,7 @@ public final class ClimateData extends SavedData {
         com.nucleolab.light.Lighting.configure(b);
         com.nucleolab.server.Operations.configure(b);
         com.nucleolab.engineering.Engineering.configure(b);
+        com.nucleolab.team.Progression.configure(b);
         com.nucleolab.museum.Museum.configure(b);
         com.nucleolab.xfel.Xfel.configure(b);
         com.nucleolab.orbital.Orbit.configure(b);

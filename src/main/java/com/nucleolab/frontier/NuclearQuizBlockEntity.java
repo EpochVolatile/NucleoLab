@@ -28,7 +28,15 @@ public final class NuclearQuizBlockEntity extends LabMachine {
         if (!player.hasData(GuideContent.QUIZ) && legacy.contains("Q")) {
             player.setData(GuideContent.QUIZ, new QuizProgress(legacy.getInt("Q"), 0, java.util.Set.of(), 0, -1));
         }
+        if(!player.hasData(GuideContent.QUIZ)&&player instanceof ServerPlayer server)
+            player.setData(GuideContent.QUIZ,preferTeam(server,QuizProgress.empty()));
         return player.getData(GuideContent.QUIZ);
+    }
+
+    private QuizProgress preferTeam(ServerPlayer p,QuizProgress state){
+        if(!com.nucleolab.team.Progression.share.getAsBoolean()||
+            com.nucleolab.team.ResearchData.get(p.serverLevel()).roster.team(p.getUUID())==null)return state;
+        return state.preferUnsolved(com.nucleolab.team.Collective.ledger(p.serverLevel(),p.getUUID()));
     }
 
     public int currentQuestionIndex(Player player) { return progress(player).question(); }
@@ -41,6 +49,8 @@ public final class NuclearQuizBlockEntity extends LabMachine {
         var next = previous.answered(grade);
         player.setData(GuideContent.QUIZ, next);
         if (grade.correct()) {
+            com.nucleolab.team.Collective.refresh(player);
+            player.setData(GuideContent.QUIZ,preferTeam(player,next));
             if (next.solved().size() > previous.solved().size())
                 player.giveExperiencePoints(grade.xpAwarded());
             if (next.solved().size() >= 3) GuideProgress.observeQuizExam(player);
@@ -59,7 +69,7 @@ public final class NuclearQuizBlockEntity extends LabMachine {
             return true;
         }
         if (button != 4) return false;
-        player.setData(GuideContent.QUIZ, progress(player).skip());
+        player.setData(GuideContent.QUIZ, preferTeam(player,progress(player).skip()));
         return true;
     }
 
@@ -70,7 +80,7 @@ public final class NuclearQuizBlockEntity extends LabMachine {
         return switch (index) {
             case 0 -> state.question();
             case 1 -> state.streak();
-            case 2 -> state.solved().size();
+            case 2 -> viewer instanceof ServerPlayer sp?Math.max(state.solved().size(),com.nucleolab.team.Collective.ledger(sp.serverLevel(),sp.getUUID()).count("quiz")):state.solved().size();
             case 3 -> state.result();
             case 4 -> state.explained();
             default -> 0;

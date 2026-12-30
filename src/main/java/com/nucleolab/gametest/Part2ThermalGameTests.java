@@ -46,6 +46,20 @@ public final class Part2ThermalGameTests {
                 "Online refueling must refresh fuel without shutting down the PHWR");
         OnlineRefuelMachineBlockEntity dock = h.getBlockEntity(refuelPos);
         h.assertTrue(dock != null && dock.refuelCount() == 1, "Refueler BE must sync cycle count");
+        try(var player=new LabTestPlayer(h.getLevel())){
+            player.setPos(be.getBlockPos().south().getBottomCenter());
+            for(var kit:java.util.List.of(net.minecraft.world.item.Items.LAPIS_LAZULI,net.minecraft.world.item.Items.QUARTZ,com.nucleolab.field.Field.YB.get())){
+                for(int i=0;i<140&&be.batchProgress()<100;i++)be.advance(.25);
+                var input=new net.minecraft.world.item.ItemStack(kit,2);
+                h.assertTrue(com.nucleolab.plant.IndustrialService.service(be,player,input)
+                        &&input.getCount()==1&&be.batchProgress()==0,"Online processing "+kit+" "+be.batchProgress());
+                com.nucleolab.plant.IndustrialService.service(be,player,input);
+                h.assertTrue(input.getCount()==1,"No duplicate output between production cycles");
+            }
+            h.assertTrue(player.getInventory().countItem(com.nucleolab.sample.SampleContent.SAMPLE.get())==4
+                    &&player.getInventory().countItem(com.nucleolab.accelerator.AcceleratorContent.IRRADIATED_TARGET_CAPSULE.get())==2,
+                    "Actual PHWR batch delivery");
+        }
         h.succeed();
     }
 
@@ -74,6 +88,15 @@ public final class Part2ThermalGameTests {
         h.assertTrue(be.reactorState().coolantOutletK() > 950.0 && !be.reactorState().scramLatched(),
                 "VHTR TRISO core must sustain >950 K helium outlet cleanly (got outlet="
                         + be.reactorState().coolantOutletK() + ", scram=" + be.reactorState().scramLatched() + ")");
+        h.assertTrue(com.nucleolab.plant.IndustrialService.hot(be),"VHTR high heat K "+be.reactorState().coolantOutletK());
+        h.setBlock(ctrlPos.north(2),com.nucleolab.field.Field.HYDRO.get());
+        com.nucleolab.field.ProcessUnit plant=h.getBlockEntity(ctrlPos.north(2));
+        try(var player=new LabTestPlayer(h.getLevel())){
+            player.setPos(plant.getBlockPos().south().getBottomCenter());
+            plant.use(player,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET),net.minecraft.world.item.ItemStack.EMPTY);
+            h.assertTrue(player.getInventory().countItem(com.nucleolab.field.Field.H2.get())==1
+                    &&player.getInventory().countItem(HYDROGEN_CELL.get())==1,"Process heat coproduct");
+        }
         h.assertTrue(reformer != null && reformer.storedHydrogen() >= 1 && reformer.processHeatMW() > 15.0,
                 "VHTR high-temp reformer must synthesize clean hydrogen_cell (got stored="
                         + (reformer == null ? -1 : reformer.storedHydrogen()) + ")");

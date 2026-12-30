@@ -50,7 +50,7 @@ public final class NuclideAnalyzerBlockEntity extends BlockEntity implements Men
         var stack = samples.getStackInSlot(0);
         var sample = stack.get(COMPONENT.get());
         if (sample != null && level.getGameTime() - sample.lastUpdatedGameTime() >= 20) {
-            NuclideSampleItem.update(stack, level.getGameTime());
+            stack.set(COMPONENT.get(),sample.atTime(level.getGameTime(),com.nucleolab.team.Collective.benefit(this,4)));
             setChanged();
         }
     }
@@ -60,10 +60,16 @@ public final class NuclideAnalyzerBlockEntity extends BlockEntity implements Men
         var stack = samples.getStackInSlot(0);
         var sample = stack.get(COMPONENT.get());
         if (sample == null || !stack.is(SAMPLE.get())) return false;
-        var result = sample.atTime(level.getGameTime()).identify();
+        var result = sample.atTime(level.getGameTime(),com.nucleolab.team.Collective.benefit(this,4)).identify();
         stack.set(COMPONENT.get(), result);
         setChanged();
         GuideProgress.identified(player, result);
+        if(com.nucleolab.team.Progression.calibration.getAsBoolean()){
+            boolean valid=com.nucleolab.metrology.InstrumentService.current(this);
+            player.sendSystemMessage(com.nucleolab.team.Collective.text("analysis",
+                    com.nucleolab.team.Collective.text(valid?"checked":"analyzer"),
+                    Math.round(com.nucleolab.physics.progression.InstrumentCheck.display(result.remainingFraction()*10000,valid))/100.0));
+        }
         player.displayClientMessage(Component.translatable("analyzer.nucleolab.identified", stack.getHoverName()), true);
         return true;
     }

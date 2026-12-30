@@ -48,6 +48,7 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
     private long lastInspection = -1;
     private boolean visualRunning;
 
+    public long utilityUntil=-1;
     public GiantTurbineControllerBlockEntity(BlockPos pos, BlockState state) {
         super(TURBINE_ENTITY.get(), pos, state, TURBINE_MENU);
     }
@@ -98,6 +99,7 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
         hasCoolingTower = towerConnected;
         int generated = (int) Math.round(next.electricalFePerTick() * 5.0); // 5 ticks per reactor step
         if (step && running && generated > 0 && layout.valid()) {
+            utilityUntil=server.getGameTime()+45;
             bus.produce(server, generated);
         }
         updateRotor(server, (float)next.turbineRpm(), running);

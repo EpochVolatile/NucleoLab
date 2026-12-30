@@ -129,7 +129,8 @@ public final class HotCellBlockEntity extends LabMachine {
             default -> SampleContent.sample(cap.nuclideId());
         };
         if(lot!=null){
-            var vial=lot.vial(r.finalVialActivityMBq()/lot.activity(level.getGameTime()));
+            var vial=lot.vial(com.nucleolab.physics.progression.Honours.recovery(r.finalVialActivityMBq()/lot.activity(level.getGameTime()),
+                    com.nucleolab.team.Collective.benefit(player,4)||com.nucleolab.team.Collective.benefit(this,4)));
             if(out.is(LU177_PSMA_VIAL.get()))out.applyComponents(vial.getComponentsPatch());
             else out=vial;
         }

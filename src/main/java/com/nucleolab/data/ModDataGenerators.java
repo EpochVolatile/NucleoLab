@@ -1235,6 +1235,35 @@ public final class ModDataGenerators {
 
         @Override
         protected void addTranslations() {
+            pair("progression.nucleolab.rank", "School %s/4 · %s honour · Tier %s", "实践 %s/4 · 荣誉 %s · 资质 %s 级");
+            pair("progression.nucleolab.tally", "Quiz %s · Collection %s · Care %s · Builds %s · Drill steps %s", "答题 %s · 馆藏 %s · 救治 %s · 工程 %s · 演练 %s");
+            pair("progression.nucleolab.research", "Shared research · %s/128 experiments · %s/80 nuclides", "共享研究 · %s/128 项实验 · %s/80 种核素");
+            pair("progression.nucleolab.member", "%s · %s pts · Lab %s / Care %s / Build %s / Quiz %s", "%s · %s 分 · 实验 %s / 医疗 %s / 工程 %s / 答题 %s");
+            pair("progression.nucleolab.gain", "%s · Team honour %s · Tier %s", "%s 贡献 · 集体荣誉 %s · 资质 %s 级");
+            pair("progression.nucleolab.wing1", "%s Particle & track · Faster diagnostics", "%s 粒子与径迹 · 诊断提速");
+            pair("progression.nucleolab.wing2", "%s Medal & Oklo · Fuel and training", "%s 勋章与奥克洛 · 节燃与培训");
+            pair("progression.nucleolab.wing4", "%s Pennant & follow-up · Pharmacy and storage", "%s 锦旗与随访 · 核药增产与保鲜");
+            pair("progression.nucleolab.wing8", "%s SSRF, HEPS & film · Build and growth", "%s 三光源 · 施工与长晶提速");
+            pair("progression.nucleolab.wing16", "%s Polar, abyss & sky · Resource yield", "%s 极境、深海与星海 · 采集增产");
+            pair("progression.nucleolab.repair", "Repair only. Select a full project for first installation.", "仅限原址缺件维修，首次安装请选择完整工程。");
+            pair("progression.nucleolab.cell", "Commissioning bay · %s", "联锁工位 · %s");
+            pair("progression.nucleolab.service", "Repair · %s", "原址维修 · %s");
+            pair("progression.nucleolab.cold", "Heating outage · Trades cost more. Connect firm power to the rebuilt boiler.", "断暖抗议 · 交易加价。请给复建锅炉接入主力核电。");
+            pair("progression.nucleolab.weak", "Firm supply needed · Connect a live power island, DEMO or a high-voltage step-down station.", "需持续主力电网 · 接运行中的常规岛、DEMO 或高压降压站。");
+            pair("progression.nucleolab.case", "Overdue consultation · Town benefits paused. Crews slow down until care is complete.", "加急会诊逾期 · 小镇增益暂停，工地减速。请完成诊疗。");
+            pair("progression.nucleolab.distance", "Residential setback · Move fission outside 24 blocks. Use pylons and thermal storage.", "居民区防护距 · 裂变堆请移至 24 格外，用高压铁塔和熔盐蓄热送电。");
+            pair("progression.nucleolab.batch", "Batch %s/100 · Keep the reactor online and retry.", "工艺进度 %s/100 · 请保持反应堆运行，完成后再投料。");
+            pair("progression.nucleolab.plant.GRID", "Base load · +35% FE at the same shaft power (game bonus).", "主力基荷 · 相同轴功率下游戏发电量提高 35%。");
+            pair("progression.nucleolab.plant.HEAT", "Industrial heat · 850 °C outlet unlocks faster DAC and hydrogen.", "工业热 · 出口达 850 °C 可加速碳捕集与制氢。");
+            pair("progression.nucleolab.plant.MEDICAL", "Online %s/100 · Use lapis, quartz or Yb targets for Co-60, Mo-99 or Lu-177 respectively.", "在线辐照 %s/100 · 青金石、石英、镱靶分别兑换钴-60、钼-99、镥-177（游戏配方）。");
+            pair("progression.nucleolab.plant.RECYCLE", "Recycle %s/100 · Depleted uranium or Th-232 yields fuel. Return cooled spent fuel or minor actinide targets.", "循环工艺 %s/100 · 贫铀或钍-232 换燃料，冷却乏燃料或次锕系靶可回收。");
+            pair("progression.nucleolab.plant.OTHER", "Inspect the plant before choosing an industrial service.", "请先巡检，确认堆型与工艺路线。");
+            pair("progression.nucleolab.checked", "Calibration valid · 72,000 ticks from inspection", "校准有效 · 有效期为校准后 72,000 刻");
+            pair("progression.nucleolab.drift", "Estimated reading · Use on a γ standard or well calibrator", "估读 · 请手持仪器右击 γ 标准源或井型活度计");
+            pair("progression.nucleolab.analyzer", "Estimate · Use a γ standard on this analyzer", "估读 · 手持 γ 标准源右击分析仪");
+            pair("progression.nucleolab.analysis", "%s · Parent reading %s%%", "%s · 母核读数 %s%%");
+            pair("progression.nucleolab.mca", "Install a probe with a two-point MCA calibration first.", "请先装入经过 MCA 双点能量标定的探头。");
+            pair("progression.nucleolab.tier", "Tier %s · Save %s emeralds on research spools · Crew support %s", "资质 %s 级 · 科研线盘减免 %s 颗绿宝石 · 工地支援 %s");
             ClinicText.add(this::pair);
             FieldText.add(this::pair);
             IsotopeText.add(this::pair);
@@ -2897,7 +2926,7 @@ public final class ModDataGenerators {
             pair("climate.nucleolab.meter_q", "Use the desk without shielding first.", "请先普通右键记录无遮挡读数。");
             pair("climate.nucleolab.unshielded", "Model gamma counts · 100. Sneak-click to slide the lead shield in.", "γ 教学计数 100。空手潜行右键插入铅屏蔽板。");
             pair("climate.nucleolab.shielded", "With lead · %s of 100 counts remain. Model values only.", "加铅屏蔽后，100 个计数剩 %s 个。此为教学示值。");
-            pair("climate.nucleolab.gift", "Village award · a DAC tower and 12 emeralds.", "村庄改造奖 · 一座碳捕集塔和 12 颗绿宝石。");
+            pair("climate.nucleolab.gift", "Village award · industrial supplies and 12 emeralds.", "村庄改造奖 · 工业补给和 12 颗绿宝石。");
             pair("climate.nucleolab.status", "%s ppm · +%s °C · %s (model)", "%s ppm · +%s °C · %s（教学模型）");
             pair("climate.nucleolab.report", "%s ppm · local PM2.5 index %s · %s · %s hot sources nearby", "%s ppm · 本区块 PM2.5 指数 %s · %s · 附近 %s 处热源");
             pair("climate.nucleolab.source", "%s at %s", "%s 位于 %s");
@@ -2942,7 +2971,7 @@ public final class ModDataGenerators {
             pair("climate.nucleolab.chapter0", "Meet a mentor empty-handed for an analyzer. Study tracks, compare shielded counts, answer the board and scan a boiler. At 2 credits claim a compass. Sneak-use to switch ore. At 4 claim a furnace.", "空手找导师领检测仪。辨认径迹、比较屏蔽计数、回答黑板问题、扫描锅炉。2 学分领罗盘，潜行右键切矿种。4 学分领电炉和蓝图。");
             pair("climate.nucleolab.chapter1", "Coal, charcoal and coal blocks count on ignition. The coal generator can power the induction furnace, but emissions stay upstream. Scan the air. Outdoor crop losses start at 380 ppm.", "煤、木炭、煤炭块点火即计排放。燃煤发电机也能带动感应炉，但上游仍排碳。用检测仪查热源。380 ppm 起露天作物减速。");
             pair("climate.nucleolab.chapter2", "Connect a pool or plant turbine to an adjacent load, or sneak-scan it and link a loaded machine within 128 blocks. Feed raw ore to the furnace or coal to the kiln. Collect with an empty hand.", "池式堆或核电机组的汽轮机可给相邻设备供电。潜行扫描轮机后点击 128 格内已加载的设备也可接线。感应炉投粗矿，石墨炉投煤，空手取产物。");
-            pair("climate.nucleolab.chapter3", "Use a powered substation within 32 blocks of a boiler. Claim a DAC tower from the mentor at 4 credits. Remove carbonate blocks regularly. After pollution, run DAC below 380 ppm to earn faster crops and village discounts.", "在旧锅炉 32 格内右键已供电配电站。4 学分找导师领 DAC，定期取碳酸盐。污染后让 DAC 降至 380 ppm 以下，作物加速，村民给折扣。");
+            pair("climate.nucleolab.chapter3", "Connect a grid station to a running power island or DEMO within 32 blocks of the boiler. Build a DAC tower. Remove carbonate blocks regularly. After pollution, run DAC below 380 ppm to earn faster crops and village discounts.", "锅炉 32 格内的配电站要接主力核电或降压站。建成 DAC 后，定期取碳酸盐。污染后让 DAC 降至 380 ppm 以下，作物加速，村民给折扣。");
             pair("climate.nucleolab.ach.scholar", "First Field Study", "启蒙研究员");
             pair("climate.nucleolab.goal.scholar", "Complete all four practical lessons.", "完成四项学校启蒙实践。");
             pair("climate.nucleolab.ach.smelt", "A Cold Chimney", "不冒烟的烟囱");

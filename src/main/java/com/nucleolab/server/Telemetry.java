@@ -178,7 +178,12 @@ public final class Telemetry {
             return new Lines(com.nucleolab.town.Town.text(lamp.certified(now)?"verified":"ordinary"),
                     com.nucleolab.town.Town.text(lamp.street()&&!lamp.requested()?"wait":"credit",lamp.remaining(now)));
         }
-        if(be instanceof com.nucleolab.museum.Cabinet c)return new Lines(c.first(),c.second());
+        if(be instanceof com.nucleolab.museum.Cabinet c){
+            var h=com.nucleolab.team.Collective.ledger(level,player.getUUID());
+            int wing=1<<(int)((level.getGameTime()/60)%5);
+            return new Lines(c.first(),level.getGameTime()%60<20?c.second():com.nucleolab.team.Collective.text("wing"+wing,
+                    (h.wings()&wing)!=0&&com.nucleolab.team.Progression.exhibits.getAsBoolean()?"◆":"◇"));
+        }
         if(be instanceof com.nucleolab.engineering.Works works)return new Lines(works.first(),works.second());
         if(be instanceof com.nucleolab.expedition.KiloDock dock)return new Lines(dock.first(),dock.second());
         if(be instanceof com.nucleolab.hv.LineEntity line)return new Lines(line.first(),line.second());

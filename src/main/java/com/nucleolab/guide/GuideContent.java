@@ -47,7 +47,7 @@ public final class GuideContent {
     }
 
     private static void payloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("3").playToClient(SyncDiscoveryPayload.TYPE, SyncDiscoveryPayload.CODEC, (packet, context) -> {
+        event.registrar("4").playToClient(SyncDiscoveryPayload.TYPE, SyncDiscoveryPayload.CODEC, (packet, context) -> {
             context.player().setData(DISCOVERY, packet.data());
             NeoForge.EVENT_BUS.post(new SyncDiscoveryPayload.Received(packet));
         });

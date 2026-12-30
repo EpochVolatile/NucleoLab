@@ -75,8 +75,10 @@ public final class HeatExchangerBlock extends com.nucleolab.machine.EquipmentBlo
         }
 
         public int transfer(ReactorState before, ReactorState after, double cooling, double seconds) {
-            int amount = HeatCycle.generated(before, after, cooling, seconds, turbine.space());
-            return turbine.generate(amount);
+            int amount = HeatCycle.generated(before, after, cooling, seconds, Integer.MAX_VALUE);
+            if(com.nucleolab.team.Progression.pool.getAsBoolean())
+                amount=HeatCycle.teaching(amount,seconds);
+            return turbine.generate(Math.min(turbine.space(),amount));
         }
     }
 

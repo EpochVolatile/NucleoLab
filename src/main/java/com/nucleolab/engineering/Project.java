@@ -62,6 +62,11 @@ public final class Project {
     public int surveyed(){return seen;}
     public int total(){return plan==null?0:plan.total;}
     public int phase(){return stage;}
+    boolean qualifies(){
+        prepare();
+        if(!com.nucleolab.team.Progression.repair.getAsBoolean())return true;
+        return !drawing.startsWith("install_") && tier>0 && certified && paid>=plan.total && plan.total>=5;
+    }
     private void prepare(){
         if(schedule!=null)return;
         var sheet=ConstructionBook.get(drawing);
@@ -145,6 +150,7 @@ public final class Project {
      * other signed hutches. Finished installations retain their own interlocks. */
     void advance(Works gun,ServerPlayer player,int budget){
         prepare();
+        if(!Precision.permitted(player,this)){gun.hold("locked",origin,null);return;}
         int inspected=0;
         var stock=gun.materials(player);
         while(inspected++<384){
@@ -168,6 +174,11 @@ public final class Project {
             if(status==Check.EMPTY){
                 // A site may span multiple chunks. Commission each precision assembly
                 // in its own paid operation, even if the next hutch is asleep.
+                if(stage==2&&drawing.startsWith("commission_")){
+                    for(var support:schedule.ordinary)if(check(gun,player,support)!=Check.PRESENT){
+                        gun.hold("partial",origin.offset(support.root.pos()),support.root.item());return;
+                    }
+                }
                 int cost=SiteWork.UNIT_FE*task.cells.size()+(stage==2?SiteWork.CALIBRATION_FE:0);
                 if(gun.charge()<cost){gun.hold("power",target,null);return;}
                 var bill=new Stores.Bill(stock);

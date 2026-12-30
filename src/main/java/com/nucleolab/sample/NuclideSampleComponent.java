@@ -47,10 +47,11 @@ public record NuclideSampleComponent(String primaryNuclideId, Map<String, Double
         return new NuclideSampleComponent(id, Map.of(id, 10000.0), -1, false);
     }
 
-    public NuclideSampleComponent atTime(long now) {
+    public NuclideSampleComponent atTime(long now) {return atTime(now,false);}
+    public NuclideSampleComponent atTime(long now,boolean stored) {
         if (now <= lastUpdatedGameTime) return this;
         var updated = lastUpdatedGameTime < 0 ? composition
-                : DecayEngine.step(composition, (now - lastUpdatedGameTime) / 20.0);
+                : DecayEngine.step(composition, com.nucleolab.physics.progression.Honours.decaySeconds(now-lastUpdatedGameTime,primaryNuclideId,stored));
         return new NuclideSampleComponent(primaryNuclideId, updated, now, identified);
     }
 

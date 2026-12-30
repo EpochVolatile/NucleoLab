@@ -137,6 +137,14 @@ public final class PlantVesselGameTests {
                 "Expected operable MSR_THERMAL, got " + be.classified().archetype() + " / " + be.classified().diagnosticCode());
         for (int i = 0; i < 50; i++) be.advance(0.25);
         h.assertTrue(Math.abs(be.reactorState().pressureMPa() - 0.1) < 0.05, "MSR runs at atmospheric pressure");
+        try(var p=new LabTestPlayer(h.getLevel())){
+            p.setPos(be.getBlockPos().south().getBottomCenter());
+            var feed=com.nucleolab.sample.SampleContent.sample("th232");
+            for(int i=0;i<150&&be.batchProgress()<100;i++)be.advance(.25);
+            h.assertTrue(com.nucleolab.plant.IndustrialService.service(be,p,feed)&&feed.isEmpty()
+                    &&p.getInventory().countItem(com.nucleolab.plant.PlantContent.FUEL_THORIUM_SALT.asItem())==2,
+                    "Recycle charge "+be.batchProgress()+" power "+be.liveThermalPowerMW());
+        }
         h.assertTrue(be.triggerFreezePlugTest(), "Freeze plug test must drain salt");
         h.assertTrue(be.reactorState().saltDrained() && be.reactorState().keff() == 0.0,
                 "Drained MSR must be passively subcritical");
@@ -173,6 +181,14 @@ public final class PlantVesselGameTests {
         for (int i = 0; i < 60; i++) be.advance(0.25);
         h.assertTrue(be.reactorState().thermalPowerMW() > 20.0 && be.reactorState().breedingProgress() > 0.01,
                 "SFR must generate power and breed Pu-239");
+        try(var p=new LabTestPlayer(h.getLevel())){
+            p.setPos(be.getBlockPos().south().getBottomCenter());
+            var feed=com.nucleolab.fuel.FuelContent.DEPLETED.toStack();
+            for(int i=0;i<150&&be.batchProgress()<100;i++)be.advance(.25);
+            h.assertTrue(com.nucleolab.plant.IndustrialService.service(be,p,feed)&&feed.isEmpty()
+                    &&p.getInventory().countItem(com.nucleolab.plant.PlantContent.FUEL_MOX.asItem())==2,
+                    "Recycle charge "+be.batchProgress()+" power "+be.liveThermalPowerMW());
+        }
         h.succeed();
     }
 }

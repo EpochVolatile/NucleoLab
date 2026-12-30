@@ -30,10 +30,13 @@ public final class SurveyTool extends Item {
         if(ClimateUnit.turbine(be)!=null){
             CustomData.update(DataComponents.CUSTOM_DATA,stack,t->{t.putLong("source",pos.asLong());t.putString("level",l.dimension().location().toString());});
             say(p,"wired",pos.toShortString());
-        }else if(be instanceof ClimateUnit u && u.kind.consumer()){
+        }else if(be instanceof ClimateUnit u && u.kind.consumer()
+                ||be instanceof com.nucleolab.engineering.Works||be!=null&&com.nucleolab.team.Utility.required(be)){
             var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
             boolean ok=tag.contains("source") && l.dimension().location().toString().equals(tag.getString("level"))
-                && Access.write(p,BlockPos.of(tag.getLong("source"))) && u.connect(BlockPos.of(tag.getLong("source")));
+                && l.isLoaded(BlockPos.of(tag.getLong("source")))&&Access.write(p,be)&&Access.write(p,BlockPos.of(tag.getLong("source")))
+                && (be instanceof ClimateUnit machine?machine.connect(BlockPos.of(tag.getLong("source"))):
+                   com.nucleolab.team.Utility.connect(be,BlockPos.of(tag.getLong("source"))));
             say(p,ok?"linked":"power");
         }else{
             if(be instanceof ClimateUnit u && u.kind==Kind.BOILER){learn(p,8);say(p,u.heated()?"district":"boiler");}
@@ -67,6 +70,9 @@ public final class SurveyTool extends Item {
                     var q=find(p.serverLevel(),pos,target);
                     if(q==null)say(p,"missing",target.getName());
                     else{
+                        if(com.nucleolab.team.Progression.calibration.getAsBoolean())
+                            p.displayClientMessage(com.nucleolab.team.Collective.text(com.nucleolab.metrology.InstrumentService.current(stack,l.getGameTime())?"checked":"drift"),true);
+                        q=com.nucleolab.metrology.InstrumentService.reading(stack,l.getGameTime(),q);
                         double yaw=Math.toDegrees(Math.atan2(pos.getX()-q.getX(),q.getZ()-pos.getZ()));
                         int turn=Math.round(net.minecraft.util.Mth.wrapDegrees((float)yaw-p.getYRot()));
                         say(p,"ore",target.getName(),q.toShortString(),Math.round(Math.sqrt(pos.distSqr(q))),turn);

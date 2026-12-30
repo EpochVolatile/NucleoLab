@@ -184,7 +184,7 @@ public final class SurvivalJourneyGameTests {
                 h.assertTrue(boiler.heated() && tower.automation().getStackInSlot(1).getCount()>=2
                         && tower.automation().getStackInSlot(1).is(ClimateContent.STONE.asItem())
                         && furnace.automation().getStackInSlot(1).is(Items.IRON_INGOT)
-                        && kiln.automation().getStackInSlot(1).is(ClimateContent.GRAPHITE.get()),"Production at tick 560");
+                        && kiln.automation().getStackInSlot(1).is(ClimateContent.GRAPHITE.get()),"Production at tick 560 "+boiler.heated()+" / "+tower.automation().getStackInSlot(1)+" / "+furnace.automation().getStackInSlot(1)+" / "+kiln.automation().getStackInSlot(1)+" FE="+tower.energy());
                 awaitRecovery(0);
             });
         }

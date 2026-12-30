@@ -1,4 +1,5 @@
 package com.nucleolab.climate;
+import com.nucleolab.team.*;
 
 import com.nucleolab.NucleoLab;
 import com.nucleolab.guide.GuideContent;
@@ -42,12 +43,12 @@ public final class School {
         var data=ClimateData.get(p.serverLevel());
         int before=data.study(p.getUUID());
         if((before&bit)!=0){status(p);return false;}
-        data.study(p.getUUID(),bit);status(p);
+        data.study(p.getUUID(),bit);status(p);com.nucleolab.guide.GuideProgress.sync(p,false);
         if((data.study(p.getUUID())&15)==15)award(p,"scholar");
         return true;
     }
     private static void status(ServerPlayer p){
-        int n=Integer.bitCount(ClimateData.get(p.serverLevel()).study(p.getUUID())&15);
+        int n=Integer.bitCount(com.nucleolab.team.Collective.refresh(p).lessons());
         say(p,"credits",text("rank"+(n<2?0:n<4?1:2)),n);
     }
     private static boolean once(ServerPlayer p,int bit){
@@ -57,7 +58,7 @@ public final class School {
     }
     public static void consult(ServerPlayer p){
         var d=ClimateData.get(p.serverLevel());
-        int study=d.study(p.getUUID()),n=Integer.bitCount(study&15);
+        int study=d.study(p.getUUID()),n=Integer.bitCount(com.nucleolab.team.Collective.refresh(p).lessons());
         status(p);
         if(once(p,16)){
             ItemHandlerHelper.giveItemToPlayer(p,SCANNER.toStack());
@@ -72,7 +73,7 @@ public final class School {
             ItemHandlerHelper.giveItemToPlayer(p,Kind.FURNACE.block.toStack());
         }
         if(n==4 && (study&128)!=0 && once(p,256)){
-            ItemHandlerHelper.giveItemToPlayer(p,Kind.DAC.block.toStack());
+            ItemHandlerHelper.giveItemToPlayer(p,Progression.trade.getAsBoolean()&&!p.isCreative()?GRAPHITE.toStack(8):Kind.DAC.block.toStack());
             ItemHandlerHelper.giveItemToPlayer(p,new ItemStack(Items.EMERALD,12));
             say(p,"gift");
         }
@@ -87,7 +88,7 @@ public final class School {
         var l=p.serverLevel();
         boolean second=p.isShiftKeyDown();
         switch(m.kind){
-            case PODIUM -> {status(p);say(p,"welcome");say(p,"track_q");say(p,"quiz_q");}
+            case PODIUM -> {status(p);com.nucleolab.team.Collective.info(p);say(p,"welcome");say(p,"track_q");say(p,"quiz_q");}
             case TRACK -> {
                 for(int i=0;i<11;i++)l.sendParticles(ParticleTypes.CLOUD,pos.getX()+.1+i*.08,pos.getY()+.8,pos.getZ()+.5,2,.01,.01,.01,0);
                 if((d.study(p.getUUID())&512)==0){once(p,512);say(p,"track_q");}

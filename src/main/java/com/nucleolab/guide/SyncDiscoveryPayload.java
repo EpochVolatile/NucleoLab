@@ -9,7 +9,10 @@ import net.neoforged.bus.api.Event;
 
 /** Partial experiments are read from the same advancements that store their completion. */
 public record SyncDiscoveryPayload(PlayerDiscoveryData data, int shields, int fuelSteps, boolean open,
-                                   boolean standardModel) implements CustomPacketPayload {
+                                   boolean standardModel,String honours) implements CustomPacketPayload {
+    public SyncDiscoveryPayload(PlayerDiscoveryData data,int shields,int fuelSteps,boolean open,boolean wall){
+        this(data,shields,fuelSteps,open,wall,"");
+    }
     public SyncDiscoveryPayload(PlayerDiscoveryData data, int shields, int fuelSteps, boolean open) {
         this(data, shields, fuelSteps, open, false);
     }
@@ -24,7 +27,7 @@ public record SyncDiscoveryPayload(PlayerDiscoveryData data, int shields, int fu
             ByteBufCodecs.VAR_INT, SyncDiscoveryPayload::shields,
             ByteBufCodecs.VAR_INT, SyncDiscoveryPayload::fuelSteps,
             ByteBufCodecs.BOOL, SyncDiscoveryPayload::open,
-            ByteBufCodecs.BOOL, SyncDiscoveryPayload::standardModel, SyncDiscoveryPayload::new);
+            ByteBufCodecs.BOOL, SyncDiscoveryPayload::standardModel, ByteBufCodecs.STRING_UTF8, SyncDiscoveryPayload::honours, SyncDiscoveryPayload::new);
 
     @Override public Type<SyncDiscoveryPayload> type() { return TYPE; }
 

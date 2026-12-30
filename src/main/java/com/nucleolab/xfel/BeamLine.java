@@ -125,6 +125,7 @@ public final class BeamLine extends Instrument {
         if(exposure!=null && exposure!=r)ticks=0;
         if(ticks>=duration)ticks=0;
         exposure=r;running=true;
+        if(com.nucleolab.team.Utility.required(this)&&!com.nucleolab.team.Utility.adjacent(this)){pause(State.POWER);return;}
         pull(l,Math.min(160000,price+2400));
         if(!cooling.getAsBoolean())cold=FreeElectronLaser.COLD_TICKS;
         if(cold<FreeElectronLaser.COLD_TICKS){

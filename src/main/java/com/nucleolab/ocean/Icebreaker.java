@@ -276,7 +276,7 @@ public final class Icebreaker extends Entity {
         }else if(bottle){
             hand.shrink(1);give(p,BRINE.toStack());p.displayClientMessage(msg("filled"),true);
         }else if(hand.isEmpty()&&Seafloor.collect(l,echo)){
-            give(p,NODULE.toStack());award(p,"sample");p.displayClientMessage(msg("grab"),true);
+            give(p,NODULE.toStack(com.nucleolab.team.Collective.benefit(p,16)?2:1));award(p,"sample");p.displayClientMessage(msg("grab"),true);
         }else{
             p.displayClientMessage(hand.isEmpty()?seabed():msg("probe"),true);return;
         }

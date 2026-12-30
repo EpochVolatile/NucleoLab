@@ -11,11 +11,19 @@ A nuclear science and engineering mod for Minecraft.
 
 <br clear="left">
 
-Smoke still curls out of the village boiler. Can you replace its coal supply with a pool reactor, a heat exchanger and a turbine?
+Smoke still curls out of the village boiler. Power your workshop with a teaching pool reactor, then run a line from the power station outside town to take over district heating.
 
 Start from scratch in the Overworld. Follow the notebook through **128 experiments**, from a village classroom to a fusion hall. Prefer to explore? Follow a rising gamma signal into the hills, log the layers beneath your feet and turn your first haul into electricity.
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
+
+## 27.4.0 · One laboratory
+
+Share a field notebook with your team. One student can test wood, another glass and a third lead. The three observations complete a single shielding experiment. Hover over the notebook heading to see who worked on the experiments, treated patients or commissioned a project.
+
+A cold village needs a working power station. While the crew raises the pylons, check the school clinic for overdue consultations. When you return, mount a measured particle and a track at the museum to shorten your next neutron imaging run.
+
+[Team play, commissioning, calibration and server options](RELEASE-27.4.0.md#english)
 
 ## 27.3.0 · Asteria · a laboratory above the clouds
 

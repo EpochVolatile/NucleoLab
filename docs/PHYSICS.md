@@ -1,5 +1,15 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.4.0 · 团队与工业分工 / Shared research and industrial roles
+
+团队记录取并集。按学校实践、实验、核心核素、答对的问题、救治、工程、演练等级、馆藏、校准与工艺记录分别去重。实验分项可由不同成员完成。成员离开不扣除已经完成的团队成果，个人记录不吸收其他人的分项。游戏荣誉不兑换为辐射安全资质。
+
+- 教学池堆换热先折算为原模拟发电量的 90%，再按 600 FE/t 封顶。主力水堆获得 1.35 倍 FE 换算，安全展区另有 1.08 倍。两个系数都不改变模拟热功率、温度、物理热效率或联锁。变电站仅传播有来源的近期供电记录，通用 FE 和抽屉不发放主力认证。24 格居民区边界仅用于游戏评级。
+- [GIF 的高温堆介绍](https://www.gen-4.org/generation-iv-criteria-and-technologies/very-high-temperature-reactor-vhtr)与[布鲁斯电力的医用同位素项目](https://www.brucepower.com/isotopes-and-medical-innovation/)提供工艺分工背景。模拟出口温度用 K，工业加速门槛 850 °C 对应 1123.15 K。高温制氢、重水堆生产和快堆回收是简化的游戏路线。青金石与石英只是游戏代币，兑换产物、进度、产率和配方均不代表真实靶材或工厂能力。
+- 安全展区增加单位模拟工况的 FE。核医展区使热室回收率乘 1.12，最高 100%。分析仪内指定医用样品每次储存更新按 90% 游戏时长推进，临床药瓶仍依据原批次时间和质控状态判定。仪器复核只影响勘探、能谱和估读，个人剂量、安全联锁与真实半衰期数据不变。
+
+Shared progress is a union of earned records. All FE factors, the residential radius, the two-target reward and the 72,000-tick inspection period are game settings. They carry no real-world certification or siting meaning. Process heat uses simulated outlet temperature. Clinical lots keep their original timestamps and release requirements.
+
 ### 27.3.0 · Asteria / 星海核舟
 
 The models in `com.nucleolab.physics.orbital` use SI units with 20 game ticks per model second. **This station is an original game design.** The bridge at Overworld Y ≥ 180, and the End dimension, select an orbital lesson. Neither criterion produces free fall in nature. [NASA Glenn explains microgravity in terms of free fall](https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/). The windows, berth, deck and instrument scale target the 1.8-block player. Asteria occupies 77 × 73 × 18 blocks across, along and up. For context, NASA quotes [109 m across the ISS arrays and 51 m along the modules](https://www.nasa.gov/reference/international-space-station/).
