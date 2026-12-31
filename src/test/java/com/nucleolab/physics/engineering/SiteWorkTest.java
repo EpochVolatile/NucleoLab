@@ -51,6 +51,32 @@ class SiteWorkTest {
         assertEquals(1,pace(1,UNIT_FE,CLEAR).panels());
     }
 
+    @Test void starterSupplyRunsAThirtyPanelJobWithoutEarlyPromotionOrFreeEnergy() {
+        Service worker=Service.FIRST;
+        int remaining=30, buffer=0, ticks=0, supplied=0, ready=0;
+        while(remaining>0 && ticks<600) {
+            int add=Math.min(5,30*UNIT_FE-supplied);
+            supplied+=add;
+            buffer+=add;
+            if(ticks<ready){ticks++;continue;}
+            var pace=pace(worker.grade(),buffer,CLEAR);
+            if(pace.panels()==0) { ticks++; continue; }
+            assertEquals(1,pace.panels());
+            assertEquals(7,pace.interval());
+            remaining-=pace.panels();
+            buffer-=UNIT_FE;
+            ready=ticks+pace.interval();
+            ticks++;
+            assertEquals(1,worker.grade());
+            assertEquals((30-remaining)*UNIT_FE+buffer,supplied);
+        }
+        assertEquals(0,remaining);
+        assertEquals(0,buffer);
+        assertEquals(960,supplied);
+        assertEquals(14,pace(1,UNIT_FE,LIGHT).interval());
+        assertEquals(6,pace(1,1200,CLEAR).interval());
+    }
+
     @Test void emergencyWithdrawalCannotBeOverriddenByRecovery() {
         assertEquals(RECOVERED,shift(0,true,false));
         assertEquals(LIGHT,shift(1,true,false));

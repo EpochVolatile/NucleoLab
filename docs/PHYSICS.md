@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.10.0 · 新手施工节奏与跨代存档 / Starter construction and save migration
+
+一级建造师在 32–1,199 FE 档的常规施工间隔由 8 刻改为 7 刻。30 块面板仍消耗 960 FE。轻症下间隔为 14 刻。医疗停工和避险停工均不扣电。这些参数仅用于游戏节奏。
+
+A first-grade engineer takes seven ticks per volley on starter power. The cost remains 32 FE per panel. Medical and shelter stops draw no construction power.
+
 ### 27.9.0 · 仪器权限与联机读数 / Instrument access and telemetry
 
 遥测每四刻最多请求一次，读数保留十六刻。拆换主机后，旧读数立即失效。显示计时不会推进物理模拟。教学设备的 FE 是游戏单位。

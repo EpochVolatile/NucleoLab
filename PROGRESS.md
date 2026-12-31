@@ -1,6 +1,11 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.9.0 · MIT · [WP-249](#wp-249)** · 365 JUnit tests · 528 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+**27.10.0 · MIT · [WP-250](#wp-250)** · 366 JUnit tests · 528 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-250"></a>
+## WP-250 · 新手施工节奏与跨代存档 / Starter construction and save migration
+
+* [27.10.0](docs/RELEASE-27.10.0.md) A small supply now keeps an apprentice moving sooner. Training requirements, upper power tiers and safety stops are unchanged.
 
 <a id="wp-249"></a>
 ## WP-249 · 仪器权限与联机读数 / Instrument access and telemetry

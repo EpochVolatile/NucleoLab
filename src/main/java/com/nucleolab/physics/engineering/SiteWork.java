@@ -69,7 +69,9 @@ public final class SiteWork {
             return new Pace(0, 0);
         int band = storedFE >= 12000 ? 3 : storedFE >= 1200 ? 2 : 1;
         int panels = grade * band;
-        int ticks = 11 - grade - 2 * band;
+        // At starter power a new recruit still places a single paid panel.
+        // Shorten the wait without changing the training or energy bill.
+        int ticks = grade == 1 && band == 1 ? 7 : 11 - grade - 2 * band;
         if (shift == Shift.LIGHT) ticks *= 2;
         if (shift == Shift.RECOVERED) panels += band;
         return new Pace(ticks, Math.min(storedFE / UNIT_FE, panels));
