@@ -1,6 +1,11 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.13.0 · MIT · [WP-253](#wp-253)** · 370 JUnit tests · 532 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+**27.14.0 · MIT · [WP-254](#wp-254)** · 370 JUnit tests · 532 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-254"></a>
+## WP-254 · 雪地、虚空和熔岩上的蓝图 / Blueprints in snow, void and lava
+
+* [27.14.0](docs/RELEASE-27.14.0.md) A brighter edge separates a control panel from the End sky. A dark inner line keeps the next part visible against snow, even beside a misplaced block.
 
 <a id="wp-253"></a>
 ## WP-253 · 施工清单、拆除与设备混音 / Construction, dismantling and sound

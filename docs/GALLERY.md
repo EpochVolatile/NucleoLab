@@ -1,7 +1,33 @@
 [中文首页](../README.md)　·　[English](ENGLISH.md)　·　[Download 25.2.0](https://github.com/EpochVolatile/NucleoLab/releases/tag/v25.2.0)
 
 # 核理视界 · 走进实验现场
-**NucleoLab / A field trip in 30 frames**　·　[EpochVolatile](https://github.com/EpochVolatile)
+**NucleoLab / A field trip in 33 frames**　·　[EpochVolatile](https://github.com/EpochVolatile)
+
+<a id="field-trip"></a>
+## 从地面到轨道 / From the ground to orbit
+
+![云层上方的环形空间站与两排太阳翼](images/dusk-27.png)
+
+**黄昏的空间站 · Above the clouds · 27.3.0**<br>
+沿着环形舱走到玻璃穹顶，从这里可以看见太阳翼伸向云海。<br>
+Follow the ring to the glass cupola and look past the solar arrays into the clouds.
+
+![露出样品台与束线的铜色穹顶大厅](images/dome-27.png)
+
+**沿束线走到样品台 · The end of the beamline · 27.2.0**<br>
+从右上方的长廊往回看，束线一直通到穹顶下的实验区。<br>
+Trace the beamline from the long corridor at the upper right to the sample station under the dome.
+
+![砖墙玻璃机房和冷却塔之间的玩家](images/station-26.png)
+
+**站在机房外 · Beside the turbine hall · 26.5.0**<br>
+在两盏灯中间找找玩家，再看右侧冷却塔有多高。<br>
+Find the player between the lamps for a sense of the cooling tower’s height.
+
+三张均为项目留存的 1440 × 900 实机原图。下方保留早期版本的 30 张图与原编号。<br>
+These three original 1440 × 900 game captures precede the 30 numbered archive frames.
+
+## 早期图册 / Archive
 
 [直接看新机房与双人勘测 / Jump to the new halls and rover →](#expedition)
 
@@ -137,4 +163,4 @@ Both clients are looking at the same slate. This run recorded **0.517, 5.011 and
 ---
 
 **实机图源 / Capture notes**　Minecraft Java 1.21.1，1440 × 900。第 10 张来自 23.15，第 3、4 张来自 24.0，第 1、5、11、12 张来自 24.1，第 2、6–9 张来自 24.4，第 13–18 张来自 24.5.0。第 19–23 张依次来自 24.24.0、24.26.0、24.31.0、25.0.0 和 25.1.0。第 24–30 张来自 25.2.0。部分画面启用光影。点击图片查看原图。<br>
-All 30 images are unedited in-game captures. Frames 13–18 use Complementary Reimagined r5.10.1 in 24.5.0. Frames 19–23 come from 24.24.0, 24.26.0, 24.31.0, 25.0.0 and 25.1.0 respectively. Frames 24–30 use 25.2.0. Click a frame for the full-size PNG.
+The 30 archive images below the new series are unedited in-game captures. Frames 13–18 use Complementary Reimagined r5.10.1 in 24.5.0. Frames 19–23 come from 24.24.0, 24.26.0, 24.31.0, 25.0.0 and 25.1.0 respectively. Frames 24–30 use 25.2.0. Click a frame for the full-size PNG.

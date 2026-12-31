@@ -61,6 +61,13 @@ final class TelemetryHud {
         return entity!=null && card!=null && card.entity()!=0 && entity.getId()==card.entity()?card:null;
     }
 
+    private static void backing(GuiGraphics g,int x,int y,int w,int h){
+        g.fill(x-1,y-1,x+w+1,y+h+1,0xff071019);
+        g.fill(x,y,x+w,y+h,0xff102331);
+        g.fill(x+w-1,y,x+w,y+h,0xff628698);
+        g.fill(x,y+h-1,x+w,y+h,0xff628698);
+    }
+
     static void draw(GuiGraphics g,DeltaTracker time){
         var mc=Minecraft.getInstance();
         if(!enabled(mc))return;
@@ -79,14 +86,14 @@ final class TelemetryHud {
         ToastSpace.occupy(g.guiWidth(),box,h+2);
         int x=box.x(),y=box.y(),w=box.width();
         if(card==null){
-            g.fill(x,y,x+w,y+h,0xde071622);
+            backing(g,x,y,w,h);
             g.fill(x,y,x+2,y+h,GOLD);
             fit(g,font,pending,x+7,y+5,w-12,PAPER);
             return;
         }
         int accent=switch(card.right()){case HIDDEN->ALERT;case READ->GOLD;case WRITE->CYAN;};
         g.fill(x+2,y+2,x+w+2,y+h+2,0x55000000);
-        g.fill(x,y,x+w,y+h,0xde071622);
+        backing(g,x,y,w,h);
         g.fill(x+1,y+1,x+w-1,y+14,0xc41a3444);
         g.fill(x,y,x+2,y+h,accent);
         // Oscilloscope trace in the header, then two scan lines and a padlock.

@@ -40,6 +40,8 @@ final class LabUi {
     static void panel(GuiGraphics g, int x, int y, int w, int h) {
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xff070e16);
         g.fill(x, y, x + w, y + h, PANEL);
+        g.fill(x, y + h - 1, x + w, y + h, 0xff628698);
+        g.fill(x + w - 1, y + 2, x + w, y + h, 0xff628698);
         g.renderOutline(x, y, w, h, LINE);
         g.fill(x, y, x + w, y + 2, CYAN);
         g.fill(x + 1, y + 2, x + w - 1, y + 21, INK);

@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.14.0 · 雪地、虚空和熔岩上的蓝图 / Blueprints in snow, void and lava
+
+准星读数采用固定深色底板。缺件与错件分别用金色和红色外框，内侧再画一道暗线。标记仅在客户端绘制，未更改放置、材料统计或碰撞体积。
+
+The telemetry card has a solid dark backing. Gold and red projection outlines have a second, dark inner edge. These client changes leave placement, inventory and collision rules intact.
+
 ### 27.13.0 · 施工清单、拆除与设备混音 / Construction, dismantling and sound
 
 在 16 格内按距离选择连续运转的设备音。变电站和汽轮机各最多三路，每类 n 路平分该类线性目标增益。音量渐变仍由客户端处理，发电量和转速模拟保持原样。

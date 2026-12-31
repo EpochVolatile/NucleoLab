@@ -184,8 +184,12 @@ final class GhostBlocks {
             for(int i:outline){
                 if(a.plan.cells.get(i).quantity()==0&&a.progress.mark(i)!=Mark.WRONG)continue;
                 boolean wrong=a.progress.mark(i)==Mark.WRONG;
-                LevelRenderer.renderLineBox(pose,edges,new AABB(a.plan.cells.get(i).pos()).inflate(.017),
-                        1,wrong?.085f:.79f,wrong?.05f:.2f,Math.min(1,alpha*2));
+                // Keep the inner rail dark against snow and the outer rail bright against lava or void.
+                var cellBox=new AABB(a.plan.cells.get(i).pos());
+                LevelRenderer.renderLineBox(pose,edges,cellBox.inflate(.012),
+                        .02f,.055f,.09f,Math.min(1,alpha*2.3f));
+                LevelRenderer.renderLineBox(pose,edges,cellBox.inflate(.035),
+                        1,wrong?.24f:.86f,wrong?.17f:.29f,Math.min(1,alpha*2.6f));
             }
             buffers.endBatch(RenderType.lines());
         }

@@ -17,6 +17,22 @@ Start from scratch in the Overworld. Follow the notebook through **128 experimen
 
 **[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
+## 27.14.0 · Read a plan against snow or lava
+
+![The orbital station above a bank of clouds at sunset](images/dusk-27.png)
+
+Press **J** to browse **243 plans**. Project a teaching pool reactor, then put a stone block in the front row. A red frame marks the mistake. The gold frame shows where to place the next part. Open the list to compare your inventory with the remaining bill.
+
+Look at a sample analyzer to see its readings and your access level. A linked instrument uses the permissions of its controller. After a teammate replaces a logging rig, reopen the log to take a fresh reading. A new apprentice works a little faster at starter power, at the same 32 FE per panel.
+
+[In-game gallery](GALLERY.md#field-trip) · [Readability and save upgrades](RELEASE-27.14.0.md) · [Blueprints and audio](RELEASE-27.13.0.md) · [Long runs and data recovery](RELEASE-27.12.0.md) · [Version history](../PROGRESS.md)
+
+This page describes the 27.14.0 source tree. The 25.2.0 download above is an older release. Back up your world before updating, then match the mod version on the server and all clients.
+
+### From fieldwork to the grid · 27.5–27.8
+
+Craft a notebook with charcoal, switch the compass between seven deposits and take a calibrated probe underground. Aim at a machine and press **]** for operating notes. At the power station, link the transformer to a pair of pylons and carry electricity to the village. For wiring and instrument details, see the [grid notes](RELEASE-27.6.0.md) and [field instruments](RELEASE-27.7.0.md).
+
 ## 27.4.0 · One laboratory
 
 Share a field notebook with your team. One student can test wood, another glass and a third lead. The three observations complete a single shielding experiment. Hover over the notebook heading to see who worked on the experiments, treated patients or commissioned a project.
