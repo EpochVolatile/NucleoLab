@@ -15,7 +15,7 @@ Smoke still curls out of the village boiler. Power your workshop with a teaching
 
 Start from scratch in the Overworld. Follow the notebook through **128 experiments**, from a village classroom to a fusion hall. Prefer to explore? Follow a rising gamma signal into the hills, log the layers beneath your feet and turn your first haul into electricity.
 
-**[Download 25.2.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
+**[Download 27.14.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v27.14.0/nucleolab-27.14.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
 ## 27.14.0 · Read a plan against snow or lava
 
@@ -27,7 +27,7 @@ Look at a sample analyzer to see its readings and your access level. A linked in
 
 [In-game gallery](GALLERY.md#field-trip) · [Readability and save upgrades](RELEASE-27.14.0.md) · [Blueprints and audio](RELEASE-27.13.0.md) · [Long runs and data recovery](RELEASE-27.12.0.md) · [Version history](../PROGRESS.md)
 
-This page describes the 27.14.0 source tree. The 25.2.0 download above is an older release. Back up your world before updating, then match the mod version on the server and all clients.
+This page describes the 27.14.0 release. Back up your world before updating, then match the mod version on the server and all clients.
 
 ### From fieldwork to the grid · 27.5–27.8
 

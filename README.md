@@ -6,7 +6,7 @@
 <p align="center">Trace a particle. Power a village. Walk the beamline.</p>
 
 <p align="center">
-  <a href="https://github.com/EpochVolatile/NucleoLab/releases/download/v25.2.0/nucleolab-25.2.0.jar"><strong>↓ GitHub 公开版 25.2.0</strong></a>　·　
+  <a href="https://github.com/EpochVolatile/NucleoLab/releases/download/v27.14.0/nucleolab-27.14.0.jar"><strong>↓ 下载 27.14.0 JAR</strong></a>　·　
   <a href="docs/ENGLISH.md">English</a>　·　
   <a href="docs/GALLERY.md">实机图册</a>　·　
   <a href="docs/RELEASE-24.4.0.md">生存指南</a>　·　
@@ -38,7 +38,7 @@
 
 [新版实机图册](docs/GALLERY.md#field-trip) · [视觉与存档复验](docs/RELEASE-27.14.0.md) · [施工清单和声音](docs/RELEASE-27.13.0.md) · [长期模拟](docs/RELEASE-27.12.0.md) · [完整版本记录](PROGRESS.md)
 
-本页介绍仓库版本 27.14.0。页首的 25.2.0 链接指向历史发行包。联机时请让客户端和服务端使用同一版本，升级前备份世界。
+本页介绍正式发布版本 27.14.0。联机时请让客户端和服务端使用同一版本，升级前备份世界。
 
 ## 27.8.0 · 看清仪表
 
