@@ -22,9 +22,10 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 /** Positional loops follow the listener, including off-screen equipment. No renderer
  * registration or server sound packet is required for a continuous source. */
 final class PlantSound extends AbstractTickableSoundInstance {
-    private static final int LIMIT=6;
+    private static final int PER_EFFECT=3;
     private static final IdentityHashMap<BlockEntity,PlantSound> ACTIVE=new IdentityHashMap<>();
     private final BlockEntity owner;
+    private float mix=1;
 
     private PlantSound(BlockEntity be) {
         super(be instanceof LineEntity ? LabSounds.MAINS.get() : LabSounds.TURBINE.get(),
@@ -73,23 +74,40 @@ final class PlantSound extends AbstractTickableSoundInstance {
                 if (be.getBlockPos().closerToCenterThan(ear,16) && on(be)) near.add(be);
         }
         near.sort(Comparator.comparingDouble(b->b.getBlockPos().distToCenterSqr(ear)));
-        var chosen=near.subList(0,Math.min(LIMIT,near.size()));
+        // A bank of transformers must not crowd out every nearby turbine.
+        var chosen=new ArrayList<BlockEntity>(2*PER_EFFECT);
+        int mains=0, shafts=0;
+        for(var be:near){
+            if(be instanceof LineEntity){
+                if(mains==PER_EFFECT)continue;
+                mains++;
+            }else{
+                if(shafts==PER_EFFECT)continue;
+                shafts++;
+            }
+            chosen.add(be);
+            if(chosen.size()==2*PER_EFFECT)break;
+        }
         ACTIVE.entrySet().removeIf(e->{
             if (chosen.contains(e.getKey()) && engine.isActive(e.getValue())) return false;
             e.getValue().stop();
             return true;
         });
-        for (var be:chosen) if (!ACTIVE.containsKey(be)) {
-            var loop=new PlantSound(be);
-            ACTIVE.put(be,loop);
-            engine.play(loop);
+        for (var be:chosen) {
+            var loop=ACTIVE.get(be);
+            if(loop==null){
+                loop=new PlantSound(be);
+                ACTIVE.put(be,loop);
+                engine.play(loop);
+            }
+            loop.mix=Drive.loopGain(be instanceof LineEntity?mains:shafts);
         }
     }
 
     @Override public void tick() {
         if (owner.getLevel()!=Minecraft.getInstance().level || !on(owner)) { stop(); return; }
         if (owner instanceof LineEntity) {
-            volume+=(.58f*LabClientConfig.MAINS.gain()-volume)*.24f;
+            volume+=(.58f*mix*LabClientConfig.MAINS.gain()-volume)*.24f;
             return;
         }
         boolean small=owner instanceof SteamTurbineBlock.Entity;
@@ -98,6 +116,6 @@ final class PlantSound extends AbstractTickableSoundInstance {
         float rpm=small?225*load:((GiantTurbineControllerBlockEntity)owner).visualRpm();
         pitch+=(Drive.turbinePitch(rpm,load)-pitch)*.22f;
         float target=(small?.45f:1)*LabClientConfig.TURBINE.gain()*(.12f+.37f*Math.clamp(rpm/3600,0,1)+.03f*load);
-        volume+=(target-volume)*.21f;
+        volume+=(mix*target-volume)*.21f;
     }
 }

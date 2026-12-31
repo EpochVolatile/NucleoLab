@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.13.0 · 施工清单、拆除与设备混音 / Construction, dismantling and sound
+
+在 16 格内按距离选择连续运转的设备音。变电站和汽轮机各最多三路，每类 n 路平分该类线性目标增益。音量渐变仍由客户端处理，发电量和转速模拟保持原样。
+
+The nearest three substations and three turbines share two separate gain budgets. The client fades each loop towards its target. Audio controls never alter energy output.
+
 ### 27.12.0 · 长期模拟、存档回读与体征同步 / Long runs, recovery and monitor traffic
 
 气候累计电量和病程序号达到 long 上限后保持上限。气候和房间读档分别最多接受 4,096 条局地记录。体征按原频率采样，有变化时发送，静止时每 200 刻刷新一次。模拟中的病程与环境读数仅用于游戏。

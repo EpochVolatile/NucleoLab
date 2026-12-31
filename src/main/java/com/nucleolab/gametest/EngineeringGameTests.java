@@ -42,7 +42,16 @@ public final class EngineeringGameTests {
             for(var sheet:ConstructionBook.ALL){
                 var plan=sheet.layout(d);
                 h.assertTrue(Project.accountable(plan)==plan.cells.size(),"Unassigned part "+d+" "+sheet.key());
-                for(var c:plan.cells)if(c.quantity()>0)absent.remove(c.state().getBlock());
+                var totals=new java.util.HashMap<net.minecraft.world.item.Item,Integer>();
+                for(var c:plan.cells)if(c.quantity()>0){
+                    absent.remove(c.state().getBlock());
+                    totals.merge(c.item(),c.quantity(),Integer::sum);
+                }
+                var progress=plan.new Progress();
+                h.assertTrue(totals.equals(progress.pending()),"Bill "+d+" "+sheet.key());
+                for(int i=0;i<plan.cells.size();i++)progress.update(i,com.nucleolab.guide.Survey.Mark.MATCH);
+                h.assertTrue(progress.complete() && progress.pending().values().stream().allMatch(count->count==0),
+                        "Outstanding stock "+d+" "+sheet.key());
                 int tier=Precision.tier(sheet,plan);
                 if(sheet.shelf()==ConstructionBook.Shelf.PLANT)h.assertTrue(tier==2,"Plant "+sheet.key());
                 if(sheet.shelf()==ConstructionBook.Shelf.FUSION||sheet.key().equals("heps_ring"))

@@ -1,6 +1,11 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.12.0 · MIT · [WP-252](#wp-252)** · 369 JUnit tests · 532 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+**27.13.0 · MIT · [WP-253](#wp-253)** · 370 JUnit tests · 532 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-253"></a>
+## WP-253 · 施工清单、拆除与设备混音 / Construction, dismantling and sound
+
+* [27.13.0](docs/RELEASE-27.13.0.md) Every drawing now checks its bill and final balance in four orientations. A bank of transformers can no longer occupy every continuous plant voice.
 
 <a id="wp-252"></a>
 ## WP-252 · 长期模拟、存档回读与体征同步 / Long runs, recovery and monitor traffic

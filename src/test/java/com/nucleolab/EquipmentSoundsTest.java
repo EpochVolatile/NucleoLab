@@ -17,6 +17,10 @@ final class EquipmentSoundsTest {
     private static JsonObject read(Path file)throws IOException{
         return JsonParser.parseString(Files.readString(file)).getAsJsonObject();
     }
+    @Test void alignedCopiesShareOneEffectsGain(){
+        assertEquals(0f,com.nucleolab.physics.feedback.Drive.loopGain(0));
+        for(int n=1;n<=6;n++)assertEquals(1f,n*com.nucleolab.physics.feedback.Drive.loopGain(n),1e-6f);
+    }
     @Test void everyEffectHasLocalSubtitlesAndPlayableMonoVorbisPages() throws IOException {
         var catalog=read(ASSETS.resolve("sounds.json"));
         var names=new HashSet<String>();

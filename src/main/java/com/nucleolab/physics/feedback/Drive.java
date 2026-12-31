@@ -62,6 +62,11 @@ public final class Drive {
         if (!Double.isFinite(fe) || !(fe > 0) || !(nominal > 0)) return 0;
         return Math.clamp((int)Math.ceil(16 * Math.sqrt(fe / nominal)), 1, 16);
     }
+    /** Identical loops can be phase-aligned. Bound the sum of their linear gains. */
+    public static float loopGain(int voices) {
+        return voices>0 ? 1f/voices : 0f;
+    }
+
     public static float turbinePitch(double rpm, int step) {
         double speed = Double.isFinite(rpm) ? Math.clamp(rpm / 3600, 0, 1) : 0;
         return (float)(.62 + .53 * speed + .19 * Math.clamp(step,0,16) / 16);
