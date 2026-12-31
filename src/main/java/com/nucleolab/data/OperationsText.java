@@ -100,6 +100,7 @@ final class OperationsText {
         t.accept("ops.nucleolab.hud.range", "Level range ≈ %s m", "平地续航约 %s m");
         t.accept("ops.nucleolab.hud.scram", "Emergency shutdown", "紧急停堆");
         t.accept("ops.nucleolab.hud.missing", "Missing part · %s", "缺件 · %s");
+        t.accept("ops.nucleolab.hud.pending", "Waiting for instrument…", "等待读取仪器…");
         t.accept("ops.nucleolab.hud.console", "Instrument panel", "设备面板");
         t.accept("ops.nucleolab.hud.live", "Running", "运行中");
         t.accept("ops.nucleolab.hud.idle", "Idle", "待机");

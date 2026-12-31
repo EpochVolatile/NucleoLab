@@ -1,6 +1,11 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.8.0 · MIT · [WP-248](#wp-248)** · 363 JUnit tests · 526 GameTests · 7,913 bilingual keys · 80 machine processes · 176 optional recipes
+**27.9.0 · MIT · [WP-249](#wp-249)** · 365 JUnit tests · 528 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-249"></a>
+## WP-249 · 仪器权限与联机读数 / Instrument access and telemetry
+
+* [27.9.0](docs/RELEASE-27.9.0.md) A reference head now checks the desk's permissions before moving a sample. Machine sections inherit the controller's access policy and resist fluid replacement. Field panels build their faces on first use in the current resource generation.
 
 <a id="wp-248"></a>
 ## WP-248 · Clear instruments / 看清仪表

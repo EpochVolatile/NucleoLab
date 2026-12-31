@@ -69,7 +69,13 @@ public final class Access {
     }
     public static BlockPos base(ServerLevel l,BlockPos pos) {
         if(!l.isLoaded(pos))return pos;
-        var state=l.getBlockState(pos);
+        return base(l.getBlockState(pos),pos);
+    }
+    public static BlockPos base(net.minecraft.world.level.block.state.BlockState state,BlockPos pos) {
+        if(state.getBlock() instanceof com.nucleolab.machine.InstrumentSection)
+            return com.nucleolab.machine.InstrumentSection.root(state,pos);
+        if(state.getBlock() instanceof com.nucleolab.metrology.ReferenceHeadBlock head)
+            return head.console(state,pos);
         if(state.getBlock() instanceof com.nucleolab.ocean.Mooring.Riser)return com.nucleolab.ocean.Mooring.origin(state,pos);
         if(state.getBlock() instanceof com.nucleolab.hv.LineSection)return com.nucleolab.hv.LineSection.root(state,pos);
         return state.is(NucleoLab.STATION_TOP.get())?pos.below():pos;

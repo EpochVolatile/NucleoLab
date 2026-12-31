@@ -58,6 +58,10 @@ public final class ReferenceHeadBlock extends Block {
         return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,forward);
     }
 
+    public BlockPos console(BlockState state,BlockPos pos) {
+        return StandardsRoom.at(pos,state.getValue(BlockStateProperties.HORIZONTAL_FACING),station.head.multiply(-1));
+    }
+
     private StandardsBench owner(Level level,BlockPos pos,Direction forward) {
         BlockPos console=StandardsRoom.at(pos,forward,station.head.multiply(-1));
         if (level.isLoaded(console) && level.getBlockEntity(console) instanceof StandardsBench desk
@@ -88,7 +92,12 @@ public final class ReferenceHeadBlock extends Block {
         if (!(player instanceof ServerPlayer user) || !player.mayBuild() || player.isSpectator()
                 || !level.mayInteract(player,pos) || !player.canInteractWithBlock(pos,0)) return;
         var desk=owner(level,pos,state.getValue(BlockStateProperties.HORIZONTAL_FACING));
-        if (desk!=null && level.mayInteract(user,desk.getBlockPos())) desk.handleHead(user);
+        if (desk!=null && level.mayInteract(user,desk.getBlockPos())) {
+            boolean atDesk=user.containerMenu instanceof com.nucleolab.machine.MachineMenu menu
+                    && menu.belongsTo(user,desk);
+            if((user.containerMenu==user.inventoryMenu || atDesk) && com.nucleolab.team.Access.write(user,desk))
+                desk.handleHead(user);
+        }
         else user.displayClientMessage(net.minecraft.network.chat.Component.translatable("met.nucleolab.head.offline"),true);
     }
 }

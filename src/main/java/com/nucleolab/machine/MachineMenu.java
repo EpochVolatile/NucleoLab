@@ -134,6 +134,9 @@ public final class MachineMenu extends FacilityMenu {
     public int portCount() { return ports; }
     public boolean sideBySide() { return sideBySide; }
     public BlockPos pos() { return pos; }
+    public boolean belongsTo(Player player, LabMachine unit) {
+        return player==viewer && machine==unit && unit!=null && !unit.isRemoved() && unit.getLevel()==player.level();
+    }
 
     @Override public boolean stillValid(Player player) {
         return machine == null ? player.level().isClientSide :

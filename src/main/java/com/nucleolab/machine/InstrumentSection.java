@@ -38,7 +38,8 @@ public final class InstrumentSection extends Block {
     public static final Property<Direction> FACE = BlockStateProperties.HORIZONTAL_FACING;
 
     public InstrumentSection() {
-        super(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.BLOCK));
+        // A thin part still occupies its cell. Fluid replacement would fold the whole machine.
+        super(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().forceSolidOn().pushReaction(PushReaction.BLOCK));
     }
 
     // The stepped rotor/column is not a stair. A path node at the centre

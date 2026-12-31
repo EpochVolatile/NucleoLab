@@ -285,7 +285,17 @@ public final class ModDataGenerators {
                                     if(name.startsWith("canopy_") || name.startsWith("field_analog_")
                                             && strips.stream().anyMatch(part->"lab_pane".equals(part.surface())))
                                         model.renderType("minecraft:translucent");
-                                    for(var strip:strips) {
+                                    if(section instanceof ArcSection.Field) {
+                                        for(var strip:strips)model.texture(strip.surface(),"nucleolab:block/"+strip.surface());
+                                        model.customLoader((builder,files)->new net.neoforged.neoforge.client.model.generators.CustomLoaderBuilder<>(
+                                                NucleoLab.id("field"),builder,files,false) {
+                                            @Override public JsonObject toJson(JsonObject json) {
+                                                var result=super.toJson(json);
+                                                result.addProperty("profile",name);
+                                                return result;
+                                            }
+                                        });
+                                    } else for(var strip:strips) {
                                         String face=strip.surface();
                                         model.texture(face,"nucleolab:block/"+face);
                                         model.element().from(strip.x(),strip.y(),strip.z())

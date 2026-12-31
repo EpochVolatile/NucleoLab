@@ -96,6 +96,33 @@ public final class TeamGameTests {
         owner.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
     }
     @GameTest(template="lab")
+    public static void readingsExpireAndCannotFollowReplacementInstruments(GameTestHelper h) {
+        var l=h.getLevel();
+        var pos=h.absolutePos(new BlockPos(4,3,4));
+        var analyzer=com.nucleolab.sample.SampleContent.ANALYZER.get();
+        l.setBlockAndUpdate(pos,analyzer.defaultBlockState());
+        var display=new Telemetry.Display();
+        var empty=net.minecraft.network.chat.Component.empty();
+        var card=new Telemetry.Card(pos,0,READ,analyzer.getName(),empty,empty,empty);
+        int start=Integer.MAX_VALUE-1;
+        display.receive(l,start,card);
+        h.assertTrue(display.at(l,pos,start+15)==card && display.at(l,pos,start+16)==null
+                && display.at(l,pos.east(),start)==null,"Wrong telemetry lifetime or coordinate");
+        display.receive(l,24,card);
+        l.setBlockAndUpdate(pos,Blocks.POLISHED_ANDESITE.defaultBlockState());
+        h.assertTrue(display.at(l,pos,25)==null,"A demolished instrument still labels the stone");
+        display.receive(l,26,card);
+        h.assertTrue(display.current(26)==null,"A late packet re-identified a different block");
+        l.setBlockAndUpdate(pos,analyzer.defaultBlockState());
+        display.receive(l,27,card);
+        h.assertTrue(display.at(l,pos,28)==card,"Fresh instrument reading lost");
+        l.removeBlock(pos,false);
+        l.setBlockAndUpdate(pos,analyzer.defaultBlockState());
+        h.assertTrue(display.at(l,pos,29)==null,"Another owner's replacement inherited an old reading");
+        h.succeed();
+    }
+
+    @GameTest(template="lab")
     public static void lineOfSightIsAuthoritativeAndPrivateReadingsAreRedacted(GameTestHelper h){
         var level=h.getLevel();
         var core=PoolFixture.standard(h);

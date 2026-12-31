@@ -195,6 +195,14 @@ public final class ProjectionGameTests {
                 h.assertTrue(SectionHint.form(ctx,plain)==plain&&hint.prepare(player),"No replay");
                 player.tickCount+=3;
                 h.assertTrue(SectionHint.form(ctx,plain)==plain,"Expired die");
+                player.tickCount=Integer.MAX_VALUE;
+                h.assertTrue(hint.prepare(player),"Issue before tick wrap");
+                player.tickCount+=2;
+                h.assertTrue(SectionHint.form(ctx,plain)==part,"Still valid two ticks across wrap");
+                player.tickCount=Integer.MAX_VALUE-3;
+                h.assertTrue(hint.prepare(player),"Issue before expiry");
+                player.tickCount+=5;
+                h.assertTrue(SectionHint.form(ctx,plain)==plain,"Expired across wrap");
                 h.assertTrue(hint.prepare(player),"Re-arm");
                 player.setItemInHand(MAIN_HAND,new ItemStack(Items.DIRT));
                 h.assertTrue(SectionHint.form(ctx,plain)==plain,"Changed hand");

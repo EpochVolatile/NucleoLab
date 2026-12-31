@@ -97,6 +97,19 @@ public final class CollectiveGameTests {
             School.consult(b);
             h.assertTrue(b.getInventory().countItem(ClimateContent.COMPASS.get())==1
                     &&b.getInventory().countItem(GuideContent.NOTEBOOK.get())==1,"No double grant");
+            for(int i=0;i<32;i++){
+                var prior=roster.team(y);
+                roster.leave(y);
+                Collective.rosterChanged(b,prior,null);
+                School.consult(b);
+                roster.invite(x,y);
+                roster.accept(y,"Sky","Academy");
+                Collective.rosterChanged(b,null,null);
+                School.consult(b);
+                h.assertTrue(roster.together(x,y)&&Collective.benefit(b,1)
+                        &&b.getInventory().countItem(ClimateContent.COMPASS.get())==1
+                        &&b.getInventory().countItem(GuideContent.NOTEBOOK.get())==1,"Rejoin #"+i);
+            }
             roster.leave(y);roster.leave(x);
         }
         h.succeed();

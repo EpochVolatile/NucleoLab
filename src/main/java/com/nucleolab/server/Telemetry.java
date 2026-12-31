@@ -32,6 +32,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.*;
 import net.neoforged.bus.api.IEventBus;
@@ -68,9 +69,59 @@ public final class Telemetry {
 
     /** Per-connection transient state. No SavedData entries or static player references. */
     public static final class Display {
-        private int next;
+        private int received, requested;
+        private boolean started;
         private Card card;
-        public Card current(int tick){return tick<next?card:null;}
+        private java.lang.ref.WeakReference<BlockEntity> instrument;
+
+        /** Subtract ticks so the normal signed counter wrap neither freezes probes nor extends a reading. */
+        public boolean request(int tick, int interval) {
+            int elapsed = tick - requested;
+            if (started && elapsed >= 0 && elapsed < interval) return false;
+            started = true;
+            requested = tick;
+            return true;
+        }
+
+        public Card current(int tick) {
+            int age = tick - received;
+            return age >= 0 && age < 16 ? card : null;
+        }
+
+        public void receive(Level level, int tick, Card reply) {
+            received = tick;
+            card = reply;
+            instrument = null;
+            if (reply.entity() != 0) return;
+            var base = target(level, reply.pos());
+            if (base == null || !reply.name().equals(level.getBlockState(base).getBlock().getName())) {
+                card = null;
+                return;
+            }
+            var be = level.getBlockEntity(base);
+            if (be != null) instrument = new java.lang.ref.WeakReference<>(be);
+        }
+
+        /** A stable coordinate can change its instrument, including to a new instance of the same type. */
+        public Card at(Level level, BlockPos hit, int tick) {
+            var reply = current(tick);
+            if (reply == null || reply.entity()!=0 || !reply.pos().equals(hit)) return null;
+            var base = target(level, hit);
+            if (base == null) return null;
+            if (instrument == null)
+                return reply.name().equals(level.getBlockState(base).getBlock().getName()) ? reply : null;
+            var be = instrument.get();
+            return be != null && !be.isRemoved() && level.getBlockEntity(base) == be ? reply : null;
+        }
+    }
+
+    /** Mirrors the server's upper-part lookup without loading a neighbouring chunk. */
+    public static BlockPos target(Level level, BlockPos hit) {
+        if (!level.isLoaded(hit)) return null;
+        var state = level.getBlockState(hit);
+        if (!BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals(NucleoLab.MODID)) return null;
+        var base = Access.base(state, hit);
+        return level.isLoaded(base) ? base : null;
     }
     public static final Supplier<AttachmentType<Display>> DISPLAY=NucleoLab.ATTACHMENTS.register(
             "telemetry",()->AttachmentType.builder(Display::new).build());
@@ -80,15 +131,13 @@ public final class Telemetry {
         net.playToServer(Probe.TYPE,StreamCodec.unit(Probe.REQUEST),(q,context)->{
             if(!(context.player() instanceof ServerPlayer player))return;
             var display=player.getData(DISPLAY);
-            if(player.tickCount<display.next)return;
-            display.next=player.tickCount+4;
+            if(!player.isAlive() || !display.request(player.tickCount, 4))return;
             var card=read(player);
             if(card!=null)PacketDistributor.sendToPlayer(player,card);
         });
         net.playToClient(Card.TYPE,Card.CODEC,(card,context)->{
             var display=context.player().getData(DISPLAY);
-            display.next=context.player().tickCount+16;
-            display.card=card;
+            display.receive(context.player().level(),context.player().tickCount,card);
         });
     }
     private static Component msg(String key,Object... args){return Component.translatable("ops.nucleolab.hud."+key,args);}

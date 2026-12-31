@@ -5417,6 +5417,7 @@
   "ops.nucleolab.hud.melted": "冻结塞已熔开",
   "ops.nucleolab.hud.missing": "缺件 · %s",
   "ops.nucleolab.hud.out": "灯芯已耗尽",
+  "ops.nucleolab.hud.pending": "等待读取仪器…",
   "ops.nucleolab.hud.plume": "汽羽强度   %s%%",
   "ops.nucleolab.hud.pulse": "等待 XFEL 脉冲",
   "ops.nucleolab.hud.range": "平地续航约 %s m",

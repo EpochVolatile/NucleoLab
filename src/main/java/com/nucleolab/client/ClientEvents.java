@@ -46,6 +46,11 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class ClientEvents {
     private ClientEvents() {}
 
+    @SubscribeEvent
+    public static void registerFields(net.neoforged.neoforge.client.event.ModelEvent.RegisterGeometryLoaders event) {
+        FieldModel.register(event);
+    }
+
     @SubscribeEvent public static void uniform(net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers event){
         var renderer=event.getRenderer(net.minecraft.world.entity.EntityType.VILLAGER);
         if(renderer instanceof net.minecraft.client.renderer.entity.VillagerRenderer villagers)

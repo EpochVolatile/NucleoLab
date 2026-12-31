@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.9.0 · 仪器权限与联机读数 / Instrument access and telemetry
+
+遥测每四刻最多请求一次，读数保留十六刻。拆换主机后，旧读数立即失效。显示计时不会推进物理模拟。教学设备的 FE 是游戏单位。
+
+Telemetry requests are spaced by four ticks. Readings expire after sixteen ticks or on instrument replacement. Display timing does not advance the simulation.
+
 ### 27.8.0 · 读数与动画 / Readings and motion
 
 区域监测仪显示剂量率，单位为 µSv/h。探头槽为空时仍展示教学场读数，只有装入探头才评价其耐受状态。控制室缩略卡与展开读数遵循同一量纲，不能把剂量率当成累计剂量。演示用的轨道晶体转台每 140 个游戏刻转一圈。星图动画按独立相角推进。两者都支持帧间插值，均不改变设备进度。

@@ -5417,6 +5417,7 @@
   "ops.nucleolab.hud.melted": "Plug open",
   "ops.nucleolab.hud.missing": "Missing part · %s",
   "ops.nucleolab.hud.out": "Spent wick",
+  "ops.nucleolab.hud.pending": "Waiting for instrument…",
   "ops.nucleolab.hud.plume": "Plume   %s%%",
   "ops.nucleolab.hud.pulse": "Awaiting XFEL pulse",
   "ops.nucleolab.hud.range": "Level range ≈ %s m",

@@ -30,7 +30,7 @@ public record SectionHint(BlockPos pos,int profile,InteractionHand hand) impleme
     },b->new SectionHint(b.readBlockPos(),b.readVarInt(),b.readBoolean()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND));
     private static final class Die {
         SectionHint hint;
-        int expires;
+        int issued;
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension;
     }
     private static final Supplier<AttachmentType<Die>> DIE=NucleoLab.ATTACHMENTS.register(
@@ -42,7 +42,7 @@ public record SectionHint(BlockPos pos,int profile,InteractionHand hand) impleme
     private boolean valid(Player player){
         var l=player.level();
         var held=player.getItemInHand(hand);
-        if(held.isEmpty()||held.has(DataComponents.BLOCK_STATE)||profile<=0||player.isSpectator()
+        if(player.containerMenu!=player.inventoryMenu||held.isEmpty()||held.has(DataComponents.BLOCK_STATE)||profile<=0||player.isSpectator()
                 ||!player.isAlive()||!player.mayBuild()||!l.isInWorldBounds(pos)||!l.getWorldBorder().isWithinBounds(pos)
                 ||!player.canInteractWithBlock(pos,1.0)||!l.isLoaded(pos))return false;
         var s=Block.stateById(profile);
@@ -54,7 +54,7 @@ public record SectionHint(BlockPos pos,int profile,InteractionHand hand) impleme
         var die=player.getData(DIE);
         die.hint=null;
         if(!valid(player))return false;
-        die.hint=this;die.dimension=player.level().dimension();die.expires=player.tickCount+2;
+        die.hint=this;die.dimension=player.level().dimension();die.issued=player.tickCount;
         return true;
     }
     public static BlockState form(BlockPlaceContext ctx,BlockState plain){
@@ -63,7 +63,8 @@ public record SectionHint(BlockPos pos,int profile,InteractionHand hand) impleme
         var die=p.getData(DIE);
         var hint=die.hint;
         die.hint=null;
-        if(hint==null||ctx.getLevel()!=p.level()||die.dimension!=ctx.getLevel().dimension()||p.tickCount>die.expires
+        int age=p.tickCount-die.issued;
+        if(hint==null||ctx.getLevel()!=p.level()||die.dimension!=ctx.getLevel().dimension()||age<0||age>2
                 ||ctx.getHand()!=hint.hand||!ctx.getClickedPos().equals(hint.pos)||!hint.valid(p))return plain;
         var s=Block.stateById(hint.profile);
         return s.is(plain.getBlock())&&ctx.getItemInHand()==p.getItemInHand(hint.hand)?s:plain;

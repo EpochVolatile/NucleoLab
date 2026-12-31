@@ -3,6 +3,8 @@ package com.nucleolab.gametest;
 import com.nucleolab.NucleoLab;
 import com.nucleolab.metrology.*;
 import com.nucleolab.sample.SampleContent;
+import com.nucleolab.team.Access;
+import com.nucleolab.team.AccessPolicy.Right;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -28,6 +30,31 @@ public final class ReferenceStationGameTests {
         c.installReference(lab,f);
         c.inventory().setStackInSlot(c.inventory().getSlots()-2,new ItemStack(CALIBRATION_CERTIFICATE.get(),2));
         return c;
+    }
+
+    @GameTest(template="megaplant")
+    public static void twoVisitorsShareOnlyOneWellSample(GameTestHelper h) {
+        var level=h.getLevel();
+        var desk=place(h,ReferenceStation.WELL,Direction.EAST);
+        var head=desk.part(ReferenceStation.WELL.head);
+        var inv=desk.inventory();
+        inv.setStackInSlot(0,SampleContent.sample("tc99m"));
+        try(var owner=new LabTestPlayer(level);var peer=new LabTestPlayer(level)){
+            Access.placed(desk,owner);
+            owner.setShiftKeyDown(true);
+            h.assertTrue(Access.key(owner,desk.getBlockPos()) && Access.right(peer,head)==Right.READ,"Head must inherit read-only access");
+            h.assertTrue(Access.key(owner,desk.getBlockPos()) && Access.right(peer,head)==Right.HIDDEN,"Private head");
+            owner.setShiftKeyDown(false);
+            var hit=new net.minecraft.world.phys.BlockHitResult(head.getCenter(),Direction.UP,head,false);
+            for(var who:java.util.List.of(peer,owner,peer)){
+                who.setPos(head.getCenter().add(0,0,-1.4));
+                who.gameMode.useItemOn(who,level,ItemStack.EMPTY,net.minecraft.world.InteractionHand.MAIN_HAND,hit);
+                h.assertTrue(peer.getMainHandItem().isEmpty() && inv.getStackInSlot(0).getCount()
+                        +owner.getMainHandItem().getCount()==1,"Sample conservation");
+            }
+            h.assertTrue(inv.getStackInSlot(0).isEmpty() && !owner.getMainHandItem().isEmpty(),"Owner can collect the sample");
+        }
+        h.succeed();
     }
 
     @GameTest(template="megaplant",timeoutTicks=100)

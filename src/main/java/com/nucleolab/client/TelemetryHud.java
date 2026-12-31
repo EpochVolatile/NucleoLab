@@ -1,7 +1,6 @@
 package com.nucleolab.client;
 
 import com.nucleolab.LabClientConfig;
-import com.nucleolab.NucleoLab;
 import com.nucleolab.expedition.Rover;
 import com.nucleolab.ocean.Icebreaker;
 import com.nucleolab.radiation.RadiationContent;
@@ -10,7 +9,7 @@ import com.nucleolab.team.AccessPolicy.Right;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.*;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -29,39 +28,62 @@ final class TelemetryHud {
     private static boolean engineer(net.minecraft.world.entity.Entity entity){
         return entity instanceof net.minecraft.world.entity.npc.Villager v && com.nucleolab.engineering.Crew.engineer(v);
     }
-    static void tick(ClientTickEvent.Post ignored){
-        var mc=Minecraft.getInstance();
-        if(!enabled(mc) || mc.isPaused() || mc.player.tickCount%6!=0)return;
-        if(mc.hitResult instanceof BlockHitResult b && b.getType()==HitResult.Type.BLOCK){
-            var block=mc.level.getBlockState(b.getBlockPos()).getBlock();
-            if(!BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(NucleoLab.MODID))return;
-        }else if(!(mc.hitResult instanceof EntityHitResult e && (Rover.fromHit(e.getEntity())!=null || Icebreaker.fromHit(e.getEntity())!=null || engineer(e.getEntity()))))return;
-        PacketDistributor.sendToServer(Telemetry.Probe.REQUEST);
+    private static net.minecraft.world.entity.Entity instrument(EntityHitResult hit) {
+        var entity = hit.getEntity();
+        net.minecraft.world.entity.Entity target = Rover.fromHit(entity);
+        if (target == null) target = Icebreaker.fromHit(entity);
+        return target == null && engineer(entity) ? entity : target;
     }
+
+    static void tick(ClientTickEvent.Post ignored) {
+        var mc=Minecraft.getInstance();
+        if(!enabled(mc) || mc.isPaused())return;
+        if(mc.hitResult instanceof BlockHitResult b && b.getType()==HitResult.Type.BLOCK) {
+            if(Telemetry.target(mc.level,b.getBlockPos())==null)return;
+        } else if(!(mc.hitResult instanceof EntityHitResult e && instrument(e)!=null))return;
+        if(mc.player.getData(Telemetry.DISPLAY).request(mc.player.tickCount,6))
+            PacketDistributor.sendToServer(Telemetry.Probe.REQUEST);
+    }
+
+    private static boolean awaiting(Minecraft mc) {
+        if(!(mc.hitResult instanceof BlockHitResult hit) || hit.getType()!=HitResult.Type.BLOCK)return false;
+        var pos=Telemetry.target(mc.level,hit.getBlockPos());
+        return pos!=null && mc.level.getBlockState(pos).hasBlockEntity();
+    }
+
+    private static Telemetry.Card visible(Minecraft mc) {
+        var display=mc.player.getData(Telemetry.DISPLAY);
+        if(mc.hitResult instanceof BlockHitResult hit && hit.getType()==HitResult.Type.BLOCK)
+            return display.at(mc.level,hit.getBlockPos(),mc.player.tickCount);
+        if(!(mc.hitResult instanceof EntityHitResult hit))return null;
+        var entity=instrument(hit);
+        var card=display.current(mc.player.tickCount);
+        return entity!=null && card!=null && card.entity()!=0 && entity.getId()==card.entity()?card:null;
+    }
+
     static void draw(GuiGraphics g,DeltaTracker time){
         var mc=Minecraft.getInstance();
         if(!enabled(mc))return;
-        var card=mc.player.getData(Telemetry.DISPLAY).current(mc.player.tickCount);
-        if(card==null)return;
-        if(card.entity()!=0){
-            if(!(mc.hitResult instanceof EntityHitResult e))return;
-            net.minecraft.world.entity.Entity car=Rover.fromHit(e.getEntity());
-            if(car==null)car=Icebreaker.fromHit(e.getEntity());
-            if(car==null&&engineer(e.getEntity()))car=e.getEntity();
-            if(car==null || car.getId()!=card.entity())return;
-        }else if(!(mc.hitResult instanceof BlockHitResult b) || b.getType()!=HitResult.Type.BLOCK
-                || !b.getBlockPos().equals(card.pos()))return;
+        var card=visible(mc);
         var font=mc.font;
-        int width=Math.max(font.width(card.first()),Math.max(font.width(card.second()),
+        if(card==null && !awaiting(mc))return;
+        var pending=card==null?Component.translatable("ops.nucleolab.hud.pending"):null;
+        int width=card==null?font.width(pending):Math.max(font.width(card.first()),Math.max(font.width(card.second()),
                 Math.max(font.width(card.name())+13,font.width(card.access())+13)));
-        boolean detail=!card.second().getString().isEmpty();
-        int h=detail?54:43;
+        boolean detail=card!=null && !card.second().getString().isEmpty();
+        int h=card==null?17:detail?54:43;
         boolean meter=mc.player.isHolding(RadiationContent.GEIGER.get())||mc.player.isHolding(RadiationContent.DOSIMETER.get());
         var box=HudLayout.card(g.guiWidth(),g.guiHeight(),LabClientConfig.DOCK.get(),width,h,
                 meter,mc.player.getVehicle() instanceof Rover || mc.player.getVehicle() instanceof Icebreaker,ToastSpace.width(),ToastSpace.top());
         if(box.width()<92)return;
         ToastSpace.occupy(g.guiWidth(),box,h+2);
         int x=box.x(),y=box.y(),w=box.width();
+        if(card==null){
+            g.fill(x,y,x+w,y+h,0xde071622);
+            g.fill(x,y,x+2,y+h,GOLD);
+            fit(g,font,pending,x+7,y+5,w-12,PAPER);
+            return;
+        }
         int accent=switch(card.right()){case HIDDEN->ALERT;case READ->GOLD;case WRITE->CYAN;};
         g.fill(x+2,y+2,x+w+2,y+h+2,0x55000000);
         g.fill(x,y,x+w,y+h,0xde071622);

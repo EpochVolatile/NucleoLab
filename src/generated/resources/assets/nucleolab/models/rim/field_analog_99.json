@@ -1,38 +1,6 @@
 {
-  "elements": [
-    {
-      "faces": {
-        "down": {
-          "texture": "#field_fabric"
-        },
-        "east": {
-          "texture": "#field_fabric"
-        },
-        "north": {
-          "texture": "#field_fabric"
-        },
-        "south": {
-          "texture": "#field_fabric"
-        },
-        "up": {
-          "texture": "#field_fabric"
-        },
-        "west": {
-          "texture": "#field_fabric"
-        }
-      },
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        4,
-        16,
-        2
-      ]
-    }
-  ],
+  "loader": "nucleolab:field",
+  "profile": "field_analog_99",
   "textures": {
     "field_fabric": "nucleolab:block/field_fabric",
     "particle": "nucleolab:block/lab_ceramic"
