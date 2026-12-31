@@ -15,11 +15,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.ai.memory.*;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.monster.ZombieVillager;
 import net.minecraft.world.entity.npc.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import static com.nucleolab.engineering.Engineering.*;
@@ -326,6 +328,23 @@ public final class Crew {
         n.remove("Surveyed");
         save(v,service(v).incident());
     }
+    /** Infection and curing replace the entity. Work orders still refer to the old UUID. */
+    @SubscribeEvent public static void converted(LivingConversionEvent.Post e){
+        var old=e.getEntity();
+        var next=e.getOutcome();
+        if(old.level().isClientSide || !old.hasData(SERVICE))return;
+        if(!(old instanceof Villager && next instanceof ZombieVillager
+                || old instanceof ZombieVillager && next instanceof Villager))return;
+        var record=old.getData(SERVICE).copy();
+        if(old instanceof Villager v)Referrals.remove(v);
+        if(record.getBoolean("Stationed") && next instanceof net.minecraft.world.entity.Mob mob)
+            mob.setNoAi(false);
+        for(String key:List.of("Site","SiteLevel","Stationed","MedicalStop","Hazard","Surveyed",
+                "Alerted","Escort","EscortUntil","Referred"))record.remove(key);
+        next.setData(SERVICE,record);
+        if(next instanceof Villager v && engineer(v))Referrals.health(v);
+    }
+
     @SubscribeEvent public static void lost(LivingDeathEvent e){
         if(e.getEntity() instanceof Villager v && !v.level().isClientSide && engineer(v))Referrals.remove(v);
     }

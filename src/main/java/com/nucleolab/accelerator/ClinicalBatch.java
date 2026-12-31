@@ -71,8 +71,9 @@ public record ClinicalBatch(UUID id,String isotope,long epoch,double mbq,double 
             label=fromCell ? "F-18 FDG" : "F-18";
         }
         stack.set(AcceleratorContent.CLINICAL_BATCH.get(),this);
+        // Text codecs narrow small numeric arguments on reload, breaking ItemStack.matches.
         stack.set(DataComponents.CUSTOM_NAME,Component.translatable("facility.nucleolab.batch."+stage,
-                label,id.toString().substring(0,7),epoch));
+                label,id.toString().substring(0,7),Long.toString(epoch)));
         return stack;
     }
 }

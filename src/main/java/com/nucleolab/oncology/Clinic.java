@@ -2,6 +2,7 @@ package com.nucleolab.oncology;
 
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.Codec;
+import com.nucleolab.server.SavedValues;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.nucleolab.physics.oncology.Exposure.*;
 import java.util.*;
@@ -36,14 +37,14 @@ public final class Clinic {
     public static Rules rules() {
         return new Rules(enabled.getAsBoolean(),spontaneous.getAsBoolean(),speed.get(),progression.get());
     }
-    private static final Codec<Health> CODEC=RecordCodecBuilder.create(b->b.group(
-        Codec.DOUBLE.fieldOf("risk").forGetter(Health::score),
-        Codec.STRING.xmap(Lesion::valueOf,Lesion::name).fieldOf("lesion").forGetter(Health::lesion),
-        Codec.DOUBLE.fieldOf("time").forGetter(Health::elapsed),
-        Codec.BOOL.fieldOf("exam").forGetter(Health::screened),
-        Codec.BOOL.fieldOf("bpa").forGetter(Health::boron),
-        Codec.LONG.fieldOf("episode").forGetter(Health::episode),
-        Codec.DOUBLE.fieldOf("followup").forGetter(Health::protection)
+    static final Codec<Health> CODEC=RecordCodecBuilder.create(b->b.group(
+        SavedValues.NONNEGATIVE.fieldOf("risk").orElse(0d).forGetter(Health::score),
+        SavedValues.enumName(Lesion.class).fieldOf("lesion").orElse(Lesion.NONE).forGetter(Health::lesion),
+        SavedValues.NONNEGATIVE.fieldOf("time").orElse(0d).forGetter(Health::elapsed),
+        Codec.BOOL.fieldOf("exam").orElse(false).forGetter(Health::screened),
+        Codec.BOOL.fieldOf("bpa").orElse(false).forGetter(Health::boron),
+        Codec.LONG.fieldOf("episode").orElse(0L).forGetter(Health::episode),
+        SavedValues.NONNEGATIVE.fieldOf("followup").orElse(0d).forGetter(Health::protection)
     ).apply(b,Health::new));
     public static final Supplier<AttachmentType<Health>> HEALTH=ATTACHMENTS.register("health",
         ()->AttachmentType.builder(()->Health.CLEAR).serialize(CODEC).copyOnDeath().build());

@@ -1,6 +1,13 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.14.0 · MIT · [WP-254](#wp-254)** · 370 JUnit tests · 532 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+**27.14.0 · MIT · [WP-255](#wp-255) · local QA, unpublished** · 372 JUnit tests · 533 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-255"></a>
+## WP-255 · 27.14.0 补充验收 / Follow-up verification
+
+* [本地验收记录和覆盖范围](docs/QA-27.14.0.md) · 修复建造师治愈后履历丢失、异常病历及剂量读档、药瓶标签读档后物品比较失败。保留原 27.14.0 制品，未发布。
+* Infection and curing preserve the engineer's record and supervisor. Invalid readings no longer poison other fields. Checked vials retain stack identity across save and reload.
+* Offline Gradle ran data generation, 372 JUnit tests, 533 GameTests and the build. A separate server loaded the packaged JAR and passed all 533 GameTests.
 
 <a id="wp-254"></a>
 ## WP-254 · 雪地、虚空和熔岩上的蓝图 / Blueprints in snow, void and lava

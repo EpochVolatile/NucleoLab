@@ -1,6 +1,7 @@
 package com.nucleolab.xfel;
 
 import com.mojang.serialization.Codec;
+import com.nucleolab.server.SavedValues;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.nucleolab.physics.xfel.FreeElectronLaser.Sample;
 import net.minecraft.network.chat.Component;
@@ -16,7 +17,7 @@ public final class Movie extends Item {
     Movie(){super(new Properties().stacksTo(1));}
     public record Shot(Sample material,int k,int fs){
         public static final Codec<Shot> CODEC=RecordCodecBuilder.create(i->i.group(
-                Codec.STRING.xmap(Sample::valueOf,Sample::name).fieldOf("material").forGetter(Shot::material),
+                SavedValues.enumName(Sample.class).fieldOf("material").forGetter(Shot::material),
                 Codec.intRange(100,235).fieldOf("k").forGetter(Shot::k),
                 Codec.intRange(10,80).fieldOf("fs").forGetter(Shot::fs)
         ).apply(i,Shot::new));

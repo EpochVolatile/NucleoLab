@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.14.0 · 补充验收 / Save recovery
+
+读档时，负值或非有限的剂量、风险和计时字段按零恢复。若多个有限剂量率相加溢出，则该组剂量率回退到游戏本底，累计剂量单独读取。恢复值仅供游戏继续运行。无效报告和胶片返回解码错误。药瓶标签中的时间改用字符串显示，衰变计算仍读取原有长整数刻数。建造师转化保留履历，旧实体的工位和随行任务失效。
+
+Invalid negative or non-finite dose, risk and duration fields recover as zero on load. An overflowing rate sum restores the in-game background rates independently of cumulative dose. These defaults are for game continuity. Invalid report and film identifiers produce decoding errors. Vial labels use a string for the displayed tick while decay retains the original long timestamp. Conversion preserves the engineer's career and releases assignments tied to the old entity.
+
 ### 27.14.0 · 雪地、虚空和熔岩上的蓝图 / Blueprints in snow, void and lava
 
 准星读数采用固定深色底板。缺件与错件分别用金色和红色外框，内侧再画一道暗线。标记仅在客户端绘制，未更改放置、材料统计或碰撞体积。

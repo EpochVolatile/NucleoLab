@@ -135,6 +135,12 @@ public final class ContinuityGameTests {
                     "Invalid vial accepted at epoch "+time);
         }
         var vial=new ClinicalBatch(UUID.randomUUID(),"i131",now,80,1,ClinicalBatch.VIAL).check(SampleContent.sample("i131"));
+        for(long epoch:new long[]{0,1,30,24000,2400000,1L<<33}){
+            var marked=new ClinicalBatch(UUID.randomUUID(),"i131",epoch,80,1,ClinicalBatch.VIAL)
+                    .check(SampleContent.sample("i131"));
+            var copy=ItemStack.parse(l.registryAccess(),marked.save(l.registryAccess())).orElseThrow();
+            h.assertTrue(ItemStack.matches(marked,copy),"Vial label changed across save at tick "+epoch);
+        }
         h.assertTrue(io.insertItem(0,vial,false).isEmpty() && io.extractItem(0,1,false).isEmpty(),"Fresh feed or custody");
         h.succeed();
     }

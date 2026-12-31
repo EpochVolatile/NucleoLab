@@ -23,6 +23,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 import net.neoforged.neoforge.gametest.*;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -33,6 +34,35 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 @GameTestHolder("nucleolab")
 @PrefixGameTestTemplate(false)
 public final class EngineeringGameTests {
+    @GameTest(template="lab",batch="survey_terms")
+    public static void curingRetainsCrewRecordWithoutReusingSite(GameTestHelper h){
+        var original=EntityType.VILLAGER.create(h.getLevel());
+        var zombie=EntityType.ZOMBIE_VILLAGER.create(h.getLevel());
+        var cured=EntityType.VILLAGER.create(h.getLevel());
+        original.setVillagerData(original.getVillagerData().setProfession(ENGINEER.get()));
+        cured.setVillagerData(original.getVillagerData());
+        var owner=UUID.randomUUID();
+        var tag=original.getData(SERVICE);
+        tag.putUUID("Supervisor",owner);
+        tag.putInt("Projects",10);
+        tag.putInt("Points",28);
+        tag.putInt("Skilled",4);
+        tag.putBoolean("Retrain",true);
+        tag.putBoolean("Stationed",true);
+        tag.putLong("Site",1);
+        tag.putUUID("Escort",owner);
+        zombie.setNoAi(true);
+        NeoForge.EVENT_BUS.post(new LivingConversionEvent.Post(original,zombie));
+        h.assertTrue(!zombie.isNoAi() && tag.contains("Site"),"Work lock or shared record");
+        NeoForge.EVENT_BUS.post(new LivingConversionEvent.Post(zombie,cured));
+        var after=cured.getData(SERVICE);
+        h.assertTrue(Crew.service(original).equals(Crew.service(cured)) && Crew.assigned(cured)
+                && owner.equals(after.getUUID("Supervisor")) && after.getBoolean("Retrain"),"Career lost");
+        h.assertTrue(!after.contains("Site") && !after.contains("Escort") && !after.contains("Stationed"),
+                "Stale assignment on new entity");
+        h.succeed();
+    }
+
     @GameTest(template="lab",batch="survey_terms",timeoutTicks=600)
     public static void everyDrawingHasOnePaidParentForEverySection(GameTestHelper h){
         var machines=Precision.hosts();
