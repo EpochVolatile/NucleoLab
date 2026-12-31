@@ -12,9 +12,10 @@ import net.minecraft.world.item.ItemStack;
 public final class ClimateMenu extends FacilityMenu {
     private final ContainerData values;
     private final BlockPos origin;
+    private final Player viewer;
     public ClimateMenu(int id,Inventory inv){this(id,inv,null);}
     public ClimateMenu(int id,Inventory inv,BlockPos pos){
-        super(ClimateContent.MENU.get(),id);origin=pos;
+        super(ClimateContent.MENU.get(),id);origin=pos;viewer=inv.player;
         values=new SimpleContainerData(6);addDataSlots(values);
         watch(inv.player,pos);
         if(pos!=null){
@@ -39,7 +40,7 @@ public final class ClimateMenu extends FacilityMenu {
         p.openMenu(new SimpleMenuProvider((id,inv,user)->new ClimateMenu(id,inv,pos),ClimateContent.Kind.OBSERVER.get().getName()));
     }
     @Override public boolean stillValid(Player p){
-        return origin==null || p.level()==level && level.isLoaded(origin) && p.blockPosition().closerThan(origin,9)
+        return origin==null || p==viewer && p.isAlive() && !p.isRemoved() && p.level()==level && level.isLoaded(origin) && p.blockPosition().closerThan(origin,9)
             && p instanceof ServerPlayer viewer && com.nucleolab.team.Access.right(viewer,origin)!=com.nucleolab.team.AccessPolicy.Right.HIDDEN
             && level.getBlockState(origin).is(ClimateContent.Kind.OBSERVER.get());
     }

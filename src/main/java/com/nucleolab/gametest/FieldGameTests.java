@@ -153,6 +153,60 @@ public class FieldGameTests {
     }
 
     @GameTest(template="lab")
+    public static void logIsBoundToTheOriginalRigAndViewer(GameTestHelper h){
+        var level=h.getLevel();
+        var pos=h.absolutePos(new BlockPos(3,5,3));
+        try(var owner=new LabTestPlayer(level);var guest=new LabTestPlayer(level)){
+            level.setBlockAndUpdate(pos,RIG.get().defaultBlockState());
+            owner.setPos(pos.north(2).getCenter());
+            guest.setPos(owner.position());
+            var log=new LogMenu(2,owner.getInventory(),pos);
+            h.assertTrue(log.stillValid(owner)&&!log.stillValid(guest),"Viewer identity");
+            h.assertTrue(log.layer(Integer.MIN_VALUE)==Layer.ROCK&&log.layer(Integer.MAX_VALUE)==Layer.ROCK,"Outside column");
+            owner.setPos(pos.north(30).getCenter());
+            h.assertTrue(!log.stillValid(owner),"Distance");
+            owner.setPos(guest.position());
+            level.removeBlock(pos,false);
+            level.setBlockAndUpdate(pos,RIG.get().defaultBlockState());
+            h.assertTrue(!log.stillValid(owner),"Rebuilt rig inherited old log");
+            var fresh=new LogMenu(3,owner.getInventory(),pos);
+            h.assertTrue(fresh.stillValid(owner),"Rebuilt rig cannot reopen");
+            owner.setHealth(0);
+            h.assertTrue(!fresh.stillValid(owner),"Dead viewer");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab",timeoutTicks=300)
+    public static void verticalSurveyRespectsDimensionFloorsAndRoofs(GameTestHelper h){
+        var server=h.getLevel().getServer();
+        for(var level:List.of(server.overworld(),server.getLevel(net.minecraft.world.level.Level.NETHER),
+                server.getLevel(net.minecraft.world.level.Level.END))){
+            var chunk=level.getChunk(0,0);
+            var base=new BlockPos(5,0,5);
+            var saved=level.getBlockState(base.atY(level.getMinBuildHeight()));
+            try(var user=new LabTestPlayer(level)){
+                for(int y:new int[]{level.getMinBuildHeight(),level.getMinBuildHeight()+4,0,128,
+                        level.getMaxBuildHeight()-5,level.getMaxBuildHeight()-1}){
+                    var p=base.atY(y);
+                    if(!level.isInWorldBounds(p))continue;
+                    var log=new LogMenu(4,user.getInventory(),p);
+                    h.assertTrue(log.top()==y-1 && log.bottom()==level.getMinBuildHeight(),"Wrong survey bounds");
+                    for(int depth=log.top();depth>=log.bottom();depth--)
+                        h.assertTrue(log.layer(depth)==Survey.layer(level.getBlockState(p.atY(depth))),"Layer "+depth);
+                    var ore=Survey.ore(level,p);
+                    h.assertTrue(ore==null || ore.getY()<y && level.isInWorldBounds(ore),"Ore outside world");
+                    var spectrum=Survey.scan(level,p);
+                    h.assertTrue(Double.isFinite(spectrum.bi()+spectrum.tl()),"Survey response");
+                }
+                h.assertTrue(Survey.ore(level,base.atY(level.getMaxBuildHeight()))==null,"Above roof");
+                h.assertTrue(saved==level.getBlockState(base.atY(level.getMinBuildHeight())),"Survey changed floor");
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="lab")
     public static void verticalLogAndExtraction(GameTestHelper h){
         var pos=new BlockPos(3,6,3);
         var l=h.getLevel();var top=h.absolutePos(pos);

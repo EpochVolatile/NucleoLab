@@ -1,6 +1,11 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.10.0 · MIT · [WP-250](#wp-250)** · 366 JUnit tests · 528 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+**27.11.0 · MIT · [WP-251](#wp-251)** · 366 JUnit tests · 530 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-251"></a>
+## WP-251 · 跨维度测井与设备菜单 / Survey bounds and menu lifetime
+
+* [27.11.0](docs/RELEASE-27.11.0.md) A log belongs to one operator, one level and one rig. Climate controls also check the viewer, and a dead or removed player loses access to shared machine menus.
 
 <a id="wp-250"></a>
 ## WP-250 · 新手施工节奏与跨代存档 / Starter construction and save migration

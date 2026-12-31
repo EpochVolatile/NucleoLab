@@ -25,13 +25,14 @@ public final class Survey {
     public static Spectrum scan(ServerLevel l,BlockPos p){
         var result=Spectrum.BACKGROUND;
         for(var q:BlockPos.betweenClosed(p.offset(-8,-8,-8),p.offset(8,8,8))){
-            if(!l.isLoaded(q))continue;
+            if(!l.isInWorldBounds(q)||!l.isLoaded(q))continue;
             var layer=layer(l.getBlockState(q));
             if(layer.bi+layer.tl>0)result=result.add(layer,q.getX()-p.getX(),q.getY()-p.getY(),q.getZ()-p.getZ());
         }
         return result;
     }
     public static BlockPos ore(ServerLevel l,BlockPos p){
+        if(!l.isInWorldBounds(p)||!l.isLoaded(p))return null;
         for(int y=p.getY()-1;y>=l.getMinBuildHeight();y--){
             var q=p.atY(y);
             if(layer(l.getBlockState(q))==Layer.URANIUM)return q;

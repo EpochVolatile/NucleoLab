@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.11.0 · 跨维度测井与设备菜单 / Survey bounds and menu lifetime
+
+岩层柱按当前维度的建造高度取样。超出测井列的读数回退为岩石，超出世界的矿点查询返回空。测井结果是打开界面时的快照。重建同坐标钻机须重新打开菜单。
+
+Logging samples the build range of the current dimension. A new rig at the same coordinates requires a new snapshot. Reading a column never extracts ore.
+
 ### 27.10.0 · 新手施工节奏与跨代存档 / Starter construction and save migration
 
 一级建造师在 32–1,199 FE 档的常规施工间隔由 8 刻改为 7 刻。30 块面板仍消耗 960 FE。轻症下间隔为 14 刻。医疗停工和避险停工均不扣电。这些参数仅用于游戏节奏。

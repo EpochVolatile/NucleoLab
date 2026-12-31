@@ -192,7 +192,7 @@ public final class Access {
                 ResearchData.get(level).roster.together(lock.owner(),id),false)==Right.WRITE;
     }
     public static boolean view(Player p,BlockEntity be){
-        return !(p instanceof ServerPlayer user) || (be!=null && be.getLevel()==user.level()
+        return !(p instanceof ServerPlayer user) || (user.isAlive() && !user.isRemoved() && be!=null && be.getLevel()==user.level()
                 && !be.isRemoved() && right(user,be.getBlockPos())!=Right.HIDDEN);
     }
     public static boolean write(Player p,BlockEntity be){
