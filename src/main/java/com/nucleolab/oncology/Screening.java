@@ -55,7 +55,7 @@ public final class Screening {
         if(e instanceof ServerPlayer p){
             var h=p.getData(HEALTH);
             if(room.mitigated())award(p,"air");
-            if(send)PacketDistributor.sendToPlayer(p,new Vitals(room.concentration(),pm,rate,h.score(),h.stage(),room.exhaust()));
+            if(send)new Vitals(room.concentration(),pm,rate,h.score(),h.stage(),room.exhaust()).publish(p);
         }
         return new Air(room.concentration(),pm,rate);
     }

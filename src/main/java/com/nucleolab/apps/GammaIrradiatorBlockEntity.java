@@ -122,6 +122,7 @@ public final class GammaIrradiatorBlockEntity extends LabMachine implements Radi
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, registries);
         dose = tag.getDouble("dose");
         closed = tag.getBoolean("closed") && ready();

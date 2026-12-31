@@ -334,6 +334,7 @@ public final class CrystalFurnaceControllerBlockEntity extends LabMachine {
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, registries);
         targetIndex = tag.getInt("target");
         if (tag.contains("grad")) gradientKPerCm = tag.getInt("grad");

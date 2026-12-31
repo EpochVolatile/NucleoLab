@@ -286,15 +286,29 @@ public final class PoolReactorControllerBlockEntity extends BlockEntity implemen
             var data = tag.getCompound("xenonLesson");
             var phase = XenonPoisonModel.Phase.BUILDING;
             for (var p : XenonPoisonModel.Phase.values()) if (p.name().equals(data.getString("phase"))) phase = p;
-            xenon = new Lesson(new XenonPoisonModel.State(data.getDouble("iodine"), data.getDouble("xenon")),
+            boolean valid=true;
+            for(String field:java.util.List.of("iodine","xenon","highFlux","atDrop","peak","exposure")){
+                double value=data.getDouble(field);
+                if(!Double.isFinite(value)||value<0)valid=false;
+            }
+            if(valid)xenon = new Lesson(new XenonPoisonModel.State(data.getDouble("iodine"), data.getDouble("xenon")),
                     phase, data.getDouble("highFlux"), data.getDouble("atDrop"), data.getDouble("peak"),
                     data.getDouble("exposure"));
         }
         if (!tag.contains("temperature")) return;
+        if(!Double.isFinite(tag.getDouble("insertion")) || tag.getDouble("insertion")<0 || tag.getDouble("insertion")>1){
+            state=ReactorState.cold();insertion=1;interlock=true;return;
+        }
         insertion = tag.getDouble("insertion");
-        interlock = tag.getBoolean("interlock");
-        state = new ReactorState(tag.getDouble("flux"), tag.getDouble("precursor"), tag.getDouble("k"),
+        interlock = !tag.contains("interlock") || tag.getBoolean("interlock");
+        try {
+            state = new ReactorState(tag.getDouble("flux"), tag.getDouble("precursor"), tag.getDouble("k"),
                 tag.getDouble("temperature"), tag.getDouble("power"), tag.getDouble("glow"),
                 tag.getBoolean("scram"), tag.getBoolean("covered"), tag.getString("status"));
+        } catch (IllegalArgumentException invalidState) {
+            state=ReactorState.cold();
+            insertion=1;
+            interlock=true;
+        }
     }
 }

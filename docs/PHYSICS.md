@@ -1,5 +1,11 @@
 # Physics and interpretation / 物理模型与适用范围
 
+### 27.12.0 · 长期模拟、存档回读与体征同步 / Long runs, recovery and monitor traffic
+
+气候累计电量和病程序号达到 long 上限后保持上限。气候和房间读档分别最多接受 4,096 条局地记录。体征按原频率采样，有变化时发送，静止时每 200 刻刷新一次。模拟中的病程与环境读数仅用于游戏。
+
+Energy counters and episode numbers saturate at the long limit. Monitor sampling stays independent of network traffic. Unchanged readings refresh every ten seconds at 20 TPS.
+
 ### 27.11.0 · 跨维度测井与设备菜单 / Survey bounds and menu lifetime
 
 岩层柱按当前维度的建造高度取样。超出测井列的读数回退为岩石，超出世界的矿点查询返回空。测井结果是打开界面时的快照。重建同坐标钻机须重新打开菜单。

@@ -327,7 +327,7 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
         super.loadAdditional(t,r);
         if(t.contains("energy"))energy.deserializeNBT(r,t.get("energy"));
         if(line!=null)line.load(t,r,kind==PGNA.get());
-        if(t.contains("slots") && kind!=PGNA.get())slots.deserializeNBT(r,t.getCompound("slots"));
+        if(t.contains("slots") && kind!=PGNA.get())slots.deserializeNBT(r,com.nucleolab.server.SavedValues.fixedSlots(t.getCompound("slots"),slots));
         source=ItemStack.parseOptional(r,t.getCompound("source"));
         loaded=t.getBoolean("loaded");pending=t.getInt("pending");signal=t.getInt("signal");cooldown=t.getInt("cooldown");
     }

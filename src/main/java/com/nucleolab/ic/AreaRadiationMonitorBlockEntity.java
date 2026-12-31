@@ -161,6 +161,7 @@ public final class AreaRadiationMonitorBlockEntity extends LabMachine implements
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, registries);
         if (tag.contains("thr")) alarmThresholdMicroSvH = tag.getInt("thr");
         harshBeamTestMode = tag.getBoolean("hb");

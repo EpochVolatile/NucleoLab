@@ -1,6 +1,11 @@
 # NucleoLab / 核理视界 — Progress
 
-**27.11.0 · MIT · [WP-251](#wp-251)** · 366 JUnit tests · 530 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+**27.12.0 · MIT · [WP-252](#wp-252)** · 369 JUnit tests · 532 GameTests · 7,914 bilingual keys · 80 machine processes · 176 optional recipes
+
+<a id="wp-252"></a>
+## WP-252 · 长期模拟、存档回读与体征同步 / Long runs, recovery and monitor traffic
+
+* [27.12.0](docs/RELEASE-27.12.0.md) Fixed-size inventories retain their slot layout when older saves omit the size. A malformed team entry no longer prevents the next one from loading. An unknown access policy falls back to private.
 
 <a id="wp-251"></a>
 ## WP-251 · 跨维度测井与设备菜单 / Survey bounds and menu lifetime

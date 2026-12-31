@@ -126,7 +126,7 @@ public abstract class LabMachine extends BlockEntity implements MenuProvider {
                 saved=saved.copy();
                 saved.putInt("Size",2);
             }
-            items.deserializeNBT(registries,saved);
+            items.deserializeNBT(registries,com.nucleolab.server.SavedValues.fixedSlots(saved,items));
         }
     }
 

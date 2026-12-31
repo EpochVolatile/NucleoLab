@@ -49,7 +49,7 @@ public final class CoolantPumpBlockEntity extends BlockEntity {
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
-        rpm = Math.clamp(tag.getFloat("rpm"), 0f, 2400f);
+        rpm = Math.clamp(com.nucleolab.server.SavedValues.finite(tag.getFloat("rpm"),0f), 0f, 2400f);
         if (tag.contains("rgb")) colorRgb = tag.getInt("rgb");
     }
 }

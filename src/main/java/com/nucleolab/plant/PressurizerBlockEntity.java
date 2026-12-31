@@ -55,8 +55,8 @@ public final class PressurizerBlockEntity extends BlockEntity {
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
-        if (tag.contains("p")) pressureMPa = tag.getFloat("p");
-        if (tag.contains("lvl")) levelFraction = tag.getFloat("lvl");
+        if (tag.contains("p")) pressureMPa = com.nucleolab.server.SavedValues.finite(tag.getFloat("p"),0f);
+        if (tag.contains("lvl")) levelFraction = com.nucleolab.server.SavedValues.finite(tag.getFloat("lvl"),0f);
         if (tag.contains("h")) towerHeight = Math.clamp(tag.getInt("h"), 3, 13);
     }
 }

@@ -285,6 +285,7 @@ public final class LaserIcfControllerBlockEntity extends FusionConsole implement
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, lookup);
         driveMode = "direct_drive".equals(tag.getString("mode"))
                 ? LaserDriveMode.DIRECT_DRIVE : LaserDriveMode.INDIRECT_HOHLRAUM;

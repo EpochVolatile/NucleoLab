@@ -279,6 +279,7 @@ public final class ZPinchControllerBlockEntity extends FusionConsole implements 
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, lookup);
         fuel = FusionPlasmaFuel.byId(tag.getString("fuel"));
         peakCurrentMA = tag.contains("iMA") ? tag.getInt("iMA") : 24;

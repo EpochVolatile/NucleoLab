@@ -74,13 +74,16 @@ public final class RoomAir extends SavedData {
         pockets.forEach((k,v)->tag.putLongArray(k.toString(),new long[]{v.time,Double.doubleToLongBits(v.value)}));
         return tag;
     }
-    private static RoomAir load(CompoundTag tag,HolderLookup.Provider r){
+    static RoomAir load(CompoundTag tag,HolderLookup.Provider r){
         var state=new RoomAir();
         for(String key:tag.getAllKeys()){
             var a=tag.getLongArray(key);
             if(a.length!=2)continue;
             double value=Double.longBitsToDouble(a[1]);
-            state.pockets.put(Long.parseLong(key),new Cell(a[0],value));
+            if(!Double.isFinite(value)||value<0)continue;
+            try{state.pockets.put(Long.parseLong(key),new Cell(Math.max(0,a[0]),value));}
+            catch(NumberFormatException malformed){continue;}
+            if(state.pockets.size()==4096)break;
         }
         return state;
     }

@@ -99,15 +99,22 @@ public final class ResearchData extends SavedData {
         for(String id:credits.getAllKeys()){
             var h=new com.nucleolab.physics.progression.Honours();
             for(var s:credits.getList(id,Tag.TAG_STRING))h.add(s.getAsString());
-            d.personal.put(UUID.fromString(id),h);
+            try{d.personal.put(UUID.fromString(id),h);}
+            catch(IllegalArgumentException malformed){ /* Keep the other players' entries. */ }
         }
         for(var row:tag.getList("teams",Tag.TAG_COMPOUND)){
             var t=(CompoundTag)row;
+            if(!t.hasUUID("lead")||t.getString("name").isBlank())continue;
             Map<UUID,String> names=new LinkedHashMap<>();
             var members=t.getCompound("members");
-            for(String k:members.getAllKeys())names.put(UUID.fromString(k),members.getString(k));
+            for(String k:members.getAllKeys()){
+                try{names.put(UUID.fromString(k),members.getString(k));}
+                catch(IllegalArgumentException malformed){ /* Ignore only the unidentifiable member. */ }
+            }
             var invites=new ArrayList<UUID>();
-            for(var entry:t.getList("invited",Tag.TAG_INT_ARRAY))invites.add(NbtUtils.loadUUID(entry));
+            for(var entry:t.getList("invited",Tag.TAG_INT_ARRAY))
+                if(((IntArrayTag)entry).size()==4)invites.add(NbtUtils.loadUUID(entry));
+            if(d.roster.team(t.getUUID("lead"))!=null)continue;
             d.roster.restore(t.getString("name"),t.getUUID("lead"),names,invites);
             var team=d.roster.team(t.getUUID("lead"));
             if(team!=null){
@@ -117,8 +124,14 @@ public final class ResearchData extends SavedData {
         }
         for(var value:tag.getList("facilities",Tag.TAG_COMPOUND)){
             var t=(CompoundTag)value;
-            d.add(new Lock(t.getString("world"),t.getLong("host"),t.getUUID("owner"),t.getString("label"),
-                    AccessPolicy.valueOf(t.getString("policy")),t.getLongArray("members")));
+            if(!t.contains("host",Tag.TAG_LONG)||t.getString("world").isBlank())continue;
+            AccessPolicy policy;
+            try{policy=AccessPolicy.valueOf(t.getString("policy"));}
+            catch(IllegalArgumentException unknown){policy=AccessPolicy.PRIVATE;}
+            // Retain a private lock for operator recovery when the owner is unreadable.
+            boolean known=t.hasUUID("owner");
+            d.add(new Lock(t.getString("world"),t.getLong("host"),known?t.getUUID("owner"):new UUID(0,0),
+                    t.getString("label"),known?policy:AccessPolicy.PRIVATE,t.getLongArray("members")));
         }
         return d;
     }

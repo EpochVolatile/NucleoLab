@@ -95,6 +95,7 @@ public final class RtgBlockEntity extends LabMachine implements RadiationEmitter
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, lookup);
         if (tag.contains("energy")) energy.deserializeNBT(lookup, tag.get("energy"));
         fractional = tag.getDouble("fractional");

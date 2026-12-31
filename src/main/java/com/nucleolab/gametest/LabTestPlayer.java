@@ -37,6 +37,24 @@ final class LabTestPlayer extends ServerPlayer implements AutoCloseable {
         return menu;
     }
 
+    int[] vitalTraffic() {
+        channel.runPendingTasks();
+        int count=0,bytes=0;
+        var buffer=new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        try{
+            for(var message:channel.outboundMessages()){
+                if(message instanceof ClientboundCustomPayloadPacket packet
+                        && packet.payload() instanceof com.nucleolab.oncology.Vitals v){
+                    com.nucleolab.oncology.Vitals.CODEC.encode(buffer,v);
+                    count++;
+                    bytes+=buffer.readableBytes();
+                    buffer.clear();
+                }
+            }
+        }finally{buffer.release();}
+        return new int[]{count,bytes};
+    }
+
     int tabletMachines() {
         channel.runPendingTasks();
         int machines=-1;

@@ -49,7 +49,7 @@ public final class CrdmDriveBlockEntity extends BlockEntity {
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
-        if (tag.contains("ins")) insertion = Math.clamp(tag.getFloat("ins"), 0f, 1f);
+        if (tag.contains("ins")) insertion = Math.clamp(com.nucleolab.server.SavedValues.finite(tag.getFloat("ins"),1f), 0f, 1f);
         scrammed = tag.getBoolean("scram");
     }
 }

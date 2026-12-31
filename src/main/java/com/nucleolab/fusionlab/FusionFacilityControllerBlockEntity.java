@@ -468,6 +468,7 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, lookup);
         screenedTicks=Math.clamp(tag.getInt("xfelTape"),0,24000);
         fuel = FusionPlasmaFuel.byId(tag.getString("fuel"));

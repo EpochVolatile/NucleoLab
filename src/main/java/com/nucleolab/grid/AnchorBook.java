@@ -210,7 +210,9 @@ public final class AnchorBook extends SavedData {
         var d=new AnchorBook();
         for(var value:tag.getList("entries",Tag.TAG_COMPOUND)){
             var row=(CompoundTag)value;
-            var key=new Site(ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse(row.getString("world"))),BlockPos.of(row.getLong("pos")));
+            var world=ResourceLocation.tryParse(row.getString("world"));
+            if(world==null||world.getPath().isBlank()||!row.hasUUID("owner")||!row.contains("pos",Tag.TAG_LONG))continue;
+            var key=new Site(ResourceKey.create(Registries.DIMENSION,world),BlockPos.of(row.getLong("pos")));
             d.entries.put(key,new Entry(key,row.getUUID("owner"),row.getString("label"),row.getLong("last")));
         }
         return d;

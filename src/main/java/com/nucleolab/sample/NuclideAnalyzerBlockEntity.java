@@ -91,6 +91,6 @@ public final class NuclideAnalyzerBlockEntity extends BlockEntity implements Men
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
-        if (tag.contains("samples")) samples.deserializeNBT(lookup, tag.getCompound("samples"));
+        if (tag.contains("samples")) samples.deserializeNBT(lookup,com.nucleolab.server.SavedValues.fixedSlots(tag.getCompound("samples"),samples));
     }
 }

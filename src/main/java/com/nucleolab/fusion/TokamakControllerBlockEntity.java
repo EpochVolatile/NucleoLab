@@ -283,6 +283,7 @@ public final class TokamakControllerBlockEntity extends LabMachine implements Ra
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, lookup);
         fuel = tag.getBoolean("helium") ? FusionFuel.D_HE3 : FusionFuel.DT;
         if (tag.contains("light")) {

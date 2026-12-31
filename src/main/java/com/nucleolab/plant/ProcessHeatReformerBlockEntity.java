@@ -59,8 +59,9 @@ public final class ProcessHeatReformerBlockEntity extends BlockEntity {
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, lookup);
-        if (tag.contains("out")) output.deserializeNBT(lookup, tag.getCompound("out"));
+        if (tag.contains("out")) output.deserializeNBT(lookup,com.nucleolab.server.SavedValues.fixedSlots(tag.getCompound("out"),output));
         if (tag.contains("ok")) outletK = tag.getFloat("ok");
         processHeatMW = tag.getFloat("ph");
         hydrogenProgress = tag.getFloat("hp");

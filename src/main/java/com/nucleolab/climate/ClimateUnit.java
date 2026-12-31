@@ -415,13 +415,13 @@ public final class ClimateUnit extends BlockEntity {
         super.loadAdditional(t,lookup);
         if(t.contains("townDisplay")){village=Math.clamp(t.getInt("townDisplay"),0,2);return;}
         if(t.contains("referral")){referral=t.getString("referral");scan=t.getString("scan");return;}
-        if(t.contains("cargo"))slots.deserializeNBT(lookup,t.getCompound("cargo"));
-        if(t.contains("energy"))battery.deserializeNBT(lookup,t.get("energy"));
-        progress=t.getInt("progress");cycles=t.getInt("cycles");burn=t.getInt("burn");
+        if(t.contains("cargo"))slots.deserializeNBT(lookup,com.nucleolab.server.SavedValues.fixedSlots(t.getCompound("cargo"),slots));
+        if(t.contains("energy"))battery.deserializeNBT(lookup,net.minecraft.nbt.IntTag.valueOf(Math.clamp(t.getInt("energy"),0,battery.getMaxEnergyStored())));
+        progress=Math.max(0,t.getInt("progress"));cycles=Math.max(0,t.getInt("cycles"));burn=Math.max(0,t.getInt("burn"));
         unverified=Math.clamp(t.getInt("unverifiedFE"),0,energy());
         hydrogen=t.getBoolean("cleanFuel");
         waterUntil=Math.max(0,t.getLong("irrigationUntil"));
-        hired=!t.getBoolean("invite");supplied=t.getLong("supplied");
+        hired=!t.getBoolean("invite");supplied=Math.max(0,t.getLong("supplied"));
         boiler=t.contains("boiler")?BlockPos.of(t.getLong("boiler")):null;
         cable=t.contains("cable")?BlockPos.of(t.getLong("cable")):null;
     }

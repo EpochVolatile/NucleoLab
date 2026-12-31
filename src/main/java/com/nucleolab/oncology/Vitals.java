@@ -11,10 +11,17 @@ public record Vitals(double radon,double pm,double dose,double risk,int stage,bo
     public static final java.util.function.Supplier<AttachmentType<Vitals>> LAST=NucleoLab.ATTACHMENTS.register("vitals",
             ()->AttachmentType.builder(()->new Vitals(10,0,0,0,0,false)).build());
     static void bind(net.neoforged.bus.api.IEventBus bus){bus.addListener(Vitals::register);}
-    private static void register(RegisterPayloadHandlersEvent event){
-        event.registrar("1").playToClient(TYPE,StreamCodec.composite(
+    public static final StreamCodec<net.minecraft.network.FriendlyByteBuf,Vitals> CODEC=StreamCodec.composite(
             ByteBufCodecs.DOUBLE,Vitals::radon,ByteBufCodecs.DOUBLE,Vitals::pm,ByteBufCodecs.DOUBLE,Vitals::dose,
-            ByteBufCodecs.DOUBLE,Vitals::risk,ByteBufCodecs.VAR_INT,Vitals::stage,ByteBufCodecs.BOOL,Vitals::fan,Vitals::new),
+            ByteBufCodecs.DOUBLE,Vitals::risk,ByteBufCodecs.VAR_INT,Vitals::stage,ByteBufCodecs.BOOL,Vitals::fan,Vitals::new);
+    public void publish(net.minecraft.server.level.ServerPlayer p){
+        // Sampling is staggered by entity ID. Refresh an unchanged monitor every ten seconds.
+        if(p.hasData(LAST) && equals(p.getData(LAST)) && (p.tickCount+p.getId())%200!=0)return;
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p,this);
+        p.setData(LAST,this);
+    }
+    private static void register(RegisterPayloadHandlersEvent event){
+        event.registrar("1").playToClient(TYPE,CODEC,
             (v,c)->c.player().setData(LAST,v));
     }
     @Override public Type<Vitals> type(){return TYPE;}

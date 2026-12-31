@@ -34,6 +34,6 @@ public final class OnlineRefuelMachineBlockEntity extends BlockEntity {
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
         refuelCount = tag.getInt("cnt");
-        fuelDepletion = tag.getFloat("dep");
+        fuelDepletion = com.nucleolab.server.SavedValues.finite(tag.getFloat("dep"),0f);
     }
 }

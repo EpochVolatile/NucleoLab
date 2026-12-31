@@ -207,9 +207,9 @@ public final class BatchLine {
             progress=Math.clamp(data.getInt("Ticks"),0,71999);
             water=Math.clamp(data.getInt("Water"),0,4000);
             if(chart>=0){data=data.copy();data.putInt("Size",chart+1);}
-            storage.deserializeNBT(registries,data);
+            storage.deserializeNBT(registries,com.nucleolab.server.SavedValues.fixedSlots(data,storage));
         }else if(legacySorter && tag.contains("slots")){
-            storage.deserializeNBT(registries,tag.getCompound("slots"));
+            storage.deserializeNBT(registries,com.nucleolab.server.SavedValues.fixedSlots(tag.getCompound("slots"),storage));
         }
     }
 }

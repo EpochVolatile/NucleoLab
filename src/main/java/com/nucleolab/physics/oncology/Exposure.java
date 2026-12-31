@@ -51,7 +51,7 @@ public final class Exposure {
         public static final Health CLEAR = new Health(0,Lesion.NONE,0,false,false,0,0);
         public int stage() { return lesion==Lesion.NONE ? 0 : elapsed<3600 ? 1 : elapsed<10800 ? 2 : 3; }
         public Health onset(Lesion type) {
-            return new Health(score,type,0,false,false,episode+1,0);
+            return new Health(score,type,0,false,false,episode==Long.MAX_VALUE?episode:episode+1,0);
         }
         public Health screen() { return new Health(score,lesion,elapsed,true,boron,episode,protection); }
         public Health infuse() { return new Health(score,lesion,elapsed,screened,true,episode,protection); }

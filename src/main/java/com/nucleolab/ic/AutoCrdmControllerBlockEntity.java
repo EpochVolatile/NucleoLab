@@ -229,6 +229,7 @@ public final class AutoCrdmControllerBlockEntity extends LabMachine
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, registries);
         linkedReactor = tag.contains("lx")
                 ? new BlockPos(tag.getInt("lx"), tag.getInt("ly"), tag.getInt("lz")) : null;

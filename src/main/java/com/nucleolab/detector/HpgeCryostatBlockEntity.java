@@ -307,6 +307,7 @@ public final class HpgeCryostatBlockEntity extends LabMachine {
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, registries);
         if (tag.contains("tempK")) crystalTempK = tag.getDouble("tempK");
         ln2LevelMb = tag.getInt("ln2");

@@ -69,9 +69,9 @@ public final class CondenserBasinBlockEntity extends BlockEntity {
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
-        plumeIntensity = Math.clamp(tag.getFloat("plume"), 0f, 1f);
+        plumeIntensity = Math.clamp(com.nucleolab.server.SavedValues.finite(tag.getFloat("plume"),0f), 0f, 1f);
         fitted=tag.getBoolean("Assist");
         if (tag.contains("h")) visualHeight = Math.clamp(tag.getInt("h"), 1, 30);
-        if (tag.contains("cr")) visualCrownRadius = tag.getFloat("cr");
+        if (tag.contains("cr")) visualCrownRadius = com.nucleolab.server.SavedValues.finite(tag.getFloat("cr"),0f);
     }
 }

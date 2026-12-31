@@ -729,6 +729,17 @@ public final class PlantReactorControllerBlockEntity extends LabMachine implemen
             catch (IllegalArgumentException ignored) { coolant = CoolantType.PRESSURIZED_WATER; }
         }
         if (!tag.contains("temp")) return;
+        for(String key:java.util.List.of("rod","pump","flux","prec","k","temp","out","press","mw","voidf",
+                "xe","br","bprog","rglow","pheat","hprog","depl","trpm","fe","n16")){
+            if(!Double.isFinite(tag.getDouble(key)) || tag.getDouble("temp")<=0){
+                reactor=ModularReactorState.COLD;
+                island=PowerIslandState.IDLE;
+                enabled=false;
+                interlock=true;
+                rodInsertion=1;
+                return;
+            }
+        }
         rodInsertion = Math.clamp(tag.getDouble("rod"), 0.0, 1.0);
         pumpDemand = Math.clamp(tag.getDouble("pump"), 0.0, 1.0);
         interlock = tag.getBoolean("interlock");

@@ -50,6 +50,6 @@ public final class FreezePlugBlockEntity extends BlockEntity {
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
         melted = tag.getBoolean("melt");
-        drainFill = Math.clamp(tag.getFloat("fill"), 0f, 1f);
+        drainFill = Math.clamp(com.nucleolab.server.SavedValues.finite(tag.getFloat("fill"),0f), 0f, 1f);
     }
 }

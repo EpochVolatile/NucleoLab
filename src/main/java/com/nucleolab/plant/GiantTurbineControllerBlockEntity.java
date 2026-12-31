@@ -240,6 +240,7 @@ public final class GiantTurbineControllerBlockEntity extends LabMachine implemen
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
+        tag=com.nucleolab.server.SavedValues.finiteReadings(tag);
         super.loadAdditional(tag, lookup);
         electricalLoad = Math.clamp(tag.getInt("AudioLoad"),0,16);
         if (tag.contains("rpm")) visualRpm = tag.getFloat("rpm");

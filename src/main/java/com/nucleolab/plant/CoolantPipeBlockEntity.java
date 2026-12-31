@@ -57,7 +57,7 @@ public final class CoolantPipeBlockEntity extends BlockEntity {
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
         super.loadAdditional(tag, lookup);
         if (tag.contains("rgb")) colorRgb = tag.getInt("rgb");
-        flowSpeed = tag.getFloat("spd");
+        flowSpeed = com.nucleolab.server.SavedValues.finite(tag.getFloat("spd"),0f);
         flowDir = Math.clamp(tag.getInt("dir"), 0, 5);
     }
 }

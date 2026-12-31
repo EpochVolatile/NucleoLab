@@ -55,13 +55,14 @@ public final class ClimateData extends SavedData {
     }
     public void power(int fe,boolean nuclear){
         if(!enabled() || fe<=0)return;
-        if(nuclear)clean+=fe;else coal+=fe;
+        if(nuclear)clean=Math.min(clean,Long.MAX_VALUE-fe)+fe;
+        else coal=Math.min(coal,Long.MAX_VALUE-fe)+fe;
         setDirty();
     }
     private static String key(ServerLevel l,BlockPos p){return l.dimension().location()+"/"+ChunkPos.asLong(p);}
     public double pm(ServerLevel l,BlockPos p){
         Plume v=air.get(key(l,p));
-        return v==null?0:Atmosphere.disperse(v.pm,l.getGameTime()-v.time);
+        return v==null?0:Atmosphere.disperse(v.pm,Math.max(0,l.getGameTime()-v.time));
     }
     public OptionalDouble basementRadon(ServerLevel level,BlockPos pos){
         return OptionalDouble.of(com.nucleolab.oncology.RoomAir.read(level,pos).concentration());
@@ -104,13 +105,22 @@ public final class ClimateData extends SavedData {
         return t;
     }
     public static ClimateData load(CompoundTag t,HolderLookup.Provider lookup){
-        var d=new ClimateData();d.concentration=Atmosphere.ppm(t.getDouble("ppm"));
-        d.clean=t.getLong("nuclear");d.coal=t.getLong("coal");
+        var d=new ClimateData();if(t.contains("ppm",net.minecraft.nbt.Tag.TAG_ANY_NUMERIC))d.concentration=Atmosphere.ppm(t.getDouble("ppm"));
+        d.clean=Math.max(0,t.getLong("nuclear"));d.coal=Math.max(0,t.getLong("coal"));
         d.polluted=t.getBoolean("dirtySky");d.restored=t.getBoolean("restored");
         var map=t.getCompound("chunks");
-        for(String k:map.getAllKeys()){var a=map.getCompound(k);d.air.put(k,new Plume(a.getDouble("pm"),a.getLong("t")));}
+        for(String k:map.getAllKeys()){
+            var a=map.getCompound(k);
+            double pm=a.getDouble("pm");
+            if(!Double.isFinite(pm)||pm<=0)continue;
+            d.air.put(k,new Plume(Math.min(160,pm),Math.max(0,a.getLong("t"))));
+            if(d.air.size()==4096)break;
+        }
         var people=t.getCompound("pupils");
-        for(String k:people.getAllKeys())d.studies.put(UUID.fromString(k),people.getInt(k));
+        for(String k:people.getAllKeys()){
+            try{d.studies.put(UUID.fromString(k),people.getInt(k));}
+            catch(IllegalArgumentException malformed){ /* No player identity for this row. */ }
+        }
         return d;
     }
 }
