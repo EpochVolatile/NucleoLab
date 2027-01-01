@@ -48,10 +48,12 @@ final class LightModels {
     private BlockModelBuilder bake(String key, String name, LightMesh shape, int glow) {
         var m=models.getBuilder(name);
         m.texture("particle", NucleoLab.id("block/lab_alloy"));
-        for (var p : shape.parts()) {
+        var raw=new java.util.ArrayList<VoxelClean.FloatBox>(shape.parts().size());
+        for (var p : shape.parts()) raw.add(new VoxelClean.FloatBox(p.x(),p.y(),p.z(),p.x2(),p.y2(),p.z2(),p.material()));
+        for (var p : VoxelClean.deZFight(raw)) {
             String face=p.material();
             m.texture(face,NucleoLab.id("block/"+surface(key,face,glow)));
-            var e=m.element().from(p.x(),p.y(),p.z()).to(p.x2(),p.y2(),p.z2());
+            var e=m.element().from(p.x0(),p.y0(),p.z0()).to(p.x1(),p.y1(),p.z1());
             if (glow>0 && (face.equals("lens") || face.equals("readout") || face.equals("pearl") || face.equals("pool"))) e.shade(false).emissivity(glow,glow);
             e.allFaces((d,b)->b.texture("#"+face).uvs(0,0,16,16)).end();
         }

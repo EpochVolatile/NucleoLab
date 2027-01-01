@@ -151,13 +151,83 @@ public class Station extends Block {
             return l.isClientSide || type!=UNIT.get()?null:(world,p,state,be)->((Unit)be).tick((ServerLevel)world);
         }
     }
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("clinic_station", Station::onUiAction);
+    }
+
+    private static void onUiAction(ServerPlayer p, BlockPos pos, int btn) {
+        if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) > 100) return;
+        var l = p.serverLevel();
+        var s = l.getBlockState(pos);
+        if (s.is(BENCH.get()) && l.getBlockEntity(pos) instanceof Unit u && u.line != null) {
+            if (btn == 1) u.line.collect(p, false);
+            else if (btn == 2) u.line.collect(p, true);
+            openStationPanel(p, pos, s, u, null);
+        } else if (s.is(DESK.get())) {
+            if (btn == 1) Screening.consult(p, pos);
+            openStationPanel(p, pos, s, l.getBlockEntity(pos) instanceof Unit u ? u : null, btn == 1 ? net.minecraft.network.chat.Component.translatable("schoolui.nucleolab.fb.screened") : null);
+        } else if (l.getBlockEntity(pos) instanceof Unit u) {
+            openStationPanel(p, pos, s, u, null);
+        }
+    }
+
+    private static boolean openStationPanel(ServerPlayer p, BlockPos pos, BlockState s, Unit u, net.minecraft.network.chat.Component note) {
+        if (!com.nucleolab.climate.SchoolNet.supportsUi(p)) return false;
+        var meters = new java.util.ArrayList<com.nucleolab.climate.InfoPanelNet.Meter>();
+        var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+        var buttons = new java.util.ArrayList<com.nucleolab.climate.InfoPanelNet.ButtonSpec>();
+        int accent = com.nucleolab.climate.InfoPanelNet.CYAN;
+        net.minecraft.network.chat.Component sub = net.minecraft.network.chat.Component.literal("GMP / CLINIC");
+        if (s.is(BENCH.get()) && u != null && u.motor != null) {
+            int fe = u.motor.getEnergyStored();
+            sub = net.minecraft.network.chat.Component.literal(fe + " FE");
+            meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                    net.minecraft.network.chat.Component.translatable("schoolui.nucleolab.meter.energy"),
+                    net.minecraft.network.chat.Component.literal(fe + " / 12000 FE"),
+                    fe / 12000f, fe > 0 ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.GOLD));
+            lines.add(note != null ? note : msg("chapter2"));
+            buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.take_out"), true, false));
+            buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(2, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.return_in"), true, false));
+            buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(3, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.refresh"), true, false));
+            accent = fe > 0 ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.GOLD;
+        } else if (s.is(DESK.get())) {
+            var v = p.getData(Vitals.LAST);
+            sub = msg("stage" + v.stage());
+            meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(msg("radon"),
+                    net.minecraft.network.chat.Component.literal(Math.round(v.radon()) + " Bq/m³"),
+                    (float) Math.clamp(v.radon() / 500.0, 0, 1), v.radon() >= 100 ? com.nucleolab.climate.InfoPanelNet.GOLD : com.nucleolab.climate.InfoPanelNet.GREEN));
+            meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(msg("score"),
+                    net.minecraft.network.chat.Component.literal(Math.round(v.risk()) + " / 100"),
+                    (float) Math.clamp(v.risk() / 100.0, 0, 1), v.risk() >= 50 ? com.nucleolab.climate.InfoPanelNet.ALERT : com.nucleolab.climate.InfoPanelNet.CYAN));
+            if (note != null) lines.add(note);
+            lines.add(msg("reference"));
+            buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1, net.minecraft.network.chat.Component.translatable("schoolui.nucleolab.board.btn_screen"), true, false));
+            buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(3, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.refresh"), true, false));
+            accent = v.risk() >= 50 ? com.nucleolab.climate.InfoPanelNet.GOLD : com.nucleolab.climate.InfoPanelNet.GREEN;
+        } else if (u != null) {
+            boolean on = u.powered();
+            sub = msg(on ? "on" : "off");
+            int fe = u.fe.getEnergyStored();
+            meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                    net.minecraft.network.chat.Component.translatable("schoolui.nucleolab.meter.energy"),
+                    net.minecraft.network.chat.Component.literal(fe + " / 1000 FE"),
+                    fe / 1000f, on ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.GOLD));
+            lines.add(msg(on ? "on" : "off"));
+            buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(3, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.refresh"), true, false));
+            accent = on ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.GOLD;
+        }
+        return com.nucleolab.climate.InfoPanelNet.showInteractive(p, pos, "clinic_station",
+                s.getBlock().getName(), sub, meters, lines, net.minecraft.network.chat.Component.empty(), accent, buttons);
+    }
+
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,
             Player player,InteractionHand hand,BlockHitResult hit){
         if(hand==InteractionHand.MAIN_HAND && player instanceof ServerPlayer p){
             if(s.is(BENCH.get())){
-                if(stack.isEmpty() && l.getBlockEntity(pos) instanceof Unit u && u.line!=null)
+                if(stack.isEmpty() && l.getBlockEntity(pos) instanceof Unit u && u.line!=null){
+                    if(openStationPanel(p, pos, s, u, null)) return ItemInteractionResult.CONSUME;
                     u.line.collect(p,p.isShiftKeyDown());
-                else if(l.getBlockEntity(pos) instanceof Unit u && u.line!=null && com.nucleolab.team.Access.write(p,u)){
+                }else if(l.getBlockEntity(pos) instanceof Unit u && u.line!=null && com.nucleolab.team.Access.write(p,u)){
                     if(stack.is(com.nucleolab.xfel.Xfel.MAP.get())){
                         boolean ok=u.line.feedByHand(p,stack);
                         p.displayClientMessage(com.nucleolab.xfel.Xfel.text(ok?"charts":"refused",u.line.maps()),true);
@@ -165,8 +235,11 @@ public class Station extends Block {
                 }
             }
             else if(s.is(DESK.get())){
+                if(openStationPanel(p, pos, s, l.getBlockEntity(pos) instanceof Unit u ? u : null, null)) return ItemInteractionResult.CONSUME;
                 Screening.consult(p,pos);
-            }else if(l.getBlockEntity(pos) instanceof Unit u)say(p,u.powered()?"on":"off");
+            }else if(l.getBlockEntity(pos) instanceof Unit u){
+                if(!openStationPanel(p, pos, s, u, null)) say(p,u.powered()?"on":"off");
+            }
         }
         return ItemInteractionResult.sidedSuccess(l.isClientSide);
     }

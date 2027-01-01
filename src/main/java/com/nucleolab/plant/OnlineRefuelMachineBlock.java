@@ -24,10 +24,34 @@ public final class OnlineRefuelMachineBlock extends com.nucleolab.machine.Equipm
         return new OnlineRefuelMachineBlockEntity(pos, state);
     }
 
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("online_refuel", (p, pos, btn) -> {
+            if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 100
+                    && p.serverLevel().getBlockEntity(pos) instanceof OnlineRefuelMachineBlockEntity be)
+                openPanel(p, pos, be);
+        });
+    }
+
+    private static boolean openPanel(ServerPlayer sp, BlockPos pos, OnlineRefuelMachineBlockEntity be) {
+        float integrity = Math.clamp(1f - be.fuelDepletion(), 0f, 1f);
+        var meters = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.Meter(
+                Component.translatable("stationui.nucleolab.fuel"),
+                Component.literal(Math.round(integrity * 100f) + "%"),
+                integrity, integrity > 0.3f ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.GOLD));
+        var lines = java.util.List.<Component>of(Component.translatable("plant.nucleolab.refueler_status",
+                be.refuelCount(), Math.round(integrity * 100f)));
+        var btns = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1,
+                Component.translatable("stationui.nucleolab.refresh"), true, false));
+        return com.nucleolab.climate.InfoPanelNet.showInteractive(sp, pos, "online_refuel",
+                be.getBlockState().getBlock().getName(), Component.literal("#" + be.refuelCount()),
+                meters, lines, Component.empty(), com.nucleolab.climate.InfoPanelNet.CYAN, btns);
+    }
+
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                          Player player, BlockHitResult hit) {
         if (!level.isClientSide && player instanceof ServerPlayer sp
                 && level.getBlockEntity(pos) instanceof OnlineRefuelMachineBlockEntity be) {
+            if (openPanel(sp, pos, be)) return InteractionResult.CONSUME;
             sp.displayClientMessage(Component.translatable("plant.nucleolab.refueler_status",
                     be.refuelCount(), Math.round((1f - be.fuelDepletion()) * 100f)), true);
         }

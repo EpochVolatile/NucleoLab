@@ -63,16 +63,75 @@ public final class FlashSuite extends Block {
         }
         super.onRemove(s,level,p,next,moving);
     }
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("flash_suite", FlashSuite::onUiAction);
+    }
+
+    private static void onUiAction(ServerPlayer p, BlockPos pos, int btn) {
+        if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) > 144) return;
+        var level = p.serverLevel();
+        var s = level.getBlockState(pos);
+        if (!(s.getBlock() instanceof FlashSuite)) return;
+        var dir = s.getValue(FACE);
+        var root = pos.subtract(offset(s.getValue(PART), dir));
+        int intact = countIntact(level, root, dir);
+        if (btn == 1) {
+            if (intact < 19) {
+                openFlashPanel(p, pos, intact, Clinic.msg("broken"));
+                return;
+            }
+            boolean fired = Treatment.flash(p);
+            if (fired) {
+                var axis = root.getCenter().relative(dir.getOpposite(), .15);
+                for (int i = 0; i < 12; i++) level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                        axis.x, axis.y + .34 + i * .08, axis.z, 1, .025, .01, .025, 0);
+            }
+            openFlashPanel(p, pos, intact, Clinic.msg(fired ? "phantom" : "weak"));
+            return;
+        }
+        openFlashPanel(p, pos, intact, null);
+    }
+
+    private static int countIntact(Level level, BlockPos root, Direction dir) {
+        int intact = 0;
+        var base = Clinic.FLASH.get().defaultBlockState().setValue(FACE, dir);
+        for (int i = 0; i <= 18; i++) {
+            var q = root.offset(offset(i, dir));
+            if (level.isLoaded(q) && level.getBlockState(q) == base.setValue(PART, i)) intact++;
+        }
+        return intact;
+    }
+
+    private static boolean openFlashPanel(ServerPlayer p, BlockPos pos, int intact, net.minecraft.network.chat.Component note) {
+        if (!com.nucleolab.climate.SchoolNet.supportsUi(p)) return false;
+        var meters = java.util.List.of(
+                new com.nucleolab.climate.InfoPanelNet.Meter(
+                        net.minecraft.network.chat.Component.translatable("stationui.nucleolab.enclosure"),
+                        net.minecraft.network.chat.Component.literal(intact + " / 19"),
+                        intact / 19f, intact == 19 ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.ALERT));
+        var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+        lines.add(Clinic.msg("FLASH"));
+        lines.add(note != null ? note : Clinic.msg(intact == 19 ? "simulation" : "broken"));
+        var buttons = java.util.List.of(
+                new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.flash_fire"), intact == 19, false),
+                new com.nucleolab.climate.InfoPanelNet.ButtonSpec(2, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.refresh"), true, false));
+        return com.nucleolab.climate.InfoPanelNet.showInteractive(p, pos, "flash_suite",
+                Clinic.FLASH.get().getName(), net.minecraft.network.chat.Component.literal(">40 Gy/s"),
+                meters, lines, Clinic.msg("chapter3"), intact == 19 ? com.nucleolab.climate.InfoPanelNet.CYAN : com.nucleolab.climate.InfoPanelNet.ALERT, buttons);
+    }
+
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level level,BlockPos pos,
             Player player,InteractionHand hand,BlockHitResult hit){
         if(hand==InteractionHand.MAIN_HAND && player instanceof ServerPlayer p){
             var dir=s.getValue(FACE);
             var root=pos.subtract(offset(s.getValue(PART),dir));
-            for(int i=0;i<=18;i++){
-                var q=root.offset(offset(i,dir));
-                if(!level.isLoaded(q)||level.getBlockState(q)!=s.setValue(PART,i)){
-                    Clinic.say(p,"broken");return ItemInteractionResult.FAIL;
-                }
+            int intact=countIntact(level,root,dir);
+            if(com.nucleolab.climate.SchoolNet.supportsUi(p)){
+                openFlashPanel(p, pos, intact, null);
+                return ItemInteractionResult.CONSUME;
+            }
+            if(intact<19){
+                Clinic.say(p,"broken");return ItemInteractionResult.FAIL;
             }
             if(Treatment.flash(p)){
                 var axis=root.getCenter().relative(dir.getOpposite(),.15);

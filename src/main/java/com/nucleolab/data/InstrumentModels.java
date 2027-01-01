@@ -2,6 +2,8 @@ package com.nucleolab.data;
 
 import com.nucleolab.NucleoLab;
 import com.nucleolab.machine.InstrumentGeometry;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
@@ -21,10 +23,23 @@ final class InstrumentModels {
         boolean transparent = id.equals("coolant_pipe") || id.equals("microbeam_cell_chamber")
                 || id.equals("enriched_ge76_cryostat");
         if (transparent) m.renderType("minecraft:translucent");
+        List<String> palette = new ArrayList<>();
+        List<int[]> intBoxes = new ArrayList<>();
+        List<Object[]> special = new ArrayList<>();
         InstrumentGeometry.describe(id,(x,y,z,u,v,w,key,tilt) -> {
             if(!key.equals("dial")) m.texture(key,NucleoLab.id("block/lab_"+key));
-            m.element().from(x,y,z).to(u,v,w).textureAll("#"+key).end();
+            if (tilt == 0 && isInt(x) && isInt(y) && isInt(z) && isInt(u) && isInt(v) && isInt(w)) {
+                int idx = palette.indexOf(key);
+                if (idx < 0) { idx = palette.size(); palette.add(key); }
+                intBoxes.add(new int[]{(int)x,(int)y,(int)z,(int)u,(int)v,(int)w,idx});
+            } else {
+                special.add(new Object[]{x,y,z,u,v,w,key});
+            }
         });
+        for (int[] b : VoxelClean.clean(intBoxes))
+            m.element().from(b[0],b[1],b[2]).to(b[3],b[4],b[5]).textureAll("#"+palette.get(b[6])).end();
+        for (Object[] s : special)
+            m.element().from((float)s[0],(float)s[1],(float)s[2]).to((float)s[3],(float)s[4],(float)s[5]).textureAll("#"+s[6]).end();
         return m;
     }
 
@@ -59,33 +74,59 @@ final class InstrumentModels {
                 "window", "teal", "amber", "oxide", "cobalt", "alloy", "gold"})
             m.texture(finish, NucleoLab.id("block/lab_" + finish));
         if (cell == null) return geometry(m,type);
-        cell.describe(elements(m));
+        emitCleaned(m, cell::describe);
         return m;
     }
 
     BlockModelBuilder auxiliary(String name, com.nucleolab.fusionlab.FusionAuxiliary block, boolean on) {
         var m = models.getBuilder(name).parent(models.getExistingFile(ResourceLocation.withDefaultNamespace("block/block")));
-        for (var box : block.parts()) {
-            String finish = box.finish().equals("indicator") ? (on ? "teal" : "oxide") : box.finish();
-            m.texture(finish, NucleoLab.id("block/lab_" + finish));
-            elements(m).part(box.x(), box.y(), box.z(), box.u(), box.v(), box.w(), finish, 0);
-        }
+        emitCleaned(m, parts -> {
+            for (var box : block.parts()) {
+                String finish = box.finish().equals("indicator") ? (on ? "teal" : "oxide") : box.finish();
+                m.texture(finish, NucleoLab.id("block/lab_" + finish));
+                parts.part(box.x(), box.y(), box.z(), box.u(), box.v(), box.w(), finish, 0);
+            }
+        });
         return m.texture("particle", NucleoLab.id("block/lab_iron"));
     }
 
     BlockModelBuilder reference(String name,com.nucleolab.metrology.ReferenceFrame frame) {
         var m=models.getBuilder(name).parent(models.getExistingFile(ResourceLocation.withDefaultNamespace("block/block")));
-        for (var piece:frame.pieces()) {
-            m.texture(piece.material(),NucleoLab.id("block/lab_"+piece.material()));
-            elements(m).part(piece.x0(),piece.y0(),piece.z0(),piece.x1(),piece.y1(),piece.z1(),piece.material(),0);
-        }
+        emitCleaned(m, parts -> {
+            for (var piece:frame.pieces()) {
+                m.texture(piece.material(),NucleoLab.id("block/lab_"+piece.material()));
+                parts.part(piece.x0(),piece.y0(),piece.z0(),piece.x1(),piece.y1(),piece.z1(),piece.material(),0);
+            }
+        });
         return m.texture("particle",NucleoLab.id("block/lab_iron"));
     }
 
     static BlockModelBuilder geometry(BlockModelBuilder m, String id) {
-        InstrumentGeometry.describe(id, elements(m));
+        emitCleaned(m, parts -> InstrumentGeometry.describe(id, parts));
         return m;
     }
+
+    private static void emitCleaned(BlockModelBuilder m, java.util.function.Consumer<InstrumentGeometry.Parts> source) {
+        List<String> palette = new ArrayList<>();
+        List<int[]> intBoxes = new ArrayList<>();
+        List<Object[]> special = new ArrayList<>();
+        source.accept((x, y, z, u, v, w, finish, tilt) -> {
+            if (tilt == 0 && isInt(x) && isInt(y) && isInt(z) && isInt(u) && isInt(v) && isInt(w)) {
+                int idx = palette.indexOf(finish);
+                if (idx < 0) { idx = palette.size(); palette.add(finish); }
+                intBoxes.add(new int[]{Math.round(x), Math.round(y), Math.round(z), Math.round(u), Math.round(v), Math.round(w), idx});
+            } else {
+                special.add(new Object[]{x, y, z, u, v, w, finish, tilt});
+            }
+        });
+        var sink = elements(m);
+        for (int[] b : VoxelClean.clean(intBoxes))
+            sink.part(b[0], b[1], b[2], b[3], b[4], b[5], palette.get(b[6]), 0);
+        for (Object[] s : special)
+            sink.part((float)s[0], (float)s[1], (float)s[2], (float)s[3], (float)s[4], (float)s[5], (String)s[6], (float)s[7]);
+    }
+
+    private static boolean isInt(float v) { return Math.abs(v - Math.round(v)) < 1e-4f; }
 
     private static InstrumentGeometry.Parts elements(BlockModelBuilder m) {
         return (x,y,z,u,v,w,finish,tilt) -> {

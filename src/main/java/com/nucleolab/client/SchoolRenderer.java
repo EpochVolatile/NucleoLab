@@ -58,7 +58,7 @@ public final class SchoolRenderer implements BlockEntityRenderer<ClimateUnit> {
         for(Direction d:Direction.Plane.HORIZONTAL){
             if(!unit.getLevel().getBlockState(unit.getBlockPos().relative(d).above()).is(board?Blocks.WARPED_PLANKS:Blocks.ORANGE_TERRACOTTA))continue;
             pose.pushPose();
-            pose.translate(.5+d.getStepX()*.485,2.95,.5+d.getStepZ()*.485);
+            pose.translate(.5+d.getStepX()*.468,2.95,.5+d.getStepZ()*.468);
             pose.mulPose(Axis.YP.rotationDegrees(-d.getOpposite().toYRot()));
             pose.scale(.020f,-.020f,.020f);
             String[] notes=board?new String[]{"核理启蒙   /   NUCLEAR LAB","α     β     γ     n","CO₂   →   ΔF   →   ΔT","减煤    ·    核能    ·    固碳"}:
@@ -72,7 +72,7 @@ public final class SchoolRenderer implements BlockEntityRenderer<ClimateUnit> {
             for(int i=0;i<notes.length;i++){
                 String line=notes[i];
                 font.drawInBatch(line,-font.width(line)/2f,6+i*22,i==0?0xffffe094:0xfff6fff1,false,
-                    pose.last().pose(),out,Font.DisplayMode.NORMAL,0,0xf000f0);
+                    pose.last().pose(),out,Font.DisplayMode.NORMAL,0xa80b1927,0xf000f0);
             }
             pose.popPose();break;
         }

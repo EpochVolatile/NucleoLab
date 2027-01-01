@@ -9,7 +9,7 @@ final class ClinicModels {
         String[] skins={"porcelain","graphite","marine","ion","bronze","screen","banner"};
         for(int i=0;i<skins.length;i++)model.texture("finish"+i,NucleoLab.id("block/clinic_"+skins[i]));
         model.texture("particle",NucleoLab.id("block/clinic_marine"));
-        for(int[] b:pieces){
+        for(int[] b:VoxelClean.clean(pieces)){
             var element=model.element().from(b[0],b[1],b[2]).to(b[3],b[4],b[5]);
             element.allFaces((f,face)->{
                 face.texture("#finish"+b[6]);

@@ -89,7 +89,9 @@ public final class MovieScreen extends Screen {
             g.fill(a,b,a+3,b+3,frames[frame][j*SIDE+i]);
         }
     }
-    @Override public void renderBackground(GuiGraphics g,int mx,int my,float partial){}
+    @Override public void renderBackground(GuiGraphics g,int mx,int my,float partial){
+        renderTransparentBackground(g);
+    }
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
         panel(g,x,y,306,220);
         fit(g,font,title,x+10,y+7,142,CYAN);

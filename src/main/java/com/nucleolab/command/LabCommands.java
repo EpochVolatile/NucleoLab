@@ -38,6 +38,13 @@ public final class LabCommands {
                 // Student / Survival Player Commands (Permission 0 — usable by every student on classroom servers!)
                 .then(literal("status").executes(ctx -> status(ctx.getSource())))
                 .then(literal("handbook").executes(ctx -> handbook(ctx.getSource())))
+                .then(literal("quests").executes(ctx -> {
+                    var p = ctx.getSource().getPlayerOrException();
+                    if (p.getInventory().countItem(com.nucleolab.guide.GuideContent.QUEST_BOOK.get()) == 0)
+                        p.getInventory().placeItemBackInInventory(com.nucleolab.guide.GuideContent.QUEST_BOOK.toStack());
+                    com.nucleolab.guide.QuestNet.open(p);
+                    return 1;
+                }))
                 // OP Level 2 World-Builder & Instructor Commands
                 .then(literal("classroom").requires(s -> s.hasPermission(2)).executes(ctx -> ClassroomCampus.build(ctx.getSource()))
                         .then(literal("full").executes(ctx -> ClassroomCampus.full(ctx.getSource(),false))

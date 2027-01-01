@@ -131,7 +131,9 @@ public final class SkyChartScreen extends Screen {
         label(g,Component.literal((int)Math.round(n*watch.binSeconds()*1000)+" ms  "+soft[n]+" + "+hard[n]),170,105,130,PAPER);
         label(g,Component.literal("T90 "+format(watch.t90())+" s    H/S "+format(watch.hardness())),163,121,144,GOLD);
     }
-    @Override public void renderBackground(GuiGraphics g,int mx,int my,float partial){}
+    @Override public void renderBackground(GuiGraphics g,int mx,int my,float partial){
+        renderTransparentBackground(g);
+    }
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
         panel(g,x,y,316,226);
         label(g,title,10,7,193,CYAN);

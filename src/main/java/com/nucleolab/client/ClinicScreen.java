@@ -28,7 +28,9 @@ public final class ClinicScreen extends Screen {
         Minecraft.getInstance().setScreen(new ClinicScreen(event.document));
     }
     @Override public boolean isPauseScreen(){return false;}
-    @Override public void renderBackground(GuiGraphics g,int mx,int my,float delta){}
+    @Override public void renderBackground(GuiGraphics g,int mx,int my,float delta){
+        if(report!=null)renderTransparentBackground(g);
+    }
     private void text(GuiGraphics g,Component line,int u,int v,int space,int color){
         float scale=Math.min(1,space/(float)Math.max(1,font.width(line)));
         g.pose().pushPose();g.pose().translate(x+u,y+v,0);g.pose().scale(scale,scale,1);

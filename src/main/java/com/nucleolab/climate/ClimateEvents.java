@@ -93,7 +93,10 @@ public final class ClimateEvents {
             e.setCancellationResult(InteractionResult.sidedSuccess(v.level().isClientSide));e.setCanceled(true);return;
         }
         if(!s.isEmpty())return;
-        if(e.getEntity() instanceof ServerPlayer p)School.consult(p);
+        if(e.getEntity() instanceof ServerPlayer p){
+            if(SchoolNet.supportsUi(p))SchoolNet.sendOpen(p,SchoolNet.MODE_MENTOR,v.blockPosition(),v.getId(),0,"");
+            else School.consult(p);
+        }
         e.setCancellationResult(InteractionResult.sidedSuccess(v.level().isClientSide));e.setCanceled(true);
     }
     public static void burn(ServerLevel l,BlockPos p,ItemStack s){

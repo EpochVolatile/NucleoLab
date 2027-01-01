@@ -47,8 +47,30 @@ public final class HeatExchangerBlock extends com.nucleolab.machine.EquipmentBlo
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("heat_exchanger", (p, pos, btn) -> {
+            if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 100
+                    && p.serverLevel().getBlockEntity(pos) instanceof Entity be) openPanel(p, pos, be);
+        });
+    }
+
+    private static boolean openPanel(net.minecraft.server.level.ServerPlayer p, BlockPos pos, Entity be) {
+        int mb = be.tank.getFluidAmount(), cap = Math.max(1, be.tank.getCapacity());
+        var meters = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.Meter(
+                Component.translatable("stationui.nucleolab.water"),
+                Component.literal(mb + " / " + cap + " mB"), mb / (float) cap,
+                mb >= HeatCycle.WATER_CHARGE_MB ? com.nucleolab.climate.InfoPanelNet.CYAN : com.nucleolab.climate.InfoPanelNet.GOLD));
+        var lines = java.util.List.<Component>of(Component.translatable("power.nucleolab.water", mb, cap));
+        var btns = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1,
+                Component.translatable("stationui.nucleolab.refresh"), true, false));
+        return com.nucleolab.climate.InfoPanelNet.showInteractive(p, pos, "heat_exchanger",
+                be.getBlockState().getBlock().getName(), Component.literal(mb + " mB"),
+                meters, lines, Component.empty(), mb >= HeatCycle.WATER_CHARGE_MB ? com.nucleolab.climate.InfoPanelNet.CYAN : com.nucleolab.climate.InfoPanelNet.GOLD, btns);
+    }
+
     private static void showWater(Level level, BlockPos pos, Player player) {
         if (level.getBlockEntity(pos) instanceof Entity be) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp && openPanel(sp, pos, be)) return;
             player.displayClientMessage(Component.translatable("power.nucleolab.water", be.tank.getFluidAmount(),
                     be.tank.getCapacity()), true);
         }

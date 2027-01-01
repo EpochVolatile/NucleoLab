@@ -35,10 +35,12 @@ final class GridModels {
     private BlockModelBuilder bake(String name,LightMesh shape,boolean lit) {
         var m=models.getBuilder(name);
         m.texture("particle",NucleoLab.id("block/lab_alloy"));
-        for (var p:shape.parts()) {
+        var raw=new java.util.ArrayList<VoxelClean.FloatBox>(shape.parts().size());
+        for (var p:shape.parts()) raw.add(new VoxelClean.FloatBox(p.x(),p.y(),p.z(),p.x2(),p.y2(),p.z2(),p.material()));
+        for (var p:VoxelClean.deZFight(raw)) {
             String face=p.material();
             m.texture(face,NucleoLab.id("block/"+surface(face,lit)));
-            var e=m.element().from(p.x(),p.y(),p.z()).to(p.x2(),p.y2(),p.z2());
+            var e=m.element().from(p.x0(),p.y0(),p.z0()).to(p.x1(),p.y1(),p.z1());
             if (lit && (face.equals("led") || face.equals("scope") || face.equals("trace"))) e.shade(false).emissivity(8,8);
             e.allFaces((d,b)->b.texture("#"+face).uvs(0,0,16,16)).end();
         }

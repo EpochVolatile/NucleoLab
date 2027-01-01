@@ -34,6 +34,7 @@ public final class Rover extends Entity implements RadiationEmitter {
     private static final EntityDataAccessor<Integer> TRIP=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> RATE=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> SPEED=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> HEADING=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> STEER=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
     private final Part[] parts=Arrays.stream(PARTS).map(b->new Part(this,b)).toArray(Part[]::new);
     private static final EntityDataAccessor<Integer> RIG=SynchedEntityData.defineId(Rover.class,EntityDataSerializers.INT);
@@ -49,7 +50,7 @@ public final class Rover extends Entity implements RadiationEmitter {
     private boolean recovered;
     private int remaining;
     private double tx,ty,tz;
-    private float targetYaw,roll,previousRoll;
+    private float targetYaw,roll,previousRoll,pendingTurn,steerVisual,prevSteerVisual;
 
     Rover(EntityType<? extends Rover> type,Level level) {
         super(type,level);
@@ -59,7 +60,7 @@ public final class Rover extends Entity implements RadiationEmitter {
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) {
         b.define(POWER,0).define(FIT,0).define(STATE,0).define(TRIP,0)
-                .define(RATE,0).define(SPEED,0f).define(STEER,0).define(RIG,0);
+                .define(RATE,0).define(SPEED,0f).define(HEADING,0f).define(STEER,0).define(RIG,0);
     }
     @Override public void setId(int id) {
         super.setId(id);
@@ -74,6 +75,7 @@ public final class Rover extends Entity implements RadiationEmitter {
     }
     @Override public void setYRot(float yaw) {
         super.setYRot(yaw);
+        if (level()!=null && !level().isClientSide && entityData!=null) entityData.set(HEADING,Mth.wrapDegrees(yaw));
         updateParts();
     }
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
@@ -119,6 +121,7 @@ public final class Rover extends Entity implements RadiationEmitter {
     public double distance() { return level().isClientSide ? entityData.get(TRIP)/10.0 : travel; }
     public double speed() { return level().isClientSide ? entityData.get(SPEED) : speed; }
     public float wheelRotation(float alpha) { return Mth.lerp(alpha,previousRoll,roll); }
+    public float wheelSteering(float alpha,int axle) { return Mth.lerp(alpha,prevSteerVisual,steerVisual)*axle; }
     public boolean stationary() { return !isRemoved() && onGround() && Math.abs(speed)<.00001; }
     @Override public Optional<PointRadiationSource> emission() {
         if (isRemoved() || !cells.hasModule()) return Optional.empty();
@@ -151,6 +154,7 @@ public final class Rover extends Entity implements RadiationEmitter {
         entityData.set(TRIP,(int)Math.min(Integer.MAX_VALUE,travel*10));
         entityData.set(RATE,(int)Math.round(cells.output(level().getGameTime())*1000));
         entityData.set(SPEED,(float)speed);
+        entityData.set(HEADING,Mth.wrapDegrees(getYRot()));
         entityData.set(STEER,steering);
     }
     /** Paid transfer from the nearby docking cradle. Passengers and inventory stay aboard. */
@@ -248,6 +252,11 @@ public final class Rover extends Entity implements RadiationEmitter {
     }
     @Override protected void positionRider(Entity e,Entity.MoveFunction move) {
         super.positionRider(e,move);
+        if (level().isClientSide && e instanceof Player p && p.isLocalPlayer() && pendingTurn!=0f) {
+            p.setYRot(p.getYRot()+pendingTurn);
+            p.setYHeadRot(p.getYRot());
+            pendingTurn=0f;
+        }
         e.setYBodyRot(getYRot());
         if(e instanceof net.minecraft.world.entity.npc.Villager v){
             v.setYRot(getYRot());
@@ -429,26 +438,30 @@ public final class Rover extends Entity implements RadiationEmitter {
     }
 
     @Override public void lerpTo(double x,double y,double z,float yaw,float pitch,int steps) {
-        tx=x; ty=y; tz=z; targetYaw=yaw;
-        remaining=Math.clamp(steps,1,4);
+        tx=x; ty=y; tz=z;
+        float exact=entityData.get(HEADING);
+        targetYaw=Math.abs(Mth.wrapDegrees(exact-yaw))<8f?exact:yaw;
+        remaining=1;
     }
     @Override public double lerpTargetX() { return remaining>0?tx:getX(); }
     @Override public double lerpTargetY() { return remaining>0?ty:getY(); }
     @Override public double lerpTargetZ() { return remaining>0?tz:getZ(); }
-    @Override public float lerpTargetYRot() { return remaining>0?targetYaw:getYRot(); }
+    @Override public float lerpTargetYRot() { return remaining>0?targetYaw:entityData.get(HEADING); }
     private void interpolate() {
         previousRoll=roll;
-        if (remaining<=0) return;
+        prevSteerVisual=steerVisual;
+        steerVisual+=(Traverse.wheelYaw(steering(),1)-steerVisual)*0.45f;
         var before=position();
         float initial=getYRot();
-        lerpPositionAndRotationStep(remaining--,tx,ty,tz,targetYaw,0);
-        float turn=Mth.wrapDegrees(getYRot()-initial);
-        for (var e:getPassengers()) {
-            if (e instanceof Player p && p.isLocalPlayer()) {
-                e.setYRot(e.getYRot()+turn);
-                e.setYHeadRot(e.getYRot());
-            }
+        float exactYaw=entityData.get(HEADING);
+        if (remaining>0) {
+            targetYaw=Math.abs(Mth.wrapDegrees(exactYaw-targetYaw))<8f?exactYaw:targetYaw;
+            lerpPositionAndRotationStep(remaining--,tx,ty,tz,targetYaw,0);
+        } else {
+            float diff=Mth.wrapDegrees(exactYaw-initial);
+            if (Math.abs(diff)>0.01f) setYRot(Mth.wrapDegrees(initial+diff));
         }
+        pendingTurn=Mth.wrapDegrees(getYRot()-initial);
         var moved=position().subtract(before);
         if (moved.lengthSqr()<4) {
             roll+=(float)Traverse.wheelDegrees(moved.dot(offset(0,0,1,getYRot())));

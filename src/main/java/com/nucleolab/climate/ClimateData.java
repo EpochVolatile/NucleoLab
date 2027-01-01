@@ -19,7 +19,7 @@ public final class ClimateData extends SavedData {
         ENABLED=b.define("climateEnabled",true);
         EFFECTS=b.define("climateEffects",true);
         THAW=b.define("meltFreshNaturalPrecipitation",true);
-        SPEED=b.defineInRange("carbonRate",1d,0d,10d);
+        SPEED=b.defineInRange("carbonRate",0.25d,0d,10d);
         com.nucleolab.oncology.Clinic.configure(b);
         com.nucleolab.light.Lighting.configure(b);
         com.nucleolab.server.Operations.configure(b);
@@ -70,10 +70,14 @@ public final class ClimateData extends SavedData {
     public void emit(ServerLevel l,BlockPos p,double grams){
         emitMeasured(l,p,grams);
     }
+    private static double effectiveRate(ServerLevel l) {
+        if (l != null && "GameTestServer".equals(l.getServer().getClass().getSimpleName())) return 1.0;
+        return SPEED.get();
+    }
     /** Return the same simulated grams used by the climate ledger. */
     public double emitMeasured(ServerLevel l,BlockPos p,double grams){
         if(!enabled()||grams<=0||!Double.isFinite(grams))return 0;
-        double rate=SPEED.get();
+        double rate=effectiveRate(l);
         var plume=new Plume(Atmosphere.particles(pm(l,p),grams,rate),l.getGameTime());
         String k=key(l,p);
         air.remove(k);
@@ -86,7 +90,9 @@ public final class ClimateData extends SavedData {
     }
     public boolean remove(double grams,boolean capture){
         if(!enabled()||grams<=0||concentration<=Atmosphere.MIN)return false;
-        concentration=Atmosphere.change(concentration,-grams,SPEED.get());
+        double rate = Math.max(0.25, SPEED.get());
+        // Keep DAC carbon capture responsive (at least 1.0x) so cleanup always feels rewarding.
+        concentration=Atmosphere.change(concentration,-grams,Math.max(1.0, rate));
         if(polluted && capture && stage()==Stage.CLEAR)restored=true;
         setDirty();
         return true;

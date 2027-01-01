@@ -62,22 +62,47 @@ public final class SurveyTool extends Item {
         }
         return InteractionResult.CONSUME;
     }
+    static {
+        InfoPanelNet.registerHandler("carbon_analyzer", (p, pos, btn) -> report(p, p.blockPosition()));
+    }
+
     public static void report(ServerPlayer p,BlockPos pos){
         var l=p.serverLevel();var d=ClimateData.get(l);
         int sources=0;
+        var found=new java.util.ArrayList<Component>();
         for(var be:ClimateEvents.nearby(l,pos,24)){
             if(be instanceof ClimateUnit m && (m.kind==Kind.BOILER&&!m.heated()||m.kind==Kind.GENERATOR&&m.burning())
                 ||be instanceof AbstractFurnaceBlockEntity && be.getBlockState().getValue(AbstractFurnaceBlock.LIT)){
-                if(++sources<=4)say(p,"source",be.getBlockState().getBlock().getName(),be.getBlockPos().toShortString());
+                if(++sources<=4)found.add(text("source",be.getBlockState().getBlock().getName(),be.getBlockPos().toShortString()));
             }
         }
-        say(p,"report",Math.round(d.ppm()*100)/100.,Math.round(d.pm(l,pos)),text("stage"+d.stage().ordinal()),sources);
+        double ppm = Math.round(d.ppm() * 100.0) / 100.0;
+        long pm = Math.round(d.pm(l, pos));
+        double warm = Math.round(com.nucleolab.physics.climate.Atmosphere.warming(d.ppm()) * 100.0) / 100.0;
+        int accent = d.stage() == com.nucleolab.physics.climate.Atmosphere.Stage.CLEAR ? InfoPanelNet.GREEN
+                : d.stage() == com.nucleolab.physics.climate.Atmosphere.Stage.HAZE ? InfoPanelNet.GOLD : InfoPanelNet.ALERT;
+        var meters = java.util.List.of(
+                new InfoPanelNet.Meter(Component.literal("CO₂"), Component.literal(ppm + " ppm  (+" + warm + " °C)"),
+                        (float) Math.clamp((d.ppm() - 315.0) / 235.0, 0.0, 1.0), accent),
+                new InfoPanelNet.Meter(Component.literal("PM2.5"), Component.literal(pm + " / 160"),
+                        (float) Math.clamp(pm / 160.0, 0.0, 1.0), pm > 40 ? InfoPanelNet.GOLD : InfoPanelNet.CYAN));
+        var lines = new java.util.ArrayList<Component>();
+        lines.add(text("report", ppm, pm, text("stage" + d.stage().ordinal()), sources));
+        lines.addAll(found);
+        var btns = java.util.List.of(new InfoPanelNet.ButtonSpec(1, Component.translatable("stationui.nucleolab.rescan"), true, false));
+        if (InfoPanelNet.showInteractive(p, pos, "carbon_analyzer", SCANNER.get().getDescription(),
+                text("stage" + d.stage().ordinal()), meters, lines, Component.empty(), accent, btns)) return;
+        for (var line : found) p.sendSystemMessage(line);
+        say(p,"report",ppm,pm,text("stage"+d.stage().ordinal()),sources);
     }
     @Override public InteractionResultHolder<ItemStack> use(Level l,Player player,InteractionHand hand){
         var stack=player.getItemInHand(hand);
         if(player instanceof ServerPlayer p){
             var pos=p.blockPosition();
-            if(mode==0)report(p,pos);
+            if(mode==0){
+                report(p,pos);
+                p.getCooldowns().addCooldown(this,30);
+            }
             if(mode==2){say(p,"plan");say(p,"chapter2");}
             if(mode==1){
                 int i=Math.floorMod(stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("ore"),7);

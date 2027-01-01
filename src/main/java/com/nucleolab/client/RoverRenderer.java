@@ -140,7 +140,7 @@ public final class RoverRenderer extends EntityRenderer<Rover> {
             piece(IVORY,.713*side,.695,z-.085,.09,.078,.085);
             stack.pushPose();
             stack.translate(x,radius,z);
-            stack.mulPose(Axis.YP.rotationDegrees(Traverse.wheelYaw(car.steering(),axle)));
+            stack.mulPose(Axis.YP.rotationDegrees(car.wheelSteering(dt,axle)));
             // The bright segmented mudguard follows the knuckle, not the tread.
             for (int i=-2;i<=2;i++) {
                 stack.pushPose();

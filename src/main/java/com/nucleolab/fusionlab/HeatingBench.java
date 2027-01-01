@@ -55,16 +55,24 @@ public final class HeatingBench extends EquipmentBlock.Line {
             if(this==NBI){
                 double voltage=player.isShiftKeyDown()?.5:1;
                 var beam=HeatingComparison.beam(voltage,40,.5);
-                player.sendSystemMessage(Component.translatable("nucleolab.heat.beam",
-                        voltage,(int)beam.chargedMW(),(int)beam.neutralMW(),(int)beam.rejectedMW()));
+                var line=Component.translatable("nucleolab.heat.beam",
+                        voltage,(int)beam.chargedMW(),(int)beam.neutralMW(),(int)beam.rejectedMW());
+                if(!(player instanceof net.minecraft.server.level.ServerPlayer sp && com.nucleolab.climate.InfoPanelNet.show(sp,
+                        Component.literal("NBI · "+voltage+" MeV"),Component.literal((int)beam.neutralMW()+" MW"),
+                        java.util.List.of(line),Component.empty(),com.nucleolab.climate.InfoPanelNet.CYAN)))
+                    player.sendSystemMessage(line);
                 for(int i=-6;i<=6;i++){
                     var p=middle.relative(f.getClockWise(),i).getCenter();
                     level.sendParticles(ParticleTypes.END_ROD,p.x,p.y+2,p.z,2,.12,.3,.12,0);
                 }
             }else{
                 double field=player.isShiftKeyDown()?4.2:5.3;
-                player.sendSystemMessage(Component.translatable("nucleolab.heat.rf",field,
-                        String.format(Locale.ROOT,"%.2f",HeatingComparison.heliumThreeMHz(field))));
+                var line=Component.translatable("nucleolab.heat.rf",field,
+                        String.format(Locale.ROOT,"%.2f",HeatingComparison.heliumThreeMHz(field)));
+                if(!(player instanceof net.minecraft.server.level.ServerPlayer sp && com.nucleolab.climate.InfoPanelNet.show(sp,
+                        Component.literal("ICRF · "+field+" T"),Component.literal(String.format(Locale.ROOT,"%.2f MHz",HeatingComparison.heliumThreeMHz(field))),
+                        java.util.List.of(line),Component.empty(),com.nucleolab.climate.InfoPanelNet.CYAN)))
+                    player.sendSystemMessage(line);
                 var p=middle.relative(f,-2).getCenter();
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK,p.x,p.y+2,p.z,24,.75,.95,.75,.01);
             }

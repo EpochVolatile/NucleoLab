@@ -77,7 +77,42 @@ public final class KiloDock extends BlockEntity {
     }
     public Component first(){return msg("flow",output,kelvin>0?Integer.toString(kelvin):"—",faces);}
     public Component second(){return msg("state",msg(status),stored);}
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("kilo_dock", (p, pos, btn) -> {
+            if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 100
+                    && p.serverLevel().getBlockEntity(pos) instanceof KiloDock dock) dock.report(p);
+        });
+    }
+
     void report(ServerPlayer p){
+        var meters=new java.util.ArrayList<com.nucleolab.climate.InfoPanelNet.Meter>();
+        meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                Component.translatable("stationui.nucleolab.fuel"),
+                Component.literal(fuel+" / "+RadiantBus.ROD_FE+" FE"),
+                Math.clamp(fuel/(float)Math.max(1,RadiantBus.ROD_FE),0f,1f),
+                fuel>0?com.nucleolab.climate.InfoPanelNet.GREEN:com.nucleolab.climate.InfoPanelNet.GOLD));
+        meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                Component.translatable("schoolui.nucleolab.meter.energy"),
+                Component.literal(stored+" / "+com.nucleolab.physics.expedition.FieldPower.CAPACITY+" FE"),
+                Math.clamp(stored/(float)com.nucleolab.physics.expedition.FieldPower.CAPACITY,0f,1f),
+                stored>0?com.nucleolab.climate.InfoPanelNet.CYAN:com.nucleolab.climate.InfoPanelNet.GOLD));
+        var lines=new java.util.ArrayList<Component>();
+        lines.add(second());
+        lines.add(msg("budget",fuel,generated));
+        if(check!=null){
+            if(check.problem()!=null)lines.add(msg("missing",check.expected()==null?msg("sleep"):
+                    check.expected().getBlock().getName(),check.problem().toShortString()));
+            if(check.obstructed()!=null)lines.add(msg("shadow",check.obstructed().toShortString()));
+        }
+        if(last!=null)lines.add(msg("log",last.pos().toShortString(),FieldSlate.format(last.rate()),
+                Math.max(0,p.level().getGameTime()-last.tick())/20));
+        var btns=java.util.List.of(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1,
+                Component.translatable("stationui.nucleolab.refresh"),true,false));
+        int accent="live".equals(status)?com.nucleolab.climate.InfoPanelNet.GREEN
+                :"derate".equals(status)||"full".equals(status)?com.nucleolab.climate.InfoPanelNet.GOLD
+                :com.nucleolab.climate.InfoPanelNet.ALERT;
+        if(com.nucleolab.climate.InfoPanelNet.showInteractive(p,worldPosition,"kilo_dock",
+                getBlockState().getBlock().getName(),first(),meters,lines,msg("tips"),accent,btns))return;
         p.sendSystemMessage(first().copy().append("   ").append(second()));
         p.sendSystemMessage(msg("budget",fuel,generated));
         if(check!=null){

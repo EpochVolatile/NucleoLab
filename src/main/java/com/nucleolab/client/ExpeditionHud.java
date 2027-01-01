@@ -35,7 +35,7 @@ final class ExpeditionHud {
         boolean assist=!brake&&forward>0&&keys.keySprint.isDown()&&car.has(Polar.Gear.JET)
                 &&mc.level.dimension()==net.minecraft.world.level.Level.END;
         var command=new DriveInput(car.getId(),forward,left,brake||assist);
-        if (!command.equals(sent) || ++age>=3 && (forward!=0 || left!=0 || car.speed()!=0)) {
+        if (!command.equals(sent) || ++age>=2 && (forward!=0 || left!=0 || car.speed()!=0)) {
             PacketDistributor.sendToServer(command);
             sent=command;
             age=0;

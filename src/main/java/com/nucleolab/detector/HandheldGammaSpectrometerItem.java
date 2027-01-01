@@ -52,6 +52,78 @@ public final class HandheldGammaSpectrometerItem extends Item {
         if (next != p) stack.set(DetectorContent.PROBE_DATA.get(), next);
     }
 
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("handheld_riid", (p, pos, btn) -> {
+            var main = p.getMainHandItem();
+            if (main.is(DetectorContent.HANDHELD_SPECTROMETER.get())) scanUi(p, main, p.getOffhandItem());
+            else if (p.getOffhandItem().is(DetectorContent.HANDHELD_SPECTROMETER.get())) scanUi(p, p.getOffhandItem(), main);
+        });
+    }
+
+    private static boolean scanUi(net.minecraft.server.level.ServerPlayer sp, ItemStack self, ItemStack other) {
+        if (!com.nucleolab.climate.SchoolNet.supportsUi(sp)) return false;
+        var level = sp.serverLevel();
+        var probe = self.get(DetectorContent.PROBE_DATA.get());
+        var meters = new java.util.ArrayList<com.nucleolab.climate.InfoPanelNet.Meter>();
+        var lines = new java.util.ArrayList<Component>();
+        var btns = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1,
+                Component.translatable("stationui.nucleolab.rescan"), true, false));
+        int accent = com.nucleolab.climate.InfoPanelNet.CYAN;
+        Component sub = Component.literal("RIID");
+        if (probe == null) {
+            lines.add(Component.translatable("detector.nucleolab.riid.no_probe"));
+            accent = com.nucleolab.climate.InfoPanelNet.ALERT;
+        } else {
+            sub = Component.literal(String.format(Locale.ROOT, "FWHM %.1f%%", probe.measuredFwhm662()));
+            var report = OpticalChainModel.evaluate(probe.toAssemblyInput(0.0, 0.0, level.getMaxLocalRawBrightness(sp.blockPosition())));
+            if (!report.usableForSpectroscopy()) {
+                lines.add(Component.translatable("detector.nucleolab.fault." + report.primaryFault().id));
+                accent = com.nucleolab.climate.InfoPanelNet.ALERT;
+            } else if (!probe.calibrated()) {
+                lines.add(Component.translatable("detector.nucleolab.riid.uncalibrated"));
+                accent = com.nucleolab.climate.InfoPanelNet.GOLD;
+            } else if (other.is(SampleContent.SAMPLE.get()) && other.get(SampleContent.COMPONENT.get()) != null) {
+                var comp = other.get(SampleContent.COMPONENT.get());
+                boolean current = com.nucleolab.metrology.InstrumentService.current(self, level.getGameTime());
+                if (!current) lines.add(com.nucleolab.team.Collective.text("drift"));
+                var spec = GammaSpectrumSimulator.simulate(probe.toAssemblyInput(current ? 0.0 : 0.015, 0.0, 0),
+                        probe.toCalibration(), comp.composition(), false);
+                if (!spec.identifiedNuclideId().isEmpty()) {
+                    double peak = spec.peaks().isEmpty() ? 0.0 : spec.peaks().get(0).calibratedKeV();
+                    meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                            Component.translatable("stationui.nucleolab.peak"),
+                            Component.literal(String.format(Locale.ROOT, "%.1f keV", peak)),
+                            (float) Math.clamp(peak / 2000.0, 0.05, 1.0), com.nucleolab.climate.InfoPanelNet.GREEN));
+                    lines.add(Component.translatable("detector.nucleolab.riid.identified",
+                            spec.identifiedNuclideId().toUpperCase(Locale.ROOT),
+                            String.format(Locale.ROOT, "%.1f", peak),
+                            String.format(Locale.ROOT, "%.1f%%", probe.measuredFwhm662())));
+                    accent = com.nucleolab.climate.InfoPanelNet.GREEN;
+                } else {
+                    lines.add(Component.translatable("detector.nucleolab.riid.no_gamma_peak"));
+                    accent = com.nucleolab.climate.InfoPanelNet.GOLD;
+                }
+            } else {
+                var dose = RadiationField.at(level, new com.nucleolab.physics.radiation.Vec3d(sp.getX(), sp.getY() + 1.0, sp.getZ()));
+                meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                        Component.translatable("stationui.nucleolab.gamma_dose"),
+                        Component.literal(String.format(Locale.ROOT, "%.2f µSv/h", dose.gamma())),
+                        (float) Math.clamp(dose.gamma() / 100.0, 0.0, 1.0),
+                        dose.gamma() > 1.0 ? com.nucleolab.climate.InfoPanelNet.GOLD : com.nucleolab.climate.InfoPanelNet.GREEN));
+                lines.add(dose.gamma() > 1.0
+                        ? Component.translatable("detector.nucleolab.riid.field_gamma",
+                                String.format(Locale.ROOT, "%.1f", dose.gamma()),
+                                String.format(Locale.ROOT, "%.1f%%", probe.measuredFwhm662()))
+                        : Component.translatable("detector.nucleolab.riid.background",
+                                String.format(Locale.ROOT, "%.2f", dose.total())));
+                accent = dose.gamma() > 1.0 ? com.nucleolab.climate.InfoPanelNet.GOLD : com.nucleolab.climate.InfoPanelNet.GREEN;
+            }
+        }
+        return com.nucleolab.climate.InfoPanelNet.showInteractive(sp, sp.blockPosition(), "handheld_riid",
+                self.getHoverName(), sub, meters, lines,
+                Component.translatable("detector.nucleolab.riid.usage"), accent, btns);
+    }
+
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack self = player.getItemInHand(hand);
         InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
@@ -71,6 +143,10 @@ public final class HandheldGammaSpectrometerItem extends Item {
             }
             player.displayClientMessage(Component.translatable("detector.nucleolab.riid.swapped"), true);
             return InteractionResultHolder.consume(self);
+        }
+
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp && scanUi(sp, self, other)) {
+            return InteractionResultHolder.success(self);
         }
 
         var probe = self.get(DetectorContent.PROBE_DATA.get());

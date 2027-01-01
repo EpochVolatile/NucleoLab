@@ -116,8 +116,44 @@ public final class Works extends BlockEntity {
         if(duty==Shift.LIGHT||duty==Shift.RECOVERED)line.append(" · ").append(msg("shift."+duty.name()));
         return line;
     }
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("works_cannon", (p, pos, btn) -> {
+            if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 100
+                    && p.serverLevel().getBlockEntity(pos) instanceof Works w) {
+                if (btn == 1 && w.job != null && Access.write(p, w)) w.cancel(p);
+                w.explain(p);
+            }
+        });
+    }
+
     public void explain(ServerPlayer p){
         if(!Access.view(p,this))return;
+        var meters=new java.util.ArrayList<com.nucleolab.climate.InfoPanelNet.Meter>();
+        meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                Component.translatable("schoolui.nucleolab.meter.energy"),
+                Component.literal(energy+" FE"), Math.clamp(energy/64000f,0f,1f),
+                energy>0?com.nucleolab.climate.InfoPanelNet.CYAN:com.nucleolab.climate.InfoPanelNet.GOLD));
+        if(job!=null&&job.total()>0){
+            meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                    Component.translatable("stationui.nucleolab.progress"),
+                    Component.literal(job.surveyed()+" / "+job.total()),
+                    Math.clamp(job.surveyed()/(float)job.total(),0f,1f), com.nucleolab.climate.InfoPanelNet.GREEN));
+        }
+        var lines=new java.util.ArrayList<Component>();
+        lines.add(second());
+        if(job!=null){
+            lines.add(msg("site",ConstructionBook.get(job.drawing).title(),job.origin.toShortString(),job.installed()));
+            if(job.engineer!=null&&p.serverLevel().getEntity(job.engineer) instanceof Villager v)
+                lines.add(Crew.title(v));
+        }
+        var btns=new java.util.ArrayList<com.nucleolab.climate.InfoPanelNet.ButtonSpec>();
+        if(job!=null&&Access.write(p,this))
+            btns.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1,Component.translatable("stationui.nucleolab.cancel_job"),true,true));
+        btns.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(2,Component.translatable("stationui.nucleolab.refresh"),true,false));
+        int accent=job==null?com.nucleolab.climate.InfoPanelNet.CYAN:shortage!=null&&shortage!=Items.AIR
+                ?com.nucleolab.climate.InfoPanelNet.ALERT:com.nucleolab.climate.InfoPanelNet.GREEN;
+        if(com.nucleolab.climate.InfoPanelNet.showInteractive(p,worldPosition,"works_cannon",
+                getBlockState().getBlock().getName(),first(),meters,lines,Component.empty(),accent,btns))return;
         p.sendSystemMessage(first());p.sendSystemMessage(second());
         if(job!=null){
             say(p,"site",ConstructionBook.get(job.drawing).title(),job.origin.toShortString(),job.installed());

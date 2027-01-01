@@ -17,6 +17,8 @@ public final class GuideContent {
     public static final ResourceLocation FIELD_NOTES = NucleoLab.id("field_notes");
     public static final DeferredItem<LabNotebookItem> NOTEBOOK =
             NucleoLab.ITEMS.register("lab_notebook", LabNotebookItem::new);
+    public static final DeferredItem<QuestBookItem> QUEST_BOOK =
+            NucleoLab.ITEMS.register("quest_book", QuestBookItem::new);
     public static final Supplier<AttachmentType<PlayerDiscoveryData>> DISCOVERY =
             NucleoLab.ATTACHMENTS.register("discovery", () -> AttachmentType.builder(PlayerDiscoveryData::empty)
                     .serialize(PlayerDiscoveryData.CODEC).copyOnDeath().build());
@@ -40,8 +42,12 @@ public final class GuideContent {
 
     public static void register(IEventBus bus) {
         bus.addListener(GuideContent::payloads);
+        QuestNet.bind(bus);
         NeoForge.EVENT_BUS.addListener(GuideProgress::changed);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> GuideProgress.joined(event.getEntity()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
+            GuideProgress.joined(event.getEntity());
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp) QuestNet.grantStarterBook(sp);
+        });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent event) -> GuideProgress.joined(event.getEntity()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> GuideProgress.joined(event.getEntity()));
     }

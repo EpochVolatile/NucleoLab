@@ -117,7 +117,7 @@ public final class ModDataGenerators {
                             m.texture("dark",NucleoLab.id("block/lab_carbon")).texture("metal",NucleoLab.id("block/lab_alloy"))
                                     .texture("amber",NucleoLab.id("block/lab_amber")).texture("winding",NucleoLab.id("block/lab_winding"));
                         String[] faces={"#shell","#trim","#dial","#dark","#metal","#amber","#winding"};
-                        for(int[] box:com.nucleolab.climate.ScienceBlock.parts(science.kind,clean))
+                        for(int[] box:VoxelClean.clean(com.nucleolab.climate.ScienceBlock.parts(science.kind,clean)))
                             m.element().from(box[0],box[1],box[2]).to(box[3],box[4],box[5])
                                     .allFaces((face,b)->b.texture(faces[box[6]])).end();
                         return m;
@@ -138,7 +138,7 @@ public final class ModDataGenerators {
                                             "lab_amber",lit?"abyss_lens":"lab_signal","works_paper"};
                                     model.texture("particle",NucleoLab.id("block/lab_teal"));
                                     for(int i=0;i<paints.length;i++)model.texture("mat"+i,NucleoLab.id("block/"+paints[i]));
-                                    for(var b:site.members)
+                                    for(var b:VoxelClean.clean(site.members))
                                         model.element().from(b[0],b[1],b[2]).to(b[3],b[4],b[5])
                                                 .allFaces((face,v)->v.texture("#mat"+b[6])).end();
                                     for(var d:net.minecraft.core.Direction.Plane.HORIZONTAL){
@@ -163,7 +163,7 @@ public final class ModDataGenerators {
                                     String[] paints={"abyss_keel","abyss_brace","abyss_glass",!live?"abyss_glass":"abyss_lens","abyss_foam"};
                                     model.texture("particle",NucleoLab.id("block/"+paints[0]));
                                     for(int i=0;i<paints.length;i++)model.texture("mat"+i,NucleoLab.id("block/"+paints[i]));
-                                    for(var b:com.nucleolab.ocean.Mooring.pieces(h))
+                                    for(var b:VoxelClean.clean(com.nucleolab.ocean.Mooring.pieces(h)))
                                         model.element().from(b[0],b[1],b[2]).to(b[3],b[4],b[5])
                                                 .allFaces((face,v)->v.texture("#mat"+b[6])).end();
                                     return ConfiguredModel.builder().modelFile(model).build();
@@ -295,11 +295,15 @@ public final class ModDataGenerators {
                                                 return result;
                                             }
                                         });
-                                    } else for(var strip:strips) {
-                                        String face=strip.surface();
-                                        model.texture(face,"nucleolab:block/"+face);
-                                        model.element().from(strip.x(),strip.y(),strip.z())
-                                                .to(strip.x2(),strip.y2(),strip.z2()).textureAll("#"+face).end();
+                                    } else {
+                                        var raw=new java.util.ArrayList<VoxelClean.FloatBox>(strips.size());
+                                        for(var strip:strips) raw.add(new VoxelClean.FloatBox(strip.x(),strip.y(),strip.z(),strip.x2(),strip.y2(),strip.z2(),strip.surface()));
+                                        for(var strip:VoxelClean.deZFight(raw)) {
+                                            String face=strip.material();
+                                            model.texture(face,"nucleolab:block/"+face);
+                                            model.element().from(strip.x0(),strip.y0(),strip.z0())
+                                                    .to(strip.x1(),strip.y1(),strip.z1()).textureAll("#"+face).end();
+                                        }
                                     }
                                     cells.put(name,model);
                                 });
@@ -2958,6 +2962,194 @@ public final class ModDataGenerators {
             pair("climate.nucleolab.plan", "Shield the dry side with lead. See Notebook → Plans for the pool layers. On its heat exchanger place a steam turbine, then the furnace.", "干侧用铅屏蔽。在手札蓝图页对照池式堆分层图。换热器旁接蒸汽轮机，轮机旁放感应炉。");
             pair("climate.nucleolab.stage0", "Clear sky", "清净蓝天");
             pair("climate.nucleolab.stage1", "Light haze", "轻度雾霾");
+            pair("schoolui.nucleolab.mentor.title", "Nuclear Science Mentor", "核科学导师 · 研究指导");
+            pair("schoolui.nucleolab.podium.title", "Village Science Lectern", "村庄科学讲台");
+            pair("schoolui.nucleolab.track.title", "Classroom Cloud Lab", "教学云室 · 径迹观察");
+            pair("schoolui.nucleolab.meter.title", "Geiger Shielding Desk", "盖革屏蔽实验桌");
+            pair("schoolui.nucleolab.board.title", "Nuclear Q&A Blackboard", "核理启蒙问答黑板");
+            pair("schoolui.nucleolab.close", "Close", "关闭");
+            pair("schoolui.nucleolab.team_tag", "Team · %s", "团队 · %s");
+            pair("schoolui.nucleolab.task.track", "1. Cloud Chamber Track", "1. 云室径迹识别");
+            pair("schoolui.nucleolab.task.meter", "2. Geiger Lead Shielding", "2. 盖革铅板屏蔽");
+            pair("schoolui.nucleolab.task.board", "3. Reactor Moderator Quiz", "3. 反应堆慢化剂问答");
+            pair("schoolui.nucleolab.task.boiler", "4. Scan Coal Boiler", "4. 扫描村庄燃煤锅炉");
+            pair("schoolui.nucleolab.mentor.syllabus", "Research Credits (4 Tasks)", "研究学分进度（四项必修）");
+            pair("schoolui.nucleolab.mentor.guide_head", "Mentor Guidance", "导师指引");
+            pair("schoolui.nucleolab.mentor.guide_body", "Complete the 4 classroom tasks to earn research credits, claim starter tools & nuclear blueprints at 0 / 2 / 4 credits, or trade with emeralds.", "完成左侧四项核科学入门实验即可累积研究学分，在 0 / 2 / 4 学分时点击下方按钮领取工具与核电蓝图，也可直接开启绿宝石交易。");
+            pair("schoolui.nucleolab.mentor.claim", "Claim Stage Supplies", "领取当前阶段物资");
+            pair("schoolui.nucleolab.mentor.trade", "Open Emerald Trade", "打开绿宝石交易");
+            pair("schoolui.nucleolab.podium.overview", "Campus Curriculum & Village Progress", "校园课程总览与村庄科学等级");
+            pair("schoolui.nucleolab.podium.hint", "Use the Cloud Lab, Geiger Desk, and Q&A Board around the classroom, then scan the village coal boiler with the Carbon Analyzer.", "依次体验教室里的教学云室、盖革屏蔽桌与问答黑板，并用碳足迹检测仪扫描村庄燃煤锅炉即可拿满 4 学分。");
+            pair("schoolui.nucleolab.track.legend", "Gold: short & thick  |  Cyan: thin & curved  |  Dashed: weakly ionizing", "金线：短粗直迹 ｜ 青线：细长弯曲 ｜ 虚线：穿透强电离弱");
+            pair("schoolui.nucleolab.track.question_head", "Track Identification", "径迹识别问题");
+            pair("schoolui.nucleolab.track.question_body", "Which particle ionizes most densely and leaves a short, thick, straight track?", "哪种粒子电离最密集，在云室中留下短而粗的直线径迹？");
+            pair("schoolui.nucleolab.track.opt_alpha", "α  Alpha Particle", "α  阿尔法粒子");
+            pair("schoolui.nucleolab.track.opt_beta", "β  Beta Particle", "β  贝塔粒子");
+            pair("schoolui.nucleolab.track.opt_gamma", "γ  Gamma Photon", "γ  伽马光子");
+            pair("schoolui.nucleolab.meter.reading", "Gamma Count: %s / 100", "γ 教学计数：%s / 100");
+            pair("schoolui.nucleolab.meter.note", "Lead (high Z) strongly attenuates gamma rays via photoelectric & Compton effects.", "高原子序数的铅板可显著衰减 γ 射线（光电效应与康普顿散射）。");
+            pair("schoolui.nucleolab.meter.step_head", "Shielding Experiment", "屏蔽对照步骤");
+            pair("schoolui.nucleolab.meter.step_body", "First record the unshielded count (also grants a Geiger Counter), then insert the lead plate to observe attenuation.", "先测量无屏蔽本底读数（首次附赠盖革计数器），再点击插入铅板观察计数骤降。");
+            pair("schoolui.nucleolab.meter.btn_raw", "Measure Unshielded (100)", "无屏蔽测量（领盖革仪）");
+            pair("schoolui.nucleolab.meter.btn_lead", "Insert Lead Shield (Pb)", "插入铅板屏蔽对照");
+            pair("schoolui.nucleolab.board.screening", "Health Screening Risk: %s  (Model Simulation)", "健康初筛游戏风险分：%s（科普教学模拟）");
+            pair("schoolui.nucleolab.board.quiz_head", "Reactor Physics Quiz", "反应堆物理问答");
+            pair("schoolui.nucleolab.board.quiz_body", "Which reactor component slows fast neutrons down to thermal energies?", "哪种反应堆核心部件用于将快中子减速为热中子？");
+            pair("schoolui.nucleolab.board.opt_rod", "Control Rod", "控制棒");
+            pair("schoolui.nucleolab.board.opt_mod", "Moderator", "慢化剂");
+            pair("schoolui.nucleolab.board.btn_screen", "Health Screening", "执行健康初筛");
+            pair("schoolui.nucleolab.fb.ready", "Click a button to interact.", "点击按钮即可直接互动。");
+            pair("schoolui.nucleolab.fb.claimed", "Stage supplies delivered to your inventory!", "当前阶段的科研物资已发放至背包！");
+            pair("schoolui.nucleolab.fb.nothing_new", "All supplies for your current credit tier are already claimed.", "当前学分阶段的物资已全部领取，继续完成实验可解锁下一阶段。");
+            pair("schoolui.nucleolab.fb.track_wrong", "Not quite — look for the short, thick, straight track caused by heavy, doubly-charged particles.", "再想想：质量大、带双电荷、电离最密集的粒子才会留下短粗直迹。");
+            pair("schoolui.nucleolab.fb.unshielded", "Unshielded count recorded: 100. Now insert the lead shield!", "已记录无屏蔽计数 100（首次已发放盖革仪），请点击插入铅板对照。");
+            pair("schoolui.nucleolab.fb.quiz_wrong", "Control rods absorb neutrons to regulate power. Which part slows them down?", "控制棒主要用于吸收中子控制功率，让快中子减速的是另一种部件哦。");
+            pair("schoolui.nucleolab.fb.screened", "Health screening updated! Check your risk score above.", "已完成健康初筛，上方风险分已刷新。");
+            pair("schoolui.nucleolab.meter.energy", "Stored Energy", "当前储能");
+            pair("stationui.nucleolab.progress", "Process Progress", "加工 / 施工进度");
+            pair("stationui.nucleolab.water", "Coolant / Water", "冷却水 / 液位");
+            pair("stationui.nucleolab.fuel", "Fuel Reserve", "燃料余量");
+            pair("stationui.nucleolab.enclosure", "Enclosure Integrity", "舱体完整性");
+            pair("stationui.nucleolab.peak", "Gamma Photopeak", "γ 全能峰位");
+            pair("stationui.nucleolab.gamma_dose", "Ambient Gamma Rate", "环境 γ 剂量率");
+            pair("stationui.nucleolab.take_out", "Collect Output", "取出成品");
+            pair("stationui.nucleolab.return_in", "Return Input", "退回原料");
+            pair("stationui.nucleolab.eject_source", "Eject Source", "取出放射源");
+            pair("stationui.nucleolab.link_boiler", "Link Boiler", "接入锅炉供热");
+            pair("stationui.nucleolab.arm_anchor", "Arm Anchor", "布防区块锚");
+            pair("stationui.nucleolab.cancel_job", "Cancel Build", "撤销施工");
+            pair("stationui.nucleolab.flash_fire", "Fire FLASH Pulse", "发射 FLASH 脉冲");
+            pair("stationui.nucleolab.rescan", "Rescan", "重新采样");
+            pair("stationui.nucleolab.refresh", "Refresh", "刷新状态");
+            pair("item.nucleolab.quest_book", "NucleoLab Quest Book", "《核理视界》任务书");
+            pair("quest.nucleolab.key", "Open NucleoLab Quest Book", "打开核理任务书");
+            pair("quest.nucleolab.short", "Quests", "任务书");
+            pair("quest.nucleolab.title", "NucleoLab Guided Quests", "核理视界 · 新手与科技任务书");
+            pair("quest.nucleolab.book.tip1", "Step-by-step survival guide: what to build next & why (Hotkey: J)", "一步步引导你现在该做什么、先造哪台机器（快捷键：J）");
+            pair("quest.nucleolab.book.tip2", "Click any target item inside to open its 3×3 crafting recipe (Hotkey: R)", "书内可直接点击目标物品查看 3×3 合成表（快捷键：R）");
+            pair("quest.nucleolab.overall", "Progress %s / %s", "总进度 %s / %s");
+            pair("quest.nucleolab.btn_recipes", "Recipes (R)", "合成表 (R)");
+            pair("quest.nucleolab.btn_scan", "Check Bag", "检测背包");
+            pair("quest.nucleolab.btn_view_craft", "View 3×3 Crafting Recipe", "查看 3×3 合成表与配方");
+            pair("quest.nucleolab.btn_claim", "Claim Quest Reward", "领取任务奖励");
+            pair("quest.nucleolab.btn_claimed", "Reward Claimed", "奖励已领取");
+            pair("quest.nucleolab.btn_check", "Check Inventory / Complete", "检测背包并提交完成");
+            pair("quest.nucleolab.sec_do", "What To Do Now", "现在该做什么");
+            pair("quest.nucleolab.sec_why", "Why Build This", "为什么要做它");
+            pair("quest.nucleolab.sec_reward", "Reward", "任务奖励");
+            pair("quest.nucleolab.state.done", "Completed", "已完成");
+            pair("quest.nucleolab.state.claim", "Claim Reward!", "可领奖励");
+            pair("quest.nucleolab.state.next", "Next Step", "推荐下一步");
+            pair("quest.nucleolab.state.todo", "Upcoming", "待解锁");
+            pair("quest.nucleolab.ch.ch1", "Detection", "启蒙与探测");
+            pair("quest.nucleolab.ch.ch2", "First Power", "核电入门");
+            pair("quest.nucleolab.ch.ch3", "Zero Carbon", "零碳工业");
+            pair("quest.nucleolab.ch.ch4", "Mega Plants", "建造师与核电");
+            pair("quest.nucleolab.ch.ch5", "Med & Specs", "谱仪与核医学");
+            pair("quest.nucleolab.ch.ch6", "Accelerators", "加速器与科考");
+            pair("quest.nucleolab.ch.ch7", "Fusion & Space", "聚变与空间站");
+            pair("quest.nucleolab.q_notebook.title", "Open Your Field Guide", "启程：翻开手札与任务书");
+            pair("quest.nucleolab.q_notebook.do", "Press J anytime to open this Quest Book, or press R to browse every 3×3 crafting recipe. Visit a Village Nuclear School to meet your Mentor!", "随时按 J 打开本任务书，按 R 随时查所有 3×3 合成表。顺路找一座村庄核能学校拜访核科学导师吧！");
+            pair("quest.nucleolab.q_notebook.why", "Follow the gold 'Next Step' nodes chapter by chapter—you will never feel lost about which machine to build next.", "跟着金色「推荐下一步」节点逐章推进，每一步都有明确目标、合成表直达和实用物资奖励。");
+            pair("quest.nucleolab.q_geiger.title", "Craft a Geiger Counter", "制作盖革计数器");
+            pair("quest.nucleolab.q_geiger.do", "Click 'View 3×3 Crafting Recipe' below to craft a Geiger Counter, or claim one free at the Village School Geiger Desk.", "点击下方「查看 3×3 合成表」合成盖革计数器，或在村庄学校的盖革屏蔽实验桌免费领取一支。");
+            pair("quest.nucleolab.q_geiger.why", "Radiation is invisible—holding a Geiger Counter displays live µSv/h dose rate and warns you before approaching hot sources.", "辐射看不见摸不着，手持盖革计数器能实时读出剂量率并滴答报警，是接触一切核装置的必备护身工具。");
+            pair("quest.nucleolab.q_lead.title", "Smelt Lead Shielding", "准备铅屏蔽块");
+            pair("quest.nucleolab.q_lead.do", "Mine Galena ore underground, smelt it into Lead Blocks, and keep several on hand for radiation shielding.", "去地下开采方铅矿并冶炼成铅块，留存几块用于搭建屏蔽墙和后续核装置防护。");
+            pair("quest.nucleolab.q_lead.why", "High-atomic-number lead dramatically attenuates gamma rays and is required around reactors, hot cells, and medical bays.", "铅的原子序数高，是阻挡 γ 射线的核心屏蔽材料，反应堆干侧、热室与放疗舱都离不开它。");
+            pair("quest.nucleolab.q_cloud.title", "Build a Cloud Chamber", "搭建实验云室");
+            pair("quest.nucleolab.q_cloud.do", "Craft and place a Cloud Chamber, cool it with ice/snow beneath, and watch real α, β, and cosmic-ray muon tracks appear!", "合成并放置云室，在下方放冰/雪制冷后即可亲眼看见 α、β 和宇宙线 μ 子留下的实时三维径迹。");
+            pair("quest.nucleolab.q_cloud.why", "Seeing ionizing tracks teaches particle charge & mass intuitively and unlocks early experimental credits.", "直观认识带电粒子径迹特征，并完成第一批核物理核心实验学分。");
+            pair("quest.nucleolab.q_fuel.title", "Prepare LEU Fuel & Rods", "制备低浓铀燃料柱");
+            pair("quest.nucleolab.q_fuel.do", "Craft Low-Enriched Uranium (LEU) Fuel Columns and Control Rod Assemblies for your first research reactor core.", "查看合成表制作低浓铀燃料柱（LEU）与控制棒组件，为你的第一座研究堆准备堆芯。");
+            pair("quest.nucleolab.q_fuel.why", "Fuel columns supply fission neutrons while control rods absorb excess neutrons to keep k_eff safely at 1.000.", "燃料柱提供裂变热源，控制棒吸收多余中子把 k_eff 稳在 1.000 临界点。");
+            pair("quest.nucleolab.q_pool.title", "Build a Pool Research Reactor", "建造池式研究堆");
+            pair("quest.nucleolab.q_pool.do", "Craft the Pool Reactor Controller, assemble the water-filled pool around your fuel & control rods, and gently withdraw rods to go critical!", "合成池式研究堆主控，按手札蓝图砌好水池并放入燃料与控制棒，缓慢提棒即可点亮切伦科夫蓝光！");
+            pair("quest.nucleolab.q_pool.why", "Your first real nuclear heat source—completely zero-carbon, with visible blue Cherenkov glow and SCRAM safety interlocks.", "这是你第一座真正零碳运行的核反应堆，自带切伦科夫蓝光与紧急停堆保护。");
+            pair("quest.nucleolab.q_exchanger.title", "Connect a Heat Exchanger", "接入热交换器");
+            pair("quest.nucleolab.q_exchanger.do", "Craft a Heat Exchanger, place it next to your Pool Reactor Controller, and fill it with a Water Bucket.", "合成热交换器贴着池式堆主控摆放，并右键倒入水桶作为二回路工质。");
+            pair("quest.nucleolab.q_exchanger.why", "Transfers thermal MW from the reactor core into steam without letting radioactive primary water enter your turbine.", "将堆芯热功率安全导出为蒸汽，同时隔离一回路水，是核电发电的必经桥梁。");
+            pair("quest.nucleolab.q_turbine.title", "Generate Clean Nuclear FE", "接入蒸汽轮机发电");
+            pair("quest.nucleolab.q_turbine.do", "Place a Steam Turbine adjacent to the Heat Exchanger to convert steam into steady FE/t clean electricity!", "把蒸汽轮机贴着热交换器摆放，即可持续输出清洁稳定的 FE/t 核电，告别烧煤发电！");
+            pair("quest.nucleolab.q_turbine.why", "Powers your entire zero-carbon industrial workshop, village district heating, and advanced scientific instruments.", "为你后续的感应炉、碳捕集塔、村庄零碳供暖与精密仪器提供源源不断的清洁电力。");
+            pair("quest.nucleolab.q_analyzer.title", "Wire Clean Power with Analyzer", "使用碳足迹检测仪接线");
+            pair("quest.nucleolab.q_analyzer.do", "Craft or claim the Carbon Analyzer. Sneak-click a running Steam Turbine, then click any zero-carbon consumer within 128 blocks to link power.", "使用碳足迹检测仪：潜行右键运行中的蒸汽轮机，再右键 128 格内的用电机器即可远程接线供电；还能扫描燃煤锅炉。");
+            pair("quest.nucleolab.q_analyzer.why", "Measures local CO₂/PM2.5 emissions and distributes clean nuclear surplus power cleanly across your base.", "既能排查高污染燃煤热源，又能把核电余电直接配送给工业机器与村庄配电站。");
+            pair("quest.nucleolab.q_furnace.title", "Build a Zero-Carbon Furnace", "建造零碳感应炉");
+            pair("quest.nucleolab.q_furnace.do", "Craft an Induction Furnace and wire it to nuclear power—smelts ores faster than coal with 0 CO₂ and bonus clean-refining yield!", "合成感应炉并接入核电——烧矿速度比煤炭快得多，零碳排放且有 10% 清洁精炼额外产出概率！");
+            pair("quest.nucleolab.q_furnace.why", "Replaces smoky coal furnaces so your world stays clear-sky and your villagers stay healthy.", "彻底替代冒烟的煤炭熔炉，让世界保持清净蓝天、降低气候恶化与雾霾风险。");
+            pair("quest.nucleolab.q_grid.title", "Convert Village Coal Heating", "建造核能区域配电站");
+            pair("quest.nucleolab.q_grid.do", "Place a District Heating Substation within 32 blocks of a village Coal Boiler, supply clean power, and click 'Link Boiler' in its GUI.", "在村庄燃煤锅炉 32 格内放置核能配电站并供电，点开界面点击「接入锅炉供热」即可改造成零碳供暖！");
+            pair("quest.nucleolab.q_grid.why", "Turns a smoky coal village into a thriving Zero-Carbon Science Town with upgraded villager trades and bonuses.", "把旧燃煤村升级为零碳科学小镇，解锁更优村民交易与小镇科学荣誉。");
+            pair("quest.nucleolab.q_dac.title", "Capture Atmospheric CO₂ (DAC)", "建造直接空气碳捕集塔");
+            pair("quest.nucleolab.q_dac.do", "Craft a Direct Air Capture (DAC) Tower and power it with clean nuclear FE (or HTGR heat for 3× speed) to mineralize CO₂ into carbonate.", "合成直接空气碳捕集塔（DAC）并接入核电（靠近高温气冷堆可享 3 倍加速），将大气 CO₂ 矿化封存！");
+            pair("quest.nucleolab.q_dac.why", "Actively lowers global atmospheric CO₂ ppm and reverses warming from earlier coal burning.", "主动降低大气 CO₂ 浓度，逆转前期烧煤造成的温室升温与生态惩罚。");
+            pair("quest.nucleolab.q_table.title", "Train Villager Engineers", "制作核工程绘图台");
+            pair("quest.nucleolab.q_table.do", "Craft an Engineering Drafting Table & Work Order, place it near an unemployed villager to train a Nuclear Construction Engineer!", "合成核工程绘图台并放在无业成年村民旁，即可将村民转职为「核工程建造师」，再配合委派板指派施工。");
+            pair("quest.nucleolab.q_table.why", "Large 1:1 nuclear facilities are built by trained Villager Engineers—keeping them healthy and protected becomes vital!", "大型真实比例核装置由建造师村民负责建造，他们也是你基地最重要的科研伙伴。");
+            pair("quest.nucleolab.q_cannon.title", "Deploy a Blueprint Cannon", "建造蓝图施工炮");
+            pair("quest.nucleolab.q_cannon.do", "Craft a Blueprint Cannon, select a hologram blueprint in your Field Notebook, assign a Villager Engineer, and supply materials & FE.", "合成蓝图施工炮，用手札选好全息蓝图并委派建造师、补足材料与电力，就能自动逐层施工建出宏伟核设施！");
+            pair("quest.nucleolab.q_cannon.why", "Automates multi-thousand-block 1:1 nuclear megastructures without placing every single block by hand.", "告别手动一块块搭几千格建筑，轻松建出机械动力级别的巨型核工程装置。");
+            pair("quest.nucleolab.q_plant.title", "Commission a Gen-III/IV Plant", "建造大型主力核电站");
+            pair("quest.nucleolab.q_plant.do", "Craft the Plant Reactor Controller and construct a PWR, BWR, CANDU, HTGR, MSR, or Sodium Fast Reactor for industrial-scale power.", "合成大型反应堆主控，按蓝图建造压水堆、沸水堆、重水堆、高温气冷堆、钍基熔盐堆或钠冷快堆！");
+            pair("quest.nucleolab.q_plant.why", "Unlocks massive clean FE/t output, high-temperature hydrogen production, online isotope breeding, and closed fuel cycles.", "支撑主力电网、高温制氢、在线生产医用同位素与快堆增殖闭式燃料循环。");
+            pair("quest.nucleolab.q_pylon.title", "Build High-Voltage Transmission", "架设高压输电铁塔");
+            pair("quest.nucleolab.q_pylon.do", "Craft Lattice HV Pylons & Substations to string catenary power lines across long distances to your mines and science towns.", "合成高压输电铁塔与升降压变电站，架设带自然弧垂的架空高压线，把核电送往远方矿区与科学小镇。");
+            pair("quest.nucleolab.q_pylon.why", "Delivers firm main-grid power across chunks with minimal transmission loss and molten-salt peak shaving.", "实现跨区块远距离低损耗输电与熔盐双罐调峰，构建真正的核能电网。");
+            pair("quest.nucleolab.q_hpge.title", "Build an HPGe Gamma Spectrometer", "搭建高纯锗 HPGe 谱仪");
+            pair("quest.nucleolab.q_hpge.do", "Craft the HPGe Cryostat Controller and cool the ultra-pure germanium crystal to cryogenic temperatures for razor-sharp gamma spectra.", "合成高纯锗液氮杜瓦主控并深度制冷，获得能量分辨率最高的顶级 γ 能谱探测能力。");
+            pair("quest.nucleolab.q_hpge.why", "Identifies trace isotopes accurately and signs calibration certificates needed for clinical radiopharmaceuticals.", "能精准区分复杂混合核素，并完成核药放行和计量校准所需的高精度能谱标定。");
+            pair("quest.nucleolab.q_riid.title", "Craft a Handheld RIID Spectrometer", "制作手持 γ 能谱仪");
+            pair("quest.nucleolab.q_riid.do", "Craft the Handheld Gamma Spectrometer, install a calibrated scintillation probe, and right-click to open its portable spectrum GUI!", "合成便携式手持 γ 能谱仪（RIID），装入校准好的闪烁体探头后右键即可弹出便携能谱界面，随时识别野外核素。");
+            pair("quest.nucleolab.q_riid.why", "Far beyond a Geiger counter—identifies exact isotopes and keV peaks in the field during exploration or emergencies.", "比普通盖革管强得多：不仅报剂量，还能在野外直接报出核素名称与 γ 全能峰位。");
+            pair("quest.nucleolab.q_radon.title", "Install Radon Exhaust Ventilation", "安装主动排氡通风机组");
+            pair("quest.nucleolab.q_radon.do", "Craft an Active Sub-Slab Radon Exhaust Fan and power it inside basements, mines, and villager homes to keep radon well below 100 Bq/m³.", "合成主动排氡通风机组并通电装在地下室、矿洞或村民住宅内，把室内氡气浓度压低到安全线以下。");
+            pair("quest.nucleolab.q_radon.why", "Prevents lung cancer risk for both players and valuable Villager Engineers working underground.", "从源头预防氡气致癌风险，保护你自己和宝贵的核工程建造师村民不生病停工。");
+            pair("quest.nucleolab.q_flash.title", "Build a FLASH Radiotherapy Suite", "搭建 FLASH 毫秒放疗舱");
+            pair("quest.nucleolab.q_flash.do", "Craft and assemble the 19-block FLASH Therapy Suite (plus Clinic Desk & PET/CT). Right-click its GUI to fire millisecond pulses & cure patients!", "合成并摆放 19 格一体成型的 FLASH 超高剂量率放疗舱（配合诊桌与 PET/CT），点开控制台即可发射毫秒脉冲治愈病灶！");
+            pair("quest.nucleolab.q_flash.why", "Protects and cures sick villagers & players—turning nuclear medicine into a life-saving pillar of your survival world.", "让核医学在生存里真正救死扶伤，把患病停工的建造师治好并护送返岗。");
+            pair("quest.nucleolab.q_cyclotron.title", "Build a Particle Cyclotron", "搭建回旋加速器");
+            pair("quest.nucleolab.q_cyclotron.do", "Craft the Cyclotron and accelerate charged beams onto target capsules to produce short-lived medical isotopes like F-18 and Ac-225.", "合成回旋加速器并轰击靶盒，亲手生产 F-18、Ac-225 等半衰期极短的临床核医学同位素。");
+            pair("quest.nucleolab.q_cyclotron.why", "Supplies the raw radioactive targets needed by your Hot Cell and Clinical Nuclear Medicine Center.", "为热室化学分离与核医学肿瘤诊疗提供不可或缺的医用同位素源头。");
+            pair("quest.nucleolab.q_hotcell.title", "Process Isotopes in a Hot Cell", "建造负压铅玻璃热室");
+            pair("quest.nucleolab.q_hotcell.do", "Craft the Hot Cell Workstation, maintain negative-pressure HEPA & closed lead glass, and safely release QC-verified radiopharmaceuticals.", "合成铅玻璃热室工作站，保持负压 HEPA 通风与铅玻璃闭合，远程机械手安全分离并放行临床核药。");
+            pair("quest.nucleolab.q_hotcell.why", "Demonstrates real ALARA radiation protection while turning raw irradiated targets into usable medical vials.", "还原真实核药房 ALARA 辐射防护规范，将辐照靶件安全转化为合格核药。");
+            pair("quest.nucleolab.q_rover.title", "Assemble the Nuclear Survey Rover", "组装「巡迹号」核能科考车");
+            pair("quest.nucleolab.q_rover.do", "Craft the Rover Kit (and Sounder Icebreaker Kit for oceans), load an RTG power cell, and drive smoothly across extreme biomes!", "合成「巡迹号」双座科考车套件（海洋探索可做「澄海号」破冰艇），装上核电池模块即可丝滑驰骋冰原、沙漠与深海！");
+            pair("quest.nucleolab.q_rover.why", "Carries both you and Villager Engineers safely across dangerous terrain—and supports mobile transect surveys & core drilling.", "双座载具既能带你野外勘探钻孔，又能安全护送患病建造师往返核医学中心。");
+            pair("quest.nucleolab.q_xfel.title", "Commission SHINE Free-Electron Laser", "建造 SHINE 飞秒自由电子激光");
+            pair("quest.nucleolab.q_xfel.do", "Craft the XFEL Console and assemble the superconducting undulator beamline to record femtosecond molecular movies & upgrade materials.", "合成 XFEL 控制台并搭建超导波荡器束线，拍摄飞秒级分子电影并完成尖端核药与材料升级。");
+            pair("quest.nucleolab.q_xfel.why", "Represents fourth-generation light source megascience and grants powerful late-game scientific upgrades.", "体验第四代光源大科学装置，产出高阶科研成果与博物馆珍藏展品。");
+            pair("quest.nucleolab.q_tokamak.title", "Ignite a Teaching Tokamak", "点亮教学托卡马克");
+            pair("quest.nucleolab.q_tokamak.do", "Craft the Tokamak Controller, supply deuterium-tritium fuel and strong toroidal magnetic fields, and climb the Lawson triple-product curve!", "合成托卡马克主控，注入氘氚燃料并拉升环形约束磁场，沿劳森判据曲线突破聚变点火门槛！");
+            pair("quest.nucleolab.q_tokamak.why", "Teaches magnetic confinement fusion physics and prepares you for full-scale ITER/EAST/W7-X megaprojects.", "掌握磁约束聚变物理核心，为下一代人造太阳大装置打好基础。");
+            pair("quest.nucleolab.q_fusion.title", "Build a Full-Scale Fusion Facility", "建造大尺度聚变科学装置");
+            pair("quest.nucleolab.q_fusion.do", "Craft the Fusion Facility Controller and assemble ITER, EAST, SPARC, or W7-X stellarator magnetic confinement halls.", "合成聚变大科学装置主控，依托建造师建成 ITER、EAST、SPARC 或 W7-X 仿星器等真实比例磁约束实验堆！");
+            pair("quest.nucleolab.q_fusion.why", "Delivers immense clean fusion energy and anchors the pinnacle of terrestrial nuclear engineering.", "解锁人类终极清洁能源——可控核聚变发电与稳态长脉冲等离子体控制。");
+            pair("quest.nucleolab.q_drill.title", "Pass IAEA Defense-in-Depth Drills", "通过纵深防御核安全演练");
+            pair("quest.nucleolab.q_drill.do", "Craft the Emergency Drill Console and complete all 5 nuclear safety drill scenarios (LOCA, station blackout, etc.) to earn S-rank medals!", "合成核安全演练主控，顺利处置断电、失水等五大纵深防御应急工况，赢取 S 级荣誉勋章陈列进科学博物馆！");
+            pair("quest.nucleolab.q_drill.why", "Museum honor wings grant real permanent team bonuses—including +8% power output and enhanced research efficiency.", "博物馆荣誉展区会为全团队提供实打实的永久增益（如发电收益提升与科研效率加成）。");
+            pair("quest.nucleolab.q_orbital.title", "Launch the Nuclear Orbital Station", "建成星海核舟空间站");
+            pair("quest.nucleolab.q_orbital.do", "Craft the Orbital Station Console and construct the rotating nuclear-powered ring station for microgravity crystal growth & GRB astronomy!", "合成空间站主控，建成配备核动力舱、散热翼与离子推进器的圆环空间站，开展微重力单晶生长与伽马暴深空观测！");
+            pair("quest.nucleolab.q_orbital.why", "The grand finale of NucleoLab—combining space nuclear power, aerospace crystals, and astrophysics.", "《核理视界》的终极里程碑：以核能点亮星海，生长出地面无法企及的完美航天单晶！");
+            pair("recipeui.nucleolab.key", "Open Crafting & Recipe Browser", "打开核理合成表图鉴");
+            pair("recipeui.nucleolab.short", "Recipes", "合成表");
+            pair("recipeui.nucleolab.title", "NucleoLab 3×3 Recipe & Process Browser", "核理合成表 · 3×3 合成与机器工序图鉴");
+            pair("recipeui.nucleolab.search", "Search item...", "搜索物品名...");
+            pair("recipeui.nucleolab.scope.mod", "NucleoLab", "仅核理视界");
+            pair("recipeui.nucleolab.scope.all", "All Items", "全部物品");
+            pair("recipeui.nucleolab.count", "%s craftable items", "共 %s 项可查配方");
+            pair("recipeui.nucleolab.back", "← Back", "← 返回");
+            pair("recipeui.nucleolab.mode.craft", "Recipe", "查看合成");
+            pair("recipeui.nucleolab.mode.uses", "Uses", "查看用途");
+            pair("recipeui.nucleolab.shaped", "3×3 Shaped Crafting", "工作台有序合成");
+            pair("recipeui.nucleolab.shapeless", "Shapeless Crafting", "工作台无序合成");
+            pair("recipeui.nucleolab.cooking", "Smelting · %s s", "熔炉 / 高炉冶炼 · %s 秒");
+            pair("recipeui.nucleolab.stonecut", "Stonecutting", "切石机加工");
+            pair("recipeui.nucleolab.process_meta", "Machine Process · %s FE · %s ticks", "核理机器工序 · %s FE · %s 刻");
+            pair("recipeui.nucleolab.no_recipe", "No direct crafting recipe found. Try obtaining it from mining, village school mentors, or checking Uses.", "暂无直接合成配方：可通过挖矿、村庄学校导师领取/交易，或点上方「查看用途」了解关联工艺。");
+            pair("recipeui.nucleolab.no_uses", "This item is a final equipment or trophy with no downstream crafting uses.", "该物品为成品仪器或荣誉展品，暂不作为其他配方的原料。");
+            pair("recipeui.nucleolab.click_tip", "Tip: Click any ingredient in the 3×3 grid to view its recipe! Scroll to flip pages.", "提示：点击 3×3 格子里的任意原料即可继续套娃查它的合成表！滚轮可翻页。");
             pair("climate.nucleolab.stage2", "Warming", "中度变暖");
             pair("climate.nucleolab.stage3", "Climate alert", "重度气候告警");
             pair("climate.nucleolab.haze", "Haze · outdoor crops grow more slowly. Replace coal.", "轻度雾霾 · 露天作物减速，请替代燃煤。");

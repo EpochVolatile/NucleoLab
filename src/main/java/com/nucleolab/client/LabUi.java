@@ -61,7 +61,7 @@ final class LabUi {
             lines = wrap(font, text, (int) (width / scale));
         }
         g.pose().pushPose();
-        g.pose().translate(x, y, 0);
+        g.pose().translate(Math.round(x), Math.round(y), 0);
         scale = Math.min(scale, (float) height / Math.max(1, lines.size() * 11));
         g.pose().scale(scale, scale, 1);
         int row = 0;
@@ -96,7 +96,7 @@ final class LabUi {
     static void fit(GuiGraphics g, Font font, Component text, int x, int y, int width, int color) {
         float scale = Math.min(1f, (float) width / Math.max(1, font.width(text)));
         g.pose().pushPose();
-        g.pose().translate(x, y + (1 - scale) * 4, 0);
+        g.pose().translate(x, y + Math.round((1 - scale) * 4), 0);
         g.pose().scale(scale, scale, 1);
         g.drawString(font, text, 0, 0, color, false);
         g.pose().popPose();

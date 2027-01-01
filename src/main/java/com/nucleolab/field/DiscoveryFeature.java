@@ -34,18 +34,33 @@ public final class DiscoveryFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         var dir=Direction.from2DDataValue(r.nextInt(4));
-        if(r.nextInt(48)==0){
+        int cx = c.getX() >> 4, cz = c.getZ() >> 4;
+        if (isRegionAnchor(l.getSeed(), cx, cz, 10, 0x4F4B4C4FL) && r.nextInt(2) == 0) {
             for(int y=-48;y<-8;y++){
                 var q=c.atY(y);
                 if(l.isEmptyBlock(q)&&l.isEmptyBlock(q.above(3)) && l.getBlockState(q.below()).isSolidRender(l,q.below())
                     && install(l,q,dir,"oklo_ruins"))return true;
             }
         }
-        if(r.nextInt(floor>=105?24:144)==0 && floor>62 && floor+11<l.getMaxBuildHeight()
-                && l.getBlockState(p.below()).getFluidState().isEmpty()){
-            if(install(l,p,dir,floor>=105?"muon_dome":"field_dome"))return true;
+        // Regional 16x16-chunk (256x256-block) spacing guard prevents atmospheric/muon domes from clustering.
+        if (isRegionAnchor(l.getSeed(), cx, cz, 16, 0x444F4D45L)
+                && r.nextInt(floor >= 105 ? 2 : 3) == 0
+                && floor > 62 && floor + 11 < l.getMaxBuildHeight()
+                && l.getBlockState(p.below()).getFluidState().isEmpty()) {
+            if (install(l, p, dir, floor >= 105 ? "muon_dome" : "field_dome")) return true;
         }
         return placed;
+    }
+
+    private static boolean isRegionAnchor(long seed, int cx, int cz, int span, long salt) {
+        int rx = Math.floorDiv(cx, span), rz = Math.floorDiv(cz, span);
+        long h = seed ^ (rx * 341873128712L) ^ (rz * 132897987541L) ^ salt;
+        h ^= (h >>> 33);
+        h *= 0xff51afd7ed558ccdL;
+        h ^= (h >>> 33);
+        int targetX = Math.floorMod((int) h, span);
+        int targetZ = Math.floorMod((int) (h >>> 16), span);
+        return Math.floorMod(cx, span) == targetX && Math.floorMod(cz, span) == targetZ;
     }
     private static boolean install(WorldGenLevel l,BlockPos center,Direction dir,String name){
         var site=new FieldSites(center.relative(dir,-8),dir);

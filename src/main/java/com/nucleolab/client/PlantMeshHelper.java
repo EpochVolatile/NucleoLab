@@ -10,8 +10,8 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /** Shared pure-NeoForge 3D cuboid & radial-blade mesh primitives for Create-scale kinetic machinery. */
 final class PlantMeshHelper {
-    static final RenderType LIGHT = RenderType.entityTranslucent(
-            NucleoLab.id("textures/effect/luminous.png"), false);
+    static final RenderType LIGHT = RenderType.entityTranslucentCull(
+            NucleoLab.id("textures/effect/luminous.png"));
 
     private PlantMeshHelper() {}
 

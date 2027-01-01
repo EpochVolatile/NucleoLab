@@ -56,8 +56,7 @@ final class InstrumentDisplay<T extends BlockEntity> implements BlockEntityRende
         }
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || !(mc.hitResult instanceof BlockHitResult hit)
-                || (!mc.player.isShiftKeyDown()
-                && !mc.player.isHolding(stack -> stack.getItem() instanceof BlueprintScaleInspectorItem))) return;
+                || !mc.player.isHolding(stack -> stack.getItem() instanceof BlueprintScaleInspectorItem)) return;
         var pos = hit.getBlockPos();
         var state = mc.level.getBlockState(pos);
         if (state.getBlock() instanceof InstrumentSection) pos = InstrumentSection.root(state,pos);

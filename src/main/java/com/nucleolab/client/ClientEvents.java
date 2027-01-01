@@ -60,6 +60,9 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            SchoolScreen.bind();
+            InfoPanelScreen.bind();
+            QuestScreen.bind();
             for(var stand:java.util.List.of(com.nucleolab.expedition.Polar.CORE,com.nucleolab.expedition.Polar.PLATE))
                 net.minecraft.client.renderer.item.ItemProperties.register(stand.asItem(),NucleoLab.id("field_sample"),
                         (s,l,e,id)->com.nucleolab.expedition.Polar.full(s)?1:0);
@@ -76,6 +79,8 @@ public final class ClientEvents {
             NeoForge.EVENT_BUS.addListener(ProcessScreen::bind);
             NeoForge.EVENT_BUS.addListener(ProcessScreen::notice);
             NeoForge.EVENT_BUS.addListener(ProcessScreen::hotkey);
+            NeoForge.EVENT_BUS.addListener(QuestScreen::hotkey);
+            NeoForge.EVENT_BUS.addListener(RecipeGuideScreen::hotkey);
             NeoForge.EVENT_BUS.addListener(ExpeditionHud::tick);
             NeoForge.EVENT_BUS.addListener(EventDisplay::frame);
             NeoForge.EVENT_BUS.addListener(FacilityEffects::tick);
@@ -342,6 +347,8 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
         event.register(ProcessScreen.LOOKUP);
+        event.register(QuestScreen.OPEN_KEY);
+        event.register(RecipeGuideScreen.OPEN_KEY);
         Projection.register(event);
     }
 

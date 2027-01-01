@@ -47,29 +47,35 @@ public final class Town {
         if(!Access.view(user,unit))return;
         if(level.dimension()!=Level.OVERWORLD){user.sendSystemMessage(text("overworld"));return;}
         var reading=TownBook.get(level).reading(level,unit.getBlockPos());
+        var facts=reading.services();
+        if(reading.need()!=Need.SLEEP)recognize(user,reading.active());
+        Component footer=text("hint");
+        if(held.is(PLAN.get())&&Access.write(user,unit)&&!user.isSpectator()){
+            var book=com.nucleolab.team.Collective.refresh(user);
+            int local=reading.active().ordinal();
+            if(local>0)com.nucleolab.team.Collective.record(user,"plan/"+local);
+            int rank=Math.max(local,book.has("plan/2")?2:book.has("plan/1")?1:0);
+            if(rank>stamp(held)){
+                held.set(STAMP.get(),rank);
+                footer=text("signed",grade(Grade.values()[rank]));
+            }else footer=text("plan.use");
+        }
+        var lines=new java.util.ArrayList<Component>();
+        lines.add(reading.second());
+        if(!reading.services().heated())lines.add(com.nucleolab.team.Collective.text("weak"));
+        lines.add(unit.irrigation()>0?text("water",Math.ceilDiv(unit.irrigation(),20)):text("water.tip"));
+        if(reading.need()!=Need.SLEEP)lines.add(text("score",tick(facts.heated()),tick(facts.clean()),tick(facts.care()),tick(facts.lights())));
+        int accent=reading.active()==Grade.SCIENCE?com.nucleolab.climate.InfoPanelNet.GREEN
+                :reading.active()!=Grade.VILLAGE?com.nucleolab.climate.InfoPanelNet.CYAN:com.nucleolab.climate.InfoPanelNet.GOLD;
+        if(com.nucleolab.climate.InfoPanelNet.show(user,unit.getBlockState().getBlock().getName(),reading.first(),lines,footer,accent))return;
         user.sendSystemMessage(reading.first());
         user.sendSystemMessage(reading.second());
         com.nucleolab.team.Community.status(user,unit.getBlockPos());
         if(!reading.services().heated())user.sendSystemMessage(com.nucleolab.team.Collective.text("weak"));
         if(unit.irrigation()>0)user.sendSystemMessage(text("water",Math.ceilDiv(unit.irrigation(),20)));
         else user.sendSystemMessage(text("water.tip"));
-        var facts=reading.services();
-        if(reading.need()!=Need.SLEEP){
-            user.sendSystemMessage(text("score",tick(facts.heated()),tick(facts.clean()),tick(facts.care()),tick(facts.lights())));
-            recognize(user,reading.active());
-        }
-        if(held.is(PLAN.get())&&Access.write(user,unit)&&!user.isSpectator()){
-            var book=com.nucleolab.team.Collective.refresh(user);
-            int local=reading.active().ordinal();
-            if(local>0)com.nucleolab.team.Collective.record(user,"plan/"+local);
-            // The dossier can be endorsed elsewhere. Live shops and town bonuses
-            // still inspect today's local service status on each transaction.
-            int rank=Math.max(local,book.has("plan/2")?2:book.has("plan/1")?1:0);
-            if(rank>stamp(held)){
-                held.set(STAMP.get(),rank);
-                user.sendSystemMessage(text("signed",grade(Grade.values()[rank])));
-            }else user.sendSystemMessage(text("plan.use"));
-        }else user.sendSystemMessage(text("hint"));
+        if(reading.need()!=Need.SLEEP)user.sendSystemMessage(text("score",tick(facts.heated()),tick(facts.clean()),tick(facts.care()),tick(facts.lights())));
+        user.sendSystemMessage(footer);
     }
     private static Component tick(boolean ready){
         return Component.literal(ready?"+":"−").withStyle(ready?ChatFormatting.GREEN:ChatFormatting.GOLD);

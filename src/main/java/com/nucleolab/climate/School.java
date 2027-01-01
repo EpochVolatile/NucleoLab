@@ -24,7 +24,7 @@ public final class School {
         if(adv!=null)p.getAdvancements().award(adv,"done");
     }
     static boolean hire(ServerLevel l,BlockPos pos){
-        if(!l.getEntitiesOfClass(Villager.class,new AABB(pos).inflate(7),School::mentor).isEmpty())return true;
+        if(!l.getEntitiesOfClass(Villager.class,new AABB(pos).inflate(24),School::mentor).isEmpty())return true;
         for(var dir:Direction.Plane.HORIZONTAL){
             var q=pos.relative(dir);
             if(!l.isLoaded(q)||!l.isEmptyBlock(q)||!l.isEmptyBlock(q.above())||!l.getBlockState(q.below()).isFaceSturdy(l,q.below(),Direction.UP))continue;
@@ -39,6 +39,36 @@ public final class School {
         return false;
     }
     public static boolean mentor(Villager v){return v.getVillagerData().getProfession()==MENTOR.get();}
+
+    /** Gently keeps the school's mentor and clinic staff near their classroom lectern so players never lose them. */
+    static void keepNearby(ServerLevel l, BlockPos podium) {
+        for (var v : l.getEntitiesOfClass(Villager.class, new AABB(podium).inflate(36),
+                e -> e.isAlive() && !e.isBaby() && !e.isPassenger()
+                        && (mentor(e) || com.nucleolab.oncology.Screening.doctor(e)))) {
+            var site = v.getBrain().getMemory(MemoryModuleType.JOB_SITE).orElse(null);
+            BlockPos home = podium;
+            if (site != null && site.dimension().equals(l.dimension())) {
+                if (site.pos().distSqr(podium) > 144) continue; // Belongs to a different village school
+                home = site.pos();
+            } else if (v.blockPosition().distSqr(podium) > 400) {
+                continue;
+            }
+            double distSq = v.blockPosition().distSqr(home);
+            if (distSq > 256) {
+                for (var dir : Direction.Plane.HORIZONTAL) {
+                    var q = home.relative(dir);
+                    if (l.isLoaded(q) && l.isEmptyBlock(q) && l.isEmptyBlock(q.above())
+                            && l.getBlockState(q.below()).isFaceSturdy(l, q.below(), Direction.UP)) {
+                        v.moveTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, v.getYRot(), 0);
+                        v.getNavigation().stop();
+                        break;
+                    }
+                }
+            } else if (distSq > 42) {
+                v.getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 0.55);
+            }
+        }
+    }
     public static boolean learn(ServerPlayer p,int bit){
         var data=ClimateData.get(p.serverLevel());
         int before=data.study(p.getUUID());
@@ -46,6 +76,40 @@ public final class School {
         data.study(p.getUUID(),bit);status(p);com.nucleolab.guide.GuideProgress.sync(p,false);
         if((data.study(p.getUUID())&15)==15)award(p,"scholar");
         return true;
+    }
+    static boolean learnQuiet(ServerPlayer p,int bit){
+        var data=ClimateData.get(p.serverLevel());
+        int before=data.study(p.getUUID());
+        if((before&bit)!=0)return false;
+        data.study(p.getUUID(),bit);com.nucleolab.guide.GuideProgress.sync(p,false);
+        if((data.study(p.getUUID())&15)==15)award(p,"scholar");
+        return true;
+    }
+    static boolean claimRewards(ServerPlayer p){
+        var d=ClimateData.get(p.serverLevel());
+        int study=d.study(p.getUUID()),n=Integer.bitCount(com.nucleolab.team.Collective.refresh(p).lessons());
+        boolean any=false;
+        if(once(p,16)){
+            ItemHandlerHelper.giveItemToPlayer(p,SCANNER.toStack());
+            ItemHandlerHelper.giveItemToPlayer(p,GuideContent.NOTEBOOK.toStack());
+            any=true;
+        }
+        if(n>=2 && once(p,32)){
+            ItemHandlerHelper.giveItemToPlayer(p,COMPASS.toStack());
+            ItemHandlerHelper.giveItemToPlayer(p,RadiationContent.LEAD.toStack(3));
+            any=true;
+        }
+        if(n==4 && once(p,64)){
+            ItemHandlerHelper.giveItemToPlayer(p,PLAN.toStack());
+            ItemHandlerHelper.giveItemToPlayer(p,Kind.FURNACE.block.toStack());
+            any=true;
+        }
+        if(n==4 && (study&128)!=0 && once(p,256)){
+            ItemHandlerHelper.giveItemToPlayer(p,Progression.trade.getAsBoolean()&&!p.isCreative()?GRAPHITE.toStack(8):Kind.DAC.block.toStack());
+            ItemHandlerHelper.giveItemToPlayer(p,new ItemStack(Items.EMERALD,12));
+            any=true;
+        }
+        return any;
     }
     private static void status(ServerPlayer p){
         int n=Integer.bitCount(com.nucleolab.team.Collective.refresh(p).lessons());
@@ -84,6 +148,19 @@ public final class School {
     }
     static void lesson(ServerPlayer p,ClimateUnit m){
         var pos=m.getBlockPos();
+        if(SchoolNet.supportsUi(p)){
+            int mode=switch(m.kind){
+                case PODIUM -> SchoolNet.MODE_PODIUM;
+                case TRACK -> SchoolNet.MODE_TRACK;
+                case METER -> SchoolNet.MODE_METER;
+                case BOARD -> SchoolNet.MODE_BOARD;
+                default -> -1;
+            };
+            if(mode>=0){
+                SchoolNet.sendOpen(p,mode,pos,-1,m.village(),"");
+                return;
+            }
+        }
         var d=ClimateData.get(p.serverLevel());
         var l=p.serverLevel();
         boolean second=p.isShiftKeyDown();

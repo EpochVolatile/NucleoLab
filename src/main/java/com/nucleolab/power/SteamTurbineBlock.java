@@ -38,9 +38,32 @@ public final class SteamTurbineBlock extends com.nucleolab.machine.EquipmentBloc
         return (world, pos, block, entity) -> ((Entity) entity).push();
     }
 
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("steam_turbine", (p, pos, btn) -> {
+            if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 100
+                    && p.serverLevel().getBlockEntity(pos) instanceof Entity be) openPanel(p, pos, be);
+        });
+    }
+
+    private static boolean openPanel(net.minecraft.server.level.ServerPlayer p, BlockPos pos, Entity be) {
+        int fe = be.output().getEnergyStored(), max = Math.max(1, be.output().getMaxEnergyStored());
+        var meters = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.Meter(
+                Component.translatable("schoolui.nucleolab.meter.energy"),
+                Component.literal(fe + " / " + max + " FE"), fe / (float) max,
+                fe > 0 ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.CYAN));
+        var lines = java.util.List.<Component>of(Component.translatable("power.nucleolab.stored", fe, max));
+        var btns = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1,
+                Component.translatable("stationui.nucleolab.refresh"), true, false));
+        return com.nucleolab.climate.InfoPanelNet.showInteractive(p, pos, "steam_turbine",
+                be.getBlockState().getBlock().getName(), Component.literal(fe + " FE"),
+                meters, lines, Component.empty(), fe > 0 ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.CYAN, btns);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof Entity be) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp && openPanel(sp, pos, be))
+                return InteractionResult.CONSUME;
             player.displayClientMessage(Component.translatable("power.nucleolab.stored",
                     be.output().getEnergyStored(), be.output().getMaxEnergyStored()), true);
         }

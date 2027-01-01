@@ -59,14 +59,14 @@
         }
       },
       "from": [
-        13,
-        8,
+        9,
+        0,
         0
       ],
       "to": [
         16,
-        10,
-        3
+        2,
+        10
       ]
     },
     {
@@ -140,74 +140,6 @@
     {
       "faces": {
         "down": {
-          "texture": "#carbon",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        },
-        "east": {
-          "texture": "#carbon",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        },
-        "north": {
-          "texture": "#carbon",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        },
-        "south": {
-          "texture": "#carbon",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        },
-        "up": {
-          "texture": "#carbon",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        },
-        "west": {
-          "texture": "#carbon",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        }
-      },
-      "from": [
-        9,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        2,
-        10
-      ]
-    },
-    {
-      "faces": {
-        "down": {
           "texture": "#ceramic",
           "uv": [
             0.0,
@@ -344,7 +276,7 @@
     {
       "faces": {
         "down": {
-          "texture": "#ceramic",
+          "texture": "#carbon",
           "uv": [
             0.0,
             0.0,
@@ -353,7 +285,7 @@
           ]
         },
         "east": {
-          "texture": "#ceramic",
+          "texture": "#carbon",
           "uv": [
             0.0,
             0.0,
@@ -362,7 +294,7 @@
           ]
         },
         "north": {
-          "texture": "#ceramic",
+          "texture": "#carbon",
           "uv": [
             0.0,
             0.0,
@@ -371,7 +303,7 @@
           ]
         },
         "south": {
-          "texture": "#ceramic",
+          "texture": "#carbon",
           "uv": [
             0.0,
             0.0,
@@ -380,7 +312,7 @@
           ]
         },
         "up": {
-          "texture": "#ceramic",
+          "texture": "#carbon",
           "uv": [
             0.0,
             0.0,
@@ -389,7 +321,7 @@
           ]
         },
         "west": {
-          "texture": "#ceramic",
+          "texture": "#carbon",
           "uv": [
             0.0,
             0.0,
@@ -400,13 +332,13 @@
       },
       "from": [
         13,
-        10,
+        8,
         0
       ],
       "to": [
         16,
-        16,
-        10
+        10,
+        3
       ]
     },
     {
@@ -473,8 +405,76 @@
       ],
       "to": [
         16,
-        10,
+        16,
         10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ceramic",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#ceramic",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#ceramic",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#ceramic",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#ceramic",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#ceramic",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        13,
+        10,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        3
       ]
     }
   ],

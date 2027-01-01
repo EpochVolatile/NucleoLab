@@ -54,6 +54,8 @@ public final class ClimateContent {
         Kind.values();
         CleanGrid.init();
         SkyReading.bind(bus);
+        SchoolNet.bind(bus);
+        InfoPanelNet.bind(bus);
         ITEMS.registerSimpleBlockItem(STONE);
         POIS.register(bus);JOBS.register(bus);
         bus.addListener(ClimateContent::caps);

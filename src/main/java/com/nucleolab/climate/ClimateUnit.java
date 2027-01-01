@@ -29,6 +29,7 @@ import static com.nucleolab.climate.School.say;
 
 public final class ClimateUnit extends BlockEntity {
     public static final int SMELT_FE=1600,SMELT_TICKS=40;
+    static { InfoPanelNet.registerHandler("climate_unit", ClimateUnit::onUiAction); }
     public final Kind kind;
     private final ItemStackHandler slots=new ItemStackHandler(2){
         @Override public boolean isItemValid(int index,ItemStack stack){
@@ -184,21 +185,99 @@ public final class ClimateUnit extends BlockEntity {
         for(int i=0;i<2;i++)Containers.dropItemStack(level,worldPosition.getX()+.5,worldPosition.getY()+.5,
                 worldPosition.getZ()+.5,slots.extractItem(i,64,false));
     }
+    private static void onUiAction(ServerPlayer p, BlockPos pos, int btn) {
+        if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) > 100) return;
+        if (!(p.serverLevel().getBlockEntity(pos) instanceof ClimateUnit u)) return;
+        if (!Access.view(p, u)) return;
+        if (btn == 1 && u.automation() != null && Access.write(p, u)) {
+            ItemStack out = u.slots.extractItem(1, 64, false);
+            if (!out.isEmpty()) {
+                ItemHandlerHelper.giveItemToPlayer(p, out);
+                if (u.kind != GENERATOR) School.award(p, u.kind == KILN ? "graphite" : u.kind == DAC ? "capture" : "smelt");
+            }
+        } else if (btn == 2 && u.automation() != null && Access.write(p, u)) {
+            ItemStack in = u.slots.extractItem(0, 64, false);
+            if (!in.isEmpty()) ItemHandlerHelper.giveItemToPlayer(p, in);
+            u.progress = 0;
+        } else if (btn == 3 && u.kind == GRID && Access.write(p, u)) {
+            u.linkBoiler(p);
+            return;
+        }
+        u.openPanel(p, null);
+    }
+
+    private void linkBoiler(ServerPlayer p) {
+        var nearest=ClimateEvents.nearby(p.serverLevel(),worldPosition,32).stream()
+            .filter(u->u instanceof ClimateUnit m && m.kind==BOILER)
+            .min(java.util.Comparator.comparingDouble(u->u.getBlockPos().distSqr(worldPosition)));
+        if(nearest.isEmpty()){
+            if(!openPanel(p, School.text("no_boiler"))) say(p,"no_boiler");
+            return;
+        }
+        boiler=nearest.get().getBlockPos();setChanged();charge();
+        boolean ok = supply((ServerLevel)level) && (!Progression.grid.getAsBoolean()||firmUntil>=level.getGameTime()||p.isCreative());
+        if(ok) School.rewardGrid(p,boiler);
+        if(!openPanel(p, School.text(ok?"district":"power"))) say(p, ok?"district":"power");
+    }
+
+    private boolean openPanel(ServerPlayer p, net.minecraft.network.chat.Component note) {
+        if (!SchoolNet.supportsUi(p)) return false;
+        var meters = new java.util.ArrayList<InfoPanelNet.Meter>();
+        var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+        var buttons = new java.util.ArrayList<InfoPanelNet.ButtonSpec>();
+        int accent = InfoPanelNet.CYAN;
+        net.minecraft.network.chat.Component sub = net.minecraft.network.chat.Component.literal(energy() + " FE");
+
+        if (kind == GRID) {
+            meters.add(new InfoPanelNet.Meter(net.minecraft.network.chat.Component.translatable("schoolui.nucleolab.meter.energy"),
+                    net.minecraft.network.chat.Component.literal(energy() + " / 64000 FE"),
+                    Math.clamp(energy() / 64000f, 0f, 1f), energy() >= 120 ? InfoPanelNet.GREEN : InfoPanelNet.GOLD));
+            lines.add(note != null ? note : School.text(boiler != null ? "district" : "power"));
+            if (boiler != null) lines.add(net.minecraft.network.chat.Component.literal("XYZ " + boiler.toShortString()));
+            accent = energy() >= 120 && boiler != null ? InfoPanelNet.GREEN : InfoPanelNet.GOLD;
+            buttons.add(new InfoPanelNet.ButtonSpec(3, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.link_boiler"), true, false));
+            buttons.add(new InfoPanelNet.ButtonSpec(4, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.refresh"), true, false));
+        } else if (kind == BOILER) {
+            boolean clean = heated();
+            sub = School.text(clean ? "plaque" : "stage2");
+            accent = clean ? InfoPanelNet.GREEN : InfoPanelNet.GOLD;
+            lines.add(School.text(clean ? "district" : "boiler"));
+            if (clean && !formal()) lines.add(Collective.text("weak"));
+            else if (!clean) lines.add(School.text("scan"));
+            buttons.add(new InfoPanelNet.ButtonSpec(4, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.refresh"), true, false));
+        } else {
+            int maxFe = 64000;
+            meters.add(new InfoPanelNet.Meter(net.minecraft.network.chat.Component.translatable("schoolui.nucleolab.meter.energy"),
+                    net.minecraft.network.chat.Component.literal(energy() + " / " + maxFe + " FE"),
+                    Math.clamp(energy() / (float) maxFe, 0f, 1f), energy() > 0 ? InfoPanelNet.CYAN : InfoPanelNet.GOLD));
+            int maxTicks = kind == FURNACE ? SMELT_TICKS : 80;
+            meters.add(new InfoPanelNet.Meter(net.minecraft.network.chat.Component.translatable("stationui.nucleolab.progress"),
+                    net.minecraft.network.chat.Component.literal(progress + " / " + maxTicks + " t"),
+                    Math.clamp(progress / (float) maxTicks, 0f, 1f), InfoPanelNet.GREEN));
+            var inStack = slots.getStackInSlot(0);
+            var outStack = slots.getStackInSlot(1);
+            lines.add(School.text("unit", energy(), inStack.getCount(), outStack.getCount(), progress));
+            if (kind.consumer() && energy() == 0) lines.add(School.text("power"));
+            if (note != null) lines.add(note);
+            accent = energy() > 0 ? InfoPanelNet.GREEN : InfoPanelNet.GOLD;
+            buttons.add(new InfoPanelNet.ButtonSpec(1, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.take_out"), !outStack.isEmpty(), false));
+            buttons.add(new InfoPanelNet.ButtonSpec(2, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.return_in"), !inStack.isEmpty(), false));
+            buttons.add(new InfoPanelNet.ButtonSpec(4, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.refresh"), true, false));
+        }
+        return InfoPanelNet.showInteractive(p, worldPosition, "climate_unit", getBlockState().getBlock().getName(),
+                sub, meters, lines, net.minecraft.network.chat.Component.empty(), accent, buttons);
+    }
+
     public void use(ServerPlayer p,ItemStack hand){
         if(kind==OBSERVER){ClimateMenu.open(p,worldPosition);return;}
         if(kind==GRID){
-            var nearest=ClimateEvents.nearby(p.serverLevel(),worldPosition,32).stream()
-                .filter(u->u instanceof ClimateUnit m && m.kind==BOILER)
-                .min(java.util.Comparator.comparingDouble(u->u.getBlockPos().distSqr(worldPosition)));
-            if(nearest.isEmpty()){say(p,"no_boiler");return;}
-            boiler=nearest.get().getBlockPos();setChanged();charge();
-            if(supply((ServerLevel)level) && (!Progression.grid.getAsBoolean()||firmUntil>=level.getGameTime()||p.isCreative())) {
-                School.rewardGrid(p,boiler);
-                say(p,"district");
-            }else say(p,"power");
+            linkBoiler(p);
             return;
         }
-        if(kind==BOILER){Community.status(p,worldPosition);if(heated()&&!formal())p.sendSystemMessage(Collective.text("weak"));say(p,heated()?"district":"scan");return;}
+        if(kind==BOILER){
+            if(openPanel(p, null)) return;
+            Community.status(p,worldPosition);if(heated()&&!formal())p.sendSystemMessage(Collective.text("weak"));say(p,heated()?"district":"scan");return;
+        }
         if(kind==PODIUM) {
             com.nucleolab.town.Town.desk(p,this,hand);
             if(hand.is(com.nucleolab.town.Town.PLAN.get()))return;
@@ -207,7 +286,12 @@ public final class ClimateUnit extends BlockEntity {
         if(!hand.isEmpty() && valid(hand)){
             var rest=slots.insertItem(0,hand.copy(),false);
             hand.setCount(rest.getCount());
+            if(openPanel(p, null)) return;
         }else if(hand.isEmpty()){
+            if(SchoolNet.supportsUi(p)){
+                openPanel(p, null);
+                return;
+            }
             int i=p.isShiftKeyDown()?0:1;
             ItemStack out=slots.extractItem(i,64,false);
             if(!out.isEmpty()){
@@ -215,6 +299,8 @@ public final class ClimateUnit extends BlockEntity {
                 if(i==1 && kind!=GENERATOR)School.award(p,kind==KILN?"graphite":kind==DAC?"capture":"smelt");
             }
             if(i==0)progress=0;
+        } else if (openPanel(p, null)) {
+            return;
         }
         say(p,"unit",energy(),slots.getStackInSlot(0).getCount(),slots.getStackInSlot(1).getCount(),progress);
         if(kind.consumer() && energy()==0)say(p,"power");
@@ -382,15 +468,16 @@ public final class ClimateUnit extends BlockEntity {
                     l.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
                 }
             }
-            if(kind==PODIUM && !hired && Math.floorMod(step,40)==0){
-                hired=School.hire(l,worldPosition);if(hired)setChanged();
+            if(kind==PODIUM && Math.floorMod(step,40)==0){
+                if(!hired){hired=School.hire(l,worldPosition);if(hired)setChanged();}
+                School.keepNearby(l,worldPosition);
             }
             if(kind==BOILER){
                 var state=getBlockState();
                 boolean clean=heated()&&(formal()||!Community.residential(l,worldPosition));
                 if(state.getValue(ScienceBlock.Boiler.CLEAN)!=clean)
                     l.setBlockAndUpdate(worldPosition,state.setValue(ScienceBlock.Boiler.CLEAN,clean));
-                if(!clean && Math.floorMod(step,20)==0){ClimateData.get(l).emit(l,worldPosition,Atmosphere.boiler());smoke(l);}
+                if(!clean && Math.floorMod(step,100)==0){ClimateData.get(l).emit(l,worldPosition,Atmosphere.boiler());smoke(l);}
                 if(clean && Math.floorMod(step,40)==0)l.sendParticles(ParticleTypes.HAPPY_VILLAGER,worldPosition.getX()+.5,worldPosition.getY()+1.2,worldPosition.getZ()+.5,3,.35,.2,.35,0);
             }else if(kind==GENERATOR)generate(l);
             else if(kind.consumer() && !standby()){

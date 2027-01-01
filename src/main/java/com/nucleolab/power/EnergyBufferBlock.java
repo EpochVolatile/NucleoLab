@@ -25,6 +25,27 @@ public final class EnergyBufferBlock extends Block implements EntityBlock {
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new Entity(pos, state); }
 
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("energy_buffer", (p, pos, btn) -> {
+            if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 100
+                    && p.serverLevel().getBlockEntity(pos) instanceof Entity be) openPanel(p, pos, be);
+        });
+    }
+
+    private static boolean openPanel(ServerPlayer p, BlockPos pos, Entity be) {
+        int fe = be.storage.getEnergyStored(), max = Math.max(1, be.storage.getMaxEnergyStored());
+        var meters = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.Meter(
+                Component.translatable("schoolui.nucleolab.meter.energy"),
+                Component.literal(fe + " / " + max + " FE"), fe / (float) max,
+                fe > 0 ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.CYAN));
+        var lines = java.util.List.<Component>of(Component.translatable("power.nucleolab.stored", fe, max));
+        var btns = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1,
+                Component.translatable("stationui.nucleolab.refresh"), true, false));
+        return com.nucleolab.climate.InfoPanelNet.showInteractive(p, pos, "energy_buffer",
+                be.getBlockState().getBlock().getName(), Component.literal(fe + " FE"),
+                meters, lines, Component.empty(), fe > 0 ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.CYAN, btns);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof Entity be) {
@@ -39,6 +60,7 @@ public final class EnergyBufferBlock extends Block implements EntityBlock {
                 if (!SampleHandoff.collect(user, furnace)) user.openMenu(furnace, panel);
                 return InteractionResult.CONSUME;
             }
+            if (player instanceof ServerPlayer sp && openPanel(sp, pos, be)) return InteractionResult.CONSUME;
             player.displayClientMessage(Component.translatable("power.nucleolab.stored",
                     be.storage.getEnergyStored(), be.storage.getMaxEnergyStored()), true);
         }

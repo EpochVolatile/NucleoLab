@@ -29,7 +29,7 @@ public final class SeaLab {
     private static final DeferredRegister<EntityType<?>> SHIPS=DeferredRegister.create(Registries.ENTITY_TYPE,MODID);
     public static final Supplier<EntityType<Icebreaker>> SHIP=SHIPS.register("sounder",()->
             EntityType.Builder.<Icebreaker>of(Icebreaker::new,MobCategory.MISC).sized(1.94f,1.02f)
-                    .clientTrackingRange(12).updateInterval(2).build(id("sounder").toString()));
+                    .clientTrackingRange(12).updateInterval(1).build(id("sounder").toString()));
     public static final Supplier<DataComponentType<Integer>> HEAT=COMPONENTS.register("marine_reserve",()->
             DataComponentType.<Integer>builder().persistent(Codec.intRange(0,OceanModel.BURN))
                     .networkSynchronized(ByteBufCodecs.VAR_INT).build());

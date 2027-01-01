@@ -130,6 +130,7 @@ final class LabRecipes extends RecipeProvider {
         mix(out, NucleoLab.ARC_ITEM, 8, Items.IRON_INGOT, Items.QUARTZ, Items.CYAN_DYE);
         mix(out, NucleoLab.LAB_BADGE, 1, Items.IRON_NUGGET, Items.LIGHT_BLUE_DYE);
         mix(out, GuideContent.NOTEBOOK, 1, Items.BOOK, Items.BLUE_DYE);
+        mix(out, GuideContent.QUEST_BOOK, 1, Items.BOOK, Items.COPPER_INGOT);
         fieldworkRecipes(out);
         mix(out, LEAD, 2, GALENA, Items.COAL);
         mix(out, LEAD_GLASS, 4, LEAD, Items.GLASS, Items.GLASS, Items.GLASS, Items.GLASS);

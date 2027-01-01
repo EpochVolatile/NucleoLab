@@ -103,7 +103,52 @@ public final class AnchorEntity extends BlockEntity {
         if(getBlockState().getValue(LIT)!=active)
             l.setBlock(worldPosition,getBlockState().setValue(LIT,active),Block.UPDATE_ALL);
     }
+    static {
+        com.nucleolab.climate.InfoPanelNet.registerHandler("chunk_anchor", (p, pos, btn) -> {
+            if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 100
+                    && p.serverLevel().getBlockEntity(pos) instanceof AnchorEntity a) {
+                if (btn == 1 && p.mayBuild()) {
+                    var book = AnchorBook.get(p.server);
+                    if (book.registration(p.serverLevel(), pos) == null && p.getUUID().equals(Access.holder(a))
+                            && book.arm(p.serverLevel(), pos, p)) {
+                        a.signal(p.serverLevel(), State.NO_POWER);
+                    }
+                }
+                a.openPanel(p);
+            }
+        });
+    }
+
+    private boolean openPanel(ServerPlayer p) {
+        if (!com.nucleolab.climate.SchoolNet.supportsUi(p)) return false;
+        var book = AnchorBook.get(p.server);
+        int need = Math.max(1, Operations.consumption.getAsInt());
+        int cap = need * com.nucleolab.physics.climate.Dispatch.PERIOD;
+        int res = reserve();
+        boolean canArm = book.registration(p.serverLevel(), worldPosition) == null && p.mayBuild()
+                && p.getUUID().equals(Access.holder(this));
+        var meters = java.util.List.of(new com.nucleolab.climate.InfoPanelNet.Meter(
+                net.minecraft.network.chat.Component.translatable("schoolui.nucleolab.meter.energy"),
+                net.minecraft.network.chat.Component.literal(res + " / " + cap + " FE"),
+                Math.clamp(res / (float) cap, 0f, 1f),
+                state == State.ACTIVE ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.GOLD));
+        var lines = java.util.List.<net.minecraft.network.chat.Component>of(
+                AnchorBook.msg("inspect", AnchorBook.status(state), need, book.tickets(p.serverLevel(), worldPosition)),
+                AnchorBook.msg("tip"));
+        var btns = new java.util.ArrayList<com.nucleolab.climate.InfoPanelNet.ButtonSpec>();
+        if (canArm) btns.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1,
+                net.minecraft.network.chat.Component.translatable("stationui.nucleolab.arm_anchor"), true, false));
+        btns.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(2,
+                net.minecraft.network.chat.Component.translatable("stationui.nucleolab.refresh"), true, false));
+        int accent = state == State.ACTIVE ? com.nucleolab.climate.InfoPanelNet.GREEN
+                : state == State.NO_POWER ? com.nucleolab.climate.InfoPanelNet.GOLD : com.nucleolab.climate.InfoPanelNet.ALERT;
+        return com.nucleolab.climate.InfoPanelNet.showInteractive(p, worldPosition, "chunk_anchor",
+                getBlockState().getBlock().getName(), AnchorBook.status(state), meters, lines,
+                net.minecraft.network.chat.Component.empty(), accent, btns);
+    }
+
     void inspect(ServerPlayer p) {
+        if (openPanel(p)) return;
         var book=AnchorBook.get(p.server);
         if(p.isShiftKeyDown() && book.registration(p.serverLevel(),worldPosition)==null && p.mayBuild()){
             if(!p.getUUID().equals(Access.holder(this))){p.displayClientMessage(Access.text("access.owner"),true);return;}

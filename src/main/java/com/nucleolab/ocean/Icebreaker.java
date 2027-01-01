@@ -34,10 +34,11 @@ public final class Icebreaker extends Entity {
         return SynchedEntityData.defineId(Icebreaker.class,EntityDataSerializers.INT);
     }
     private static final EntityDataAccessor<Float> SPEED=SynchedEntityData.defineId(Icebreaker.class,EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> HEADING=SynchedEntityData.defineId(Icebreaker.class,EntityDataSerializers.FLOAT);
     private final Hull.Section[] sections=Arrays.stream(Hull.SHELL).map(b->new Hull.Section(this,b)).toArray(Hull.Section[]::new);
     private int fuel,total,hit,steps,generated;
     private double tx,ty,tz,speed;
-    private float angle;
+    private float angle,pendingTurn;
     private long inputAt,winched=-1;
     private DriveInput order;
     private UUID pilot;
@@ -49,11 +50,15 @@ public final class Icebreaker extends Entity {
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){
         b.define(ENERGY,-1).define(RESERVE,0).define(STATUS,0).define(BEAM,0).define(ECHO,0).define(HOT,0)
-                .define(AHEAD,0).define(BROKEN,0).define(SPEED,0f);
+                .define(AHEAD,0).define(BROKEN,0).define(SPEED,0f).define(HEADING,0f);
     }
     private void follow(){if(sections!=null)for(var part:sections)part.follow();}
     @Override public void setPos(double x,double y,double z){super.setPos(x,y,z);follow();}
-    @Override public void setYRot(float angle){super.setYRot(angle);follow();}
+    @Override public void setYRot(float angle){
+        super.setYRot(angle);
+        if(level()!=null&&!level().isClientSide&&entityData!=null)entityData.set(HEADING,Mth.wrapDegrees(angle));
+        follow();
+    }
     @Override public void setId(int id){
         super.setId(id);
         if(sections!=null)for(int i=0;i<sections.length;i++)sections[i].setId(id+1+i);
@@ -159,7 +164,13 @@ public final class Icebreaker extends Entity {
         return offset(e==getFirstPassenger()?.46:-.46,e instanceof net.minecraft.world.entity.npc.Villager?.915:1.59,-.13,getYRot());
     }
     @Override protected void positionRider(Entity e,Entity.MoveFunction move){
-        super.positionRider(e,move);e.setYBodyRot(getYRot());
+        super.positionRider(e,move);
+        if(level().isClientSide && e instanceof Player p && p.isLocalPlayer() && pendingTurn!=0f){
+            p.setYRot(p.getYRot()+pendingTurn);
+            p.setYHeadRot(p.getYRot());
+            pendingTurn=0f;
+        }
+        e.setYBodyRot(getYRot());
         if(e instanceof net.minecraft.world.entity.npc.Villager v){
             v.setYRot(getYRot());
             v.setYHeadRot(getYRot()+net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(v.getYHeadRot()-getYRot()),-44f,44f));
@@ -289,13 +300,16 @@ public final class Icebreaker extends Entity {
         super.tick();
         if(isRemoved())return;
         if(level().isClientSide){
+            float from=getYRot();
+            float exact=entityData.get(HEADING);
             if(steps>0){
-                float from=getYRot();
+                angle=Math.abs(Mth.wrapDegrees(exact-angle))<8f?exact:angle;
                 lerpPositionAndRotationStep(steps--,tx,ty,tz,angle,0);
-                for(var e:getPassengers())if(e instanceof Player p&&p.isLocalPlayer()){
-                    p.setYRot(p.getYRot()+Mth.wrapDegrees(getYRot()-from));p.setYHeadRot(p.getYRot());
-                }
+            }else{
+                float diff=Mth.wrapDegrees(exact-from);
+                if(Math.abs(diff)>0.01f)setYRot(Mth.wrapDegrees(from+diff));
             }
+            pendingTurn=Mth.wrapDegrees(getYRot()-from);
             return;
         }
         var l=(ServerLevel)level();
@@ -319,7 +333,10 @@ public final class Icebreaker extends Entity {
         sync();
     }
     @Override public void lerpTo(double x,double y,double z,float yaw,float pitch,int ticks){
-        tx=x;ty=y;tz=z;angle=yaw;steps=Math.clamp(ticks,1,4);
+        tx=x;ty=y;tz=z;
+        float exact=entityData.get(HEADING);
+        angle=Math.abs(Mth.wrapDegrees(exact-yaw))<8f?exact:yaw;
+        steps=1;
     }
     @Override public double lerpTargetX(){return steps>0?tx:getX();}
     @Override public double lerpTargetY(){return steps>0?ty:getY();}

@@ -63,15 +63,22 @@ public final class Memorial extends Block {
             var origin=crown?p.below():p;
             var book=TownBook.get(user.serverLevel());
             var school=book.center(user.serverLevel(),origin);
-            if(school==null||s.getValue(RANK)==0)user.sendSystemMessage(Town.text("assemble"));
-            else if(com.nucleolab.team.Access.view(user,world.getBlockEntity(school))){
+            if(school==null||s.getValue(RANK)==0){
+                if(!com.nucleolab.climate.InfoPanelNet.show(user,s.getBlock().getName(),Town.grade(TownEvolution.Grade.VILLAGE),
+                        java.util.List.of(Town.text("assemble")),net.minecraft.network.chat.Component.empty(),com.nucleolab.climate.InfoPanelNet.GOLD))
+                    user.sendSystemMessage(Town.text("assemble"));
+            }else if(com.nucleolab.team.Access.view(user,world.getBlockEntity(school))){
                 var reading=book.reading(user.serverLevel(),school);
-                user.sendSystemMessage(reading.first());
-                user.sendSystemMessage(reading.second());
                 if(reading.active().ordinal()==2&&world.getBlockState(origin).is(Town.PLINTH.get())
                         &&world.getBlockState(origin.above()).is(Town.ORBIT.get())){
                     Town.award(user,"monument");
                     com.nucleolab.museum.Archive.observe(user,com.nucleolab.museum.Piece.TOWN,"town",reading.services().adults(),reading.state().points(),0);
+                }
+                int accent=reading.active().ordinal()==2?com.nucleolab.climate.InfoPanelNet.GREEN:com.nucleolab.climate.InfoPanelNet.CYAN;
+                if(!com.nucleolab.climate.InfoPanelNet.show(user,s.getBlock().getName(),reading.first(),
+                        java.util.List.of(reading.second()),Town.text("hint"),accent)){
+                    user.sendSystemMessage(reading.first());
+                    user.sendSystemMessage(reading.second());
                 }
             }
         }

@@ -231,7 +231,62 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
         energy.add(-n);return true;
     }
     private void give(ServerPlayer p,ItemStack s){ItemHandlerHelper.giveItemToPlayer(p,s);}
-    private void hint(ServerPlayer p){p.sendSystemMessage(msg("hint."+kind.getDescriptionId()));}
+    static { com.nucleolab.climate.InfoPanelNet.registerHandler("process_unit", ProcessUnit::onUiAction); }
+
+    private static void onUiAction(ServerPlayer p, BlockPos pos, int btn) {
+        if (p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) > 100) return;
+        if (!(p.serverLevel().getBlockEntity(pos) instanceof ProcessUnit u)) return;
+        if (btn == 1 && u.line != null) u.line.collect(p, false);
+        else if (btn == 2 && u.line != null) u.line.collect(p, true);
+        else if (btn == 2 && u.kind == RELAY.get() && u.loaded) {
+            var back = u.source.isEmpty() ? BATTERY.toStack() : u.source;
+            u.loaded = false; u.source = ItemStack.EMPTY; u.setChanged(); u.update(0); u.give(p, back);
+        }
+        u.openPanel(p, null);
+    }
+
+    private boolean openPanel(ServerPlayer p, net.minecraft.network.chat.Component note) {
+        if (!com.nucleolab.climate.SchoolNet.supportsUi(p)) return false;
+        var meters = new java.util.ArrayList<com.nucleolab.climate.InfoPanelNet.Meter>();
+        var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+        var buttons = new java.util.ArrayList<com.nucleolab.climate.InfoPanelNet.ButtonSpec>();
+        int maxFe = Math.max(1, energy.getMaxEnergyStored());
+        int fe = energy.getEnergyStored();
+        meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                net.minecraft.network.chat.Component.translatable("schoolui.nucleolab.meter.energy"),
+                net.minecraft.network.chat.Component.literal(fe + " / " + maxFe + " FE"),
+                Math.clamp(fe / (float) maxFe, 0f, 1f),
+                fe > 0 ? com.nucleolab.climate.InfoPanelNet.CYAN : com.nucleolab.climate.InfoPanelNet.GOLD));
+        if (kind == ISL.get() || kind == HYDRO.get()) {
+            meters.add(new com.nucleolab.climate.InfoPanelNet.Meter(
+                    net.minecraft.network.chat.Component.translatable("stationui.nucleolab.water"),
+                    net.minecraft.network.chat.Component.literal(water() + " mB"),
+                    Math.clamp(water() / 4000f, 0f, 1f), com.nucleolab.climate.InfoPanelNet.CYAN));
+        }
+        if (note != null) lines.add(note);
+        lines.add(msg("hint." + kind.getDescriptionId()));
+        if (kind == RELAY.get() && loaded && level instanceof ServerLevel sl) {
+            lines.add(msg("dose", Math.round(RadiationField.at(sl, RadiationField.center(worldPosition)).total() * 1000)));
+        }
+        if (generator()) {
+            lines.add(msg("power", breedingRatio(1), pending));
+        }
+        if (line != null) {
+            buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(1, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.take_out"), true, false));
+            buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(2, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.return_in"), true, false));
+        } else if (kind == RELAY.get() && loaded) {
+            buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(2, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.eject_source"), true, false));
+        }
+        buttons.add(new com.nucleolab.climate.InfoPanelNet.ButtonSpec(3, net.minecraft.network.chat.Component.translatable("stationui.nucleolab.refresh"), true, false));
+        int accent = (loaded || fe > 0 || pending > 0) ? com.nucleolab.climate.InfoPanelNet.GREEN : com.nucleolab.climate.InfoPanelNet.CYAN;
+        return com.nucleolab.climate.InfoPanelNet.showInteractive(p, worldPosition, "process_unit",
+                kind.getName(), net.minecraft.network.chat.Component.literal(fe + " FE"),
+                meters, lines, net.minecraft.network.chat.Component.empty(), accent, buttons);
+    }
+
+    private void hint(ServerPlayer p){
+        if(!openPanel(p, null)) p.sendSystemMessage(msg("hint."+kind.getDescriptionId()));
+    }
     public void use(ServerPlayer p,ItemStack in,ItemStack off){
         var l=(ServerLevel)level;
         if(kind==RIG.get()){LogMenu.open(p,worldPosition);return;}
@@ -246,17 +301,25 @@ public final class ProcessUnit extends BlockEntity implements RadiationEmitter {
                 return;
             }
             if(!source.isEmpty() && !com.nucleolab.isotope.Isotopes.portable(source,l.getGameTime())){
-                p.sendSystemMessage(com.nucleolab.isotope.Isotopes.text("field.off"));
+                if(!openPanel(p, com.nucleolab.isotope.Isotopes.text("field.off")))
+                    p.sendSystemMessage(com.nucleolab.isotope.Isotopes.text("field.off"));
                 return;
             }
-            p.sendSystemMessage(msg("dose",Math.round(RadiationField.at(l,RadiationField.center(worldPosition)).total()*1000)));return;
+            var dmsg = msg("dose",Math.round(RadiationField.at(l,RadiationField.center(worldPosition)).total()*1000));
+            if(!openPanel(p, dmsg)) p.sendSystemMessage(dmsg);
+            return;
         }
         if(generator()){
             if(!fuel(in,off)){hint(p);return;}
-            p.sendSystemMessage(msg("power",breedingRatio(1),pending));return;
+            var pmsg = msg("power",breedingRatio(1),pending);
+            if(!openPanel(p, pmsg)) p.sendSystemMessage(pmsg);
+            return;
         }
         if(line!=null) {
-            if(in.isEmpty()){line.collect(p,p.isShiftKeyDown());hint(p);return;}
+            if(in.isEmpty()){
+                if(com.nucleolab.climate.SchoolNet.supportsUi(p)){ openPanel(p, null); return; }
+                line.collect(p,p.isShiftKeyDown());hint(p);return;
+            }
             if(kind==BREED.get() && !loaded){
                 var sample=in.get(SampleContent.COMPONENT.get());
                 if(sample!=null && sample.primaryNuclideId().equals("co60")){

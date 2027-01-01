@@ -22,7 +22,7 @@ public final class Expedition {
     private static final DeferredRegister<EntityType<?>> VEHICLES = DeferredRegister.create(Registries.ENTITY_TYPE, MODID);
     public static final Supplier<EntityType<Rover>> ROVER = VEHICLES.register("survey_rover", () ->
             EntityType.Builder.<Rover>of(Rover::new, MobCategory.MISC).sized(1.40f,1.14f)
-                    .clientTrackingRange(10).updateInterval(2).build(NucleoLab.id("survey_rover").toString()));
+                    .clientTrackingRange(10).updateInterval(1).build(NucleoLab.id("survey_rover").toString()));
     public static final DeferredItem<RoverKit> KIT = ITEMS.register("rover_kit", RoverKit::new);
     public static final DeferredItem<FieldSlate> SLATE = ITEMS.register("field_slate", FieldSlate::new);
     public static final Supplier<DataComponentType<Transect>> LINE = COMPONENTS.register("survey_transect", () ->

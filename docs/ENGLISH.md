@@ -15,19 +15,26 @@ Smoke still curls out of the village boiler. Power your workshop with a teaching
 
 Start from scratch in the Overworld. Follow the notebook through **128 experiments**, from a village classroom to a fusion hall. Prefer to explore? Follow a rising gamma signal into the hills, log the layers beneath your feet and turn your first haul into electricity.
 
-**[Download 27.14.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v27.14.0/nucleolab-27.14.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
+**[Download 27.19.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v27.19.0/nucleolab-27.19.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
-## 27.14.0 · Read a plan against snow or lava
+## 27.19.0 · Guided Quest Book, Station GUIs & Worldgen Polish
 
 ![The orbital station above a bank of clouds at sunset](images/dusk-27.png)
 
-Press **J** to browse **243 plans**. Project a teaching pool reactor, then put a stone block in the front row. A red frame marks the mistake. The gold frame shows where to place the next part. Open the list to compare your inventory with the remaining bill.
-
-Look at a sample analyzer to see its readings and your access level. A linked instrument uses the permissions of its controller. After a teammate replaces a logging rig, reopen the log to take a fresh reading. A new apprentice works a little faster at starter power, at the same 32 FE per panel.
+- **Quest Book & Built-in Recipe Browser**: New worlds automatically grant the **NucleoLab Quest Book** (**J** or `/nucleolab quests`) featuring **7 chapters and 28 connected quests** with milestone rewards and recipe jumps. Press **R** anytime for the zero-dependency 3×3 Crafting & Process Recipe browser, or pair with official **JEI** (`19.27.0.340` for NeoForge 1.21.1).
+- **Zero-Ghosting Models & Smooth Vehicle Steering**: Voxel deduplication and coplanar face anti-Z-fighting remove visual ghosting across 3D instruments (including the FLASH therapy suite). Pathfinder rovers and R/V Sounder icebreakers now use 20 Hz floating-point heading sync and per-frame camera interpolation for buttery-smooth turns.
+- **Interactive GUIs Everywhere**: Village mentors, school lecterns, cloud labs, Geiger desks, Q&A boards, carbon analyzers, and 15+ industrial and clinical stations now open clean interactive panels with live meters and action buttons instead of flooding chat.
+- **Worldgen & Survival Pacing**: Surface atmospheric/muon domes now use spaced 16×16-chunk regional anchors; school lecterns gently keep mentors and clinic doctors nearby; spawn bonus, village, and dungeon/temple/mineshaft chests now include starter NucleoLab gear and ores; default `carbonRate` is lowered to `0.25` with 5× slower passive village boiler emissions.
 
 [In-game gallery](GALLERY.md#field-trip) · [Readability and save upgrades](RELEASE-27.14.0.md) · [Blueprints and audio](RELEASE-27.13.0.md) · [Long runs and data recovery](RELEASE-27.12.0.md) · [Version history](../PROGRESS.md)
 
-This page describes the 27.14.0 release. Back up your world before updating, then match the mod version on the server and all clients.
+This page describes the 27.19.0 release (incorporating 27.15.0–27.19.0). Back up your world before updating, then match the mod version on the server and all clients (Minecraft 1.21.1, NeoForge 21.1.215, Java 21).
+
+## 27.14.0 · Read a plan against snow or lava
+
+Browse **243 plans** in the field notebook. Project a teaching pool reactor, then put a stone block in the front row. A red frame marks the mistake. The gold frame shows where to place the next part. Open the list to compare your inventory with the remaining bill.
+
+Look at a sample analyzer to see its readings and your access level. A linked instrument uses the permissions of its controller. After a teammate replaces a logging rig, reopen the log to take a fresh reading. A new apprentice works a little faster at starter power, at the same 32 FE per panel.
 
 ### From fieldwork to the grid · 27.5–27.8
 

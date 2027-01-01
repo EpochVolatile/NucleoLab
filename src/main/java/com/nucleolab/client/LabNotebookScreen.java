@@ -70,7 +70,11 @@ public final class LabNotebookScreen extends Screen {
         bw = w - 16;
         bh = h - 59;
         listWidth = Math.min(136, bw / 3);
-        addRenderableWidget(ProcessScreen.button(left+w/2-31, top+3, 62, null));
+        addRenderableWidget(new LabButton(left + w / 2 - 115, top + 3, 44, 18,
+                Component.translatable("quest.nucleolab.short"), false, b -> QuestScreen.requestOpen()));
+        addRenderableWidget(new LabButton(left + w / 2 - 69, top + 3, 44, 18,
+                Component.translatable("recipeui.nucleolab.short"), false, b -> RecipeGuideScreen.openFor(null)));
+        addRenderableWidget(ProcessScreen.button(left+w/2-23, top+3, 54, null));
         addRenderableWidget(new LabButton(left+w/2+34,top+3,PlanLayout.BOOK_BUTTON,18,com.nucleolab.guide.ConstructionBook.text("button"),
                 false,b->Projection.open(tab==3?plans.suggest():null)));
         int[] labels = java.util.Arrays.stream(TABS).mapToInt(id -> font.width(text("tab." + id))).toArray();
