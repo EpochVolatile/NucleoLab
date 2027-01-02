@@ -15,20 +15,27 @@ Smoke still curls out of the village boiler. Power your workshop with a teaching
 
 Start from scratch in the Overworld. Follow the notebook through **128 experiments**, from a village classroom to a fusion hall. Prefer to explore? Follow a rising gamma signal into the hills, log the layers beneath your feet and turn your first haul into electricity.
 
-**[Download 27.19.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v27.19.0/nucleolab-27.19.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
+**[Download 27.20.0 for NeoForge](https://github.com/EpochVolatile/NucleoLab/releases/download/v27.20.0/nucleolab-27.20.0.jar)** · [Release notes](https://github.com/EpochVolatile/NucleoLab/releases) · [Issues](https://github.com/EpochVolatile/NucleoLab/issues)
 
-## 27.19.0 · Guided Quest Book, Station GUIs & Worldgen Polish
+## 27.20.0 · Know When to Stop, Who Moved the Lead & Full QA Overhaul
 
 ![The orbital station above a bank of clouds at sunset](images/dusk-27.png)
+
+- **Fusion Hall Challenge — *Know When to Stop* (WEST 2,322 s)**: Inspired by CEA WEST's 2026-12-10 2,322-second deuterium plasma record terminated deliberately as active cooling neared its limit. Open **`WEST 60s`** from any Fusion Facility or Tokamak console (or run `/nucleolab west`) for a 60-second solo/co-op run (Watch Pulse vs. Watch Cooling, shared Stop key, thermal-trip warning replay, and a post-run dual-curve comparison showing why **long steady pulse ≠ net electricity**).
+- **Geiger Desk Fix + *Who Moved the Lead?* Challenge**: Decoupled live measurement readout/buttons from permanent credits (0/510 mismatches, standby on reopen) and added a solo/co-op control-variable mystery challenge: reading drops to 7 under a shroud — use your single clear-slot retest to tell Lead Shielding from a Lowered Source.
+- **All 11 QA Findings Resolved**: Fixed all 9 Quest Book experiment ID links, prevented unplaced-item handoff reward farming, synced dynamic visible-row Recipe Book pagination & search button states, rendered multi-output recipes with target highlight (e.g., *Molecular Movie*), credited powered Rover coasting distance, pre-settled read-only Outpost simulated FE, hardened `Locale.ROOT` quiz keys, updated exp 80 totals dynamically, and made Quest & Recipe screens responsive across all 38,841 viewports from `320×240` to `640×360`.
+- **130-Question Quiz Rebalanced**: Removed length-leaking hints from all 130 bilingual questions (keeping rich explanations in post-answer feedback), slashing blind longest-choice accuracy from **92%–93%** down to **16%–35%**.
+
+[In-game gallery](GALLERY.md#field-trip) · [Readability and save upgrades](RELEASE-27.14.0.md) · [Blueprints and audio](RELEASE-27.13.0.md) · [Long runs and data recovery](RELEASE-27.12.0.md) · [Version history](../PROGRESS.md)
+
+This page describes the 27.20.0 release. Back up your world before updating, then match the mod version on the server and all clients (Minecraft 1.21.1, NeoForge 21.1.215, Java 21).
+
+## 27.19.0 · Guided Quest Book, Station GUIs & Worldgen Polish
 
 - **Quest Book & Built-in Recipe Browser**: New worlds automatically grant the **NucleoLab Quest Book** (**J** or `/nucleolab quests`) featuring **7 chapters and 28 connected quests** with milestone rewards and recipe jumps. Press **R** anytime for the zero-dependency 3×3 Crafting & Process Recipe browser, or pair with official **JEI** (`19.27.0.340` for NeoForge 1.21.1).
 - **Zero-Ghosting Models & Smooth Vehicle Steering**: Voxel deduplication and coplanar face anti-Z-fighting remove visual ghosting across 3D instruments (including the FLASH therapy suite). Pathfinder rovers and R/V Sounder icebreakers now use 20 Hz floating-point heading sync and per-frame camera interpolation for buttery-smooth turns.
 - **Interactive GUIs Everywhere**: Village mentors, school lecterns, cloud labs, Geiger desks, Q&A boards, carbon analyzers, and 15+ industrial and clinical stations now open clean interactive panels with live meters and action buttons instead of flooding chat.
 - **Worldgen & Survival Pacing**: Surface atmospheric/muon domes now use spaced 16×16-chunk regional anchors; school lecterns gently keep mentors and clinic doctors nearby; spawn bonus, village, and dungeon/temple/mineshaft chests now include starter NucleoLab gear and ores; default `carbonRate` is lowered to `0.25` with 5× slower passive village boiler emissions.
-
-[In-game gallery](GALLERY.md#field-trip) · [Readability and save upgrades](RELEASE-27.14.0.md) · [Blueprints and audio](RELEASE-27.13.0.md) · [Long runs and data recovery](RELEASE-27.12.0.md) · [Version history](../PROGRESS.md)
-
-This page describes the 27.19.0 release (incorporating 27.15.0–27.19.0). Back up your world before updating, then match the mod version on the server and all clients (Minecraft 1.21.1, NeoForge 21.1.215, Java 21).
 
 ## 27.14.0 · Read a plan against snow or lava
 

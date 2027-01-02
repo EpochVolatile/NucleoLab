@@ -94,7 +94,8 @@ final class LabUi {
     }
 
     static void fit(GuiGraphics g, Font font, Component text, int x, int y, int width, int color) {
-        float scale = Math.min(1f, (float) width / Math.max(1, font.width(text)));
+        int safeWidth = Math.max(1, width);
+        float scale = Math.min(1f, (float) safeWidth / Math.max(1, font.width(text)));
         g.pose().pushPose();
         g.pose().translate(x, y + Math.round((1 - scale) * 4), 0);
         g.pose().scale(scale, scale, 1);

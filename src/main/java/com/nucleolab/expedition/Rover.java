@@ -405,7 +405,7 @@ public final class Rover extends Entity implements RadiationEmitter {
         setPos(next.add(0,rise,0));
         double distance=Math.abs(speed);
         travel+=distance;
-        if (cells.output(now)>0 && cost>0 && journey<Traverse.FIRST_TRIP) {
+        if (cells.output(now)>0 && distance>0 && journey<Traverse.FIRST_TRIP) {
             journey+=distance;
             if (journey>=Traverse.FIRST_TRIP) award(driver,"drive");
         }

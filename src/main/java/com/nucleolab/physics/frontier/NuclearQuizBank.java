@@ -1,6 +1,7 @@
 package com.nucleolab.physics.frontier;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Pure-Java Interactive Nuclear & Particle Physics Quiz Bank (bilingual questions across five tracks).
@@ -21,9 +22,9 @@ public final class NuclearQuizBank {
     }
 
     public record Question(int id, Track track, int correctIndex) {
-        public String promptKey() { return String.format("quiz.nucleolab.q%02d.prompt", id); }
-        public String choiceKey(int idx) { return String.format("quiz.nucleolab.q%02d.c%d", id, idx); }
-        public String explainKey() { return String.format("quiz.nucleolab.q%02d.explain", id); }
+        public String promptKey() { return String.format(Locale.ROOT, "quiz.nucleolab.q%02d.prompt", id); }
+        public String choiceKey(int idx) { return String.format(Locale.ROOT, "quiz.nucleolab.q%02d.c%d", id, idx); }
+        public String explainKey() { return String.format(Locale.ROOT, "quiz.nucleolab.q%02d.explain", id); }
     }
 
     public static final List<Question> QUESTIONS = List.of(

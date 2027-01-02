@@ -33,6 +33,9 @@ public final class TokamakScreen extends MachineScreen {
         control(291, 52, 15, 17, Component.literal("+"), 4);
         toggle = control(209, 31, 51, 17, tr("start"), 5);
         reset = control(263, 31, 43, 17, tr("reset"), 6);
+        addRenderableWidget(new LabButton(leftPos + 150, topPos + 4, 68, 15,
+                Component.translatable("westui.nucleolab.entry_btn"), false,
+                b -> WestPulseScreen.requestOpen(menu.pos())));
     }
 
     @Override protected void updateControls() {

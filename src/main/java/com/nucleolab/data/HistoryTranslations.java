@@ -113,66 +113,66 @@ final class HistoryTranslations {
         ach("quiz_90_scholar", "Nuclear Physics Scholar (90/90)", "Answer 90 different questions correctly on your personal record.", "核物理考场学者（90/90）", "本人累计正确解答 90 道不同的题目。");
         ach("grand_historian_104", "100/100 Achievements · 104/104 Grand Historian!", "Complete ALL 104 guided experiments across 18 stages AND all 66 core nuclides — absolute perfection!", "百成就·百零四实验 核史终极宗师！", "集齐 18 期全部 104 项引导实验与 66 种核心核素，点亮百项原版成就殿堂！");
 
-        // 10 New Bilingual Physics Quiz Questions (Q81..Q90 -> 90 Total!)
+        // 10 New Bilingual Physics Quiz Questions (Q81..Q90, length-balanced)
         q(81, "Why could natural uranium go critical in groundwater at Oklo, Gabon 1.7 billion years ago, whereas natural uranium CANNOT today?",
-                "Earth had stronger gravity", "²³⁵U (t½ = 0.70 Ga) decays 6× faster than ²³⁸U (4.47 Ga), so natural ²³⁵U was 3.1% back then vs 0.72% today!", "Ancient water was heavy water", "Volcanoes enriched it with lasers",
+                "Ancient Earth had twice the gravity", "Natural ²³⁵U enrichment was ~3.1%", "Prehistoric rivers were pure D₂O", "Volcanic lasers enriched ore veins",
                 "1.7 Ga ago natural ²³⁵U enrichment was 3.11% — identical to modern PWR commercial fuel! Today it has decayed down to 0.72%.",
                 "为何 17 亿年前加蓬奥克洛的天然铀能在普通地下水中自然临界，而今天的天然铀却绝无可能？",
-                "因为远古地球重力更强", "²³⁵U 半衰期（7.04 亿年）比 ²³⁸U（44.7 亿年）短六倍，17 亿年前天然 ²³⁵U 丰度高达 3.1%（今日仅 0.72%）！", "因为远古地下水全是重水", "因为火山用激光浓缩了铀",
+                "远古时期地球重力加速度翻倍", "当时天然 ²³⁵U 丰度高达 3.1%", "远古时期的地下水全为纯重水", "远古火山借激光浓缩了铀矿脉",
                 "17 亿年前天然 ²³⁵U 丰度达 3.11%，与现代商用压水堆燃料相同；经过 17 亿年衰变，如今只剩 0.72%！");
         q(82, "How did the Oklo natural reactor run peacefully for ~300,000 years without melting down or exploding?",
-                "Humans dropped steel rods into it", "It had no heat output", "It ran on cold fusion", "Negative void feedback: fission heat boiled away groundwater moderator, shutting fission off for ~2.5 hr until cool water seeped back!",
+                "Prehistoric miners inserted rods", "Uranium fission released zero heat", "Driven entirely by cold fusion", "Boiling water cut moderation off",
                 "Oklo pulsed like a natural geyser — 30 minutes critical, 150 minutes cooling refill — an iconic demonstration of negative void reactivity feedback!",
                 "奥克洛天然核反应堆为何能平稳间歇运行长达 30 万年而从未熔毁或爆炸？",
-                "有史前人类插入控制棒", "裂变完全不产热", "它其实是冷核聚变", "天然负空泡反馈：裂变产热将地下水慢化剂煮沸蒸发即自动停堆，冷却 2.5 小时渗水后再重启！",
+                "史前文明定期向矿脉插入控制棒", "天然铀裂变过程完全不释放热量", "地下矿脉实际运行的是冷核聚变", "地下水煮沸蒸发自动停堆",
                 "奥克洛如同一座 30 分钟临界、150 分钟冷却的核间歇泉，是轻水负空泡系数本质安全的天然教科书！");
         q(83, "Besides depleted ²³⁵U, what isotopic 'smoking gun' proved to Francis Perrin (1972) that Oklo was a genuine natural fission reactor?",
-                "Neodymium-142 (27.2% in natural Nd) was nearly ABSENT in Oklo's fission neodymium because fission chains are shielded by stable ¹⁴²Ce!", "Gold turned into lead", "Carbon-14 was 100%", "The rocks floated in air",
+                "Missing ¹⁴²Nd in fission neodymium", "Natural gold transmuted into lead", "Ore rocks contained 100% Carbon-14", "Uranium crystals levitated in air",
                 "Stable ¹⁴²Ce blocks β⁻ decay into ¹⁴²Nd, so fission-produced neodymium has 0% ¹⁴²Nd — an unmistakable nuclear fingerprint!",
                 "除了 ²³⁵U 异常偏低外，1972 年法国科学家佩兰凭借哪项同位素“铁证”确证奥克洛发生过天然核裂变？",
-                "天然钕中占 27.2% 的 ¹⁴²Nd 在奥克洛裂变钕中几乎消失（裂变 β⁻ 链被稳定 ¹⁴²Ce 截断！）", "岩石里的黄金全变成了铅", "岩石里全是碳-14", "铀矿石能悬浮在空中",
+                "裂变钕中 ¹⁴²Nd 几乎缺失", "矿脉中的天然黄金全部变成铅", "铀矿石样本检测出纯碳-14", "沥青铀矿石在空气中磁悬浮",
                 "裂变链在 A=142 处停在稳定核 ¹⁴²Ce，几乎不生成 ¹⁴²Nd，因此奥克洛异常匮乏 ¹⁴²Nd 成为天然裂变的铁证！");
         q(84, "How far did most plutonium and fission products migrate from the Oklo natural reactor cores over 1.7 billion years?",
-                "Across the entire Atlantic Ocean", "10,000 kilometers", "Less than 10 meters — locked tightly inside Gabon's uraninite and illite clay matrix!", "Into lunar orbit",
+                "Drifted across the Atlantic Ocean", "Migrated over ten thousand km", "Under 10 m inside clay matrix", "Escaped upward into lunar orbit",
                 "Oklo serves as nature's 1.7-billion-year field validation of deep geological clay-barrier radioactive waste immobilization!",
                 "长达 17 亿年间，奥克洛天然反应堆产生的绝大部分钚与裂变产物迁移了多远？",
-                "漂洋过海横跨大西洋", "迁移了一万公里", "不足 10 米 —— 被加蓬沥青铀矿与伊利石粘土基质牢牢锁固在原地！", "飞出了月球轨道",
+                "随洋流漂移横跨整个大西洋", "沿地壳断层迁移超过一万公里", "粘土基质内迁移不足 10 米", "经火山喷发逃逸至月球轨道",
                 "奥克洛堪称大自然耗时 17 亿年完成的深地粘土屏障核废料地质处置超长期实证！");
         q(85, "Why did Enrico Fermi & Leo Szilard's Chicago Pile-1 (1942) succeed with graphite where earlier European graphite tests had failed?",
-                "They painted the graphite blue", "Szilard traced the neutron poisoning to trace BORON impurity and procured ultra-pure boron-free AGOT graphite (4.5 mb)!", "They used enriched 90% uranium", "They cooled it with liquid helium",
+                "Painted every block cobalt blue", "Used boron-free AGOT graphite", "Loaded 90% weapons-grade uranium", "Cooled the lattice in liquid He",
                 "Trace boron (σ_a = 3835 b for ¹⁰B!) poisoned commercial graphite (15 mb), dragging k_∞ below 1; removing boron unlocked natural-U criticality!",
                 "1942 年费米与西拉德的芝加哥一号堆（CP-1）凭什么用石墨+天然铀成功临界，而此前欧洲石墨测量却失败了？",
-                "他们把石墨刷成了蓝色", "西拉德揪出痕量硼（¹⁰B）中子毒害，专门冶炼出超纯无硼 AGOT 石墨（4.5 mb）！", "他们用了 90% 高浓铀", "他们用液氦冷却了反应堆",
+                "将全部石墨砖表面涂成了蓝色", "选用除硼超纯 AGOT 石墨", "偷偷装填了 90% 高浓缩铀块", "用液氦深冷整座石墨晶格堆",
                 "工业石墨中微量硼杂质（¹⁰B 截面高达 3835 靶！）使吸收翻倍导致无法临界，除硼后的 AGOT 石墨一举突破临界！");
         q(86, "What physical phenomenon kept Chicago Pile-1's power rising on a calm ~60-second doubling period rather than an uncontrollable millisecond spike?",
-                "Delayed neutrons (~0.65% β_eff emitted seconds later by fission fragments) stretching the effective generation time!", "Thick concrete walls", "Magnetic levitation", "Atmospheric nitrogen",
+                "Delayed neutrons (~0.65% β_eff)", "Metre-thick reinforced concrete", "Active superconducting levitation", "High-pressure nitrogen gas cover",
                 "As long as reactivity ρ stays below β_eff (0.0065), delayed neutrons govern the reactor period, making manual control calm and precise!",
                 "是什么物理机制让芝加哥一号堆的功率以舒缓的约 60 秒周期平稳上升，而不会在毫秒内失控飙升？",
-                "缓发中子（约 0.65% β_eff，由裂变产物数秒后延迟放出）大幅拉长了有效中子代时间！", "因为墙体非常厚", "因为安装了磁悬浮", "因为空气中的氮气",
+                "缓发中子（约 0.65% β_eff）", "外围数米厚的钢筋混凝土墙壁", "底部安装的主动超导磁悬浮架", "充入堆内的高压惰性氮气层",
                 "只要反应性 ρ 严格低于缓发中子份额 β_eff（0.0065），反应堆周期就由缓发中子主导，从而从容可控！");
         q(87, "Which popular expansion of SCRAM is a later backronym?",
-                "Super Cool Reactor Automatic Mode", "Slow Control Rod Activation Motor", "Standard Carbon Reactor Alarm Monitor", "Safety Control Rod Axe Man",
+                "Super Cool Reactor Automatic Mode", "Slow Control Rod Activation Motor", "Standard Carbon Reactor Alarm Meter", "Safety Control Rod Axe Man",
                 "The axe story is famous, but the NRC historical account identifies the expansion as a later invention.",
                 "下列哪一项是后来附会于 SCRAM 的流行说法？",
-                "超冷反应堆自动模式", "慢速控制棒驱动电机", "标准碳堆警报监视器", "Safety Control Rod Axe Man（安全控制棒斧手）",
+                "超冷反应堆自动紧急停堆模式", "慢速控制棒重力驱动伺服电机", "标准石墨碳堆主控室警报仪表", "安全控制棒斧手（Axe Man）",
                 "斧手故事很有名，但据美国核管会的历史考证，这个缩写是后来附会的。");
         q(88, "How does Accelerator Mass Spectrometry (AMS) eliminate 10¹²× interference from stable atmospheric ¹⁴N when measuring ultratrace ¹⁴C?",
-                "By freezing nitrogen into snow", "By shining ultraviolet light", "In the Cs⁺ sputter negative-ion source, ¹⁴C⁻ forms readily while negative ¹⁴N⁻ is electronically UNSTABLE and never forms!", "By waiting 5,730 years",
+                "Freezes nitrogen into solid snow", "Bleaches nitrogen with UV lasers", "Negative ¹⁴N⁻ ion is unstable", "Waits 5,730 years before counting",
                 "Because N⁻ has negative electron affinity (lifetime <10⁻¹⁵ s), switching to negative ions eliminates atmospheric ¹⁴N at the very first millimeter!",
                 "加速器质谱（AMS）测超痕量 ¹⁴C 时，如何消除比 ¹⁴C 多出万亿倍的同量异位素 ¹⁴N 干扰？",
-                "把氮气冻成雪花", "用紫外线照射样品", "在 Cs⁺ 负离子溅射源中，¹⁴C⁻ 可稳定生成，而负离子 ¹⁴N⁻ 电子态极不稳定根本无法形成！", "耐心等待 5730 年",
+                "在进样口把氮气直接冻成干雪", "用高能紫外激光选择性漂白氮", "负离子 ¹⁴N⁻ 极不稳定不形成", "在屏蔽室耐心等待 5730 年",
                 "氮负离子 ¹⁴N⁻ 几乎无法存在，仅凭“负离子引出”一招就在离子源出口将万亿倍 ¹⁴N 干扰彻底归零！");
         q(89, "Why does an AMS system accelerate negative ions to a 5 MV tandem terminal and strip them to charge state q = +3 or +4 in argon gas?",
-                "To make the beam glow brighter", "Stripping 3+ electrons destroys all molecular bonds, Coulomb-exploding interfering molecular isobars (¹³CH, ¹²CH₂)!", "To cool the magnet", "To synthesize new gold atoms",
+                "Makes the ion beam glow brighter", "Stripping shatters molecular isobars", "Cools the analyzing dipole magnet", "Synthesizes calibration gold ions",
                 "No triply-charged diatomic molecular ion like ¹³CH³⁺ is stable — high-voltage stripping cleanly obliterates every molecular isobar!",
                 "AMS 为何要将负离子加速至 5 MV 串列高压端，并在氩气剥离室中剥离成 q = +3 或 +4 价正离子？",
-                "为了让离子束更亮", "剥离 3 个以上电子会彻底破坏化学键，借库仑爆炸粉碎 ¹³CH、¹²CH₂ 等分子同量异位素！", "为了给磁铁降温", "为了人工合成黄金",
+                "让荧光屏上的束流光斑更明亮", "高价剥离炸碎分子同量异位素", "用来冷却下游分析偶极磁铁", "在剥离室人工合成校准金离子",
                 "高电荷态下分子离子瞬间库仑爆炸解体，从而与真正的原子核 ¹⁴C³⁺ 彻底分道扬镳！");
         q(90, "What cosmic stories do AMS ultratrace measurements of Aluminum-26 (t½ = 0.72 Ma) and Plutonium-244 (t½ = 80.8 Ma) reveal?",
-                "²⁶Al decay heat melted early Solar System asteroids & planetary cores, while deep-sea ²⁴⁴Pu at 10⁻¹⁵ traces recent nearby r-process kilonova mergers!", "Both are made inside household microwaves", "Neither is radioactive", "They only exist on Jupiter",
+                "Planet melting & nearby kilonova", "Household microwave byproducts", "Non-radioactive stable minerals", "Elements found solely on Jupiter",
                 "AMS turns tiny milligram meteorite and ocean-crust samples into precision clocks of Solar System birth and nearby neutron-star collisions!",
                 "AMS 超痕量测定的铝-26（半衰期 71.7 万年）与钚-244（半衰期 8080 万年）分别揭示了怎样的宇宙传奇？",
-                "²⁶Al 衰变热熔融了早期太阳系小行星与行星核，而深海 10⁻¹⁵ 级 ²⁴⁴Pu 则确证了邻近中子星并合千新星 r-过程遗迹！", "两者都是家用微波炉造的", "两者都没有放射性", "它们只存在于木星",
+                "早期行星熔融与邻近千新星", "家用微波炉运行时产生的副产物", "两者均属于完全不衰变的稳定核", "仅存在于木星大气层的奇异元素",
                 "AMS 让毫克级陨石与深海结壳化作回望太阳系诞生与邻近千新星爆发的超精密宇宙时钟！");
 
         // 2 New Core Nuclides (64 -> 66!) + Stage 18 Label
@@ -252,7 +252,7 @@ final class HistoryTranslations {
 
     private void q(int id, String enP, String ec0, String ec1, String ec2, String ec3, String enE,
                    String zhP, String zc0, String zc1, String zc2, String zc3, String zhE) {
-        String prefix = String.format("quiz.nucleolab.q%02d.", id);
+        String prefix = String.format(java.util.Locale.ROOT, "quiz.nucleolab.q%02d.", id);
         pair(prefix + "prompt", enP, zhP);
         pair(prefix + "c0", ec0, zc0);
         pair(prefix + "c1", ec1, zc1);

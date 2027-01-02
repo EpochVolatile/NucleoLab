@@ -118,36 +118,36 @@ final class NobelTranslations {
         ach("architect_scale_inspector", "Certified 1:1 Scale Inspector", "Use the 1:1 Monumental Scale Inspector on a verified full-scale megastructure!", "1:1 实景建筑总验收师", "手持建筑比例巡检仪实地验收一座达标的 1:1 巨型核科学设施！");
         ach("nobel_laureate_88", "NucleoLab Nobel Laureate (88/88 & 58/58)", "Complete ALL 88 guided experiments across 14 stages AND discover all 58 core nuclides!", "核理视界诺贝尔终身桂冠 (88/88)", "通关十四期全部 88 项实验并集齐 58 种核心核素，登峰造极！");
 
-        // 5 New Bilingual Physics Quiz Questions (Q46..Q50 -> 50 Total!)
+        // 5 New Bilingual Physics Quiz Questions (Q46..Q50, length-balanced)
         q(46, "Why do electron/positron tracks spiral inward inside a magnetized Liquid-H₂ Bubble Chamber?",
-                "The chamber shrinks over time", "Continuous Bethe-Bloch ionization reduces momentum p so R = p/(0.3B) shrinks", "Gravity pulls them to the center", "Hydrogen freezes solid",
+                "Chamber walls contract rapidly", "Ionization loss shrinks radius R", "Earth gravity pulls tracks inward", "Liquid hydrogen freezes into ice",
                 "As electrons lose kinetic energy ionizing liquid hydrogen, their radius of curvature R ∝ p decreases into tight spirals!",
                 "为什么磁场液氢气泡室中电子与正电子的径迹会不断向内收紧成螺线？",
-                "气泡室本身在快速缩小", "连续电离失能令动量 p 持续减小，回旋半径 R=p/(0.3B) 随之收缩", "地心引力把粒子拉向圆心", "液氢瞬间结成了冰块",
+                "气泡室金属腔体在急速收缩", "电离失能令回旋半径减小", "地心引力把粒子向中心拉扯", "液氢在强磁场中瞬间冻成冰",
                 "高速电子穿行液氢不断电离丢能、动量持续下降，在恒定强磁场中曲率半径越来越小，形成优美的内旋螺线。");
         q(47, "What historic 1973 discovery did CERN's Gargamelle bubble chamber achieve?",
-                "First nuclear fission", "Discovery of the proton", "First X-ray photo", "Weak Neutral Current (Z⁰ exchange without a charged lepton!)",
+                "First induced uranium fission", "First observation of the proton", "First clinical X-ray radiograph", "Weak Neutral Current (Z⁰)",
                 "Seeing an isolated recoiling electron struck by an invisible ν_μ proved Electroweak Z⁰ Neutral Currents exist!",
                 "1973 年欧洲核子研究中心加尔加梅勒（Gargamelle）气泡室做出了哪项诺奖级历史发现？",
-                "首次实现重核裂变", "首次发现质子存在", "拍下首张医用 X 光片", "发现弱中性流（无需带电轻子转换的 Z⁰ 交换！）",
+                "首次实现人工重核铀裂变", "首次在靶中发现带电质子", "拍下首张人体医用 X 光片", "发现 Z⁰ 弱中性流",
                 "加尔加梅勒拍到不可见中微子撞击孤立电子反冲而不产生 μ 子，直接证实了电弱统一理论预言的 Z⁰ 弱中性流！");
         q(48, "How does Super-Kamiokande tell muon neutrinos from electron neutrinos in 50,000 tons of ultra-pure water?",
-                "Sharp crisp μ-rings vs fuzzy showering e-rings at the 41.4° Cherenkov cone", "By weighing the water tank", "By measuring water pH", "By color of the steel walls",
+                "Sharp μ-rings vs fuzzy e-rings", "Weighing total pure-water mass", "Measuring tank pH conductivity", "Tracking outer steel wall hue",
                 "Electrons trigger electromagnetic showers producing fuzzy Cherenkov rings; heavy penetrating muons draw razor-sharp rings!",
                 "超级神冈探测器如何在五万吨超纯水中区分缪中微子（ν_μ）与电子中微子（ν_e）？",
-                "41.4° 切伦科夫环形态：锐利清晰 μ 环 vs 模糊电磁簇射 e 环", "称量整座水箱的总重量", "检测超纯水的酸碱度 pH", "观察不锈钢内壁颜色变化",
+                "锐利 μ 环 vs 模糊 e 环", "持续称量整座水箱的总质量", "监测超纯水的酸碱度与电导", "记录不锈钢内壁的色泽变化",
                 "电子在水中迅速引发电磁簇射，切伦科夫环边缘模糊弥散；缪子穿透性强不轻易簇射，投射出极其锐利清晰的蓝光环！");
         q(49, "How did the Sudbury Neutrino Observatory (SNO) solve the 30-year Solar Neutrino Problem using Heavy Water (D₂O)?",
-                "Proved the Sun stopped fusing", "Blocked all solar rays", "Measured CC (ν_e only = 34%) vs flavor-blind NC (all flavors = 100%!)", "Heated water to 10,000 K",
+                "Proved solar fusion had ceased", "Blocked cosmic neutrino arrival", "Compared ν_e CC vs all-flavor NC", "Heated heavy water to 10,000 K",
                 "Deuterium lets SNO measure both ν_e-only CC and flavor-blind NC — proving the missing 2/3 of solar ν_e turned into ν_μ/ν_τ!",
                 "加拿大 SNO 天文台如何借一千吨重水（D₂O）彻底破解困扰物理界三十年的“太阳中微子失踪之谜”？",
-                "证明太阳内部核聚变已停止", "彻底屏蔽了所有太阳中微子", "同步对比仅见 ν_e 的带电流 CC（34%）与全味中性流 NC（100%！）", "把重水加热至一万开尔文",
+                "证实太阳核心热核聚变已停止", "彻底屏蔽掉全部太阳中微子流", "对比单味 CC 与全味 NC", "把重水加热到一万开尔文测量",
                 "重水中的氘核既能测仅对 ν_e 敏感的 CC，又能测对 ν_e/ν_μ/ν_τ 一视同仁的 NC，证实“失踪”的 2/3 太阳中微子只是振荡变味了！");
         q(50, "Why does the Pound–Rebka 1959 gravity tower experiment require the solid-lattice Mössbauer effect in ⁵⁷Fe?",
-                "Solid iron glows in the dark", "Crystal lattice absorbs recoil so ultra-sharp 4.67 neV linewidth detects Δf/f ≈ 2.5×10⁻¹⁵", "Gas atoms cannot emit gammas", "To double Earth's gravity",
+                "Solid iron glows in dark shafts", "Lattice absorbs nuclear recoil", "Free gas atoms emit zero gammas", "Iron doubles local Earth gravity",
                 "Free-atom recoil (~1.96 meV) swamps the 10⁻¹⁵ gravitational shift by a trillion times; recoilless crystal resonance resolves it!",
                 "1959 年庞德-雷布卡塔实测广义相对论引力红移为何必须依赖 ⁵⁷Fe 的固体晶格穆斯堡尔效应？",
-                "固体铁块在黑暗中会自动发光", "晶格整体吸收反冲，保留 4.67 neV 极窄线宽以分辨 10⁻¹⁵ 级引力频移", "气体原子根本无法发射 γ 射线", "用来把地球重力加速度翻倍",
+                "固体铁块在黑暗竖井中会自发光", "晶格吸收反冲保留极窄线宽", "气态铁原子无法发射 γ 光子", "固体铁能将局部重力翻倍放大",
                 "自由核反冲能量高达 1.96 meV，比 10⁻¹⁵ 引力红移大上万亿倍；唯有无反冲穆斯堡尔效应才能以 10⁻¹² 级 Q 值捕获爱因斯坦引力红移！");
 
         // 3 New Core Nuclides (55 -> 58!)
@@ -228,7 +228,7 @@ final class NobelTranslations {
 
     private void q(int id, String enP, String ec0, String ec1, String ec2, String ec3, String enE,
                    String zhP, String zc0, String zc1, String zc2, String zc3, String zhE) {
-        String prefix = String.format("quiz.nucleolab.q%02d.", id);
+        String prefix = String.format(java.util.Locale.ROOT, "quiz.nucleolab.q%02d.", id);
         pair(prefix + "prompt", enP, zhP);
         pair(prefix + "c0", ec0, zc0);
         pair(prefix + "c1", ec1, zc1);

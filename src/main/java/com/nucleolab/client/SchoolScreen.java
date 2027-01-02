@@ -80,12 +80,41 @@ public final class SchoolScreen extends Screen {
                         b -> send(SchoolNet.ACT_TRACK_GAMMA)));
             }
             case SchoolNet.MODE_METER -> {
-                boolean rawDone = (data.study() & 1024) != 0;
-                boolean leadDone = (data.lessons() & 2) != 0;
-                addRenderableWidget(new LabButton(left + 166, top + 112, 134, 24, tr("meter.btn_raw"), false,
-                        b -> send(SchoolNet.ACT_METER_RAW)).selected(rawDone && !leadDone));
-                addRenderableWidget(new LabButton(left + 166, top + 142, 134, 24, tr("meter.btn_lead"), false,
-                        b -> send(SchoolNet.ACT_METER_LEAD)).selected(leadDone));
+                int cv = data.chalView();
+                boolean inChallenge = cv > 0;
+                // Mode tabs at top of right column
+                addRenderableWidget(new LabButton(left + 166, top + 28, 64, 18, tr("meter.tab_std"), false,
+                        b -> send(SchoolNet.ACT_CHAL_EXIT)).selected(!inChallenge));
+                Component chalLabel = cv == -1 ? tr("meter.tab_chal_armed") : tr("meter.tab_chal");
+                addRenderableWidget(new LabButton(left + 234, top + 28, 66, 18, chalLabel, false,
+                        b -> send(SchoolNet.ACT_CHAL_OPEN)).selected(inChallenge));
+                if (!inChallenge) {
+                    var face = SchoolNet.MeterFace.of(data.feedback(), data.shieldReading());
+                    addRenderableWidget(new LabButton(left + 166, top + 114, 134, 23, tr("meter.btn_raw"), false,
+                            b -> send(SchoolNet.ACT_METER_RAW)).selected(face.rawSelected()));
+                    addRenderableWidget(new LabButton(left + 166, top + 141, 134, 23, tr("meter.btn_lead"), false,
+                            b -> send(SchoolNet.ACT_METER_LEAD)).selected(face.leadSelected()));
+                } else if (cv == SchoolNet.CHAL_IDLE || cv >= SchoolNet.CHAL_WIN_LEAD) {
+                    addRenderableWidget(new LabButton(left + 166, top + 98, 134, 20, tr("chal.btn_solo"), false,
+                            b -> send(SchoolNet.ACT_CHAL_SOLO)));
+                    addRenderableWidget(new LabButton(left + 166, top + 122, 65, 20, tr("chal.btn_set_lead"), false,
+                            b -> send(SchoolNet.ACT_CHAL_SET_LEAD)));
+                    addRenderableWidget(new LabButton(left + 235, top + 122, 65, 20, tr("chal.btn_set_src"), false,
+                            b -> send(SchoolNet.ACT_CHAL_SET_SOURCE)));
+                } else if (cv == SchoolNet.CHAL_ARMED) {
+                    addRenderableWidget(new LabButton(left + 166, top + 98, 134, 22, tr("chal.btn_retest"), false,
+                            b -> send(SchoolNet.ACT_CHAL_RETEST)));
+                    addRenderableWidget(new LabButton(left + 166, top + 124, 65, 20, tr("chal.btn_guess_lead"), false,
+                            b -> send(SchoolNet.ACT_CHAL_GUESS_LEAD)));
+                    addRenderableWidget(new LabButton(left + 235, top + 124, 65, 20, tr("chal.btn_guess_src"), false,
+                            b -> send(SchoolNet.ACT_CHAL_GUESS_SOURCE)));
+                } else {
+                    // Retested (CHAL_RETEST_100 or CHAL_RETEST_7): time to make the call!
+                    addRenderableWidget(new LabButton(left + 166, top + 98, 134, 21, tr("chal.btn_guess_lead"), false,
+                            b -> send(SchoolNet.ACT_CHAL_GUESS_LEAD)));
+                    addRenderableWidget(new LabButton(left + 166, top + 123, 134, 21, tr("chal.btn_guess_src"), false,
+                            b -> send(SchoolNet.ACT_CHAL_GUESS_SOURCE)));
+                }
             }
             case SchoolNet.MODE_BOARD -> {
                 addRenderableWidget(new LabButton(left + 14, top + 144, 90, 22, tr("board.opt_rod"), false,
@@ -190,9 +219,14 @@ public final class SchoolScreen extends Screen {
     }
 
     private void drawMeter(GuiGraphics g, int x, int y) {
-        boolean lead = (data.lessons() & 2) != 0;
-        boolean raw = (data.study() & 1024) != 0;
-        int reading = lead ? data.shieldReading() : raw ? 100 : 0;
+        int cv = data.chalView();
+        if (cv > 0) {
+            drawLeadChallenge(g, x, y, cv);
+            return;
+        }
+        var face = SchoolNet.MeterFace.of(data.feedback(), data.shieldReading());
+        boolean lead = face.leadWall();
+        int reading = face.reading();
 
         g.fill(x + 10, y + 26, x + 158, y + 204, INK);
         g.renderOutline(x + 16, y + 34, 136, 84, LINE);
@@ -201,25 +235,102 @@ public final class SchoolScreen extends Screen {
         g.fill(x + 24, y + 66, x + 40, y + 84, GOLD);
         fit(g, font, Component.literal("γ"), x + 29, y + 71, 12, INK);
         g.fill(x + 126, y + 64, x + 144, y + 86, CYAN);
-        for (int i = 0; i < 4; i++) {
-            int ry = y + 68 + i * 4;
-            g.fill(x + 42, ry, x + (lead ? 76 : 124), ry + 1, 0xff6ee7fc);
-            if (lead && i == 1) g.fill(x + 88, ry, x + 124, ry + 1, 0x666ee7fc);
+        if (reading >= 0) {
+            for (int i = 0; i < 4; i++) {
+                int ry = y + 68 + i * 4;
+                g.fill(x + 42, ry, x + (lead ? 76 : 124), ry + 1, 0xff6ee7fc);
+                if (lead && i == 1) g.fill(x + 88, ry, x + 124, ry + 1, 0x666ee7fc);
+            }
         }
         if (lead) {
             g.fill(x + 76, y + 48, x + 88, y + 104, 0xff708496);
             g.renderOutline(x + 76, y + 48, 12, 56, PAPER);
             fit(g, font, Component.literal("Pb"), x + 76, y + 37, 16, PAPER);
         }
-        fit(g, font, tr("meter.reading", reading), x + 18, y + 126, 132, lead ? GREEN : GOLD);
-        bar(g, x + 18, y + 140, 132, reading / 100.0, lead ? GREEN : ALERT);
+        if (reading < 0) {
+            fit(g, font, tr("meter.standby"), x + 18, y + 126, 132, MUTED);
+            bar(g, x + 18, y + 140, 132, 0.0, LINE);
+        } else {
+            fit(g, font, tr("meter.reading", reading), x + 18, y + 126, 132, lead ? GREEN : GOLD);
+            bar(g, x + 18, y + 140, 132, reading / 100.0, lead ? GREEN : ALERT);
+        }
         paragraph(g, font, tr("meter.note"), x + 18, y + 154, 132, 44, MUTED);
 
-        g.fill(x + 164, y + 26, x + 302, y + 104, INK);
-        fit(g, font, tr("meter.step_head"), x + 170, y + 32, 126, CYAN);
-        paragraph(g, font, tr("meter.step_body"), x + 170, y + 46, 126, 54, PAPER);
-        g.fill(x + 164, y + 172, x + 302, y + 204, INK);
-        drawFeedback(g, x + 168, y + 176, 130, 26);
+        g.fill(x + 164, y + 50, x + 302, y + 110, INK);
+        fit(g, font, tr("meter.step_head"), x + 170, y + 54, 126, CYAN);
+        paragraph(g, font, tr("meter.step_body"), x + 170, y + 67, 126, 40, PAPER);
+        g.fill(x + 164, y + 168, x + 302, y + 204, INK);
+        drawFeedback(g, x + 168, y + 172, 130, 30);
+    }
+
+    private void drawLeadChallenge(GuiGraphics g, int x, int y, int cv) {
+        g.fill(x + 10, y + 26, x + 158, y + 204, INK);
+        g.renderOutline(x + 16, y + 34, 136, 84, cv == SchoolNet.CHAL_ARMED ? GOLD : LINE);
+        g.fill(x + 17, y + 35, x + 151, y + 117, 0xff05101b);
+
+        boolean revealed = cv >= SchoolNet.CHAL_WIN_LEAD;
+        boolean wasLead = cv == SchoolNet.CHAL_WIN_LEAD || cv == SchoolNet.CHAL_MISS_LEAD;
+        int reading = switch (cv) {
+            case SchoolNet.CHAL_ARMED, SchoolNet.CHAL_RETEST_7 -> data.shieldReading();
+            case SchoolNet.CHAL_RETEST_100 -> 100;
+            case SchoolNet.CHAL_WIN_LEAD, SchoolNet.CHAL_MISS_LEAD,
+                 SchoolNet.CHAL_WIN_SOURCE, SchoolNet.CHAL_MISS_SOURCE -> data.shieldReading();
+            default -> -1;
+        };
+
+        // Detector on right
+        g.fill(x + 126, y + 64, x + 144, y + 86, CYAN);
+        if (cv == SchoolNet.CHAL_ARMED) {
+            // Covered mystery shroud over source + slot
+            g.fill(x + 22, y + 44, x + 118, y + 108, 0xff162738);
+            g.renderOutline(x + 22, y + 44, 96, 64, GOLD);
+            fit(g, font, tr("chal.shroud"), x + 30, y + 69, 80, GOLD);
+            g.fill(x + 118, y + 74, x + 126, y + 76, 0x776ee7fc);
+        } else if (cv == SchoolNet.CHAL_RETEST_100 || cv == SchoolNet.CHAL_RETEST_7) {
+            // Slot cleared; source still veiled; beam reflects retest reading
+            g.fill(x + 22, y + 54, x + 46, y + 96, 0xff162738);
+            g.renderOutline(x + 22, y + 54, 24, 42, CYAN);
+            fit(g, font, Component.literal("?"), x + 31, y + 71, 10, GOLD);
+            g.renderOutline(x + 76, y + 48, 12, 56, 0xff28465e);
+            fit(g, font, tr("chal.slot_empty"), x + 66, y + 37, 36, MUTED);
+            int beams = cv == SchoolNet.CHAL_RETEST_100 ? 4 : 1;
+            int col = cv == SchoolNet.CHAL_RETEST_100 ? 0xff6ee7fc : 0x666ee7fc;
+            for (int i = 0; i < beams; i++) g.fill(x + 48, y + 68 + i * 4, x + 124, y + 69 + i * 4, col);
+        } else if (revealed) {
+            // Full ground-truth reveal!
+            g.fill(x + 24, y + 66, x + 40, y + 84, wasLead ? GOLD : 0xff6b5730);
+            fit(g, font, Component.literal(wasLead ? "γ" : "γ↓"), x + 26, y + 71, 14, wasLead ? INK : PAPER);
+            if (wasLead) {
+                for (int i = 0; i < 4; i++) g.fill(x + 42, y + 68 + i * 4, x + 76, y + 69 + i * 4, 0xff6ee7fc);
+                g.fill(x + 76, y + 48, x + 88, y + 104, 0xff708496);
+                g.renderOutline(x + 76, y + 48, 12, 56, PAPER);
+                fit(g, font, Component.literal("Pb"), x + 76, y + 37, 16, PAPER);
+                g.fill(x + 88, y + 74, x + 124, y + 75, 0x666ee7fc);
+            } else {
+                g.fill(x + 42, y + 74, x + 124, y + 75, 0x666ee7fc);
+                fit(g, font, tr("chal.low_src"), x + 22, y + 90, 88, GOLD);
+            }
+        } else {
+            g.fill(x + 24, y + 66, x + 40, y + 84, GOLD);
+            fit(g, font, Component.literal("γ"), x + 29, y + 71, 12, INK);
+            g.renderOutline(x + 76, y + 48, 12, 56, 0xff28465e);
+        }
+
+        if (reading < 0) {
+            fit(g, font, tr("meter.standby"), x + 18, y + 126, 132, MUTED);
+            bar(g, x + 18, y + 140, 132, 0.0, LINE);
+        } else {
+            fit(g, font, tr("meter.reading", reading), x + 18, y + 126, 132, reading == 100 ? GOLD : CYAN);
+            bar(g, x + 18, y + 140, 132, reading / 100.0, reading == 100 ? ALERT : GREEN);
+        }
+        fit(g, font, tr("chal.wins", data.chalWins()), x + 18, y + 153, 132, GREEN);
+        paragraph(g, font, tr("chal.rule"), x + 18, y + 165, 132, 34, MUTED);
+
+        g.fill(x + 164, y + 49, x + 302, y + 95, INK);
+        fit(g, font, tr("chal.title"), x + 170, y + 53, 126, GOLD);
+        paragraph(g, font, tr("chal.desc"), x + 170, y + 65, 126, 28, PAPER);
+        g.fill(x + 164, y + 150, x + 302, y + 204, INK);
+        drawFeedback(g, x + 168, y + 154, 130, 48);
     }
 
     private void drawBoard(GuiGraphics g, int x, int y) {
@@ -244,13 +355,17 @@ public final class SchoolScreen extends Screen {
             return;
         }
         int color = switch (data.feedback()) {
-            case "track_ok", "shielded", "quiz_ok", "claimed", "screened" -> GREEN;
-            case "track_wrong", "quiz_wrong" -> ALERT;
+            case "track_ok", "shielded", "unshielded_credited", "quiz_ok", "claimed", "screened",
+                 "chal_win_lead", "chal_win_source" -> GREEN;
+            case "track_wrong", "quiz_wrong", "chal_miss_lead", "chal_miss_source" -> ALERT;
+            case "shielded_first", "chal_armed", "chal_coop_set" -> GOLD;
             default -> CYAN;
         };
         Component msg = switch (data.feedback()) {
             case "track_ok" -> Component.translatable("climate.nucleolab.track_ok");
             case "shielded" -> Component.translatable("climate.nucleolab.shielded", data.shieldReading());
+            case "shielded_first" -> tr("fb.shielded_first", data.shieldReading());
+            case "chal_retest_low" -> tr("fb.chal_retest_low", data.shieldReading());
             case "quiz_ok" -> Component.translatable("climate.nucleolab.quiz_ok");
             default -> tr("fb." + data.feedback());
         };

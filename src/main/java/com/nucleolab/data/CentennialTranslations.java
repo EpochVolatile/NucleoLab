@@ -88,66 +88,66 @@ final class CentennialTranslations {
         ach("monumental_21_architect", "Architect of 21 Monuments", "Use the Scale Inspector to verify 21 different complete monument designs.", "21 座大型装置建筑师", "用比例巡检仪验收 21 种不同的完整大型装置。");
         ach("centennial_100_laureate", "Centennial Grand Laureate (100/100 Experiments!)", "Complete ALL 100 guided experiments across 17 stages AND all 64 core nuclides — ultimate mastery of NucleoLab!", "核理视界百项实验终极桂冠 (100/100！)", "通关十七期整整 100 项核物理引导实验并集齐 64 种核心核素，登峰造极！");
 
-        // 10 New Bilingual Physics Quiz Questions (Q71..Q80 -> 80 Total! Exact match to NuclearQuizBank indices!)
+        // 10 New Bilingual Physics Quiz Questions (Q71..Q80, length-balanced)
         q(71, "How does Cosmic-Ray Muography image the interior of giant pyramids or volcanoes without drilling a single hole?",
-                "High-energy muon transmission depends on mass thickness", "Using ultrasonic loudspeakers", "Bouncing visible laser beams through granite", "Measuring wind speed around the summit",
+                "Muon flux maps mass thickness", "Bouncing ultrasonic sound waves", "Shining visible laser beams in", "Tracking mountain wind patterns",
                 "Transmission depends on initial energy and material along the path. Comparing directional fluxes reveals density contrasts.",
                 "宇宙线 μ 子透视技术如何在不钻一孔的情况下给百米金字塔或火山内部拍“CT 透视图”？",
-                "不同方向穿透岩石的高能 μ 子通量反映沿途质量厚度", "向山体播放超声波", "用可见光激光直接射穿花岗岩", "测量山顶周围风速变化",
+                "μ 子通量反映沿途质量厚度", "向岩石山体发射超声波回波", "用可见光激光直接射穿花岗岩", "监测山顶周围的风速与气压",
                 "穿透条件取决于初始能量和沿途物质。比较不同方向的通量可以识别密度差异。");
         q(72, "Why does a Cosmic-Ray Muography Telescope stack three plastic scintillator hodoscope planes in coincidence?",
-                "To generate electricity", "To make the detector heavier", "To reject random single-plane noise and trace each muon's exact 3D arrival angle!", "To block sunlight",
+                "Generates backup AC electricity", "Weighs down the desert tripod", "Cuts noise & tracks 3D angle", "Shields sensors from sunlight",
                 "Requiring all 3 planes to fire within nanoseconds eliminates random radioactivity and defines the straight muon line pointing into the pyramid!",
                 "宇宙线 μ 子透视望远镜为何需要串联三层塑料闪烁体定位平面并开启三符合触发？",
-                "为了多发一些电", "为了增加设备重量防风", "剔除单层随机本底噪声，并精确重建每颗 μ 子的三维入射轨迹角度！", "为了给仪器遮挡阳光",
+                "用来给望远镜提供备用电源", "增加支架重量防止沙漠倾覆", "剔除本底并重建三维入射角", "为底部光电管遮挡烈日直射",
                 "只有同时穿透三层闪烁体的直行高能 μ 子才能触发纳秒级三符合，既消灭本底又精确反推出它穿过的金字塔方向！");
         q(73, "What remarkable archaeological discovery did the ScanPyramids collaboration announce in 2017 using muography?",
-                "Gold buried under the Nile", "Hidden nuclear reactor", "Underground ocean", "A previously unknown 30-meter-long 'Big Void' hidden above Khufu's Grand Gallery!",
+                "Sunken gold vault under the Nile", "Ancient natural fission reactor", "Subterranean freshwater aquifer", "Hidden 30 m void above Gallery",
                 "Three independent cosmic-ray muon detector teams confirmed a >5σ excess muon flux coming through a huge sealed cavity inside the Great Pyramid!",
                 "2017 年国际 ScanPyramids 合作组利用宇宙线 μ 子透视在埃及胡夫大金字塔中做出了什么轰动世界的发现？",
-                "尼罗河底埋藏黄金", "地下隐藏核反应堆", "金字塔下有地下海", "在大走廊上方发现了一处此前完全未知的 30 米长封闭“大秘室（Big Void）”！",
+                "尼罗河河床底部的古代金库", "金字塔下的天然核裂变堆芯", "沙漠地底巨大的淡水蓄水层", "大走廊上方 30 米封闭空腔",
                 "三支独立 μ 子探测团队以超过 5σ 的显著度证实大走廊上方存在显著 μ 子通量盈余，锁定了一处从未被开启的 30 米巨型空腔！");
         q(74, "Which nuclear reaction breeds radioactive Tritium (³H) inside a D-T fusion reactor blanket?",
-                "²³⁸U fission", "⁶Li(n, α)³H (940 b thermal capture producing T + ⁴He + 4.78 MeV!)", "¹⁴C beta decay", "Proton-proton fusion",
+                "Thermal fission of Uranium-238", "⁶Li(n, α)³H neutron capture", "Spontaneous Carbon-14 β decay", "Solar proton-proton chain step",
                 "Since natural tritium barely exists on Earth (t½ = 12.3 yr), every D-T fusion plant must surround its plasma with a ⁶Li breeding blanket!",
                 "氘氚聚变电站的增殖包层依靠哪一个核反应源源不断地自我生产放射性氚（³H）燃料？",
-                "铀-238 裂变", "⁶Li(n, α)³H（940 靶热中子俘获产氚并额外释放 4.78 MeV！）", "碳-14 β 衰变", "质子-质子链聚变",
+                "铀-238 核的热中子诱发裂变", "⁶Li(n, α)³H 俘获产氚", "天然碳-14 的自发 β⁻ 衰变", "恒星核心质子-质子链聚变",
                 "自然界几乎没有现成的氚（半衰期仅 12.3 年），聚变堆必须借助 14.1 MeV 中子轰击 ⁶Li 包层源源不断自我增殖氚燃料！");
         q(75, "Why must a commercial D-T fusion plant achieve a Tritium Breeding Ratio (TBR) of at least ~1.05 rather than 1.00?",
-                "To cover radioactive decay (5.5%/yr), processing hold-up, and reserve inventory to start future plants!", "Because neutrons travel backwards", "To cool the magnets", "Because helium absorbs lithium",
+                "Covers decay, hold-up & reserve", "Fast neutrons bounce backwards", "Extra tritium cools TF magnets", "Helium ash dissolves solid lithium",
                 "Even small tritium retention in walls and 12.3-year decay would starve a TBR=1.00 plant; engineering margins require TBR ≥ 1.05 via ⁶Li enrichment!",
                 "为何未来商用氘氚聚变电站要求产氚增殖比（TBR）至少达到 ~1.05 而非刚好 1.00？",
-                "必须弥补氚的年衰变损耗（5.5%/年）、工艺滞留与新建电站启动库存！", "因为中子会倒着飞行", "为了给超导磁体降温", "因为氦气会吃掉锂",
+                "弥补衰变、滞留与启动库存", "聚变快中子会沿原路折返", "多余氚气用于冷却超导线圈", "聚变氦灰会溶解固态锂包层",
                 "计入氚的放射性衰变、器壁滞留与提纯损耗后，TBR=1.00 将导致燃料枯竭，工程上必须富集 ⁶Li 实现 TBR ≥ 1.05！");
         q(76, "How does a Palladium-Silver (Pd-Ag) alloy membrane purify fusion exhaust gas before cryogenic distillation?",
-                "It freezes nitrogen into ice", "It reflects hydrogen back", "Hydrogen isotopes dissociate and permeate selectively through Pd-Ag while ⁴He ash & impurities are 100% blocked!", "It burns oxygen with flames",
+                "Freezes nitrogen into solid ice", "Reflects hydrogen back to core", "Passes H/D/T while blocking He", "Burns trace oxygen with flames",
                 "Pd-Ag diffusers act as atomic-scale sieves that pass ONLY H/D/T isotopes at 99.999% purity while rejecting helium ash and hydrocarbons!",
                 "钯银（Pd-Ag）合金渗透膜如何在聚变排灰气进入低温精馏前完成超高纯提纯？",
-                "把氮气冻成冰块", "把氢气全部反射回去", "氢同位素离解选择性穿透钯银晶格，而 ⁴He 聚变灰与其他杂质被 100% 拦在膜外！", "用明火烧掉氧气",
+                "将排灰中氮气直接冻成固态冰", "把全部氢同位素反射回真空室", "仅透氢同位素而阻隔氦灰", "通过明火燃烧去除痕量氧气",
                 "氢原子可解离渗入钯银合金晶格扩散至另一侧复合，而惰性气体 ⁴He 与碳氮杂质完全无法穿透，一举得到 99.999% 超纯氢同位素！");
         q(77, "Why does the fusion Isotope Separation System operate a towering fractional distillation column at ~24 Kelvin?",
-                "To freeze tungsten metal", "To liquefy air", "To match room temperature", "Tiny boiling-point differences (H₂ 20.3 K, D₂ 23.7 K, T₂ 25.0 K) separate the 6 hydrogen isotopologues cleanly!",
+                "Hardens molten tungsten baffles", "Liquefies atmospheric air supply", "Matches external ambient room temp", "Separates H₂/D₂/T₂ by boiling pt",
                 "At ~24 K, lighter H₂/HD boil upward to the top while heavier D₂/DT/T₂ condense downward into pure fusion fuel!",
                 "为何聚变同位素分离系统（ISS）需要高耸的 24 K 极低温精馏塔？",
-                "为了把钨金属冻硬", "为了液化空气", "为了匹配室温", "利用微小沸点差（H₂ 20.3 K、D₂ 23.7 K、T₂ 25.0 K）将六种氢同位素分子逐级分离！",
+                "使熔融态钨金属挡板淬火硬化", "将车间空气直接液化用作工质", "让塔内温区与外部室温相匹配", "借沸点差分离 H₂/D₂/T₂",
                 "在 ~24 K 液氢温区，较轻的 H₂/HD 向上挥发排走，较重的 D₂/DT/T₂ 向下冷凝富集，精准回收高纯度聚变燃料！");
         q(78, "What dual role does doubly-magic Helium-4 (⁴He, Z=2, N=2) play inside a burning D-T fusion plasma?",
-                "It destroys the vacuum vessel", "Its 3.5 MeV kinetic energy self-heats the plasma, then it becomes 'ash' that must be exhausted by the divertor!", "It splits uranium", "It creates magnetic fields",
+                "Shatters the outer vacuum vessel", "Self-heats plasma, then is ash", "Splits trace uranium in blanket", "Generates toroidal confining field",
                 "Alpha self-heating drives fusion ignition, yet accumulated thermalized He-4 dilutes D-T fuel until pumped out through the tungsten divertor!",
                 "双幻数氦-4（⁴He，Z=2、N=2）在燃烧氘氚聚变等离子体中扮演什么双重角色？",
-                "直接击毁真空室", "初始携带 3.5 MeV 能量实现 α 自持加热，慢化后变成稀释燃料的“聚变灰”需经偏滤器排出！", "用来轰击裂变铀核", "用来产生环形磁场",
+                "直接击穿外部真空室金属壁", "α 自持加热后成需排聚变灰", "用来轰击增殖包层里的铀核", "直接产生主环形约束磁场",
                 "聚变产生的 3.5 MeV α 粒子留在磁场内把等离子体加热到自持燃烧，能量交完后化作惰性 ⁴He 灰必须及时经偏滤器抽除！");
         q(79, "Why do modern fusion tritium plants store bred tritium inside solid Zirconium-Cobalt (ZrCo) metal-hydride getter beds?",
-                "Tritium chemically binds as a solid hydride at room temperature with near-zero vapor pressure (eliminating high-pressure gas leaks)!", "ZrCo turns tritium into gold", "ZrCo cools the room", "Because glass bottles melt",
+                "Binds T solid at near-zero pressure", "Transmutes tritium into pure gold", "Chills the isotope hall below 0 °C", "Glass cylinders melt at room temp",
                 "Solid ZrCo hydride locks tritium safely at sub-millibar pressure until gently heated (~600 K) to release pure fuel on demand!",
                 "现代聚变产氚工厂为何将制得的放射性氚储存在固态锆钴（ZrCo）金属氢化物储床中？",
-                "常温下氚与 ZrCo 化合为固态氢化物、平衡气压近乎为零，彻底杜绝高压泄漏风险！", "ZrCo 能把氚变成黄金", "ZrCo 能给车间降温", "因为普通玻璃瓶会融化",
+                "常温固氚且平衡气压近零", "能把放射性氚催化转化为黄金", "用于给整个同位素车间降温", "因为玻璃钢瓶在常温就会熔化",
                 "常温下 ZrCo 将氚牢牢锁在晶格内几乎无逸出气压，需要供料时仅需适度加热（~600 K）即可按需可控释放高纯氚气！");
         q(80, "Which principles connect the experiments across NucleoLab?",
-                "Guessing without instruments", "Ignoring shielding rules", "Quantitative physics, Defense-in-Depth passive safety, ALARA dose optimization & traceable metrology!", "Running every machine at maximum heat",
+                "Guessing readings without meters", "Skipping radiation shield checks", "Physics, safety & metrology", "Driving every reactor to max heat",
                 "From Doppler feedback and passive PAR/PRHR to 1:1 shielding, calibrated detectors, and ZrCo containment, real nuclear engineering relies on verifiable physics!",
                 "贯穿《核理视界》各阶段实验的共同原则是什么？",
-                "凭感觉盲目操作不看仪表", "无视一切辐射屏蔽规范", "定量物理模型、纵深防御非能动安全、ALARA 剂量最优化与可溯源精密计量！", "把所有设备全部开到最高温",
+                "不看仪表读数全凭主观盲猜", "跳过所有辐射屏蔽安全复核", "物理模型、纵深安全与计量", "始终把所有装置推向最高温度",
                 "无论是多普勒负反馈、非能动安全壳、校准能谱仪还是 1:1 迷宫屏蔽与 ZrCo 固氚，真正的核科学与核工程始终建立在严谨可验证的物理规律之上！");
 
         // 2 New Core Nuclides (62 -> 64!)
@@ -226,7 +226,7 @@ final class CentennialTranslations {
 
     private void q(int id, String enP, String ec0, String ec1, String ec2, String ec3, String enE,
                    String zhP, String zc0, String zc1, String zc2, String zc3, String zhE) {
-        String prefix = String.format("quiz.nucleolab.q%02d.", id);
+        String prefix = String.format(java.util.Locale.ROOT, "quiz.nucleolab.q%02d.", id);
         pair(prefix + "prompt", enP, zhP);
         pair(prefix + "c0", ec0, zc0);
         pair(prefix + "c1", ec1, zc1);

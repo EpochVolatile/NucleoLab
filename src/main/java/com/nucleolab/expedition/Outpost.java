@@ -52,7 +52,8 @@ public final class Outpost extends BlockEntity implements RadiationEmitter {
             long now=level.getGameTime();
             if (!simulate) account(now);
             int budget=64-(now==transferAt?sent:0);
-            int free=Math.max(0,cells.charge()-(reserve?FieldPower.CAPACITY/4:0));
+            int available=simulate?cells.previewCharge(now,true):cells.charge();
+            int free=Math.max(0,available-(reserve?FieldPower.CAPACITY/4:0));
             int paid=Math.min(n,Math.min(budget,free));
             if (!simulate && paid>0) {
                 if (transferAt!=now) { sent=0; transferAt=now; }

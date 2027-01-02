@@ -250,96 +250,96 @@ final class MedicineTranslations {
         ach("dual_beam_ndt_inspector", "Neutron Vision Inside Solid Steel", "Image hydrogenous water channels inside thick steel via Thermal Neutron NDT!", "热中子透视厚钢大师", "巧用热中子照相穿透 X 射线盲区的厚钢壳，清晰拍出内部水道！");
         ach("grand_laureate_84", "NucleoLab Grand Laureate (84/84 & 55/55)", "Complete ALL 84 guided experiments across 13 stages AND discover all 55 core nuclides!", "核理视界终身大满贯桂冠 (84/84)", "通关十三期全部 84 项实验并集齐 55 种核心核素，登顶核科学殿堂！");
 
-        // 15 New Bilingual Quiz Questions (Q31..Q45!)
+        // 15 New Bilingual Quiz Questions (Q31..Q45, length-balanced)
         q(31, "Why is PET often more sensitive than mechanically collimated SPECT?",
-                "PET uses heavier lead walls", "Electronic collimation by 511 keV photon coincidences", "SPECT has no crystals", "PET runs in outer space",
+                "Uses heavier lead walls", "Electronic 511 keV coincidence", "SPECT has no crystals", "PET runs in vacuum space",
                 "Coincidence detection avoids mechanical collimator losses. The gain depends on the scanner and acquisition.",
                 "与使用机械准直器的 SPECT 相比，PET 为何通常更灵敏？",
-                "PET 的铅屏蔽壁更厚重", "511 keV 光子符合可实现电子准直", "SPECT 内部没有闪烁晶体", "PET 只能在太空运行",
+                "PET 的外部铅屏蔽体更厚重", "511 keV 电子符合准直", "SPECT 内部没有晶体", "PET 扫描环必须在太空运行",
                 "符合探测可减少机械准直带来的损失。具体增益取决于设备和成像条件。");
         q(32, "In 220 ps Time-of-Flight (TOF) PET, how precisely is an annihilation localized along its LOR?",
-                "About 50 meters", "Exactly 0.001 mm", "Δx = c·Δt/2 ≈ 3.3 cm", "TOF gives zero spatial info",
+                "About 50 meters", "Precisely 0.001 mm resolution", "Δx = c·Δt/2 ≈ 3.3 cm", "Provides zero spatial localization",
                 "Light travels ~0.03 cm/ps, so a 220 ps coincidence timing resolution pins the vertex within ~3.3 cm!",
                 "在 220 ps 飞行时间（TOF）PET 中，正电子湮灭点沿响应线的定位精度 Δx 约为：",
-                "大约 50 米", "精确到 0.001 毫米", "Δx = c·Δt/2 ≈ 3.3 厘米", "TOF 不提供任何位置信息",
+                "沿响应线约 50 米误差范围", "精确到 0.001 毫米以内", "约 3.3 厘米（c·Δt/2）", "飞行时间不提供任何空间定位信息",
                 "光速约 0.03 cm/ps，220 ps 时间分辨按 c·Δt/2 即可把湮灭位置锁定在约 3.3 厘米区间内，大幅降噪！");
         q(33, "Why is a helical CT scan paired with PET in modern PET/CT scanners?",
-                "Provides a μ-map to correct deep-tissue 511 keV attenuation", "To warm up the patient", "To replace F-18 tracer", "To generate neutrons",
+                "Supplies tissue μ-map correction", "Warms the patient", "Replaces injected F-18 tracer", "Generates therapeutic fast neutrons",
                 "Deep organ gammas attenuate strongly in tissue; CT Hounsfield units build the exact μ-map for quantitative SUV!",
                 "现代 PET/CT 为何必须将螺旋 CT 与 PET 融合在同一机架中？",
-                "提供人体衰减系数 μ 图以校正深部组织 511 keV 吸收", "专门用来给患者保暖", "用来替代 F-18 核药示踪剂", "用来产生治疗用快中子",
+                "提供 μ 图校正组织衰减", "用来给患者保暖", "用来替代注射用的 F-18 示踪剂", "用于向病灶发射治疗用快中子",
                 "深部病灶发出的 511 keV 光子会被人体组织显著衰减，CT 提供的精确 μ 图用于衰减校正与解剖融合定位。");
         q(34, "Why does heating U-238 fuel to 1200 K immediately reduce reactor reactivity?",
-                "Uranium evaporates instantly", "Neutrons stop moving", "U-238 turns into lead", "Doppler broadening widens 6.67 eV capture resonance",
+                "Fuel evaporates fast", "Thermal neutrons completely freeze", "U-238 decays instantaneously to Pb", "6.67 eV Doppler resonance widens",
                 "Thermal motion broadens U-238's sharp resonances, increasing effective capture and giving instant negative α_D < 0!",
                 "为什么将 U-238 燃料加热至 1200 K 会瞬间拉低反应堆反应性？",
-                "铀燃料会瞬间完全蒸发", "中子会彻底停止运动", "U-238 会瞬间变成铅", "多普勒展宽拓宽 6.67 eV 共振吸收峰捕获更多中子",
+                "二氧化铀芯块会瞬间全部蒸发", "堆内所有热中子会彻底停滞", "U-238 会在高温下瞬间变成铅", "6.67 eV 共振峰多普勒展宽",
                 "高温原子热运动使 U-238 尖锐共振峰展宽、降低自屏效应，有效俘获积分增大，产生天然瞬时负反馈！");
         q(35, "How does Xe-135's neutron capture cross-section change from thermal (0.025 eV) to fast (2 MeV) reactors?",
-                "Increases 100×", "Drops by >10⁶× (from 2.65×10⁶ b to <0.02 b)", "Stays constant", "Becomes negative",
+                "Rises 100×", "Drops by over 10⁶×", "Remains flat across all energies", "Turns into a negative cross-section",
                 "Xe-135's huge capture resonance sits at 0.084 eV; in fast-spectrum reactors (SFR/LFR) xenon poisoning nearly vanishes!",
                 "氙-135 的中子俘获截面从热堆（0.025 eV）切换到快堆（2 MeV）时会如何变化？",
-                "反而增大 100 倍", "暴跌百万倍以上（265 万靶降至不足 0.02 靶）", "基本保持不变", "变成负数",
+                "升高百倍", "暴跌百万倍以上", "在全能段范围内基本保持恒定", "俘获截面数值变成负值",
                 "Xe-135 的巨型共振峰位于 0.084 eV，因此在钠冷/铅冷快堆中几乎不存在严重的“碘坑”氙中毒问题！");
         q(36, "Why is high-purity Graphite (¹²C) a superb neutron moderator despite heavier mass than hydrogen?",
-                "Ultra-tiny 0.0035 b thermal capture cross-section", "It absorbs all neutrons", "It melts at 50 °C", "It emits beta rays",
+                "Tiny 0.0035 b neutron capture", "Absorbs every thermal neutron", "Melts smoothly around 50 °C", "Emits intense prompt beta rays",
                 "Pure C-12 scatters neutrons elastically (~4.74 b) while barely capturing any (0.0035 b), preserving neutron economy!",
                 "高纯石墨（¹²C）质量比氢大得多，为何依然是极佳的反应堆慢化剂？",
-                "热中子寄生吸收截面极小（仅 0.0035 靶）", "它能把所有中子全部吸光", "它在 50 °C 就会熔化", "它能自发释放强 β 射线",
+                "吸收截面极小 (0.0035 b)", "能够把全部热中子吸收干净", "在 50 °C 左右就会熔化流动", "会自发释放大量瞬发 β 射线",
                 "高纯碳-12 弹性散射截面约 4.74 靶而吸收截面仅 0.0035 靶，慢化比极高，广泛用于高温气冷堆与研究堆。");
         q(37, "Why is Actinium-225 (²²⁵Ac) prized for Targeted Alpha Therapy (TAT) against micrometastases?",
-                "Emits 10 MeV gammas", "Lasts 1 billion years", "Four short-range alpha particles along the decay chain", "Needs no targeting ligand",
+                "Emits penetrating 10 MeV gammas", "Decays over one billion years", "Four short-range α emissions", "Targets tumors without a ligand",
                 "The full chain can yield four alpha emissions. Half-life describes a population, not the decay time of an individual nucleus.",
                 "为什么锕-225（²²⁵Ac）被誉为靶向 α 抗癌治疗（TAT）的明星核素？",
-                "它能释放 10 MeV 高能 γ 射线", "它的半衰期长达十亿年", "衰变链可释放 4 颗短射程 α 粒子", "不需要任何靶向配体即可自动找癌",
+                "可释放穿透力极强的 10 MeV γ", "物理半衰期长达十亿年以上", "衰变链释 4 颗短程 α", "无需靶向配体即可自动寻癌",
                 "完整衰变链可产生四次 α 发射。半衰期描述核素群体的衰减，不能预言单个核的衰变时刻。");
         q(38, "How is cosmogenic Beryllium-10 (¹⁰Be, T½ = 1.39 Myr) formed on Earth?",
-                "Coal burning", "Volcanic lava", "Lightning bolts", "Cosmic-ray spallation of atmospheric O & N",
+                "Sub-bituminous coal combustion", "Deep mantle volcanic eruptions", "High-voltage lightning discharges", "Cosmic spallation of air O & N",
                 "Galactic cosmic rays shatter atmospheric oxygen and nitrogen into Be-10, archived in polar ice cores and sediments!",
                 "用于测定百万年极地冰芯与古太阳活动的宇宙成因核素铍-10（¹⁰Be）是如何产生的？",
-                "煤炭火力发电产生", "火山岩浆喷发产生", "雷电劈击土壤产生", "高能宇宙线轰击大气氧、氮发生散裂反应生成",
+                "工业煤炭火力发电燃烧生成", "深部地幔火山岩浆喷发生成", "强雷电高压劈击地表土壤生成", "宇宙线散裂大气氧氮",
                 "银河系宇宙线与高层大气氧/氮核发生散裂生成 ¹⁰Be，随降水沉降于极地冰盖与深海沉积物中。");
         q(39, "Why does the IAEA monitor atmospheric Krypton-85 (⁸⁵Kr, T½ = 10.76 yr) for nuclear safeguards?",
-                "Naturally abundant in trees", "Inert fission gas vented when spent fuel is chopped/reprocessed", "Used in kitchen salt", "Produced by wind turbines",
+                "Released naturally by pine forests", "Vented when chopping spent fuel", "Added into commercial table salt", "Emitted by offshore wind turbines",
                 "Kr-85 is a chemically inert fission product trapped in fuel pins until chemical PUREX shearing releases it!",
                 "国际原子能机构（IAEA）为何常通过监测大气中氪-85（⁸⁵Kr）开展核保障核查？",
-                "树木光合作用天然大量释放", "惰性裂变气体在剪碎溶解乏燃料后处理时必然逸出", "它是家用食盐的主要成分", "风力发电机会大量产生",
+                "森林树木光合作用天然大量释放", "乏燃料剪切后处理必会逸出", "它是工业精制食盐的常见添加剂", "大型风力发电机组运行大量产生",
                 "⁸⁵Kr 是化学惰性裂变产物，平时封存在燃料棒内，一旦开展未申报的乏燃料剪切后处理就会释放进大气。");
         q(40, "During a Large-Break LOCA (rapid primary depressurization), what is the #1 immediate EOP response?",
-                "Verify SCRAM + Actuate HPSI ECCS & Containment Spray", "Withdraw rods to boost pressure", "Open containment vent", "Shut off emergency injection",
+                "Verify SCRAM + HPSI & Spray", "Withdraw rods to boost pressure", "Open outer containment vent valve", "Shut off emergency core injection",
                 "Emergency Core Cooling (HPSI) replaces lost inventory to prevent fuel uncovery while spray condenses steam!",
                 "发生大破口失水事故（LOCA，一回路急剧失压）时，主控室首要应急规程（EOP）是？",
-                "确认停堆 + 投入高压安注 (HPSI) 与安全壳喷淋", "提出控制棒提升一回路压力", "直接打开安全壳阀门排气", "立即切断应急堆芯冷却泵",
+                "确认停堆 + 安注与喷淋", "继续提出控制棒抬高一回路压力", "直接打开安全壳外排阀门泄压", "立即手动切断应急堆芯冷却泵",
                 "必须确保反应堆紧急停堆，立即投入应急堆芯冷却系统（HPSI）保持堆芯淹没并用喷淋压低安全壳压力。");
         q(41, "In a Steam Generator Tube Rupture (SGTR), how do operators stop primary-to-secondary leakage?",
-                "Boost primary pressure", "Run faulted turbine faster", "Isolate faulted SG & cooldown via intact loop", "Drain both loops completely",
+                "Raise primary coolant pressure", "Run the faulted turbine faster", "Isolate SG & cool intact loop", "Drain both coolant loops empty",
                 "Isolating the ruptured SG prevents radioactive release while cooling the intact loop equalizes primary/secondary pressure.",
                 "发生蒸汽发生器传热管破裂（SGTR）时，操纵员如何阻断一回路向二回路的放射性泄漏？",
-                "提高一回路压力压住破口", "加速运转破损环路的汽轮机", "隔离破损蒸汽发生器并用完好环路降温降压", "彻底排干全部环路冷却水",
+                "大幅提高一回路压力压住破口", "加速运转破损环路的汽轮机组", "隔离破损 SG 并冷完好环路", "彻底排干一二回路全部冷却水",
                 "隔离破损蒸汽发生器切断外泄路径，同时通过完好环路降温降压使一二回路压力平衡以止漏。");
         q(42, "When a synchrotron drifts onto half-integer betatron resonance Q = 4.50, what protects the superconducting ring?",
-                "Slowly turning off cooling", "BLM triggers fast kicker into external Lead Beam Dump", "Opening vacuum gate", "Doubling beam current",
+                "Slowly turning off cryo cooling", "BLM fires kicker to Beam Dump", "Opening the main vacuum gate", "Doubling ring injection current",
                 "Beam Loss Monitors fire the extraction kicker in microseconds, dumping the GeV beam safely into the shield block!",
                 "当同步储存环漂移至半整数工作点共振（Q = 4.50）导致失束时，什么机制保护超导磁铁免于失超？",
-                "缓慢关闭液氦低温系统", "束流损失监测器 (BLM) 微秒级触发快踢磁铁卸束进束流垃圾桶", "打开束流管道真空门", "将束流强度翻倍稳住轨道",
+                "缓慢关闭整套液氦低温系统", "BLM 触发快踢卸束至垃圾桶", "紧急打开束流管道真空闸板门", "将注入束流强度翻倍稳住轨道",
                 "BLM 监测到束损激增后在微秒内触发快踢磁铁，将高能束流安全偏转导入重铅束流垃圾桶吸收。");
         q(43, "If an HPGe detector's Dewar loses high vacuum and warms toward 110 K, what MUST you do immediately?",
-                "Double HV bias to +6000 V", "Pour tap water on cryostat", "Keep counting forever", "Ramp HV bias down to 0 V immediately",
+                "Raise HV to +6000 V", "Pour tap water onto the cryostat", "Continue taking long gamma runs", "Ramp HV bias down to 0 V",
                 "Germanium's tiny 0.67 eV bandgap causes exponential thermal leakage under HV, destroying the cold FET!",
                 "当高纯锗（HPGe）杜瓦高真空失效、晶体升温逼近 110 K 时，必须立即执行什么保护动作？",
-                "把高压偏压翻倍至 +6000 V", "往杜瓦外壳泼自来水降温", "忽略告警继续长时间采谱", "立即将高压偏压平滑降归 0 V",
+                "把高压偏压翻倍升至 +6000 V", "往杜瓦外壳泼自来水快速降温", "忽略告警继续长时间采集能谱", "立即将高压偏压降归 0 V",
                 "锗禁带仅 0.67 eV，升温后漏电流呈指数飙升，不断开高压会瞬间击毁低温端高灵敏场效应前放！");
         q(44, "For a subcritical ADS core at k_eff = 0.97, what is the source neutron multiplication factor M = 1/(1 - k_eff)?",
-                "M ≈ 33.3 (strictly beam-driven!)", "M = 0.97", "M = ∞ (supercritical)", "M = 1.0",
+                "M ≈ 33.3", "M = 0.97", "M = ∞ (prompt supercritical)", "M = 1.0 (no multiplication)",
                 "At k_eff = 0.97, each spallation neutron triggers ~33.3 fission neutrons, yet cutting the beam drops power to 0!",
                 "对于 k_eff = 0.97 的次临界 ADS 堆芯，源中子放大倍数 M = 1/(1 - k_eff) 约为多少？",
-                "M ≈ 33.3（严格受质子束驱动！）", "M = 0.97", "M = ∞（超临界）", "M = 1.0",
+                "M ≈ 33.3", "M = 0.97", "M = ∞（瞬发超临界）", "M = 1.0（无增殖放大）",
                 "k=0.97 时每颗散裂中子被放大约 33.3 倍维持大功率嬗变，而一旦切断质子束功率便瞬间归零。");
         q(45, "Why does a Lead-Borated Exosuit combine heavy Lead with Hydrogen/Boron-10 layers?",
-                "Makes the suit lighter than paper", "Glows green in the dark", "High-Z Pb stops γ while H moderates & ¹⁰B captures neutrons", "Generates electricity",
+                "Makes the armor lighter than wood", "Causes green glow inside dark caves", "Pb stops γ; H + ¹⁰B stop neutrons", "Charges electric battery packs",
                 "Lead alone is poor against fast neutrons; pairing hydrogenous moderator + ¹⁰B (3840 b) with Lead shields BOTH γ and n!",
                 "铅硼复合防辐射外骨骼为何要把高原子序数铅层与含氢/硼-10 复合层结合起来？",
-                "让外骨骼比纸还轻", "让装甲在黑暗中发绿光", "高 Z 铅高效衰减 γ，含氢慢化后由高截面 ¹⁰B 吸收中子", "用来给背包里的电池充电",
+                "让外骨骼重量变得比木甲还轻", "让防护装甲在黑暗矿洞发绿光", "铅挡 γ，氢慢化 + ¹⁰B 吸中子", "用来给背包里的电池组充能",
                 "纯铅对快中子屏蔽效率有限，而含氢慢化+¹⁰B（3840 靶）俘获与铅层配合即可同步实现 γ 与中子复合防护！");
 
         // 3 New Core Nuclides (52 -> 55!)
@@ -431,7 +431,7 @@ final class MedicineTranslations {
 
     private void q(int id, String enP, String ec0, String ec1, String ec2, String ec3, String enE,
                    String zhP, String zc0, String zc1, String zc2, String zc3, String zhE) {
-        String prefix = String.format("quiz.nucleolab.q%02d.", id);
+        String prefix = String.format(java.util.Locale.ROOT, "quiz.nucleolab.q%02d.", id);
         pair(prefix + "prompt", enP, zhP);
         pair(prefix + "c0", ec0, zc0);
         pair(prefix + "c1", ec1, zc1);

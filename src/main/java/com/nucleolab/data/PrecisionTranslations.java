@@ -108,66 +108,66 @@ final class PrecisionTranslations {
         ach("quiz_100_centurion", "Nuclear Physics Scholar (100/100)", "Answer 100 different questions correctly on your personal record.", "核物理考场学者（100/100）", "本人累计正确解答 100 道不同的题目。");
         ach("precision_laureate_108", "Precision Frontier Supreme Laureate (108/108!)", "Complete ALL 108 guided experiments across 19 stages AND all 68 core nuclides — supreme mastery of NucleoLab!", "精密量子前沿至尊桂冠 (108/108！)", "通关全部 19 期 108 项引导实验并集齐 68 种核心核素，成就《核理视界》巅峰荣耀！");
 
-        // 10 New Bilingual Physics Quiz Questions (Q91..Q100 -> EXACT 100/100 QUIZ BANK!)
+        // 10 New Bilingual Physics Quiz Questions (Q91..Q100, length-balanced)
         q(91, "How does cooling neutrons from 300 K (thermal) down to 20 K (liquid-H₂ cold moderator) change their quantum de Broglie wavelength?",
-                "It shrinks to zero", "It turns them into X-rays", "λ = h / √(2 m k T) stretches from ~1.8 Å to ~6.9 Å — ideal for imaging large proteins, polymers & battery nanostructures!", "Neutrons have no wavelength",
+                "Shrinks rapidly down to zero Å", "Converts neutrons into X-rays", "Stretches from ~1.8 Å to ~6.9 Å", "Neutrons carry zero wave nature",
                 "Thermal neutrons (~1.8 Å) match atomic crystals, while cold 20 K neutrons (~6.9 Å) cleanly resolve biomolecular & nanoscale structures!",
                 "将中子从 300 K（热中子）冷却至 20 K（液氢冷慢化器），其量子德布罗意波长会发生什么变化？",
-                "波长缩减为零", "中子会变成 X 射线", "按 λ ∝ 1/√T 从 ~1.8 Å 延展至 ~6.9 Å，完美适配蛋白质、高分子与电池纳米结构成像！", "中子没有波动性",
+                "德布罗意波长随降温骤缩至零", "中子在极低温下转为硬 X 射线", "由约 1.8 Å 延展至约 6.9 Å", "电中性核子完全不具备波动性",
                 "300 K 热中子（~1.8 Å）匹配晶体晶格，而 20 K 冷中子（~6.9 Å）则是研究生物大分子与纳米结构的利器！");
         q(92, "Why can cold-neutron scattering easily locate Hydrogen atoms in enzymes and Lithium ions inside metal batteries where X-rays struggle?",
-                "Neutrons scatter directly off atomic NUCLEI (giving huge H/Li contrast!) and carry spin-1/2 to probe magnetism without ionizing damage!", "Neutrons bounce off electrons only", "Hydrogen has 100 electrons", "X-rays cannot travel in air",
+                "Scatters off nuclei & probes spin", "Scatters off outer shells", "Hydrogen holds a hundred electrons", "X-rays cannot propagate in air",
                 "X-rays scatter off electron clouds (Z²), making Z=1 Hydrogen nearly invisible — neutrons scatter via the strong nuclear force and see Hydrogen brilliantly!",
                 "为何冷中子散射能轻松看清酶中的氢原子和金属电池里的锂离子，而 X 射线却很吃力？",
-                "中子直接与原子核散射（对轻核氢、锂对比度极高！）且自带自旋-1/2 可探磁性，还几乎无电离辐射损伤！", "中子只和电子碰撞", "氢原子有 100 个电子", "X 射线无法在空气中传播",
+                "直接与原子核散射且探磁性", "只与外层电子碰撞", "氢原子核外包裹着百个电子", "高能 X 射线无法在空气传播",
                 "X 射线按电子数 Z² 散射导致氢（Z=1）几乎隐身；中子靠核力散射，对轻核氢、锂和同位素（H vs D）极其灵敏！");
         q(93, "What is the purpose of coating a cold-neutron beam guide with an m = 4 multilayer ⁵⁸Ni / Ti supermirror?",
-                "To make the tube heavier", "To absorb all neutrons", "To heat the beam to 1000 K", "Multiplying the total external reflection critical angle θ_c by 4× boosts transmitted solid-angle neutron flux by ~16×!",
+                "Thickens vacuum tube", "Absorbs stray epithermal neutrons", "Reheats the cold beam to 1000 K", "Widens θ_c 4× for ~16× flux",
                 "Nickel-58 has one of the highest coherent neutron scattering length densities; alternating Ni/Ti nanolayers create Bragg supermirrors with m = 4!",
                 "在冷中子束流导管内壁镀制 m = 4 的 ⁵⁸Ni / Ti 多层中子超镜有何作用？",
-                "为了增加管道重量", "为了把中子全部吸收", "为了把束流加热到 1000 K", "将全外反射临界角 θ_c 扩大 4 倍，使束流立体角传输通量暴增约 16 倍！",
+                "增加真空束流导管的承压抗震厚度", "用来吸收导管内的全部超热中子", "把冷中子束重新加热到千开温区", "临界角扩 4 倍，通量增 16 倍",
                 "⁵⁸Ni 拥有极高的相干中子散射长度密度，与钛交替镀膜构成的超镜让中子像光纤导光一样低损耗远距传输！");
         q(94, "Why is Boron-10 (¹⁰B, σ_a = 3,835 barns) indispensable across nuclear control rods, BF₃ neutron counters, and BNCT cancer therapy?",
-                "It is the heaviest element", "Its gigantic thermal-neutron ¹⁰B(n,α)⁷Li capture cross-section absorbs neutrons cleanly and releases short-range α+⁷Li ions!", "It melts at 0 °C", "It emits cosmic muons",
+                "Heaviest naturally stable element", "Giant ¹⁰B(n,α)⁷Li cross-section", "Melts smoothly at 0 °C ambient", "Emits penetrating cosmic muons",
                 "¹⁰B absorbs thermal neutrons thousands of times more strongly than carbon or zirconium — making it ideal for both reactor safety and cellular BNCT!",
                 "为何硼-10（¹⁰B，热中子吸收截面高达 3835 靶）在控制棒、BF₃ 计数管与硼中子俘获抗癌（BNCT）中不可或缺？",
-                "因为它是地球上最重的元素", "其巨大的 ¹⁰B(n,α)⁷Li 热中子俘获截面既能高效吸收中子，又释放短程高杀伤 α 与 ⁷Li 粒子！", "因为它在 0 °C 就会熔化", "因为它能发射宇宙线 μ 子",
+                "自然界原子质量最重的稳定元素", "超大 ¹⁰B(n,α)⁷Li 俘获截面", "在零摄氏度常温即可熔化流动", "会自发发射穿透力极强的宇宙 μ 子",
                 "¹⁰B 兼具强中子吸收与短程重带电粒子释放两大优势，一举横跨反应堆控制、中子探测与精准细胞级放疗！");
         q(95, "How slow are Ultracold Neutrons (UCN, kinetic energy < 300 neV) inside a laboratory magnetic bottle?",
-                "99% of the speed of light", "Faster than a rifle bullet", "Below about 7.6 m/s, with appreciable gravitational effects", "Completely frozen at 0 m/s",
+                "Nearly 99% the speed of light", "Faster than supersonic bullets", "Below ~7.6 m/s (gravity matters)", "Locked motionless at 0.0 m/s",
                 "At 300 neV, v = √(2E/m) gives about 7.6 m/s. A vertical trajectory can rise about 2.9 m.",
                 "实验室磁瓶中的超冷中子（UCN，动能 < 300 neV）运动速度究竟有多慢？",
-                "99% 光速", "比步枪子弹还快", "速度低于约 7.6 m/s，重力影响显著", "完全静止在 0 m/s",
+                "接近真空中光速的 99% 极速范围", "飞行速度超过超音速步枪子弹", "低于约 7.6 m/s，受重力影响", "在磁瓶中完全静止于 0 m/s",
                 "由 v = √(2E/m) 可得 300 neV 对应约 7.6 m/s。若竖直上抛，最大高度约 2.9 m。");
         q(96, "What is the famous 'Neutron Lifetime Puzzle' still actively investigated by nuclear physicists worldwide?",
-                "UCN magnetic bottles (counting surviving neutrons) measure τ_n ≈ 877.7 s while cold-beam traps (counting decay protons) measure ≈ 887.7 s — a ~10 s (4σ) discrepancy!", "Neutrons never decay", "Neutrons live for 10 billion years", "Protons weigh less than electrons",
+                "Bottle (~878 s) vs beam (~888 s)", "Free neutrons never beta decay", "Neutrons live ten billion years", "Protons weigh less than electrons",
                 "Whether the ~10-second gap comes from subtle beam systematics or exotic dark decay channels remains one of nuclear physics' biggest open puzzles!",
                 "全球核物理学家至今仍在竞相攻关的著名“自由中子寿命之谜”是指什么？",
-                "超冷中子磁瓶法（测幸存中子）得 τ_n ≈ 877.7 秒，而冷束流法（测衰变质子）得 ≈ 887.7 秒——存在约 10 秒（4σ）系统差异！", "自由中子永远不会衰变", "自由中子寿命长达百亿年", "质子比电子还轻",
+                "磁瓶 ~878 s 与束流 ~888 s 之差", "自由中子在真空中永远不会发生衰变", "自由中子平均寿命长达百亿年以上", "静止质子的质量比电子还要更轻",
                 "这 ~10 秒差值究竟源于精密系统误差还是超越标准模型的新衰变道，至今仍是核物理最迷人的前沿悬案之一！");
         q(97, "Why did the Los Alamos UCNτ experiment levitate ultracold neutrons inside a Halbach permanent-magnet bowl instead of a solid metal cup?",
-                "Metal cups are too expensive", "Permanent magnets make neutrons heavier", "To keep them warm", "Because μ_n·B (~60 neV/T) repels low-field-seeking neutron spins with ZERO wall contact, eliminating wall-absorption & upscattering losses!",
+                "Metal cups cost too much", "Magnets double the neutron mass", "Keeps neutrons warm", "Zero wall contact stops loss",
                 "Magneto-gravitational levitation removes the #1 systematic error of older material bottles, pushing lifetime precision to ±0.36 s!",
                 "洛斯阿拉莫斯 UCNτ 实验为何要用哈尔巴赫永磁碗把超冷中子悬浮起来，而不用纯金属杯盛装？",
-                "因为金属杯太贵", "永磁体能让中子变重", "为了给中子保温", "利用中子磁矩 μ_n·B（~60 neV/T）实现零接触磁悬浮，彻底消除中子撞击器壁导致的吸收与升温损失！",
+                "金属杯造价太高", "永磁体磁场能让中子质量翻倍", "为了给中子保温", "零器壁接触消除吸收损失",
                 "磁-重力无接触悬浮一举消除了传统材料容器的最大系统误差，将自由中子寿命测量精度推进至 ±0.36 秒！");
         q(98, "Why do the BNL and Fermilab Muon (g−2) storage rings inject muons specifically at the 'Magic Momentum' p = 3.094 GeV/c (γ = 29.3)?",
-                "Because 3094 is a lucky number", "At γ = 29.304, the relativistic factor (a_μ − 1/(γ²−1)) vanishes EXACTLY so electrostatic focusing quadrupoles cause ZERO spin-precession shift!", "Because magnets fail above 2 GeV", "To stop muons from decaying forever",
+                "3094 was chosen as a lucky index", "Cancels E-field spin precession", "Dipoles quench above 2 GeV/c", "Stops muon beta decay forever",
                 "This ingenious relativistic cancellation allows electric quadrupoles to focus the beam vertically while leaving ω_a purely proportional to a_μ·B!",
                 "布鲁克海文与费米实验室的缪子 (g−2) 储存环为何必须精准设定在 3.094 GeV/c（γ = 29.3）的“魔幻动量”？",
-                "因为 3094 是幸运数字", "在 γ = 29.304 处相对论因子 (a_μ − 1/(γ²−1)) 精确归零，使聚焦静电场对缪子自旋进动的干扰彻底消失！", "因为磁铁超过 2 GeV 就失效", "为了让缪子永不衰变",
+                "3094 是建环时选定的幸运数", "抵消聚焦电场对自旋进动干扰", "超导磁铁超过 2 GeV 会失超", "使环内缪子永不发生衰变",
                 "这个精妙的相对论抵消点使垂直聚焦电场不再扰动自旋进动，让测得的 ω_a 纯粹取决于反常磁矩 a_μ 与磁场 B！");
         q(99, "How does Einstein's special relativity help Fermilab observe dozens of muon spin-precession cycles despite a muon's rest lifetime being only 2.20 µs?",
-                "Relativistic time dilation at γ = 29.3 stretches the lab-frame muon lifetime 29.3× to 64.4 µs — hundreds of orbits around the 14 m ring!", "Muons slow down inside vacuum", "Gravity reverses time in the ring", "Magnets pause beta decay",
+                "Time dilation stretches to 64.4 µs", "Muons decelerate inside vacuum", "Earth gravity reverses ring time", "Uniform B fields halt weak decay",
                 "Every single Wiggle Plot recorded at Fermilab is simultaneously a textbook precision demonstration of Einstein's time dilation!",
                 "缪子静止寿命仅 2.20 微秒，费米实验室如何能在 14 米储存环中观测到数十个完整的自旋进动周期？",
-                "γ = 29.3 的相对论时间膨胀将实验室系缪子寿命拉长 29.3 倍至 64.4 微秒，足以绕环飞驰数百圈！", "缪子在真空里会减速", "储存环里的重力会倒流时间", "磁场能暂停衰变",
+                "时间膨胀将寿命拉至 64.4 µs", "缪子进入高真空环后减速停顿", "储存环内的重力使时间倒流", "均匀强磁场能够暂停弱衰变",
                 "费米实验室采集的每一张摇摆图，同时也是爱因斯坦狭义相对论时间膨胀最震撼的精密实验实证！");
         q(100, "What does the muon g−2 experiment measure using spin precession?",
-                "The color of uranium glass", "Weather patterns on Mars", "The muon's anomalous magnetic moment a_μ = (g−2)/2, sensitive to virtual QED, electroweak, hadronic & potential Beyond-Standard-Model quantum loops!", "The speed of sound in graphite",
+                "Fluorescence tint of uranium glass", "Seasonal dust storms on Mars", "Anomalous magnetic moment a_μ", "Acoustic speed in pure graphite",
                 "The anomalous magnetic moment tests calculations of electromagnetic, electroweak and hadronic contributions.",
                 "缪子 g−2 实验利用自旋进动主要测量什么？",
-                "铀玻璃的荧光颜色", "火星上的天气规律", "缪子反常磁矩 a_μ = (g−2)/2——对量子电动力学、电弱、强子乃至潜在超越标准模型虚粒子圈图极度敏感！", "石墨中的声速",
+                "紫外灯下铀玻璃的荧光色度", "火星南北两极的季节尘暴规律", "缪子反常磁矩 a_μ = (g−2)/2", "高纯核级石墨中的纵波声速",
                 "反常磁矩可检验量子电动力学、电弱和强子贡献的理论计算。");
 
         // 2 New Core Nuclides (66 -> 68!) + Stage 19 Label
@@ -247,7 +247,7 @@ final class PrecisionTranslations {
 
     private void q(int id, String enP, String ec0, String ec1, String ec2, String ec3, String enE,
                    String zhP, String zc0, String zc1, String zc2, String zc3, String zhE) {
-        String prefix = String.format("quiz.nucleolab.q%02d.", id);
+        String prefix = String.format(java.util.Locale.ROOT, "quiz.nucleolab.q%02d.", id);
         pair(prefix + "prompt", enP, zhP);
         pair(prefix + "c0", ec0, zc0);
         pair(prefix + "c1", ec1, zc1);

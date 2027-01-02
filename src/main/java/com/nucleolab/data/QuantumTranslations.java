@@ -110,66 +110,66 @@ final class QuantumTranslations {
         ach("alara_emergency_medic", "ALARA Decontamination Medic", "Use an ALARA Nuclear Emergency & KI Kit in survival to cut accumulated radiation dose!", "ALARA 核应急洗消先锋", "在生存模式中使用核应急洗消与 KI 急救包降低累积辐射剂量！");
         ach("quantum_laureate_92", "Quantum Nuclear Grand Laureate (92/92)", "Complete ALL 92 guided experiments across 15 stages AND discover all 60 core nuclides!", "量子核理终极院士 (92/92)", "通关十五期全部 92 项实验并集齐 60 种核心核素，问鼎核物理之巅！");
 
-        // 10 New Bilingual Physics Quiz Questions (Q51..Q60 -> 60 Total! Exact match to NuclearQuizBank indices!)
+        // 10 New Bilingual Physics Quiz Questions (Q51..Q60, length-balanced)
         q(51, "Which nuclide region sits at the summit of the nuclear binding energy per nucleon (B/A) curve (~8.79 MeV/nucleon)?",
-                "Iron-56 / Nickel-62", "Hydrogen-1", "Uranium-238", "Helium-3",
+                "Iron-56 / Nickel-62", "Hydrogen-1 (free proton)", "Uranium-238 heavy core", "Helium-3 light isotope",
                 "Fe-56 and Ni-62 have the tightest binding per nucleon (~8.79 MeV/A), dividing exothermic fusion (left) from exothermic fission (right)!",
                 "哪一核素区位于核子比结合能（B/A）曲线的最高峰（约 8.79 MeV/核子）？",
-                "铁-56 / 镍-62 区", "氢-1（单个质子）", "铀-238", "氦-3",
+                "铁-56 / 镍-62", "氢-1（单个自由质子）", "铀-238 重核裂变区", "氦-3 轻核聚变同位素",
                 "铁-56 与镍-62 拥有最高的平均单核子结合能，正好划定了左侧放能聚变与右侧放能裂变的分水岭！");
         q(52, "Why is fusion unable to support the iron core of a massive star indefinitely?",
-                "Iron freezes the star's surface", "Iron blocks all gravity", "Fusion beyond the iron peak yields little or no net energy", "Iron turns into dark matter",
+                "Iron freezes the outer photosphere", "Iron shields gravitational forces", "Iron fusion yields no net energy", "Iron converts into dark matter",
                 "Binding energy per nucleon is near its maximum. Electron capture and photodisintegration also favor collapse.",
                 "大质量恒星的铁核为什么难以靠继续聚变来抵抗坍缩？",
-                "铁元素把恒星表面彻底冻僵了", "铁核屏蔽了万有引力", "铁峰附近继续聚变难以释放净能量", "铁原子全部变成了暗物质",
+                "铁元素把恒星外层光球冻僵", "铁核能屏蔽内部万有引力场", "铁峰聚变不释净能量", "铁核会直接转化为冷暗物质",
                 "铁峰核素的比结合能已很高。电子俘获和光致分解也会促进核心坍缩。");
         q(53, "What physical property explains the extra stability of nuclear magic numbers (2, 8, 20, 28, 50, 82, 126)?",
-                "Faster radioactive decay", "Higher liquid temperature", "Stronger Earth gravity", "Completely closed quantum shells of protons or neutrons (Nuclear Shell Model)",
+                "Faster spontaneous alpha decay", "Higher metallic boiling point", "Stronger planetary surface gravity", "Closed nucleon quantum shells",
                 "Just like noble gases close electron shells, magic proton/neutron numbers close nuclear spin-orbit shells with extra binding energy!",
                 "核物理中的“幻数”（2、8、20、28、50、82、126）表现出额外稳定性的物理根源是什么？",
-                "它们的放射性衰变速度最快", "它们的液态沸点最高", "地球引力对它们更强", "质子或中子的量子自旋-轨道壳层刚好完全填满（核壳层模型）",
+                "自发 α 衰变的速率显著加快", "金属晶体的液化沸点特别高", "受到更强的地表万有引力场", "质子或中子量子壳层闭合",
                 "如同惰性气体的电子满壳层，核子数满足幻数时量子壳层闭合，赋予原子核显著额外的结合能与高丰度！");
         q(54, "How does a 7-Tesla Cryogenic Penning Trap weigh a single unstable nucleus to 1-part-in-a-billion precision?",
-                "Using a spring balance", "Measuring its cyclotron resonance frequency f_c = qB / (2πm) in ultra-high vacuum", "Counting how bright it glows", "Measuring its boiling point",
+                "Weighing on a micro-spring balance", "Cyclotron frequency f_c = qB/2πm", "Measuring optical glow brightness", "Recording single-ion boiling point",
                 "Trapping a single ion in a uniform magnetic field + quadrupole potential turns mass measurement into ultra-precise frequency measurement!",
                 "7 特斯拉超导彭宁离子阱如何将单个短寿命不稳定原子核称重精确到十亿分之一？",
-                "放在精密弹簧秤上直接称量", "在超高真空强磁场中精确测定其回旋共振频率 f_c = qB/(2πm)", "观察离子发光的明亮程度", "测量单离子的液化沸点",
+                "放在超精密微弹簧秤上称量", "测回旋频率 f_c = qB/(2πm)", "比较离子在真空的发光亮度", "记录单个离子的液化沸点温度",
                 "彭宁阱将质量测量转化为极高精度的射频回旋频率测量，直接称出 E=mc² 对应的核结合能质量亏损！");
         q(55, "What makes the exotic 8.75 ms nucleus Lithium-11 (3 protons, 8 neutrons) famous in nuclear structure physics?",
-                "Two loosely bound halo neutrons give it a matter radius (~3.1 fm) rivaling heavy Lead-208!", "It is completely stable forever", "It has 11 protons", "It is made only of electrons",
+                "2-neutron halo rivals Pb-208 size", "Completely stable for cosmic ages", "Contains eleven bound protons", "Built entirely out of electrons",
                 "Li-11 is a Borromean 2-neutron halo nucleus: removing either neutron unbinds the system, and its dilute neutron cloud swells to Pb-208 size!",
                 "半衰期仅 8.75 毫秒的奇异丰中子核锂-11（3 质子 8 中子）为何在核结构物理中举世闻名？",
-                "两颗弱束缚晕中子令其物质半径高达 ~3.1 fm，竟堪比 208 个核子的重铅核！", "它是宇宙中最稳定的永久核素", "它含有 11 个质子", "它完全由电子构成",
+                "双中子晕半径堪比铅-208", "半衰期长于宇宙年龄永不衰变", "核内总共含有十一个束缚质子", "原子核完全由自由电子构成",
                 "锂-11 是经典的博罗米安双中子晕核：两颗价中子以量子隧穿远远悬浮在 ⁹Li 核心外，造就惊人的超大核半径！");
         q(56, "Which fundamental symmetry of physics does CERN's BASE Penning Trap test by comparing trapped protons and antiprotons?",
-                "Thermal equilibrium", "Archimedes buoyancy", "CPT Symmetry (equal and opposite charge-to-mass ratios for matter & antimatter)", "Ohm's law",
+                "Zeroth-law thermal equilibrium", "Archimedes hydrostatic buoyancy", "Charge-Parity-Time (CPT)", "Classical metallic Ohm's law",
                 "Measuring p vs p̄ cyclotron frequencies to parts-per-trillion directly tests Charge-Parity-Time (CPT) invariance of quantum field theory!",
                 "CERN 的 BASE 彭宁阱通过精密对比囚禁质子与反质子的荷质比，旨在检验物理学哪条最根本的对称性？",
-                "热力学第零平衡定律", "阿基米德浮力定律", "CPT 基本对称性（正反物质精确相等的质量与相反电荷）", "欧姆定律",
+                "热力学第零温度平衡定律", "阿基米德流体浮力平衡律", "正反物质 CPT 对称性", "金属导体的经典欧姆定律",
                 "BASE 实验将反质子囚禁数月并以万亿分之一精度比对质子与反质子回旋频率，严苛检验量子场论的 CPT 不变性！");
         q(57, "Why did Chien-Shiung Wu (吴健雄) cool ⁶⁰Co down to ~10 millikelvin via adiabatic demagnetization in her 1957 experiment?",
-                "To freeze the beta electrons", "So thermal agitation kT would not scramble the magnetic alignment of ⁶⁰Co nuclear spins!", "To stop radioactive decay", "Because cobalt evaporates at room temperature",
+                "To freeze emitted beta electrons", "Prevent kT scrambling spin alignment", "To halt nuclear beta decay rates", "Because cobalt boils at room temp",
                 "Nuclear magnetic moments are tiny; only at ~0.01 K does μB exceed kT enough to strongly align the Co-60 spins along the polarizing solenoid!",
                 "1957 年吴健雄为何必须用绝热去磁将 ⁶⁰Co 样品冷却到约 10 毫开尔文（0.01 K）的极低温？",
-                "为了把发射出的 β 电子冻成固体", "防止热运动噪声 kT 打乱 ⁶⁰Co 核自旋在磁场中的定向排列！", "为了彻底停止 ⁶⁰Co 的放射性衰变", "因为钴在室温下会瞬间挥发",
+                "为了把飞出的 β 电子冻成固体", "压低热扰动 kT 以极化核自旋", "为了彻底停止钴-60 放射衰变", "因为钴在室温下会迅速挥发",
                 "原子核磁矩极其微弱，唯有冷却至 ~10 mK 使磁能 μB 压倒热扰动 kT，才能实现高比例核自旋定向极化！");
         q(58, "What decisive result did Chien-Shiung Wu observe in 1957 when polarizing ⁶⁰Co nuclei at 10 mK?",
-                "Beta decay stopped completely", "Gamma rays vanished", "Half the cobalt turned into gold", "β⁻ electrons emitted preferentially OPPOSITE to nuclear spin — and flipped when B reversed!",
+                "Beta decay halted completely", "All cobalt gamma rays vanished", "Half the cobalt turned into gold", "β⁻ emitted opposite nuclear spin",
                 "Because mirror reflection flips momentum but not axial spin, preferential β⁻ emission opposite to J proved Weak Interaction violates Parity (P)!",
                 "1957 年吴健雄在 10 mK 极化 ⁶⁰Co 实验中观测到了哪项轰动物理学界的决定性结果？",
-                "低温下 β 衰变完全停止了", "所有 γ 射线凭空消失了", "一半钴核瞬间变成了金核", "β⁻ 电子优先背离核自旋方向飞出——且磁场一翻转，发射优势立刻倒转！",
+                "极低温下钴-60 β 衰变完全停止", "所有级联 γ 射线都凭空消失", "一半钴核在磁场中变成了金核", "β⁻ 优先背向自旋发射",
                 "镜像反演会使动量反向但自旋轴矢不变；β⁻ 优先背向自旋发射确凿证明了弱相互作用不守恒空间宇称（P）！");
         q(59, "In Wu's 1957 ⁶⁰Co experiment, why did the 1.17 & 1.33 MeV gamma counters remain symmetric when the polarizing field flipped?",
-                "Electromagnetic gamma emission conserves parity — serving as an independent spin thermometer!", "The gamma detectors were unplugged", "Cobalt-60 emits no gamma rays", "Magnets destroy gamma photons",
+                "EM transitions conserve parity", "Both gamma detectors lost power", "Cobalt-60 emits zero gamma rays", "Solenoid fields absorb all gammas",
                 "Electromagnetic transitions strictly conserve parity, so the symmetric gamma anisotropy simultaneously monitored nuclear polarization!",
                 "在吴健雄 1957 实验中，为何翻转磁场时 1.17 与 1.33 MeV γ 射线计数始终保持镜像对称？",
-                "因为电磁相互作用严格遵守宇称守恒——它同时充当了独立核极化温度计！", "因为 γ 探测器忘了插电", "因为钴-60 根本不发 γ 射线", "因为磁场吸收了全部 γ 光子",
+                "电磁相互作用守恒宇称", "两侧 γ 探测器均未接通电源", "钴-60 衰变不释放任何 γ 射线", "超导磁场吸收了全部 γ 光子",
                 "电磁跃迁严格守恒宇称，因此 ⁶⁰Co 级联 γ 射线的四极分布既排除了仪器伪信号，又实时标定了极低温核极化度！");
         q(60, "How does a Nuclear Emergency Kit with stable Potassium Iodide (KI) and washdown protect operators after an accidental release?",
-                "Turns radiation into electricity", "Makes skin bulletproof", "Saturates the thyroid with stable ¹²⁷I (blocking ¹³¹I uptake) and washes off surface contamination!", "Increases radioactive half-life",
+                "Converts gamma dose into battery", "Hardens skin against beta rays", "Blocks ¹³¹I & washes off fallout", "Lengthens radioactive half-lives",
                 "Timely KI blocks radioactive I-131 from concentrating in the thyroid while decontamination stops prolonged skin & internal ALARA dose!",
                 "核应急包中的稳定碘化钾（KI）片与体表洗消如何保护误入辐射污染区的人员？",
-                "把电离辐射直接变成电流", "让皮肤变得刀枪不入", "以稳定 ¹²⁷I 饱和甲状腺阻断放射性 ¹³¹I 富集，并洗除体表沾染降低累积剂量！", "延长放射性核素的物理半衰期",
+                "把电离辐射直接转化为电能", "令体表皮肤彻底阻挡 β 射线", "阻断 ¹³¹I 富集并洗除沾染", "显著延长放射性物理半衰期",
                 "及时服用稳定碘片可竞争性饱和甲状腺，阻止裂变产物 ¹³¹I 富集，配合体表洗消能大幅削减 ALARA 累积剂量！");
 
         // 2 New Core Nuclides (58 -> 60!)
@@ -250,7 +250,7 @@ final class QuantumTranslations {
 
     private void q(int id, String enP, String ec0, String ec1, String ec2, String ec3, String enE,
                    String zhP, String zc0, String zc1, String zc2, String zc3, String zhE) {
-        String prefix = String.format("quiz.nucleolab.q%02d.", id);
+        String prefix = String.format(java.util.Locale.ROOT, "quiz.nucleolab.q%02d.", id);
         pair(prefix + "prompt", enP, zhP);
         pair(prefix + "c0", ec0, zc0);
         pair(prefix + "c1", ec1, zc1);

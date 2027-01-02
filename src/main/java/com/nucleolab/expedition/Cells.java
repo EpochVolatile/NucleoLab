@@ -76,6 +76,25 @@ final class Cells {
         }
         return flow.active();
     }
+    /** Read-only settled charge estimate at {@code now} without mutating drawer, stamp, or recorder state. */
+    int previewCharge(long now, boolean recorder) {
+        if (!hasDrawer()) return 0;
+        long ticks=elapsed(now);
+        if (ticks==0) return charge();
+        long start=stamp;
+        var lot=lot();
+        double stored=charge()+fraction;
+        if (lot!=null && start<lot.epoch()) {
+            long first=Math.min(ticks,lot.epoch()-start);
+            stored=FieldPower.advance(null,0,stored,true,recorder,first).stored();
+            if (lot.epoch()<now) {
+                return FieldPower.advance(lot.isotope(),lot.remaining(lot.epoch()),stored,true,recorder,now-lot.epoch()).whole();
+            }
+            return (int) Math.floor(Math.max(0,stored));
+        }
+        return FieldPower.advance(lot==null?null:lot.isotope(),lot==null?0:lot.remaining(start),
+                stored,true,recorder,ticks).whole();
+    }
     int lifetime(long now) {
         var l=lot();
         return FieldPower.lifetime(l==null?null:l.isotope(),l==null?0:l.remaining(now),charge()+fraction,hasDrawer());

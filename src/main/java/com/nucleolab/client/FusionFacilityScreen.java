@@ -44,6 +44,9 @@ public final class FusionFacilityScreen extends MachineScreen {
         control(292, 48, 14, 15, Component.literal("+"), 4);
         control(152, 66, 14, 15, Component.literal("−"), 5);
         control(236, 66, 14, 15, Component.literal("+"), 6);
+        addRenderableWidget(new LabButton(leftPos + 252, topPos + 66, 54, 15,
+                Component.translatable("westui.nucleolab.entry_btn"), false,
+                b -> WestPulseScreen.requestOpen(menu.pos())));
     }
 
     @Override protected void updateControls() {
@@ -83,11 +86,11 @@ public final class FusionFacilityScreen extends MachineScreen {
         } else {
             center(g, fmt("n %.2f", v(5) / 100.0), 201, 70, 62, CYAN);
         }
-        label(g, fmt("%d s", v(23)), 254, 70, 52, PAPER);
 
         // Archetype + experimental status badge
         int signal = v(6) == 2 ? ALERT : v(12) >= 1000 ? GREEN : v(6) == 1 ? CYAN : GOLD;
-        label(g, Component.translatable("fusionlab.nucleolab.arch." + arch.id), 153, 85, 152, CYAN);
+        label(g, Component.translatable("fusionlab.nucleolab.arch." + arch.id), 153, 85, 118, CYAN);
+        label(g, fmt("%ds", v(23)), 274, 85, 32, PAPER);
         label(g, tr("status." + status), 153, 97, 94, signal);
         label(g, tr("exp_badge"), 248, 97, 58, GOLD);
 

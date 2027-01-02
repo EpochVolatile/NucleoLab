@@ -97,6 +97,9 @@ public final class TokamakControllerBlockEntity extends LabMachine implements Ra
             case 1, 2 -> field = Math.clamp(field + (button == 1 ? -1 : 1), 0, 12);
             case 3, 4 -> heat = Math.clamp(heat + (button == 3 ? -5 : 5), 5, 90);
             case 5 -> {
+                if (level instanceof ServerLevel world) {
+                    com.nucleolab.fusionlab.WestPulseNet.activeStopFromConsole(world, worldPosition, player);
+                }
                 if (enabled) {
                     enabled = false;
                     state = TokamakSimulator.step(state, config, controls(false), 0);

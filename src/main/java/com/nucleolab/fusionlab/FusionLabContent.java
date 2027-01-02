@@ -108,6 +108,7 @@ public final class FusionLabContent {
 
     public static void register(IEventBus bus) {
         FusionAuxiliary.Port.values();
+        WestPulseNet.bind(bus);
         bus.addListener(FusionLabContent::capabilities);
     }
 

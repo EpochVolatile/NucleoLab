@@ -208,6 +208,9 @@ public final class FusionFacilityControllerBlockEntity extends FusionConsole imp
                 }
             }
             case 7 -> {
+                if (level instanceof ServerLevel world) {
+                    WestPulseNet.activeStopFromConsole(world, worldPosition, player);
+                }
                 if (enabled) {
                     enabled = false;
                     steadyTicks = 0;

@@ -207,66 +207,66 @@ final class Civ22Translations {
                 "Check all 19 pages of the Lab Notebook Blueprint Atlas — Pages 13–19 now display all 42/42 True 1:1 Monuments in exact 6-per-page symmetry!",
                 "翻开实验记录本《装置图》全部 19 页——第 13 至 19 页现以工整的每页 6 座网格完整收录全部 42 座 1:1 巨型实景建筑！");
 
-        // 10 New Stage-24 Bilingual Nuclear Physics Quiz Questions (120 -> EXACT 130 Questions!)
+        // 10 New Stage-24 Bilingual Nuclear Physics Quiz Questions (Q121..Q130, length-balanced)
         q(121, "How does the industrial Girdler-Sulfide process enrich natural 0.015% Deuterium water into Heavy Water (D₂O)?",
-                "Bithermal H₂S/H₂O exchange: 32 °C Cold Tower (α=2.33) enriches water while 130 °C Hot Tower (α=1.80) strips D back to gas", "Boiling water in an open pot", "Filtering water through paper", "Freezing water once in a fridge",
+                "32 °C / 130 °C H₂S exchange", "Open kettle boiling", "Straining water through fine cloth", "Freezing tap water once in ice",
                 "Quantum zero-point energy shifts create α_C/α_H ≈ 1.294 between 32 °C and 130 °C, driving continuous heavy-water enrichment!",
                 "工业格德勒-硫化物 (GS) 法如何将仅含 0.015% 氘的天然水浓缩成重水 (D₂O)？",
-                "双温 H₂S/H₂O 交换：32 °C 冷塔（α=2.33）富集入水，130 °C 热塔（α=1.80）汽提回流至气体", "用敞口锅把水烧开", "用滤纸直接过滤", "把水放进冰箱冻一次",
+                "冷热双塔 H₂S/H₂O 交换", "用敞口大锅把天然水反复烧开", "采用多层致密滤纸逐级过滤", "把普通自来水放进冰库冻一次",
                 "氢氘量子零点能差令冷热双塔分离比达 α_C/α_H ≈ 1.294，配合真空精馏直达 99.75% 堆级重水！");
         q(122, "Why can CANDU heavy-water reactors achieve criticality using unenriched natural uranium (0.72% ²³⁵U)?",
-                "Heavy water burns like gasoline", "Heavy water has no oxygen atoms", "99.75% D₂O has a ~5,670 moderating ratio (~80× higher than light water) because ²H barely absorbs thermal neutrons!", "CANDU reactors contain no uranium",
+                "Heavy water combusts like fuel", "Heavy water has zero oxygen", "High D₂O moderating ratio (~5670)", "CANDU cores contain no uranium",
                 "Because Deuterium already carries a neutron, its capture cross-section is ~600× smaller than ¹H, preserving scarce neutrons!",
                 "为何 CANDU 重水堆可直接用未浓缩的天然铀（仅 0.72% ²³⁵U）实现自持临界？",
-                "重水像汽油一样可以燃烧", "重水分子里不含氧原子", "99.75% D₂O 慢化比高达 ~5,670（约轻水的 80 倍），因为氘核几乎不吸收热中子！", "重水堆里完全不含铀",
+                "重水像汽油一样能化学燃烧放热", "重水分子结构里完全不含氧原子", "D₂O 慢化比极高且少吸中子", "重水堆芯内部完全不装铀燃料",
                 "氘核热中子吸收截面比普通轻氢低约 600 倍，极致的中子经济性使天然铀即可临界！");
         q(123, "What major chemical safety interlock is mandatory in every industrial Girdler-Sulfide Heavy-Water plant?",
-                "Keeping windows wide open", "Strict closed-loop H₂S containment and flare-stack monitoring because hydrogen sulfide gas is acutely toxic!", "Removing all pressure gauges", "Adding chlorine to H₂S",
+                "Keeping plant windows wide open", "Closed-loop toxic H₂S containment", "Removing primary pressure gauges", "Mixing chlorine gas into H₂S",
                 "Girdler-Sulfide plants circulate hundreds of tonnes of pressurized H₂S gas, demanding airtight multi-barrier chemical safety!",
                 "每一座工业格德勒-硫化物重水工厂都必须强制配备哪项核心化工安全联锁？",
-                "把所有厂房窗户全部敞开", "严格的全密闭 H₂S 气体监测与火炬处理联锁，因为硫化氢属于剧毒气体！", "拆除全部压力表", "往硫化氢里混入氯气",
+                "常年把厂房全部窗户完全敞开", "剧毒 H₂S 密闭与火炬联锁", "拆除塔体上的全部高压压力表", "往循环硫化氢中持续混入氯气",
                 "双温重水厂循环数百吨高压剧毒 H₂S，全密闭联锁与泄漏预警是重水化工安全生命线！");
         q(124, "Why does the D–³He model include direct energy conversion?",
-                "D–³He runs at room temperature", "D–³He produces only water vapor", "Steam turbines cannot spin in vacuum", "The primary reaction produces charged protons and alpha particles",
+                "Runs at room temp", "D–³He emits only pure water vapor", "Steam turbines stall inside vacuum", "Charged p & α fusion products",
                 "Charged products permit direct conversion in principle. Efficiency here is illustrative and side reactions can produce neutrons.",
                 "为何游戏给 D–³He 方案设置了直接能量转换选项？",
-                "D–³He 能在室温下发生聚变", "D–³He 只产生水蒸气", "蒸汽轮机不能运转", "主反应产物为带电质子和 α 粒子",
+                "D–³He 在常温常压即可自发聚变", "D–³He 聚变产物仅为纯净水蒸气", "传统蒸汽轮机无法在电站内运转", "主产物为带电质子与 α 粒子",
                 "带电产物可参与直接能量转换。模型的效率为教学假设，副反应仍可产生中子。");
         q(125, "What fundamental plasma physics barrier makes p–¹¹B (<0.1% neutrons) far harder to ignite than D–T?",
-                "Severe Bremsstrahlung radiation (∝ Z_eff² √Te) from Z=5 Boron ions, requiring non-thermal hot-ion / cool-electron (Ti >> Te) decoupling!", "Boron has zero electric charge", "Protons cannot enter magnetic fields", "p–¹¹B releases too many neutrons",
+                "Z=5 Bremsstrahlung needs Ti >> Te", "Boron has zero charge", "Protons cannot enter magnet traps", "p–¹¹B emits excessive fast neutrons",
                 "At 180 keV, Maxwellian p–¹¹B radiates more Bremsstrahlung X-rays than fusion power unless electrons stay much cooler than ions!",
                 "是什么根本等离子体物理壁垒令中子 <0.1% 的 p–¹¹B 聚变比 D–T 难得多？",
-                "高电荷硼离子 (Z=5) 引发剧烈韧致辐射 (∝ Z_eff² √Te)，须靠热离子冷电子 (Ti ≫ Te) 解耦方可跨越！", "硼原子不带任何电荷", "质子无法进入磁场", "p–¹¹B 释放了过多快中子",
+                "强韧致辐射须靠 Ti ≫ Te 解耦", "硼-11 原子核完全不带任何电荷", "带正电质子无法进入磁约束场", "p–¹¹B 聚变释放过多 14 MeV 中子",
                 "180 keV 高温下热平衡 p–¹¹B 的韧致辐射损失会压过聚变产出，必须维持非平衡热离子态！");
         q(126, "Why are high-beta (β ≈ 0.85) Field-Reversed Configurations (FRC) favored for compact aneutronic fusion?",
-                "They use wooden magnets", "They have zero magnetic field", "High plasma-to-magnetic pressure ratio β minimizes synchrotron radiation losses at 60–180 keV temperatures!", "They only burn coal",
+                "Built from lightweight wood coils", "Confines plasma with zero magnets", "High β cuts synchrotron losses", "Burns powdered coal as fuel",
                 "Low-β tokamaks (β ~ 5%) suffer crippling synchrotron radiation at 60–180 keV; high-β FRC traps expel field from the core!",
                 "为何高比压（β ≈ 0.85）场反位形 (FRC) 备受紧凑型无中子聚变路线青睐？",
-                "它采用木质磁铁", "它完全不需要磁场", "高比压 β 将磁压排挤出等离子体核心，大幅压低 60–180 keV 高温下的同步辐射损失！", "它仅燃烧煤炭",
+                "采用轻量化绝缘木质励磁线圈", "运行期间完全不需要外部磁场", "高 β 压低同步辐射损失", "可直接燃烧煤粉维持高温聚变",
                 "低 β 装置在超高温下同步辐射损失剧烈，高 β 场反位形极大缓解了高温磁辐射能耗！");
         q(127, "How does the desalination model reduce contamination risk between loops?",
-                "By trusting luck with a single pipe", "An intermediate barrier, pressure control and online tritium monitoring", "By boiling water in the reactor core directly", "By adding salt to the radiator",
+                "Single-pipe luck", "3-loop barrier, ΔP & ³H monitor", "Boiling tap water inside the core", "Dumping sea salt into radiators",
                 "Pressure affects leakage direction and monitoring informs interlocks. A simulated zero cannot certify real water.",
                 "本游戏的核能淡化模型怎样降低回路间污染风险？",
-                "靠单层水管碰运气", "独立隔离回路、压差保护和在线氚监测", "把自来水直接通进反应堆堆芯", "往暖气片里撒盐",
+                "单管碰运气", "三回路屏障、正压与氚监测", "将市政自来水直接通入反应堆芯", "向供暖散热器中大量添加海盐",
                 "压差影响泄漏方向，监测参与联锁。模型的零读数不能证明真实饮水安全。");
         q(128, "How does adding 12-Effect MED nuclear desalination & district heating change a nuclear plant's total thermal utilization?",
-                "It drops efficiency to 5%", "It stays stuck at 33%", "It stops electricity generation completely", "It raises total thermal utilization from ~33% (electricity only) to >82% by harvesting 110 °C low-grade exhaust heat!",
+                "Total efficiency drops down to 5%", "Utilization remains stuck at 33%", "Electrical output halts completely", "Utilization rises from ~33% to >82%",
                 "Cogeneration (CHP) converts low-grade condenser waste heat into 100,000+ m³/day fresh water and zero-carbon city heating!",
                 "耦合 12 效核能海水淡化与城市集中供暖后，核电站综合热能利用率如何变化？",
-                "综合效率暴跌至 5%", "依然停留在 33%", "核电站完全不能再发电", "高效回收 110 °C 低品位排汽余热，使综合热利用率从纯发电的 ~33% 跃升至 82% 以上！",
+                "整厂综合热效率暴跌至 5% 以下", "热能利用率依然停留在 33% 左右", "核电站不得不彻底停止对外发电", "利用率由 33% 升至 82%+",
                 "热电水联产将原本排海的 67% 低品位余热转化为每日十万吨淡水与零碳城市供暖！");
         q(129, "What is the WHO drinking-water guidance level for tritium?",
-                "10,000 Bq/L", "0.0001 Bq/L", "1,000,000,000 Bq/L", "WHO bans all water containing hydrogen",
+                "10,000 Bq/L", "0.0001 Bq/L", "1,000,000,000 Bq/L (high)", "Bans all water containing H",
                 "This guidance level informs radiological assessment. Local standards and full water testing still apply.",
                 "WHO 饮用水氚活度浓度指导值是多少？",
-                "10,000 Bq/L", "0.0001 Bq/L", "十亿 Bq/L", "WHO 禁止饮用含氢的水",
+                "10,000 Bq/L", "0.0001 Bq/L", "十亿 Bq/L（极高限）", "禁止饮用一切含氢的水",
                 "该指导值用于饮用水放射性评估。它不能替代当地标准或完整水质检测。");
         q(130, "Which stable nuclide is formed when Tritium (³H, half-life 12.32 yr) undergoes beta-minus decay?",
-                "Uranium-235", "Carbon-14", "Helium-3 (³He) — prized both as the gold-standard thermal neutron detector gas and aneutronic fusion fuel!", "Lead-208",
+                "Uranium-235", "Carbon-14 (β⁻ clock)", "Helium-3 (³He)", "Lead-208 (doubly magic)",
                 "³H → ³He + e⁻ + ν̄_e; decaying tritium stockpiles are actually Earth's primary industrial source of precious Helium-3!",
                 "氚（³H，半衰期 12.32 年）发生 β⁻ 衰变后会生成哪一种珍贵的稳定核素？",
-                "铀-235", "碳-14", "氦-3（³He）—— 既是顶级热中子探测气体，也是清洁无中子聚变的明星燃料！", "铅-208",
+                "铀-235", "碳-14（测年核素）", "氦-3（³He）", "铅-208（双幻稳核）",
                 "³H 经 β⁻ 衰变稳定转化为 ³He，目前地球工业用氦-3 的主要来源正是氚衰变收集！");
 
         // Commands
@@ -285,7 +285,7 @@ final class Civ22Translations {
 
     private void q(int id, String enP, String ec0, String ec1, String ec2, String ec3, String enE,
                    String zhP, String zc0, String zc1, String zc2, String zc3, String zhE) {
-        String prefix = String.format("quiz.nucleolab.q%02d.", id);
+        String prefix = String.format(java.util.Locale.ROOT, "quiz.nucleolab.q%02d.", id);
         pair(prefix + "prompt", enP, zhP);
         pair(prefix + "c0", ec0, zc0);
         pair(prefix + "c1", ec1, zc1);

@@ -45,6 +45,11 @@ public final class LabCommands {
                     com.nucleolab.guide.QuestNet.open(p);
                     return 1;
                 }))
+                .then(literal("west").executes(ctx -> {
+                    var p = ctx.getSource().getPlayerOrException();
+                    com.nucleolab.fusionlab.WestPulseNet.openFor(p, net.minecraft.core.BlockPos.ZERO);
+                    return 1;
+                }))
                 // OP Level 2 World-Builder & Instructor Commands
                 .then(literal("classroom").requires(s -> s.hasPermission(2)).executes(ctx -> ClassroomCampus.build(ctx.getSource()))
                         .then(literal("full").executes(ctx -> ClassroomCampus.full(ctx.getSource(),false))

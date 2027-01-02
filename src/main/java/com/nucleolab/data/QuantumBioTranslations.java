@@ -183,126 +183,126 @@ final class QuantumBioTranslations {
                 "Visit the Nuclear Physics Exam Terminal to challenge all 120 bilingual questions spanning Stages 1 through 23!",
                 "快前往《核物理考场终端》，挑战覆盖第 1 至 23 期全部领域的整整 120 道双语真题吧！");
 
-        // 20 New Bilingual Exam Questions (101..120 -> EXACT 120 BILINGUAL QUIZ QUESTIONS!)
+        // 20 New Bilingual Exam Questions (101..120, length-balanced)
         q(101, "What did CERN's ALPHA-g (2023) vertical drop experiment prove about neutral antihydrogen (H̄)?",
-                "It floats upward with repulsive antigravity (−1 g)", "It falls DOWNWARD under Earth's gravity (+0.78 g)", "It experiences zero gravitational acceleration", "It instantly converts into dark matter",
+                "Floats upward with antigravity (−1 g)", "Falls downward under gravity (+0.78 g)", "Feels zero gravitational acceleration", "Converts immediately into dark matter",
                 "ALPHA-g measured ~79% of released H̄ annihilating at the bottom of the trap (+0.75 ± 0.29 g), proving antimatter obeys Einstein gravity!",
                 "CERN ALPHA-g（2023）垂直坠落实验对中性反氢 (H̄) 得出了什么结论？",
-                "受排斥反重力向上飘浮（−1 g）", "受地球引力向下坠落（+0.78 g）", "完全不受万有引力影响", "瞬间转化为暗物质",
+                "受排斥反重力向上飘浮（−1 g）", "受引力向下坠落（+0.78 g）", "在重力场中保持完全失重悬浮", "释放后瞬间转化为冷暗物质",
                 "ALPHA-g 测得约 79% 反氢落向塔底（+0.75 ± 0.29 g），正式排除反重力！");
         q(102, "To what precision did 243 nm 1S–2S laser spectroscopy match Antihydrogen to ordinary Hydrogen?",
-                "2 parts in 10⁻¹² (confirming CPT symmetry)", "Only within 10%", "Antihydrogen has no 1S–2S transition", "It differed by a factor of 2",
+                "2 parts in 10⁻¹² (CPT match)", "Only within 10%", "Antihydrogen has no 1S–2S line", "Frequencies differed by factor 2",
                 "ALPHA's 243 nm laser measurement verified identical 1S–2S frequencies to 2×10⁻¹², one of the sharpest CPT symmetry tests ever performed!",
                 "243 nm 1S–2S 激光光谱在何种精度下验证了反氢与普通氢完全一致？",
-                "2×10⁻¹²（精密证实 CPT 对称）", "仅在 10% 误差内相近", "反氢不存在 1S–2S 跃迁", "二者频率相差两倍",
+                "达 2×10⁻¹² 精度", "仅在 10% 内", "反氢原子不存在 1S–2S 跃迁", "二者共振频率相差整整两倍",
                 "ALPHA 团队在 2×10⁻¹² 精度测得反氢与普通氢 1S–2S 谱线一致，有力验证 CPT 对称！");
         q(103, "Which cosmic event observed in GW170817 forged ~10 Earth masses of Gold & Platinum via r-process capture?",
-                "A solar flare on the Sun", "A quiet red-dwarf planet transit", "A binary neutron-star merger kilonova", "A Type-II comet impact",
+                "Coronal solar flare", "A quiet red-dwarf planet transit", "Neutron-star merger kilonova", "A Type-II Jovian comet impact",
                 "LIGO/Virgo gravitational waves + IR kilonova spectra proved colliding neutron stars synthesize Earth's heaviest r-process elements!",
                 "GW170817 观测到的哪种宇宙事件借 r-过程锻造出约十倍地球质量的黄金与铂金？",
-                "太阳耀斑爆发", "红矮星行星凌日", "双中子星并合千新星", "彗星撞击木星",
+                "太阳耀斑爆发", "红矮星系外行星的凌日现象", "双中子星并合千新星", "彗星群高速撞击木星大气层",
                 "引力波与红外千新星联测证实双中子星并合是宇宙 r-过程重元素的核心熔炉！");
         q(104, "Which radioactive isotope with a 77.2-day half-life powered the iconic exponential glow of Supernova SN 1987A?",
-                "Carbon-14", "Potassium-40", "Uranium-238", "Cobalt-56 (daughter of ⁵⁶Ni)",
+                "Carbon-14 (β⁻ clock)", "Potassium-40 (natural)", "Uranium-238 (actinide)", "Cobalt-56 (⁵⁶Ni daughter)",
                 "SN 1987A's bolometric light curve decayed strictly with ⁵⁶Co's 77.24-day half-life, directly proving explosive nucleosynthesis!",
                 "哪一种半衰期 77.2 天的放射性核素驱动了 SN 1987A 超新星著名的指数余晖？",
-                "碳-14", "钾-40", "铀-238", "钴-56（镍-56 衰变子体）",
+                "碳-14（测年 β 核素）", "钾-40（天然长寿核素）", "铀-238（锕系重核素）", "钴-56（⁵⁶Ni 子体）",
                 "SN 1987A 百日余晖严格按 ⁵⁶Co 77.24 天半衰期衰减，直接证实超新星核合成！");
         q(105, "How does our 16 MK Sun compare to a hotter 24 MK massive star in Hydrogen fusion pathways?",
-                "Our Sun runs 99% on CNO while massive stars use pp-chain", "Our Sun runs 99% on pp-chain (∝T⁴), while 24 MK stars run on CNO (∝T¹⁷)", "Both stars fuse only Uranium", "Neither produces neutrinos",
+                "Sun uses 99% CNO; big stars pp", "Sun ~99% pp-chain; 24 MK CNO", "Both stars burn uranium", "Neither emits solar neutrinos",
                 "Borexino confirmed our Sun is ~99% pp-chain and ~1% CNO, while CNO's steep T¹⁷ scaling overtakes above ~18 MK!",
                 "16 MK 的太阳与 24 MK 大质量恒星在氢核聚变路径上有何差异？",
-                "太阳 99% 靠 CNO，大质量星靠 pp 链", "太阳 99% 靠 pp 链（∝T⁴），24 MK 大星由 CNO 循环（∝T¹⁷）主宰", "二者都靠裂变供能", "二者均不发射中微子",
+                "太阳 99% 靠 CNO，大质量星靠 pp 链", "太阳主靠 pp 链，大星靠 CNO", "两类恒星均依赖铀裂变供能", "两类恒星燃烧均不发射中微子",
                 "Borexino 证实太阳 99% 靠 pp 链、仅 1% 靠 CNO，而超 18 MK 后 CNO 凭 T¹⁷ 迅速主宰！");
         q(106, "Why do modern 18 MeV hospital PET cyclotrons accelerate negative H⁻ ions instead of positive protons?",
-                "A thin carbon stripper foil (H⁻ → H⁺ + 2e⁻) extracts ~99.5% cleanly with minimal internal activation", "H⁻ ions are heavier than Uranium", "Protons cannot bend in magnets", "H⁻ requires zero vacuum",
+                "Carbon foil strips H⁻ cleanly", "H⁻ outweighs uranium", "Positive protons ignore B fields", "H⁻ beams operate without vacuum",
                 "Stripping both electrons reverses curvature cleanly out of the magnet, slashing internal beam loss and maintenance dose!",
                 "为何现代 18 MeV 医院 PET 回旋加速器偏好加速负氢离子 (H⁻) 而非质子？",
-                "超薄碳剥离膜（H⁻→H⁺+2e⁻）可实现 ~99.5% 近全引出且大幅降低机体内活化", "负氢质量比铀更重", "质子无法在磁场偏转", "负氢无需真空腔",
+                "碳剥离膜近全引出低活化", "负氢比铀更重", "正电荷质子无法在磁场中偏转", "负氢离子束无需高真空加速腔",
                 "碳膜剥离双电子瞬间反转偏转方向，引出率近 100%，大幅减少检修人员受照剂量！");
         q(107, "Why must Thorium Molten-Salt FLiBe (LiF–BeF₂) carrier salt be enriched to 99.99% Lithium-7?",
-                "Natural ⁷Li is radioactive", "Lithium-6 does not melt", "Natural Li's 7.5% ⁶Li strongly absorbs neutrons (940 b) and floods the core with excess tritium", "⁶Li turns salt into iron",
+                "Natural ⁷Li emits strong gammas", "Isotope ⁶Li stays solid", "⁶Li absorbs n & breeds excess T", "Trace ⁶Li converts salt to iron",
                 "⁶Li(n,α)T destroys neutron economy and multiplies tritium production 100×, whereas ⁷Li has a tiny 0.045 b capture cross-section!",
                 "为何钍基熔盐堆 FLiBe 载盐必须将 ⁷Li 富集至 99.99%？",
-                "天然 ⁷Li 有强放射性", "⁶Li 无法熔化", "天然锂含 7.5% ⁶Li（940 b）会强烈吸中子并暴产过量氚", "⁶Li 会让盐变成铁",
+                "天然 ⁷Li 带有强烈 γ 放射性", "⁶Li 无法熔化", "⁶Li 强吸中子且过量产氚", "微量 ⁶Li 会让氟盐变成纯铁",
                 "⁶Li(n,α)T 破坏中子经济性并使产氚激增百倍，而 ⁷Li 俘获截面极小（0.045 b）！");
         q(108, "How does the liquid-fuel salt reactor model reduce xenon poisoning?",
-                "By freezing the reactor solid", "Online removal of xenon by gas sparging", "By venting steam to the sky", "Xe-135 does not form from fission",
+                "Freezing the core solid", "Online helium gas sparging", "Venting primary steam to the sky", "Fission produces zero Xe-135 gas",
                 "Removing xenon reduces neutron absorption. The effect depends on mass transfer and gas handling.",
                 "在本模型中，液态燃料熔盐堆怎样减轻氙中毒？",
-                "将反应堆瞬间冻成固体", "通过气泡在线移除部分氙", "直接向大气排放蒸汽", "裂变不会产生 Xe-135",
+                "把堆芯冻成固体", "气泡在线吹扫移除气态氙", "直接向大气排放一回路高压汽", "熔盐裂变过程不会产生 Xe-135",
                 "移除气态氙可降低中子吸收。实际效果取决于传质和处理能力。");
         q(109, "Why is metallic Beryllium contacted with FLiBe molten salt to hold UF₄/UF₃ near ~45?",
-                "To make the salt glow purple", "To increase uranium fission cross-section", "To boil away fluorine gas", "Controlling redox potential prevents Tellurium intergranular cracking of Hastelloy-N walls",
+                "Makes salt glow purple", "Triples U-235 fission cross-section", "Boils off excess fluorine gas fast", "Redox stops Te alloy cracking",
                 "If too oxidizing (>200), Te attacks Hastelloy-N grain boundaries; if too reducing (<5), metallic U precipitates out of solution!",
                 "为何熔盐堆需用金属铍棒将盐池 UF₄/UF₃ 氧化还原比稳控在 ~45？",
-                "让熔盐发出紫色光", "增大铀裂变截面", "煮沸排出氟气", "控制氧化还原电位，防止碲对哈氏合金-N 造成晶间腐蚀开裂",
+                "让熔盐发紫光", "将铀-235 裂变截面直接翻三倍", "借高温沸腾彻底排出全部氟气", "控电位防碲致哈氏合金开裂",
                 "过氧化会引发碲脆化与铬浸出，过还原会导致金属铀析出，~45 是最佳化学安全窗！");
         q(110, "How do ITER and EAST cut brutal ~20 MW/m² tokamak divertor exhaust heat loads down to < 4 MW/m²?",
-                "Puffing trace N₂ or Ne impurity gas to trigger radiative plasma detachment before the target", "Opening the vacuum vessel to air", "Turning off all magnets", "Painting tungsten white",
+                "N₂/Ne puff radiative detachment", "Venting vessel to air", "Shutting off toroidal field coils", "Painting tungsten tiles pure white",
                 "Radiative detachment converts ~80% of scrape-off-layer power into isotropic UV photons before hitting the W-184 strike point!",
                 "ITER 与 EAST 如何将高达 ~20 MW/m² 的托卡马克偏滤器排热降至 < 4 MW/m²？",
-                "注入微量氮/氖气触发辐射脱靶，在击中靶板前散去 ~80% 热流", "打开真空室通入空气", "关闭全部磁场线圈", "将钨板刷成白色",
+                "注氮/氖气触发辐射脱靶", "向真空室通空气", "紧急关闭全部环向超导磁体", "将偏滤器钨装甲表面刷成白色",
                 "辐射脱靶借 N₂/Ne 将刮削层能量转为各向同性紫外辐射散出，守护钨-184 单块装甲！");
         q(111, "What is the purpose of Resonant Magnetic Perturbation (RMP) coils in burning tokamaks?",
-                "To spin the turbine directly", "To pump liquid helium", "To suppress violent Type-I ELM edge heat bursts that would crack or melt tungsten divertors", "To make uranium fuel",
+                "Spins steam turbine", "Pumps supercritical liquid helium", "Suppresses Type-I ELM bursts", "Breeds enriched uranium pellets",
                 "Type-I ELMs hurl >45 MW/m² millisecond impulses onto the divertor; RMP coils slightly ergodize the edge to suppress them completely!",
                 "燃烧等离子体托卡马克中布置共振磁扰动 (RMP) 线圈的核心目的是什么？",
-                "直接带动汽轮机旋转", "抽送液氦冷却剂", "抑制足以熔蚀钨偏滤器的剧烈 I 型 ELM 瞬态热脉冲", "生产浓缩铀燃料",
+                "直接带动外部大型汽轮机发电", "负责循环泵送超临界液氦工质", "抑制剧烈 I 型 ELM 热脉冲", "在真空室内直接生产浓缩铀",
                 "I 型 ELM 瞬态热流超 45 MW/m²，RMP 线圈轻度随机化边界磁面可全面抑制大 ELM！");
         q(112, "What fundamental mystery would a sharp 2,039 keV 0νββ peak in enriched ⁷⁶Ge prove?",
-                "That protons are lighter than electrons", "That neutrinos are Majorana fermions (their own antiparticles), violating Lepton Number", "That gravity is repulsive", "That Germanium is a noble gas",
+                "Protons weigh less than e⁻", "Neutrinos are Majorana fermions", "Gravity acts repulsively at depth", "Germanium behaves as a noble gas",
                 "Neutrinoless double-beta decay is only possible if neutrino = antineutrino (Majorana), shedding light on cosmic matter-antimatter asymmetry!",
                 "若在富集 ⁷⁶Ge 中测得 2,039 keV 尖锐 0νββ 峰，将揭示哪项基本物理奥秘？",
-                "质子比电子更轻", "中微子是马约拉纳费米子（自身即反粒子）且破坏轻子数守恒", "引力具有排斥性", "锗属于惰性气体",
+                "质子比电子更轻", "中微子为马约拉纳费米子", "地球深部万有引力表现为排斥", "高纯锗在低温下转为惰性气体",
                 "无中微子双 β 衰变仅在中微子与反中微子全同时发生，是破解宇宙物质起源的关键！");
         q(113, "Which combination can suppress background in an underground germanium double beta decay experiment?",
-                "Surface tent + wooden box + candle", "Lead paint + open window + G-M tube", "Warm water + copper wire + air", "Deep overburden, liquid argon veto and pulse shape discrimination",
+                "Surface tent & candle", "Lead paint, open window & G-M tube", "Warm water, copper wire & room air", "Rock overburden, LAr veto & PSD",
                 "Overburden reduces cosmic flux. Scintillation and pulse shape provide additional event selection.",
                 "地下锗双 β 衰变实验可组合哪些方法降低本底？",
-                "地表帐篷 + 木箱 + 蜡烛", "铅漆 + 开窗 + G-M 管", "温水 + 铜丝 + 空气", "深地屏蔽、液氩反符合和脉冲形状甄别",
+                "地表帐篷、木质屏蔽箱与蜡烛", "普通铅漆、开窗通风与盖革管", "温水循环、裸露铜丝与自然风", "深地岩层、液氩否决与 PSD",
                 "岩层降低宇宙线通量，液氩闪烁和脉冲形状提供额外的事例筛选。");
         q(114, "Why does a 1 MWe Xenon-131 Gridded Ion engine (I_sp ~ 5,600 s) beat a 450 s chemical rocket to Jupiter?",
-                "By Tsiolkovsky's exponential law exp(−Δv/g₀I_sp), 12× higher I_sp cuts propellant from 97% to <25%!", "Ion engines burn louder in vacuum", "Xenon weighs less than Hydrogen", "Chemical rockets have zero thrust",
+                "High I_sp slashes propellant mass", "Ion plumes sound louder", "Xenon atoms outweigh less than H₂", "Chemical rockets give zero thrust",
                 "High specific impulse dramatically raises delivered payload fraction for high-Δv outer-solar-system orbital missions!",
                 "为何 1 MWe 氙-131 栅格离子发动机（比冲 5,600 s）奔赴木星完胜 450 s 化学火箭？",
-                "按齐奥尔科夫斯基公式 exp(−Δv/g₀I_sp)，12 倍比冲将燃料占比从 97% 砍至 <25%", "离子束在太空声音更响", "氙比氢更轻", "化学火箭毫无推力",
+                "高比冲大幅削减燃料占比", "离子束声音更响", "氙-131 原子质量比氢气更轻", "化学火箭在深空完全没有推力",
                 "超高比冲突破火箭方程指数瓶颈，令深空重型科学载荷高效抵达木星与土星轨道！");
         q(115, "By the Stefan-Boltzmann T⁴ law, how does raising a space nuclear radiator from 450 K to 900 K change its area?",
-                "Area doubles (2×)", "Area stays unchanged", "Area shrinks by a factor of 16 (2⁴)!", "Area shrinks by 50%",
+                "Area doubles (2×)", "Required area remains unchanged", "Area shrinks by 16× (2⁴)", "Required area shrinks by 50%",
                 "Because vacuum waste heat radiates strictly as P = εσAT⁴, doubling radiator temperature cuts required wing area by 2⁴ = 16×!",
                 "根据斯特藩-玻尔兹曼 T⁴ 定律，将深空核电散热翼温度从 450 K 翻倍至 900 K，面积如何变化？",
-                "面积翻倍（2×）", "面积保持不变", "面积缩小为原来的 1/16（2⁴）！", "面积缩小一半",
+                "面积翻倍扩大为 2 倍", "散热翼面积基本保持完全不变", "面积缩为 1/16（2⁴）", "所需散热面积刚好缩小一半",
                 "真空唯一散热靠热辐射 P = εσAT⁴，温度翻倍令所需散热面积骤缩 16 倍！");
         q(116, "How does ITER's 20 K Shattered-Pellet Injector (SPI) prevent relativistic runaway electrons during a disruption?",
-                "By turning off vacuum pumps", "300 m/s frozen D₂+Ne shards reach the core, pushing density past the Rosenbluth critical threshold (n_e/n_crit > 1.2)", "By opening doors to the sky", "By lowering density to zero",
+                "Shuts down cryo pumps", "D₂+Ne ice beats Rosenbluth limit", "Opens hall hatches to atmosphere", "Drops electron density down to 0",
                 "Core-penetrating frozen shards radiate 94% of energy evenly and raise collisional drag above the Rosenbluth avalanche limit!",
                 "ITER 20 K 碎裂弹丸注入系统 (SPI) 如何在大破裂中扼杀相对论逃逸电子？",
-                "关闭所有真空泵", "300 m/s 低温 D₂+Ne 碎冰穿透至核心，将电子密度推越罗森布鲁斯临界值 (>1.2)", "打开大厅门通风", "把密度降为零",
+                "关闭低温真空泵", "低温碎冰推高密度越临界限", "紧急打开大厅顶门通入大气", "将等离子体电子密度降为零",
                 "高速碎裂冰晶深入核心均匀辐射 94% 能量，借高碰撞阻力彻底扼杀逃逸电子雪崩！");
         q(117, "What ionizing radiation dose does a patient receive from a clinical 3.0 Tesla superconducting MRI scan?",
-                "ZERO (0.00 µSv) — MRI uses non-ionizing 127.7 MHz RF resonance of ¹H proton spins!", "100 mSv of gamma rays", "50 mSv of fast neutrons", "Same dose as 100 chest CT scans",
+                "0.00 µSv (non-ionizing RF)", "100 mSv gamma rays", "Roughly 50 mSv of fast neutrons", "Equivalent to 100 chest CT scans",
                 "Despite the word 'Nuclear' in NMR/MRI, radiofrequency photons carry ~10⁻¹⁰ the energy needed to ionize DNA!",
                 "患者接受一次临床 3.0 特斯拉超导 MRI 核磁共振检查会受到多少电离辐射剂量？",
-                "零（0.00 µSv）—— MRI 仅用 127.7 MHz 非电离射频激发 ¹H 质子自旋共振！", "100 mSv 伽马射线", "50 mSv 快中子", "相当于 100 次胸部 CT",
+                "0.00 µSv（非电离射频）", "100 mSv γ 剂量", "约 50 mSv 的快中子照射量", "约相当于 100 次胸部 CT 剂量",
                 "核磁共振射频光子能量仅为电离阈值的百亿分之一，完全零电离辐射！");
         q(118, "What does the historical 5 gauss (0.5 mT) contour mark in this simulation?",
-                "To block X-rays from leaving the room", "To measure patient temperature", "To boost Wi-Fi speed", "A reminder of possible field effects on some implants",
+                "Blocks room X-rays", "Calibrates patient body temperature", "Amplifies hospital Wi-Fi coverage", "Stray field alert for implants",
                 "Real zoning depends on current guidance and equipment. A single field contour cannot exclude projectile hazards.",
                 "本模拟采用传统 5 高斯（0.5 mT）线标示什么？",
-                "阻挡 X 射线泄漏", "测量患者体温", "增强无线网速", "提醒注意杂散磁场对部分植入设备的影响",
+                "阻挡室内 X 射线向走廊泄漏", "用来自动校准患者皮肤温度", "增强医院机房无线网络信号", "警示杂散场对植入设备影响",
                 "这是教学标记。实际分区依据现行规范和设备条件，不能用单条等磁场线排除抛射风险。");
         q(119, "Why are high-LET ¹²C carbon ions (RBE ~3.1, OER ~1.35) superior to low-LET X-rays for hypoxic solid tumors?",
-                "Carbon ions travel slower than sound", "X-rays cannot enter water", "Dense high-LET tracks inflict clustered DNA double-strand breaks directly without needing oxygen radicals!", "Carbon ions emit radio waves",
+                "Slower than sound", "Diagnostic X-rays cannot enter water", "Clustered DNA breaks bypass O₂", "Carbon ions emit healing RF waves",
                 "Hypoxic tumor cores resist low-LET X-rays by nearly 3× (OER ~2.9), whereas clustered high-LET DSBs destroy cells regardless of oxygen!",
                 "为何高 LET ¹²C 碳离子（RBE ~3.1，OER ~1.35）治疗乏氧实体肿瘤远胜低 LET X 射线？",
-                "碳离子速度比声速慢", "X 射线不能穿透水", "密集高 LET 径迹直接引发难修复集群 DNA 双链断裂，不再依赖氧自由基！", "碳离子发射无线电波",
+                "碳离子在组织中速度低于声速", "常规 X 射线完全无法穿透水层", "集群双链断裂不依赖氧自由基", "碳离子可向病灶发射射频电磁波",
                 "乏氧肿瘤对低 LET X 射线抗拒近 3 倍，高 LET 重离子直接双链断裂彻底击破乏氧壁垒！");
         q(120, "What makes Thorium-229 unique among all ~3,300 known nuclides for building a 10⁻¹⁹ solid-state Nuclear Optical Clock?",
-                "It has zero protons", "Its unique 8.3557 eV (148.38 nm) VUV nuclear isomer transition can be directly driven by a frequency-comb laser!", "It glows visibly in darkness", "It melts at room temperature",
+                "Contains zero protons", "8.36 eV VUV laser-driven isomer", "Glows visibly inside dark chambers", "Melts smoothly at room temperature",
                 "Exciting a shielded nuclear transition directly with a 148.38 nm VUV laser comb opens 10⁻¹⁹ precision and sub-mm relativistic geodesy!",
                 "在全部 3,300 多种已知核素中，是什么令钍-229 成为建造 10⁻¹⁹ 固体核光钟的唯一宠儿？",
-                "它不含任何质子", "它拥有独一无二的 8.3557 eV（148.38 nm）低能核同质异能态，可由真空紫外光梳直接激光激发！", "它在黑暗中发可见光", "它在室温下呈液态",
+                "原子核内部完全不含任何质子", "8.36 eV 低能核态可激光激发", "晶体在黑暗真空腔中自发亮光", "金属钍在标准室温下呈液态",
                 "148.38 nm 激光直接锁定屏蔽良好的核跃迁，开启 10⁻¹⁹ 级核光钟与亚毫米引力测地时代！");
 
         // Commands
@@ -325,7 +325,7 @@ final class QuantumBioTranslations {
 
     private void q(int id, String enP, String ec0, String ec1, String ec2, String ec3, String enE,
                    String zhP, String zc0, String zc1, String zc2, String zc3, String zhE) {
-        String prefix = String.format("quiz.nucleolab.q%02d.", id);
+        String prefix = String.format(java.util.Locale.ROOT, "quiz.nucleolab.q%02d.", id);
         pair(prefix + "prompt", enP, zhP);
         pair(prefix + "c0", ec0, zc0);
         pair(prefix + "c1", ec1, zc1);
